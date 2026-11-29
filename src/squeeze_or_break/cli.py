@@ -1,0 +1,122 @@
+"""`sob` CLI: run / list / report."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Optional
+
+import typer
+
+from . import __version__
+from .adapters import ADAPTERS
+from .agents import AGENTS
+from .config import DEFAULT_BUDGET_USD, load_config
+from .report import summarize
+from .results import load_results
+from .runner import execute, make_plan
+from .suites import list_suites, load_suite
+
+app = typer.Typer(help="squeeze-or-break: neutral benchmark for token compression tools.")
+
+
+@app.command()
+def run(
+    config: Optional[Path] = typer.Option(None, "--config", "-c", help="YAML run config."),
+    tool: Optional[str] = typer.Option(None, help="Compression tool adapter."),
+    agent: Optional[str] = typer.Option(None, help="Agent runner."),
+    model: Optional[str] = typer.Option(None, help="Model name passed to the agent."),
+    suite: Optional[str] = typer.Option(None, help="Suite name or directory."),
+    task: Optional[list[str]] = typer.Option(None, "--task", help="Run only these task ids."),
+    repeats: Optional[int] = typer.Option(None, help="Repeats per task."),
+    seed: Optional[int] = typer.Option(None, help="Base seed (repeat i uses seed+i)."),
+    budget_usd: Optional[float] = typer.Option(
+        None, "--budget-usd", help=f"Hard spending cap in USD. [default: {DEFAULT_BUDGET_USD}]"
+    ),
+    output_dir: Optional[str] = typer.Option(None, help="Where results are written."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Show the plan and cost, run nothing."),
+    yes: bool = typer.Option(False, "--yes", "-y", help="Skip the cost confirmation prompt."),
+) -> None:
+    """Run a suite with one tool and record results."""
+    try:
+        cfg = load_config(
+            config,
+            dict(
+                tool=tool,
+                agent=agent,
+                model=model,
+                suite=suite,
+                tasks=task or None,
+                repeats=repeats,
+                seed=seed,
+                budget_usd=budget_usd,
+                output_dir=output_dir,
+            ),
+        )
+        plan = make_plan(cfg)
+    except ValueError as e:
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
+
+    typer.echo(plan.describe())
+    if dry_run:
+        typer.echo("dry run: nothing executed.")
+        return
+    if plan.estimated_cost_usd > 0 and not yes:
+        if plan.estimated_cost_usd > cfg.budget_usd:
+            typer.secho(
+                "warning: estimate exceeds budget cap; the run will stop at the cap.", fg="yellow"
+            )
+        typer.confirm("This run calls a paid API. Continue?", abort=True)
+
+    # argv[0]은 로컬 절대경로라 공개 결과에 남기지 않는다.
+    summary = execute(cfg, config_path=config, argv=["sob", *sys.argv[1:]])
+    passed = sum(r.passed for r in summary.results)
+    typer.echo(
+        f"run_id={summary.run_id} passed={passed}/{len(summary.results)} "
+        f"spent=${summary.spent_usd:.4f}"
+    )
+    typer.echo(f"results: {summary.results_path}")
+    typer.echo(f"meta:    {summary.meta_path}")
+    if summary.stopped_reason:
+        typer.secho(
+            f"stopped: {summary.stopped_reason}; skipped {len(summary.skipped)} runs", fg="yellow"
+        )
+
+
+@app.command("list")
+def list_cmd() -> None:
+    """List available tools, agents and suites."""
+    typer.echo("tools:  " + ", ".join(sorted(ADAPTERS)))
+    typer.echo("agents: " + ", ".join(sorted(AGENTS)))
+    typer.echo("suites:")
+    for name in list_suites():
+        ids = [t.id for t in load_suite(name)]
+        typer.echo(f"  {name} ({len(ids)}): " + ", ".join(ids))
+
+
+@app.command()
+def report(
+    results_dir: Path = typer.Option(Path("results"), help="Results file or directory."),
+) -> None:
+    """Print a markdown summary table from result JSONL files."""
+    if not results_dir.exists():
+        typer.secho(f"error: not found: {results_dir}", fg="red", err=True)
+        raise typer.Exit(2)
+    typer.echo(summarize(load_results(results_dir)))
+
+
+@app.callback(invoke_without_command=True)
+def main(
+    ctx: typer.Context,
+    version: bool = typer.Option(False, "--version", help="Show version and exit."),
+) -> None:
+    if version:
+        typer.echo(__version__)
+        raise typer.Exit()
+    if ctx.invoked_subcommand is None:
+        typer.echo(ctx.get_help())
+
+
+if __name__ == "__main__":
+    app()

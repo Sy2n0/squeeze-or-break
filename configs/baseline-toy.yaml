@@ -1,0 +1,9 @@
+# M1 파이프라인 확인용 설정. 가짜 에이전트라 API를 호출하지 않는다.
+tool: baseline
+agent: fake
+model: fake-model
+suite: toy
+repeats: 2
+seed: 0
+budget_usd: 5.0
+output_dir: results

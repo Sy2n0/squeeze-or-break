@@ -1,0 +1,6 @@
+id: add-function
+prompt: |
+  mathutils.py defines add(a, b). Add a function multiply(a, b) that returns a * b.
+  Keep add() working.
+check: check.py
+timeout_s: 30

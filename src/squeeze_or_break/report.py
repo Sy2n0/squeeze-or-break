@@ -1,0 +1,30 @@
+"""결과 JSONL로 마크다운 표를 만든다. (M1: 최소 요약. 본격 순위표는 M5)"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from statistics import mean
+
+from .results import RunResult
+
+
+def summarize(results: list[RunResult]) -> str:
+    if not results:
+        return "_no results_"
+    by_tool: dict[str, list[RunResult]] = defaultdict(list)
+    for r in results:
+        by_tool[r.tool].append(r)
+
+    lines = [
+        "| Tool | Runs | Pass rate | Mean input tokens | Mean output tokens | Total cost (USD) |",
+        "|---|---|---|---|---|---|",
+    ]
+    for tool in sorted(by_tool, key=lambda t: (t != "baseline", t)):
+        rs = by_tool[tool]
+        pass_rate = sum(r.passed for r in rs) / len(rs)
+        lines.append(
+            f"| {tool} | {len(rs)} | {pass_rate:.0%} | "
+            f"{mean(r.input_tokens for r in rs):.1f} | {mean(r.output_tokens for r in rs):.1f} | "
+            f"{sum(r.cost_usd for r in rs):.4f} |"
+        )
+    return "\n".join(lines)

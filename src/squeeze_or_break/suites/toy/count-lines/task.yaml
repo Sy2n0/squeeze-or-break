@@ -1,0 +1,6 @@
+id: count-lines
+prompt: |
+  Count how many lines in app.log contain the level ERROR.
+  Write only that number to answer.txt.
+check: check.py
+timeout_s: 30

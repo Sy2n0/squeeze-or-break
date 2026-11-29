@@ -1,0 +1,5 @@
+id: fix-typo
+prompt: |
+  greeting.txt has a typo. Fix it so the file contains exactly "Hello, world!".
+check: check.py
+timeout_s: 30
