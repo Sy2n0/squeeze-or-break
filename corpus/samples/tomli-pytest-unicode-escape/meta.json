@@ -24,7 +24,7 @@
     "why": "backslash-u escape reads 5 hex digits instead of 4; subtest failures in the toml-test data"
   },
   "exit_code": 1,
-  "output_sha256": "3b2c410953c0e1c623a57159b58996ca21966ca4eab9dc6aeba548aa168130d1",
+  "output_sha256": "54985826600c7507285c9afe09d9fffbf5059540aca4afe612e83fa7ff3ca57c",
   "output_bytes": 26689,
   "output_lines": 461,
   "facts_required": 23,

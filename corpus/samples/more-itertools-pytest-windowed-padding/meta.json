@@ -24,7 +24,7 @@
     "why": "off-by-one in windowed() padding when step < n; 8 failures among ~600 passing tests"
   },
   "exit_code": 1,
-  "output_sha256": "b989e1945d5054e2baa35ffdb9d01ad283dbed126d8eee36b56bd0656cc81c25",
+  "output_sha256": "0c34de147ed9aeaaadf8a1dd4b3fe87f14695749edf8e75f865651d12f1035a7",
   "output_bytes": 88568,
   "output_lines": 914,
   "facts_required": 17,

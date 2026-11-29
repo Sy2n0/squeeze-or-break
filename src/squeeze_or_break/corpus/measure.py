@@ -48,6 +48,10 @@ class MeasureRow:
     recoverable_missing: list[str] = field(default_factory=list)
     pointers: list[str] = field(default_factory=list)
     error: str | None = None
+    # 비교 기준: snapshot(커밋된 샘플) 또는 fixture(같은 픽스처·같은 실행의 원본 명령 출력)
+    baseline_source: str = "snapshot"
+    baseline_sha256: str = ""
+    baseline_matches_snapshot: bool = True
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, sort_keys=True)
@@ -65,9 +69,11 @@ def measure_one(sample: Sample, comp: Compressor, counters: CounterSet, run_id: 
                 repeats: int = 3) -> MeasureRow:
     outs = [comp.compress(sample) for _ in range(repeats)]
     first = outs[0]
-    shas = {sha256_text(o.text) for o in outs}
-    strict = preservation(sample.facts, [first.text])
-    recov = preservation(sample.facts, [first.text, *first.recovered])
+    # 픽스처 방식이면 도구가 실행한 그 픽스처의 원본 출력·정답과 비교한다 (저장된 스냅샷이 아니라)
+    base = first.baseline or sample
+    shas = {(sha256_text(o.text), sha256_text((o.baseline or sample).output)) for o in outs}
+    strict = preservation(base.facts, [first.text])
+    recov = preservation(base.facts, [first.text, *first.recovered])
     return MeasureRow(
         run_id=run_id,
         sample_id=sample.sample_id,
@@ -78,7 +84,7 @@ def measure_one(sample: Sample, comp: Compressor, counters: CounterSet, run_id: 
         repeats=repeats,
         deterministic=len(shas) == 1,
         output_sha256=sha256_text(first.text),
-        counts_before=counters.counts(sample.output),
+        counts_before=counters.counts(base.output),
         counts_after=counters.counts(first.text),
         facts_required=strict.total,
         strict_found=strict.found,
@@ -87,6 +93,9 @@ def measure_one(sample: Sample, comp: Compressor, counters: CounterSet, run_id: 
         recoverable_missing=recov.missing,
         pointers=first.pointers,
         error=next((o.error for o in outs if o.error), None),
+        baseline_source="fixture" if first.baseline is not None else "snapshot",
+        baseline_sha256=sha256_text(base.output),
+        baseline_matches_snapshot=base.output == sample.output,
     )
 
 

@@ -29,10 +29,19 @@ Token counts: **o200k_base (not Claude's tokenizer, approximate)**
 |---|---|---|---|---|---|---|---|---|
 | *identity (no compression)* | identity | 9 | 0.0% / 0.0% | 0.0% | 100.0% | 100.0% | 0 / 9 | yes |
 
-- Corpus: 9 samples (digest `3158557a3e35`), run `20261129T152305Z-corpus-0034ee`, each tool run 3× for the determinism check.
+- Corpus: 9 samples (digest `f042cc808189`), run `20261129T153358Z-corpus-eb67bf`, each tool run 3× for the determinism check.
 - Token counts use `tiktoken-o200k_base@0.14.0`, an open tokenizer used as an **approximation; it is not Claude's tokenizer**. The Anthropic token counting API was not available for this run. Reduction ratios are comparable across tools; absolute token counts differ from Claude's.
 - Strict preservation counts required facts still present in the compressed output. Recoverable preservation also counts facts the tool lets an agent get back through a pointer in its output, verified at measurement time.
 - Any "subscription usage saved" figure is an **estimate based on tokens**; Anthropic does not publish how subscription limits are calculated.
+
+**By output type**
+
+| Tool | Output type | Samples | Token reduction (total / median) | Strict | Recoverable |
+|---|---|---|---|---|---|
+| identity | git-diff | 1 | 0.0% / 0.0% | 100.0% | 100.0% |
+| identity | git-log | 4 | 0.0% / 0.0% | 100.0% | 100.0% |
+| identity | git-show | 2 | 0.0% / 0.0% | 100.0% | 100.0% |
+| identity | pytest-failure | 2 | 0.0% / 0.0% | 100.0% | 100.0% |
 
 <!-- sob:leaderboard:end -->
 

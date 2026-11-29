@@ -22,6 +22,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -205,43 +206,79 @@ class Collector:
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def collect_pair(self, sample_id: str, wrap, repo_cache: Path | None = None
+                     ) -> tuple[Sample, str, int]:
+        """픽스처 방식: 같은 픽스처에서 원본 명령과 도구로 감싼 명령을 각각 실행한다.
+
+        돌려주는 것: (원본 실행으로 만든 샘플(정답 포함), 도구 출력(같은 치환 적용), 도구 종료 코드).
+        두 실행 모두 레포를 처음 상태로 되돌리고 같은 변이·명령·환경을 쓴다. 도구는 wrap(cmd)로만 끼어든다.
+        """
+        spec = next((s for s in self.recipe["samples"] if s["id"] == sample_id), None)
+        if spec is None:
+            raise RecipeError(f"{sample_id} not in recipe {self.recipe['id']}")
+        tmp = Path(tempfile.mkdtemp(prefix="sob-fixture-"))
+        try:
+            repo = self.checkout(tmp, repo_cache)
+            env = self.env()
+            scrub = Scrubber.for_machine(workdir=repo)
+            scrub.add_path(str(tmp), "<TMP>")
+            names, emails = git_people(self.git, repo, env)
+            scrub.add_git_people(names, emails)
+            self._reset(repo, env)
+            raw = self._collect_one(spec, repo, env, scrub, tmp)
+            self._reset(repo, env)
+            if spec["kind"] == "pytest":
+                self._mutate(repo, spec)
+            cmd, run_env = self._command(spec, repo, env, tmp)
+            proc = self._run(list(wrap(cmd)), repo, run_env, check=False)
+            return raw, self._finish_output(proc.stdout, spec["kind"], scrub), proc.returncode
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def _reset(self, repo: Path, env: dict[str, str]) -> None:
         self._run([self.git, "checkout", "--quiet", "--", "."], repo, env)
         self._run([self.git, "clean", "-fdxq"], repo, env)
 
     # --- kind별 수집 ---------------------------------------------------------
 
+    def _command(self, spec, repo: Path, env: dict[str, str], tmp: Path) -> tuple[list[str], dict[str, str]]:
+        """샘플의 명령과 환경. 원본 실행과 도구 실행(픽스처 방식)이 똑같이 쓴다."""
+        kind = spec["kind"]
+        args = [str(a) for a in spec.get("args", [])]
+        if kind == "pytest":
+            env = dict(env, SOB_PYTEST_FACTS=str(tmp / f"{spec['id']}.pytest-facts.json"))
+            if spec.get("pythonpath"):
+                env["PYTHONPATH"] = os.pathsep.join(
+                    [*(str(repo / p) for p in spec["pythonpath"]), PACKAGE_ROOT])
+            return [sys.executable, "-m", "pytest", "-p", "squeeze_or_break.corpus.pytest_facts",
+                    "-p", "no:cacheprovider", *args], env
+        sub = {"git-log": "log", "git-show": "show", "git-diff": "diff"}[kind]
+        return [self.git, sub, *args], env
+
+    def _finish_output(self, raw: bytes, kind: str, scrub: Scrubber) -> str:
+        """수집한 바이트를 저장할 텍스트로: 디코드 → 자리표시자 치환 → 실행마다 바뀌는 값 고정."""
+        text = scrub(raw.decode("utf-8", errors="replace"))
+        if kind == "pytest":
+            text = scrub_pytest_duration(text)
+        return text
+
     def _collect_one(self, spec, repo, env, scrub: Scrubber, tmp: Path) -> Sample:
         kind = spec["kind"]
         args = [str(a) for a in spec.get("args", [])]
         facts: list[Fact]
-        mutation_note = None
+        mutation_note = self._mutate(repo, spec) if kind == "pytest" else None
+        cmd, env = self._command(spec, repo, env, tmp)
+        proc = self._run(cmd, repo, env, check=kind != "pytest")
         if kind == "pytest":
-            mutation_note = self._mutate(repo, spec)
-            facts_path = tmp / f"{spec['id']}.pytest-facts.json"
-            env = dict(env, SOB_PYTEST_FACTS=str(facts_path))
-            if spec.get("pythonpath"):
-                env["PYTHONPATH"] = os.pathsep.join(
-                    [*(str(repo / p) for p in spec["pythonpath"]), PACKAGE_ROOT])
-            cmd = [sys.executable, "-m", "pytest", "-p", "squeeze_or_break.corpus.pytest_facts",
-                   "-p", "no:cacheprovider", *args]
-            proc = self._run(cmd, repo, env, check=False)
-            facts = self._pytest_facts(facts_path, repo)
+            facts = self._pytest_facts(Path(env["SOB_PYTEST_FACTS"]), repo)
         elif kind == "git-log":
-            cmd = [self.git, "log", *args]
-            proc = self._run(cmd, repo, env)
             facts = self._git_log_facts(repo, env, args)
         elif kind == "git-show":
-            cmd = [self.git, "show", *args]
-            proc = self._run(cmd, repo, env)
             facts = self._git_show_facts(repo, env, args)
         else:  # git-diff
-            cmd = [self.git, "diff", *args]
-            proc = self._run(cmd, repo, env)
             facts = self._git_diff_facts(repo, env, args)
 
-        raw = proc.stdout.decode("utf-8", errors="replace")
-        output = scrub(raw)
+        output = self._finish_output(proc.stdout, kind, scrub)
         facts = [Fact(f.id, f.kind, scrub(f.value), f.match, f.required) for f in facts]
         if len(output.encode("utf-8")) > MAX_OUTPUT_BYTES:
             raise RecipeError(f"{spec['id']}: output {len(output)} bytes > {MAX_OUTPUT_BYTES}")
@@ -382,6 +419,30 @@ class Collector:
                     taken.add(current)
                     facts.append(Fact(f"changed_line-{len(facts):03d}", "changed_line", text))
         return facts
+
+
+_PYTEST_SUMMARY = re.compile(
+    r"^(=+) (?P<title>.*?\bin )\d+(?:\.\d+)?s(?: \(\d+:\d{2}:\d{2}\))?(?P<rest>.*?) (=+)$")
+
+
+def scrub_pytest_duration(text: str, width: int = int(FIXED_ENV["COLUMNS"])) -> str:
+    """pytest 요약 줄의 경과 시간("in 4.25s", "in 65.33s (0:01:05)")을 <TIME>으로 바꾼다.
+
+    pytest는 요약 줄을 '='로 가운데 정렬하므로, 시간 글자 수에 따라 '=' 개수가 달라진다.
+    그래서 pytest와 같은 규칙(_pytest/_io/terminalwriter.py의 sep)으로 줄을 다시 맞춘다.
+    """
+    out = []
+    for line in text.split("\n"):
+        m = _PYTEST_SUMMARY.match(line)
+        if m and ("passed" in line or "failed" in line or "error" in line or "skipped" in line):
+            title = f"{m.group('title')}<TIME>{m.group('rest')}"
+            n = max((width - len(title) - 2) // 2, 1)
+            fill = "=" * n
+            line = f"{fill} {title} {fill}"
+            if len(line) + 1 <= width:
+                line += "="
+        out.append(line)
+    return "\n".join(out)
 
 
 def _image_versions() -> dict | None:

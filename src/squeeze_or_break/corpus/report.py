@@ -45,6 +45,9 @@ def _agg(rs: list[dict]) -> dict:
     out["samples_losing_fact_recoverable"] = sum(1 for r in rs if r["recoverable_found"] < r["facts_required"])
     out["deterministic"] = all(r["deterministic"] for r in rs)
     out["errors"] = sum(1 for r in rs if r.get("error"))
+    out["fixture"] = sum(1 for r in rs if r.get("baseline_source") == "fixture")
+    out["fixture_differs"] = sum(1 for r in rs if r.get("baseline_source") == "fixture"
+                                 and not r.get("baseline_matches_snapshot", True))
     return out
 
 
@@ -87,6 +90,12 @@ def render(rows: list[dict], meta: dict) -> str:
             "Reduction ratios are comparable across tools; absolute token counts differ from Claude's.")
     elif head["kind"] == "estimate":
         notes.append(f"Token counts use `{head['id']}` (Anthropic token counting API; documented as an estimate).")
+    fx = {t: a for t, a in agg.items() if a["fixture"]}
+    if fx:
+        notes.append("Fixture tools (" + ", ".join(sorted(fx)) + ") are compared with the raw command output "
+                     "of the same fixture run, not with the stored snapshot. Runs whose raw output differed "
+                     "from the snapshot: " + ", ".join(f"{t} {a['fixture_differs']}/{a['fixture']}"
+                                                         for t, a in sorted(fx.items())) + ".")
     notes.append("Strict preservation counts required facts still present in the compressed output. "
                  "Recoverable preservation also counts facts the tool lets an agent get back through a "
                  "pointer in its output, verified at measurement time.")
@@ -101,13 +110,18 @@ def render_categories(rows: list[dict], meta: dict) -> str:
     cats: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in rows:
         cats[(r["tool"], r["category"])].append(r)
-    lines = ["| Tool | Category | Samples | Token reduction (total) | Strict | Recoverable |",
+    lines = ["| Tool | Output type | Samples | Token reduction (total / median) | Strict | Recoverable |",
              "|---|---|---|---|---|---|"]
     for (tool, cat), rs in sorted(cats.items()):
         a = _agg(rs)
-        lines.append(f"| {tool} | {cat} | {len(rs)} | {_pct(a[head]['total'])} | "
+        lines.append(f"| {tool} | {cat} | {len(rs)} | {_pct(a[head]['total'])} / {_pct(a[head]['median'])} | "
                      f"{_pct(a['strict'])} | {_pct(a['recoverable'])} |")
     return "\n".join(lines)
+
+
+def render_full(rows: list[dict], meta: dict) -> str:
+    """README용: 전체 표 + 출력 종류별 표 (한 샘플이 전체를 좌우하지 않는지 보이도록)."""
+    return render(rows, meta) + "\n\n**By output type**\n\n" + render_categories(rows, meta)
 
 
 def update_readme(readme_text: str, table: str) -> str:

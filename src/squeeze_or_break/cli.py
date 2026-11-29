@@ -242,14 +242,14 @@ def corpus_report(
 ) -> None:
     """Render the leaderboard from a corpus run (never write numbers by hand)."""
     from .corpus.measure import latest_run, load_run
-    from .corpus.report import render, render_categories, update_readme
+    from .corpus.report import render, render_categories, render_full, update_readme
 
     path = run or latest_run(out)
     rows, meta = load_run(path)
-    table = render(rows, meta)
-    typer.echo(table)
+    typer.echo(render(rows, meta))
     if categories:
         typer.echo("\n" + render_categories(rows, meta))
+    table = render_full(rows, meta)  # README에는 출력 종류별 표까지 넣는다
     if readme:
         p = Path("README.md")
         p.write_text(update_readme(p.read_text(encoding="utf-8"), table), encoding="utf-8", newline="\n")
