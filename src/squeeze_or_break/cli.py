@@ -133,6 +133,35 @@ def install_cmd(
     typer.echo(f"installed Claude Code {ClaudeCodeAgent({'config': str(config)}).version()} at {path}")
 
 
+tokens_app = typer.Typer(help="Anthropic token counting API (free) helpers.")
+app.add_typer(tokens_app, name="tokens")
+
+
+@tokens_app.command("check")
+def tokens_check(
+    model: str = typer.Option("claude-sonnet-5-5", help="Model whose tokenizer is used."),
+    base_url: str = typer.Option("https://api.anthropic.com", help="API base URL."),
+) -> None:
+    """Check whether token counting works with ANTHROPIC_API_KEY (e.g. at a $0 balance).
+
+    Sends one tiny count_tokens request. Never prints the key.
+    """
+    from .tokens import count_tokens, explain
+
+    r = count_tokens([{"role": "user", "content": "Hello, world"}], model=model, base_url=base_url)
+    typer.echo(f"model:        {model}")
+    typer.echo(f"http status:  {r.status}")
+    if r.ok:
+        typer.echo(f"input_tokens: {r.input_tokens}")
+    else:
+        typer.echo(f"error type:   {r.error_type}")
+        typer.echo(f"error:        {r.error_message}")
+    if r.request_id:
+        typer.echo(f"request-id:   {r.request_id}")
+    typer.secho(explain(r), fg="green" if r.ok else "red")
+    raise typer.Exit(0 if r.ok else 1)
+
+
 meter_app = typer.Typer(help="Metering proxy (records API usage, passes bytes through).")
 app.add_typer(meter_app, name="meter")
 
