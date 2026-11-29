@@ -60,105 +60,105 @@
     {
       "id": "subtest-008",
       "kind": "subtest",
-      "value": "escapes",
+      "value": "quoted-dots",
       "match": "substring",
       "required": true
     },
     {
       "id": "error-009",
       "kind": "error",
-      "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 3, column 4)",
-      "match": "substring",
-      "required": true
-    },
-    {
-      "id": "subtest-010",
-      "kind": "subtest",
-      "value": "quoted-dots",
-      "match": "substring",
-      "required": true
-    },
-    {
-      "id": "error-011",
-      "kind": "error",
       "value": "AssertionError: {'pla[213 chars]': {'plain': {'type': 'integer', 'value': '5'}[9",
       "match": "substring",
       "required": true
     },
     {
-      "id": "location-012",
+      "id": "location-010",
       "kind": "location",
       "value": "tests/test_data.py:47",
       "match": "substring",
       "required": true
     },
     {
-      "id": "subtest-013",
+      "id": "subtest-011",
       "kind": "subtest",
       "value": "quoted-unicode",
       "match": "substring",
       "required": true
     },
     {
-      "id": "error-014",
+      "id": "error-012",
       "kind": "error",
       "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 2, column 4)",
       "match": "substring",
       "required": true
     },
     {
-      "id": "subtest-015",
+      "id": "subtest-013",
       "kind": "subtest",
-      "value": "escape-tricky",
+      "value": "escapes",
       "match": "substring",
       "required": true
     },
     {
-      "id": "error-016",
+      "id": "error-014",
       "kind": "error",
-      "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 5, column 3)",
+      "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 3, column 4)",
       "match": "substring",
       "required": true
     },
     {
-      "id": "error-017",
-      "kind": "error",
-      "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 8, column 21)",
-      "match": "substring",
-      "required": true
-    },
-    {
-      "id": "subtest-018",
+      "id": "subtest-015",
       "kind": "subtest",
       "value": "multibyte-escape",
       "match": "substring",
       "required": true
     },
     {
-      "id": "error-019",
+      "id": "error-016",
       "kind": "error",
       "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 4, column 17)",
       "match": "substring",
       "required": true
     },
     {
-      "id": "error-020",
-      "kind": "error",
-      "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 2, column 21)",
+      "id": "subtest-017",
+      "kind": "subtest",
+      "value": "escape-tricky",
       "match": "substring",
       "required": true
     },
     {
-      "id": "subtest-021",
+      "id": "error-018",
+      "kind": "error",
+      "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 5, column 3)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "subtest-019",
       "kind": "subtest",
       "value": "unicode-escape",
       "match": "substring",
       "required": true
     },
     {
-      "id": "error-022",
+      "id": "error-020",
       "kind": "error",
       "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 1, column 14)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-021",
+      "kind": "error",
+      "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 2, column 21)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-022",
+      "kind": "error",
+      "value": "tomli._parser.TOMLDecodeError: Invalid hex value (at line 8, column 21)",
       "match": "substring",
       "required": true
     }

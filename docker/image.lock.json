@@ -1,0 +1,8 @@
+{
+  "_comment": "Published images, pinned by digest. Empty until the first release: until then images are built locally and identified by recipe_hash. Only sob-runtime is ever published; tool layers (docker/tools/*) are built locally from official releases.",
+  "runtime": {
+    "ref": null,
+    "digest": null,
+    "recipe_hash": null
+  }
+}

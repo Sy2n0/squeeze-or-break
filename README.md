@@ -60,10 +60,13 @@ uv run sob privacy install-hook   # fail-closed privacy check before every commi
 uv run sob corpus list            # show the samples
 uv run sob corpus verify          # check scrubbing, hashes and facts
 uv run sob corpus collect --docker  # re-collect samples inside the pinned Linux image
+uv run sob docker build rtk        # build the local RTK layer (official release, sha256-checked)
 uv run sob tokens check           # does token counting work with your ANTHROPIC_API_KEY?
 ```
 
-The corpus is collected inside a pinned Docker image (Linux), so the same recipe produces the same output on any machine. Samples collected elsewhere are marked `recollect_pending` in their metadata until they are re-collected.
+The corpus is collected inside a pinned Docker image (`sob-runtime`, Linux, base image pinned by digest, Python dependencies pinned by hash), so the same recipe produces the same output on any machine. Repositories are downloaded in a separate step; commands then run with networking disabled (`--network none`), and each sample records the image, tool versions and network mode it was collected with.
+
+Compression tools are installed in local image layers on top of `sob-runtime`, downloaded from each tool's official release and verified by sha256. Images that contain third-party tools are not published.
 
 ## Tools under test
 

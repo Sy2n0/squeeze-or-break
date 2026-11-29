@@ -37,6 +37,7 @@ from .facts import Fact, fact_found, normalize, short_error
 from .scrub import Scrubber, git_people
 
 KINDS = ("pytest", "git-log", "git-show", "git-diff")
+PACKAGE_ROOT = str(Path(__file__).resolve().parents[2])  # squeeze_or_break 패키지가 들어 있는 폴더
 MAX_OUTPUT_BYTES = 400_000  # 이보다 크면 레시피를 좁힌다 (토큰 카운팅 요청 크기·레포 크기 관리)
 
 # 출력 형식을 고정하는 환경. 사용자의 git 설정(이름·색상 등)이 섞이지 않게 전역 설정도 끈다.
@@ -128,6 +129,9 @@ class Collector:
     def env(self) -> dict[str, str]:
         env = {k: os.environ[k] for k in OS_ENV if k in os.environ}
         env["PATH"] = os.pathsep.join([str(Path(sys.executable).parent), env.get("PATH", "")])
+        # pytest가 정답 추출 플러그인(squeeze_or_break.corpus.pytest_facts)을 찾을 수 있게
+        # 이 패키지의 위치를 넣는다. (설치형 venv든, 소스를 마운트한 컨테이너든 같은 방식)
+        env["PYTHONPATH"] = PACKAGE_ROOT
         env.update(FIXED_ENV)
         return env
 
@@ -135,10 +139,39 @@ class Collector:
         return subprocess.run(args, cwd=cwd, env=env, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, check=check, timeout=900)
 
-    def checkout(self, dest: Path) -> Path:
+    def cache_path(self, cache_root: Path) -> Path:
+        return Path(cache_root).resolve() / f"{self.recipe['id']}.git"
+
+    def fetch(self, cache_root: Path) -> Path:
+        """레포를 bare clone으로 캐시에 받는다 (네트워크가 필요한 유일한 단계). 고정 커밋이 있는지 확인한다."""
+        env = self.env()
+        dest = self.cache_path(cache_root)
+        if not dest.is_dir():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            self._run([self.git, "clone", "--bare", "--quiet", self.recipe["repo"], str(dest)],
+                      dest.parent, env)
+        if not self._has_commit(dest, env):
+            self._run([self.git, "fetch", "--quiet", "origin", "+refs/heads/*:refs/heads/*", "--tags"],
+                      dest, env)
+        if not self._has_commit(dest, env):
+            raise RecipeError(f"commit {self.recipe['commit']} not found in {self.recipe['repo']}")
+        return dest
+
+    def _has_commit(self, repo: Path, env) -> bool:
+        p = self._run([self.git, "cat-file", "-e", f"{self.recipe['commit']}^{{commit}}"], repo, env,
+                      check=False)
+        return p.returncode == 0
+
+    def checkout(self, dest: Path, repo_cache: Path | None = None) -> Path:
         env = self.env()
         repo = dest / "repo"
-        self._run([self.git, "clone", "--quiet", self.recipe["repo"], str(repo)], dest, env)
+        source = self.recipe["repo"]
+        if repo_cache is not None:
+            cached = self.cache_path(repo_cache)
+            if not cached.is_dir() or not self._has_commit(cached, env):
+                raise RecipeError(f"{cached} missing or lacks the pinned commit; run `sob corpus fetch` first")
+            source = str(cached.resolve())
+        self._run([self.git, "clone", "--quiet", source, str(repo)], dest, env)
         self._run([self.git, "-c", "advice.detachedHead=false", "checkout", "--quiet",
                    self.recipe["commit"]], repo, env)
         head = self._run([self.git, "rev-parse", "HEAD"], repo, env).stdout.decode().strip()
@@ -146,10 +179,17 @@ class Collector:
             raise RecipeError(f"checkout gave {head}, want {self.recipe['commit']}")
         return repo
 
-    def collect(self, only: set[str] | None = None) -> list[Sample]:
+    def collect(self, only: set[str] | None = None, repo_cache: Path | None = None) -> list[Sample]:
+        from ..containers import observed_interfaces
+
+        if os.environ.get("SOB_REQUIRE_NO_NETWORK") == "1":
+            ifaces = observed_interfaces()
+            if ifaces is None or set(ifaces) - {"lo"}:
+                # 네트워크를 끈 채 수집한다고 기록하려면 실제로 꺼져 있어야 한다 (fail-closed)
+                raise RecipeError(f"network is not disabled in this container (interfaces: {ifaces})")
         tmp = Path(tempfile.mkdtemp(prefix="sob-corpus-"))
         try:
-            repo = self.checkout(tmp)
+            repo = self.checkout(tmp, repo_cache)
             env = self.env()
             scrub = Scrubber.for_machine(workdir=repo)
             scrub.add_path(str(tmp), "<TMP>")
@@ -181,7 +221,8 @@ class Collector:
             facts_path = tmp / f"{spec['id']}.pytest-facts.json"
             env = dict(env, SOB_PYTEST_FACTS=str(facts_path))
             if spec.get("pythonpath"):
-                env["PYTHONPATH"] = os.pathsep.join(str(repo / p) for p in spec["pythonpath"])
+                env["PYTHONPATH"] = os.pathsep.join(
+                    [*(str(repo / p) for p in spec["pythonpath"]), PACKAGE_ROOT])
             cmd = [sys.executable, "-m", "pytest", "-p", "squeeze_or_break.corpus.pytest_facts",
                    "-p", "no:cacheprovider", *args]
             proc = self._run(cmd, repo, env, check=False)
@@ -236,7 +277,15 @@ class Collector:
                 "platform": platform.system(),
                 # docker: 고정 이미지 안에서 수집 (corpus/docker). host: 이 PC에서 직접 수집
                 "runtime": os.environ.get("SOB_COLLECTOR_RUNTIME", "host"),
-                "image": os.environ.get("SOB_COLLECTOR_IMAGE"),
+            },
+            # 이미지 식별 정보(호스트가 넘김)와 이미지 안에 기록된 도구 버전
+            "image": json.loads(os.environ["SOB_IMAGE_JSON"]) if os.environ.get("SOB_IMAGE_JSON") else None,
+            "tools": _image_versions(),
+            # 네트워크는 레포를 받는 fetch 단계에서만. 명령 실행(collect)은 차단된 상태여야 한다.
+            "network": {
+                "fetch": os.environ.get("SOB_FETCH_NETWORK", "host"),
+                "collect": os.environ.get("SOB_NETWORK", "host"),
+                "collect_interfaces": _interfaces(),
             },
             "env": {k: FIXED_ENV[k] for k in ("TZ", "LANG", "NO_COLOR", "COLUMNS", "TERM")},
         }
@@ -333,6 +382,20 @@ class Collector:
                     taken.add(current)
                     facts.append(Fact(f"changed_line-{len(facts):03d}", "changed_line", text))
         return facts
+
+
+def _image_versions() -> dict | None:
+    from ..containers import image_versions
+
+    return image_versions()
+
+
+def _interfaces() -> list[str] | None:
+    if os.environ.get("SOB_COLLECTOR_RUNTIME") != "docker":
+        return None  # 호스트 수집에서는 의미가 없다
+    from ..containers import observed_interfaces
+
+    return observed_interfaces()
 
 
 def _pytest_version() -> str | None:

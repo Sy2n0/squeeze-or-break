@@ -143,6 +143,8 @@ def corpus_collect(
     out: Path = typer.Option(Path("corpus/samples"), help="Where samples are written."),
     sample: Optional[list[str]] = typer.Option(None, help="Only these sample ids."),
     docker: bool = typer.Option(False, "--docker", help="Collect inside the pinned Linux image."),
+    repo_cache: Optional[Path] = typer.Option(
+        None, help="Use bare clones from `sob corpus fetch` instead of the network."),
 ) -> None:
     """Run recipes on public repos and save scrubbed samples with their facts."""
     from .corpus import Collector, RecipeError, load_recipe
@@ -158,7 +160,8 @@ def corpus_collect(
             raise typer.Exit(2)
     for p in paths:
         try:
-            got = Collector(load_recipe(p), recipe_path=p).collect(set(sample) if sample else None)
+            got = Collector(load_recipe(p), recipe_path=p).collect(
+                set(sample) if sample else None, repo_cache=repo_cache)
         except RecipeError as e:
             typer.secho(f"error: {p}: {e}", fg="red", err=True)
             raise typer.Exit(2)
@@ -168,24 +171,21 @@ def corpus_collect(
                        f"{s.meta['facts_required']} required facts -> {d.as_posix()}")
 
 
-@corpus_app.command("docker-requirements")
-def corpus_docker_requirements() -> None:
-    """Regenerate corpus/docker/requirements.txt (hash-pinned) from uv.lock."""
-    import shutil
-    import subprocess
+@corpus_app.command("fetch")
+def corpus_fetch(
+    recipes: Optional[list[Path]] = typer.Argument(None, help="Recipe files (default: all)."),
+    cache: Path = typer.Option(Path(".sob/cache/repos"), help="Where bare clones are kept."),
+) -> None:
+    """Download recipe repositories (the only step that needs the network)."""
+    from .corpus import Collector, RecipeError, load_recipe
 
-    uv = shutil.which("uv")
-    if uv is None:
-        typer.secho("error: uv not found", fg="red", err=True)
-        raise typer.Exit(2)
-    out = subprocess.run([uv, "export", "--frozen", "--group", "dev", "--no-emit-project",
-                          "--format", "requirements-txt", "--no-header"],
-                         capture_output=True, text=True, check=True).stdout
-    header = ("# Generated from uv.lock: uv export --frozen --group dev --no-emit-project "
-              "--format requirements-txt\n"
-              "# Regenerate after dependency changes: uv run sob corpus docker-requirements\n")
-    Path("corpus/docker/requirements.txt").write_text(header + out, encoding="utf-8", newline="\n")
-    typer.echo("wrote corpus/docker/requirements.txt")
+    for p in recipes or sorted(Path("corpus/recipes").glob("*.yaml")):
+        try:
+            dest = Collector(load_recipe(p), recipe_path=p).fetch(cache)
+        except RecipeError as e:
+            typer.secho(f"error: {p}: {e}", fg="red", err=True)
+            raise typer.Exit(2)
+        typer.echo(f"{p.name}: {dest.as_posix()}")
 
 
 @corpus_app.command("list")
@@ -252,6 +252,65 @@ def privacy_install_hook() -> None:
         raise typer.Exit(2)
     subprocess.run(["git", "config", "core.hooksPath", ".githooks"], check=True)
     typer.echo("installed: git config core.hooksPath .githooks")
+
+
+docker_app = typer.Typer(help="Pinned images: sob-runtime (publishable) and local tool layers.")
+app.add_typer(docker_app, name="docker")
+
+
+@docker_app.command("build")
+def docker_build(
+    image: str = typer.Argument("runtime", help="runtime, or a tool name (e.g. rtk)."),
+) -> None:
+    """Build an image (and its parent) if it is not built yet; print its identity."""
+    import json
+
+    from . import containers as C
+
+    spec = C.RUNTIME if image == "runtime" else C.TOOLS.get(image)
+    if spec is None:
+        typer.secho(f"error: unknown image {image!r} (runtime, {', '.join(C.TOOLS)})", fg="red", err=True)
+        raise typer.Exit(2)
+    try:
+        _, info = C.ensure_image(C.docker_bin(), spec, Path(".").resolve())
+    except C.ContainerError as e:
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
+    typer.echo(json.dumps(info, indent=2))
+
+
+@docker_app.command("info")
+def docker_info(image: str = typer.Argument("runtime")) -> None:
+    """Show the recipe hash and tag of an image definition (no Docker needed)."""
+    from . import containers as C
+
+    spec = C.RUNTIME if image == "runtime" else C.TOOLS[image]
+    root = Path(".").resolve()
+    typer.echo(f"name:        {spec.name}")
+    typer.echo(f"recipe_hash: {C.recipe_hash(spec, root)}")
+    typer.echo(f"local tag:   {C.local_tag(spec, root)}")
+    typer.echo(f"base:        {C.base_digest(root)}")
+    typer.echo(f"publishable: {spec.publishable}")
+
+
+@docker_app.command("requirements")
+def docker_requirements() -> None:
+    """Regenerate docker/runtime/requirements.txt (hash-pinned) from uv.lock."""
+    import shutil
+    import subprocess
+
+    uv = shutil.which("uv")
+    if uv is None:
+        typer.secho("error: uv not found", fg="red", err=True)
+        raise typer.Exit(2)
+    out = subprocess.run([uv, "export", "--frozen", "--group", "dev", "--no-emit-project",
+                          "--format", "requirements-txt", "--no-header"],
+                         capture_output=True, text=True, check=True).stdout
+    header = ("# Generated from uv.lock: uv export --frozen --group dev --no-emit-project "
+              "--format requirements-txt\n"
+              "# Regenerate after dependency changes: uv run sob docker requirements\n")
+    Path("docker/runtime/requirements.txt").write_text(header + out, encoding="utf-8", newline="\n")
+    typer.echo("wrote docker/runtime/requirements.txt")
 
 
 tokens_app = typer.Typer(help="Anthropic token counting API (free) helpers.")

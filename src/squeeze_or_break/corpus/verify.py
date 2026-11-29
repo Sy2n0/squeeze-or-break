@@ -62,7 +62,15 @@ def verify_corpus(root: Path, *, patterns: list | None = None) -> dict[str, list
         raise PrivacyCheckError(f"no samples in {root}; refusing to report 'clean'")
     patterns = machine_patterns() if patterns is None else patterns
     self_test(patterns)
-    return {s.sample_id: p for s in samples if (p := problems(s, forbidden=patterns))}
+    # 수집 컨테이너의 고정 사용자명·호스트명도 자리표시자로 바뀌었어야 한다
+    from ..containers import CONTAINER_USER, HOSTNAME
+    from ..privacy import Pattern, _word_pattern
+
+    container = [Pattern("container-user", _word_pattern(CONTAINER_USER), f"by {CONTAINER_USER} x"),
+                 Pattern("container-host", _word_pattern(HOSTNAME), f"on {HOSTNAME}:")]
+    self_test(container)
+    forbidden = [*patterns, *container]
+    return {s.sample_id: p for s in samples if (p := problems(s, forbidden=forbidden))}
 
 
 def platforms(root: Path) -> dict[str, list[str]]:
