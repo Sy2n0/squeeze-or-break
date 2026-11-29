@@ -56,10 +56,14 @@ A secondary mode runs Claude Code headless on small tasks to check end-to-end su
 
 ```bash
 uv sync
+uv run sob privacy install-hook   # fail-closed privacy check before every commit
 uv run sob corpus list            # show the samples
 uv run sob corpus verify          # check scrubbing, hashes and facts
+uv run sob corpus collect --docker  # re-collect samples inside the pinned Linux image
 uv run sob tokens check           # does token counting work with your ANTHROPIC_API_KEY?
 ```
+
+The corpus is collected inside a pinned Docker image (Linux), so the same recipe produces the same output on any machine. Samples collected elsewhere are marked `recollect_pending` in their metadata until they are re-collected.
 
 ## Tools under test
 

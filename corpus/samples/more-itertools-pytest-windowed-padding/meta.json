@@ -33,7 +33,9 @@
     "python": "3.13.17",
     "pytest": "9.2.0",
     "git": "git version 2.56.1.windows.1",
-    "platform": "Windows"
+    "platform": "Windows",
+    "runtime": "host",
+    "image": null
   },
   "env": {
     "TZ": "UTC",
@@ -41,5 +43,6 @@
     "NO_COLOR": "1",
     "COLUMNS": "120",
     "TERM": "dumb"
-  }
+  },
+  "recollect_pending": "docker-linux"
 }

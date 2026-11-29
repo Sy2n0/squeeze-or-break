@@ -234,9 +234,17 @@ class Collector:
                 "pytest": _pytest_version() if kind == "pytest" else None,
                 "git": self._run([self.git, "--version"], repo, env).stdout.decode().strip(),
                 "platform": platform.system(),
+                # docker: 고정 이미지 안에서 수집 (corpus/docker). host: 이 PC에서 직접 수집
+                "runtime": os.environ.get("SOB_COLLECTOR_RUNTIME", "host"),
+                "image": os.environ.get("SOB_COLLECTOR_IMAGE"),
             },
             "env": {k: FIXED_ENV[k] for k in ("TZ", "LANG", "NO_COLOR", "COLUMNS", "TERM")},
         }
+        # corpus는 Docker(Linux) 수집으로 통일한다. 그 밖의 수집본은 다시 수집할 대상으로 표시한다.
+        c = meta["collector"]
+        meta["recollect_pending"] = (
+            None if (c["platform"] == "Linux" and c["runtime"] == "docker") else "docker-linux"
+        )
         return Sample(spec["id"], output, facts, meta)
 
     def _mutate(self, repo: Path, spec) -> dict | None:

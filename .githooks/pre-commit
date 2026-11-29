@@ -1,0 +1,22 @@
+#!/bin/sh
+# squeeze-or-break 개인정보 검사 (fail-closed).
+# 검사기를 찾을 수 없거나, 검사가 실패하거나, 검사를 할 수 없으면(종료 코드 1/2) 커밋을 막는다.
+# 설치: uv run sob privacy install-hook   (git config core.hooksPath .githooks)
+ROOT=$(git rev-parse --show-toplevel) || { echo "sob privacy: not a git repo (commit blocked)" >&2; exit 1; }
+PY="${SOB_PYTHON:-}"
+if [ -z "$PY" ]; then
+  for c in "$ROOT/.venv/Scripts/python.exe" "$ROOT/.venv/bin/python"; do
+    if [ -x "$c" ]; then PY="$c"; break; fi
+  done
+fi
+if [ -z "$PY" ]; then
+  echo "sob privacy: no Python venv found (run 'uv sync'); commit blocked" >&2
+  exit 1
+fi
+"$PY" -m squeeze_or_break.privacy --staged --repo "$ROOT"
+status=$?
+if [ "$status" -ne 0 ]; then
+  echo "sob privacy: commit blocked (exit $status)" >&2
+  exit 1
+fi
+exit 0

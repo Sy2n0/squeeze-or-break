@@ -142,11 +142,20 @@ def corpus_collect(
     recipes: Optional[list[Path]] = typer.Argument(None, help="Recipe files (default: all)."),
     out: Path = typer.Option(Path("corpus/samples"), help="Where samples are written."),
     sample: Optional[list[str]] = typer.Option(None, help="Only these sample ids."),
+    docker: bool = typer.Option(False, "--docker", help="Collect inside the pinned Linux image."),
 ) -> None:
     """Run recipes on public repos and save scrubbed samples with their facts."""
     from .corpus import Collector, RecipeError, load_recipe
 
     paths = recipes or sorted(Path("corpus/recipes").glob("*.yaml"))
+    if docker:
+        from .corpus.docker_runner import collect_in_docker
+
+        try:
+            raise typer.Exit(collect_in_docker(list(paths), out, sample))
+        except RecipeError as e:
+            typer.secho(f"error: {e}", fg="red", err=True)
+            raise typer.Exit(2)
     for p in paths:
         try:
             got = Collector(load_recipe(p), recipe_path=p).collect(set(sample) if sample else None)
@@ -159,31 +168,90 @@ def corpus_collect(
                        f"{s.meta['facts_required']} required facts -> {d.as_posix()}")
 
 
+@corpus_app.command("docker-requirements")
+def corpus_docker_requirements() -> None:
+    """Regenerate corpus/docker/requirements.txt (hash-pinned) from uv.lock."""
+    import shutil
+    import subprocess
+
+    uv = shutil.which("uv")
+    if uv is None:
+        typer.secho("error: uv not found", fg="red", err=True)
+        raise typer.Exit(2)
+    out = subprocess.run([uv, "export", "--frozen", "--group", "dev", "--no-emit-project",
+                          "--format", "requirements-txt", "--no-header"],
+                         capture_output=True, text=True, check=True).stdout
+    header = ("# Generated from uv.lock: uv export --frozen --group dev --no-emit-project "
+              "--format requirements-txt\n"
+              "# Regenerate after dependency changes: uv run sob corpus docker-requirements\n")
+    Path("corpus/docker/requirements.txt").write_text(header + out, encoding="utf-8", newline="\n")
+    typer.echo("wrote corpus/docker/requirements.txt")
+
+
 @corpus_app.command("list")
 def corpus_list(root: Path = typer.Option(Path("corpus/samples"), help="Corpus directory.")) -> None:
     """List samples."""
     from .corpus import load_corpus
 
-    typer.echo("| sample | category | bytes | required facts | repo license |")
-    typer.echo("|---|---|---|---|---|")
+    typer.echo("| sample | category | bytes | required facts | repo license | collected on |")
+    typer.echo("|---|---|---|---|---|---|")
     for s in load_corpus(root):
         m = s.meta
+        c = m.get("collector", {})
         typer.echo(f"| {s.sample_id} | {m['category']} | {m['output_bytes']} | "
-                   f"{m['facts_required']} | {m['license']} |")
+                   f"{m['facts_required']} | {m['license']} | "
+                   f"{c.get('platform', '?')}/{c.get('runtime', 'host')} |")
 
 
 @corpus_app.command("verify")
 def corpus_verify(root: Path = typer.Option(Path("corpus/samples"), help="Corpus directory.")) -> None:
     """Check scrubbing (no names/emails/user paths), hashes and that facts exist in outputs."""
-    from .corpus.verify import verify_corpus
+    from .corpus.verify import platforms, verify_corpus
+    from .privacy import PrivacyCheckError
 
-    bad = verify_corpus(root)
+    try:
+        bad = verify_corpus(root)
+    except PrivacyCheckError as e:  # 검사할 수 없으면 통과가 아니다
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
     for sid, probs in bad.items():
         for p in probs:
             typer.secho(f"{sid}: {p}", fg="red")
     if bad:
         raise typer.Exit(1)
+    plats = platforms(root)
+    if len(plats) > 1:
+        typer.secho(f"warning: corpus mixes collection platforms: "
+                    f"{ {k: len(v) for k, v in plats.items()} }", fg="yellow")
     typer.secho("corpus OK", fg="green")
+
+
+privacy_app = typer.Typer(help="Fail-closed privacy check (also used by the pre-commit hook).")
+app.add_typer(privacy_app, name="privacy")
+
+
+@privacy_app.command("check")
+def privacy_check(
+    staged: bool = typer.Option(False, "--staged", help="Check staged files (default)."),
+    all_files: bool = typer.Option(False, "--all", help="Check all tracked files."),
+) -> None:
+    """Exit 0 clean, 1 findings, 2 cannot check. Never prints the matched values."""
+    from .privacy import main as privacy_main
+
+    raise typer.Exit(privacy_main(["--all" if all_files else "--staged", "--repo", "."]))
+
+
+@privacy_app.command("install-hook")
+def privacy_install_hook() -> None:
+    """Point git at .githooks/ so the privacy check runs before every commit."""
+    import subprocess
+
+    hook = Path(".githooks/pre-commit")
+    if not hook.is_file():
+        typer.secho("error: .githooks/pre-commit not found", fg="red", err=True)
+        raise typer.Exit(2)
+    subprocess.run(["git", "config", "core.hooksPath", ".githooks"], check=True)
+    typer.echo("installed: git config core.hooksPath .githooks")
 
 
 tokens_app = typer.Typer(help="Anthropic token counting API (free) helpers.")
