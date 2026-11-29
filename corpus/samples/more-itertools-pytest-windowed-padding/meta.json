@@ -1,0 +1,45 @@
+{
+  "sample_id": "more-itertools-pytest-windowed-padding",
+  "kind": "pytest",
+  "category": "pytest-failure",
+  "recipe": "more-itertools",
+  "repo": "https://github.com/more-itertools/more-itertools.git",
+  "commit": "aa9977698a5e6ae15d3fdfac08a5fc5621c4e179",
+  "license": "MIT",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-p",
+    "squeeze_or_break.corpus.pytest_facts",
+    "-p",
+    "no:cacheprovider",
+    "-v",
+    "tests/test_more.py"
+  ],
+  "mutation": {
+    "file": "more_itertools/more.py",
+    "find": "(n - 1 if step >= n else step - 1)",
+    "replace": "(n - 1 if step >= n else step)",
+    "why": "off-by-one in windowed() padding when step < n; 8 failures among ~600 passing tests"
+  },
+  "exit_code": 1,
+  "output_sha256": "ce9029f74c339055fe27a3179ed614b05685766635e031e45774d0cdc8650066",
+  "output_bytes": 88560,
+  "output_lines": 914,
+  "facts_required": 17,
+  "collected_at": "2026-11-29",
+  "collector": {
+    "python": "3.13.17",
+    "pytest": "9.2.0",
+    "git": "git version 2.56.1.windows.1",
+    "platform": "Windows"
+  },
+  "env": {
+    "TZ": "UTC",
+    "LANG": "C.UTF-8",
+    "NO_COLOR": "1",
+    "COLUMNS": "120",
+    "TERM": "dumb"
+  }
+}

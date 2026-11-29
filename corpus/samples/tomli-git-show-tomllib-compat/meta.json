@@ -1,0 +1,34 @@
+{
+  "sample_id": "tomli-git-show-tomllib-compat",
+  "kind": "git-show",
+  "category": "git-show",
+  "recipe": "tomli",
+  "repo": "https://github.com/hukkin/tomli.git",
+  "commit": "43a86ade8b795c6ef9b4ec53372a607cd1ed426f",
+  "license": "MIT",
+  "command": [
+    "git",
+    "show",
+    "eb93c1225a5540e61a3a4054673e364fc6efe307"
+  ],
+  "mutation": null,
+  "exit_code": 0,
+  "output_sha256": "4fbafac4ed33de1f7393b65d87a9a77bc386ec91de685bd0dfffa6b4a1ac4ae5",
+  "output_bytes": 1244,
+  "output_lines": 38,
+  "facts_required": 4,
+  "collected_at": "2026-11-29",
+  "collector": {
+    "python": "3.13.17",
+    "pytest": null,
+    "git": "git version 2.56.1.windows.1",
+    "platform": "Windows"
+  },
+  "env": {
+    "TZ": "UTC",
+    "LANG": "C.UTF-8",
+    "NO_COLOR": "1",
+    "COLUMNS": "120",
+    "TERM": "dumb"
+  }
+}

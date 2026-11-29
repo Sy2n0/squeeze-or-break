@@ -1,0 +1,425 @@
+{
+  "sample_id": "tomli-git-log",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "43a86ade8b795c6ef9b4ec53372a607cd1ed426f",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "Update benchmark results",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-002",
+      "kind": "commit_hash",
+      "value": "5d51b8f567df7a0e93e6da889b70f507627e9892",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-003",
+      "kind": "commit_subject",
+      "value": "Add 2.3.2 changelog (#323)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-004",
+      "kind": "commit_hash",
+      "value": "a2a578949199336ebc3884eeba4aede87da41ef2",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-005",
+      "kind": "commit_subject",
+      "value": "Bump version: 2.4.1 → 2.5.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-006",
+      "kind": "commit_hash",
+      "value": "94a60819c4f0b244829513f19f3caf64ef16b466",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-007",
+      "kind": "commit_subject",
+      "value": "Add 2.5.0 changelog",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-008",
+      "kind": "commit_hash",
+      "value": "85f8748d51e42f4bb1f4969e3911fa8e52eaa7b5",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-009",
+      "kind": "commit_subject",
+      "value": "Update README.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-010",
+      "kind": "commit_hash",
+      "value": "70fd4609dd97ea30ade101a4c8deb37ff2d694ed",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-011",
+      "kind": "commit_subject",
+      "value": "Allow flit_core v4",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-012",
+      "kind": "commit_hash",
+      "value": "00d06107cad00485e1d4eb0b51a2ec3980d52c1c",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-013",
+      "kind": "commit_subject",
+      "value": "Update pre-commit",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-014",
+      "kind": "commit_hash",
+      "value": "eb93c1225a5540e61a3a4054673e364fc6efe307",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-015",
+      "kind": "commit_subject",
+      "value": "Improve tomllib compatibility and sync docs (#299)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-016",
+      "kind": "commit_hash",
+      "value": "18d8d59db6d632ebbcfe63f1f7636145d652da21",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-017",
+      "kind": "commit_subject",
+      "value": "Bump cibuildwheel for Python 3.15 wheels (#317)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-018",
+      "kind": "commit_hash",
+      "value": "1e6e869aa9dbbddc492608944e82d9ad5397280f",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-019",
+      "kind": "commit_subject",
+      "value": "Set smaller MAX_INLINE_NESTING to avoid python:3.13-alpine worker thread crash",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-020",
+      "kind": "commit_hash",
+      "value": "c3299981db699cacabbd6edd0e32934f5e3e600b",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-021",
+      "kind": "commit_subject",
+      "value": "Use Trusted Publishing",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-022",
+      "kind": "commit_hash",
+      "value": "ba611c5a97da9226533e3c39d5c46c0b55b80acb",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-023",
+      "kind": "commit_subject",
+      "value": "Add zizmor security scanner to pre-commit (#301)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-024",
+      "kind": "commit_hash",
+      "value": "8479ed2902bafb7be7ac5f4431d42201ea640361",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-025",
+      "kind": "commit_subject",
+      "value": "Fix flake8-builtins error",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-026",
+      "kind": "commit_hash",
+      "value": "5a77b12a7a9f052ce5a20c335d2825658f6aea52",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-027",
+      "kind": "commit_subject",
+      "value": "Use frozendict on Python 3.15",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-028",
+      "kind": "commit_hash",
+      "value": "50d7e476e7573b5515178957ca5284233d7fb711",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-029",
+      "kind": "commit_subject",
+      "value": "Show missing lines in CI coverage report",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-030",
+      "kind": "commit_hash",
+      "value": "b7e1bcccb9b5ec8f1bd3ca8ce2b940b37531204e",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-031",
+      "kind": "commit_subject",
+      "value": "Use Python 3.15 lazy import (#295)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-032",
+      "kind": "commit_hash",
+      "value": "c5f44690c68c5ed29534faa8f9df18882113728c",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-033",
+      "kind": "commit_subject",
+      "value": "Bump version: 2.4.0 → 2.4.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-034",
+      "kind": "commit_hash",
+      "value": "2bcd2627d5fcc262f734eaa730b62c0915d1e0d3",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-035",
+      "kind": "commit_subject",
+      "value": "Add change log for 2.4.1 and 2.3.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-036",
+      "kind": "commit_hash",
+      "value": "e1fdb94bc998377f1c2545c7cd4f70ff2a3fb4e4",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-037",
+      "kind": "commit_subject",
+      "value": "Limit number of parts of a key (#286)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-038",
+      "kind": "commit_hash",
+      "value": "c20c49113890c226ffb27a67befe20d14fcf0c73",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-039",
+      "kind": "commit_subject",
+      "value": "pre-commit autoupdate",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-040",
+      "kind": "commit_hash",
+      "value": "920e20b1cf495b63f6d4a6aa3cd5e4ff25f5f5a7",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-041",
+      "kind": "commit_subject",
+      "value": "Update performance benchmark and results",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-042",
+      "kind": "commit_hash",
+      "value": "a678e6fdeffa89bd28e4ecc148b926a4e1bbbc7b",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-043",
+      "kind": "commit_subject",
+      "value": "Bump version: 2.3.0 → 2.4.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-044",
+      "kind": "commit_hash",
+      "value": "b8a1358cd4f3932b910333e0179270093596ce64",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-045",
+      "kind": "commit_subject",
+      "value": "Tests: remove now needless \"TOML compliance\"->\"burntsushi\" format conversion",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-046",
+      "kind": "commit_hash",
+      "value": "497937545351e0b4c8afe2299d5ddfb4a7e050cc",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-047",
+      "kind": "commit_subject",
+      "value": "Update <AUTHOR> actions",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-048",
+      "kind": "commit_hash",
+      "value": "f890dd1719da0e0f4e83cac39218ba2ded61fa94",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-049",
+      "kind": "commit_subject",
+      "value": "Update pre-commit hooks",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-050",
+      "kind": "commit_hash",
+      "value": "d9c65c3379b8b92dfab52c8c694605b1aea5a65d",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-051",
+      "kind": "commit_subject",
+      "value": "Add 2.4.0 change log",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-052",
+      "kind": "commit_hash",
+      "value": "0efe49d88c2d6ee38e3ad21bfcf64249968fe6c4",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-053",
+      "kind": "commit_subject",
+      "value": "Update README for v2.4.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-054",
+      "kind": "commit_hash",
+      "value": "9eb2125ef49071e673d42e383b5221a268665193",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-055",
+      "kind": "commit_subject",
+      "value": "TOML 1.1: Make seconds optional in Date-Time and Time (#203)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-056",
+      "kind": "commit_hash",
+      "value": "12314bde5b89a8bdc32de7403a2a4cf786187bbc",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-057",
+      "kind": "commit_subject",
+      "value": "TOML 1.1: Add \\xHH Unicode escape code to basic strings (#202)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-058",
+      "kind": "commit_hash",
+      "value": "2a2aa62f1bc71b89b74d41dd2ab67b5dd24bc129",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-059",
+      "kind": "commit_subject",
+      "value": "TOML 1.1: Allow newlines and trailing comma in inline tables (#200)",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "sample_id": "tomli-git-show-tomllib-compat",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "eb93c1225a5540e61a3a4054673e364fc6efe307",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "Improve tomllib compatibility and sync docs (#299)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-002",
+      "kind": "changed_file",
+      "value": "src/tomli/_parser.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-003",
+      "kind": "changed_file",
+      "value": "tomllib.md",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

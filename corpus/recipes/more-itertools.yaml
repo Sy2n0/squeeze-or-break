@@ -1,0 +1,35 @@
+# more-itertools (MIT). 순수 파이썬, 테스트가 pytest만으로 돈다.
+id: more-itertools
+repo: https://github.com/more-itertools/more-itertools.git
+commit: aa9977698a5e6ae15d3fdfac08a5fc5621c4e179
+license: MIT
+samples:
+  - id: more-itertools-pytest-windowed-padding
+    kind: pytest
+    category: pytest-failure
+    mutation:
+      file: more_itertools/more.py
+      find: "(n - 1 if step >= n else step - 1)"
+      replace: "(n - 1 if step >= n else step)"
+      why: "off-by-one in windowed() padding when step < n; 8 failures among ~600 passing tests"
+    args: ["-v", "tests/test_more.py"]
+  - id: more-itertools-git-log
+    kind: git-log
+    category: git-log
+    args: ["-n", "25", "--no-merges"]
+  - id: more-itertools-git-log-stat
+    kind: git-log
+    category: git-log
+    args: ["-n", "20", "--no-merges", "--stat"]
+  - id: more-itertools-git-log-patch
+    kind: git-log
+    category: git-log
+    args: ["-n", "4", "--no-merges", "-p"]
+  - id: more-itertools-git-show-numeric-range
+    kind: git-show
+    category: git-show
+    args: ["c629214760c78c0a2235e896d335cccfb3a64466"]
+  - id: more-itertools-git-diff-release
+    kind: git-diff
+    category: git-diff
+    args: ["737c261c21271e1a6eb949f7d188297bebe8b125", "4aeb4338ae1407d8da9723e86da99efeb446f719"]

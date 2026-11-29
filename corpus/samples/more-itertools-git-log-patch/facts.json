@@ -1,0 +1,61 @@
+{
+  "sample_id": "more-itertools-git-log-patch",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "1c87eea3c821edc8d3c9cbf43961a97ac0689e04",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "Keep the testing intro simple",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-002",
+      "kind": "commit_hash",
+      "value": "45bb29bbd27daf885ab5bebfa03a79505d373737",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-003",
+      "kind": "commit_subject",
+      "value": "Clarify how to run the test suite and focused tests",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-004",
+      "kind": "commit_hash",
+      "value": "d023d35324f3015320700675b47c302221970f34",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-005",
+      "kind": "commit_subject",
+      "value": "Correct the sample() API reference and weighted example",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-006",
+      "kind": "commit_hash",
+      "value": "5f87eb4316aa11877963fca1a755257c39a2b70a",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-007",
+      "kind": "commit_subject",
+      "value": "Fix capitalization in combinatoric exception docstrings",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

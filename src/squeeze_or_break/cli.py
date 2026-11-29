@@ -133,6 +133,59 @@ def install_cmd(
     typer.echo(f"installed Claude Code {ClaudeCodeAgent({'config': str(config)}).version()} at {path}")
 
 
+corpus_app = typer.Typer(help="Corpus mode: verbose command outputs + facts that must survive.")
+app.add_typer(corpus_app, name="corpus")
+
+
+@corpus_app.command("collect")
+def corpus_collect(
+    recipes: Optional[list[Path]] = typer.Argument(None, help="Recipe files (default: all)."),
+    out: Path = typer.Option(Path("corpus/samples"), help="Where samples are written."),
+    sample: Optional[list[str]] = typer.Option(None, help="Only these sample ids."),
+) -> None:
+    """Run recipes on public repos and save scrubbed samples with their facts."""
+    from .corpus import Collector, RecipeError, load_recipe
+
+    paths = recipes or sorted(Path("corpus/recipes").glob("*.yaml"))
+    for p in paths:
+        try:
+            got = Collector(load_recipe(p), recipe_path=p).collect(set(sample) if sample else None)
+        except RecipeError as e:
+            typer.secho(f"error: {p}: {e}", fg="red", err=True)
+            raise typer.Exit(2)
+        for s in got:
+            d = s.save(out)
+            typer.echo(f"{s.sample_id}: {s.meta['output_bytes']} bytes, "
+                       f"{s.meta['facts_required']} required facts -> {d.as_posix()}")
+
+
+@corpus_app.command("list")
+def corpus_list(root: Path = typer.Option(Path("corpus/samples"), help="Corpus directory.")) -> None:
+    """List samples."""
+    from .corpus import load_corpus
+
+    typer.echo("| sample | category | bytes | required facts | repo license |")
+    typer.echo("|---|---|---|---|---|")
+    for s in load_corpus(root):
+        m = s.meta
+        typer.echo(f"| {s.sample_id} | {m['category']} | {m['output_bytes']} | "
+                   f"{m['facts_required']} | {m['license']} |")
+
+
+@corpus_app.command("verify")
+def corpus_verify(root: Path = typer.Option(Path("corpus/samples"), help="Corpus directory.")) -> None:
+    """Check scrubbing (no names/emails/user paths), hashes and that facts exist in outputs."""
+    from .corpus.verify import verify_corpus
+
+    bad = verify_corpus(root)
+    for sid, probs in bad.items():
+        for p in probs:
+            typer.secho(f"{sid}: {p}", fg="red")
+    if bad:
+        raise typer.Exit(1)
+    typer.secho("corpus OK", fg="green")
+
+
 tokens_app = typer.Typer(help="Anthropic token counting API (free) helpers.")
 app.add_typer(tokens_app, name="tokens")
 

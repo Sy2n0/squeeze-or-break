@@ -1,0 +1,33 @@
+{
+  "sample_id": "more-itertools-git-show-numeric-range",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "c629214760c78c0a2235e896d335cccfb3a64466",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "Fix numeric_range equality and hashing above sys.maxsize",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-002",
+      "kind": "changed_file",
+      "value": "more_itertools/more.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-003",
+      "kind": "changed_file",
+      "value": "tests/test_more.py",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

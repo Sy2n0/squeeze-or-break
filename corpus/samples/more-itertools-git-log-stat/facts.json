@@ -1,0 +1,285 @@
+{
+  "sample_id": "more-itertools-git-log-stat",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "1c87eea3c821edc8d3c9cbf43961a97ac0689e04",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "Keep the testing intro simple",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-002",
+      "kind": "commit_hash",
+      "value": "45bb29bbd27daf885ab5bebfa03a79505d373737",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-003",
+      "kind": "commit_subject",
+      "value": "Clarify how to run the test suite and focused tests",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-004",
+      "kind": "commit_hash",
+      "value": "d023d35324f3015320700675b47c302221970f34",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-005",
+      "kind": "commit_subject",
+      "value": "Correct the sample() API reference and weighted example",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-006",
+      "kind": "commit_hash",
+      "value": "5f87eb4316aa11877963fca1a755257c39a2b70a",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-007",
+      "kind": "commit_subject",
+      "value": "Fix capitalization in combinatoric exception docstrings",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-008",
+      "kind": "commit_hash",
+      "value": "9971bedb2db953e9d682892c1964f2d42cc30c82",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-009",
+      "kind": "commit_subject",
+      "value": "docs: note empty-input behavior in set_partitions docstring",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-010",
+      "kind": "commit_hash",
+      "value": "270267b3de1eb10d135b7309ea90045fe3eea1f9",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-011",
+      "kind": "commit_subject",
+      "value": "Document that outer_product() requires a non-empty ys",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-012",
+      "kind": "commit_hash",
+      "value": "64f580ead5dc736c00957b974bf66a9d835efc8d",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-013",
+      "kind": "commit_subject",
+      "value": "Annotate strictly_n and circular_shifts as returning iterators",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-014",
+      "kind": "commit_hash",
+      "value": "0672d325721eff54ccc7c5b4e3076f4fc3a259a2",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-015",
+      "kind": "commit_subject",
+      "value": "Fix the concurrent_tee and serialize stubs",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-016",
+      "kind": "commit_hash",
+      "value": "c629214760c78c0a2235e896d335cccfb3a64466",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-017",
+      "kind": "commit_subject",
+      "value": "Fix numeric_range equality and hashing above sys.maxsize",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-018",
+      "kind": "commit_hash",
+      "value": "fbd55137fe47b44f55190c3714c75f1b21bf834d",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-019",
+      "kind": "commit_subject",
+      "value": "fix: validate the chunk size in chunked_even",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-020",
+      "kind": "commit_hash",
+      "value": "bafe069b729fc6456a603bd3a87483e50c36c852",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-021",
+      "kind": "commit_subject",
+      "value": "Speed up interleave_longest()",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-022",
+      "kind": "commit_hash",
+      "value": "d1f347fec150ca1b4c6f95082b9df89a0923b1d2",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-023",
+      "kind": "commit_subject",
+      "value": "test: bound reverse peekable slicing reads",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-024",
+      "kind": "commit_hash",
+      "value": "da864da6d8beaa49d693b719cbc21a5d88dfb475",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-025",
+      "kind": "commit_subject",
+      "value": "Version 11.2.1: Include additional files in sdist",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-026",
+      "kind": "commit_hash",
+      "value": "909b70336ce229088bbc253d300190c99fb8411a",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-027",
+      "kind": "commit_subject",
+      "value": "Bump version to 11.2.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-028",
+      "kind": "commit_hash",
+      "value": "6ad55cbedd2cd722a9c029e5823177622910771a",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-029",
+      "kind": "commit_subject",
+      "value": "Swap 310 for 315 in tox",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-030",
+      "kind": "commit_hash",
+      "value": "787bcb5c9faf800da3fdc72c1023c1aab24572dc",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-031",
+      "kind": "commit_subject",
+      "value": "Drop typing_extensions for more.pyi",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-032",
+      "kind": "commit_hash",
+      "value": "e6ce1b0f65a57c459fc5004ad84158447b65b0ac",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-033",
+      "kind": "commit_subject",
+      "value": "Fix peekable slice with negative step and omitted stop unnecessarily caching entire iterable",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-034",
+      "kind": "commit_hash",
+      "value": "68a52e07369f3515bd9a0d5f31555429e16fcc54",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-035",
+      "kind": "commit_subject",
+      "value": "Update versions.rst",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-036",
+      "kind": "commit_hash",
+      "value": "be6ecc015e03f48c0a50f07ce6079f636c9753a4",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-037",
+      "kind": "commit_subject",
+      "value": "Changelog tweaks",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-038",
+      "kind": "commit_hash",
+      "value": "45c65a3dc532dadf014d53bcaa0c2f38cbeacfe1",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-039",
+      "kind": "commit_subject",
+      "value": "Even more WIP release notes for 11.2.0",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

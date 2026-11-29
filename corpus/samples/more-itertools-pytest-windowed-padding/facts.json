@@ -1,0 +1,124 @@
+{
+  "sample_id": "more-itertools-pytest-windowed-padding",
+  "facts": [
+    {
+      "id": "test_id-000",
+      "kind": "test_id",
+      "value": "tests/test_more.py::WindowedTests::test_basic",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-001",
+      "kind": "error",
+      "value": "AssertionError: Lists differ: [(1, 2, 3, 4, 5), (2, 3, 4, 5, None)] != [(1, 2, 3",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-002",
+      "kind": "location",
+      "value": "tests/test_more.py:937",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-003",
+      "kind": "error",
+      "value": "AssertionError: Lists differ: [(1, 2, 3, 4), (2, 3, 4, 5), (3, 4, 5, None)] != [",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-004",
+      "kind": "error",
+      "value": "AssertionError: Lists differ: [(1, 2, 3), (2, 3, 4), (3, 4, 5), (4, 5, None)] !=",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-005",
+      "kind": "error",
+      "value": "AssertionError: Lists differ: [(1, 2), (2, 3), (3, 4), (4, 5), (5, None)] != [(1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-006",
+      "kind": "test_id",
+      "value": "tests/test_more.py::WindowedTests::test_step",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-007",
+      "kind": "error",
+      "value": "AssertionError: Lists differ: [(1, 2, 3), (3, 4, 5), (5, 6, 7), (7, None, None)]",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-008",
+      "kind": "location",
+      "value": "tests/test_more.py:957",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-009",
+      "kind": "test_id",
+      "value": "tests/test_more.py::ReplaceTests::test_window_size",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-010",
+      "kind": "error",
+      "value": "AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9, None] != [3, 4, 5, 6, 7, 8,",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-011",
+      "kind": "location",
+      "value": "tests/test_more.py:4269",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-012",
+      "kind": "test_id",
+      "value": "tests/test_more.py::ReplaceTests::test_window_size_count",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-013",
+      "kind": "location",
+      "value": "tests/test_more.py:4287",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-014",
+      "kind": "test_id",
+      "value": "tests/test_more.py::ReplaceTests::test_window_size_end",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-015",
+      "kind": "error",
+      "value": "AssertionError: Lists differ: [0, 1, 2, 3, 4, 5, 6, None] != [0, 1, 2, 3, 4, 5,",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-016",
+      "kind": "location",
+      "value": "tests/test_more.py:4277",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "sample_id": "more-itertools-git-log-stat",
+  "kind": "git-log",
+  "category": "git-log",
+  "recipe": "more-itertools",
+  "repo": "https://github.com/more-itertools/more-itertools.git",
+  "commit": "aa9977698a5e6ae15d3fdfac08a5fc5621c4e179",
+  "license": "MIT",
+  "command": [
+    "git",
+    "log",
+    "-n",
+    "20",
+    "--no-merges",
+    "--stat"
+  ],
+  "mutation": null,
+  "exit_code": 0,
+  "output_sha256": "b87da14120da65dd56512d8e875f042dc890a5abf3cab118a7b30b470ad5361a",
+  "output_bytes": 7052,
+  "output_lines": 223,
+  "facts_required": 40,
+  "collected_at": "2026-11-29",
+  "collector": {
+    "python": "3.13.17",
+    "pytest": null,
+    "git": "git version 2.56.1.windows.1",
+    "platform": "Windows"
+  },
+  "env": {
+    "TZ": "UTC",
+    "LANG": "C.UTF-8",
+    "NO_COLOR": "1",
+    "COLUMNS": "120",
+    "TERM": "dumb"
+  }
+}

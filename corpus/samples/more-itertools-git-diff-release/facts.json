@@ -1,0 +1,61 @@
+{
+  "sample_id": "more-itertools-git-diff-release",
+  "facts": [
+    {
+      "id": "changed_file-000",
+      "kind": "changed_file",
+      "value": "docs/versions.rst",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-001",
+      "kind": "changed_file",
+      "value": "more_itertools/__init__.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-002",
+      "kind": "changed_file",
+      "value": "pyproject.toml",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-003",
+      "kind": "changed_file",
+      "value": "setup.cfg",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-004",
+      "kind": "changed_line",
+      "value": "----------",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-005",
+      "kind": "changed_line",
+      "value": "__version__ = '11.2.1'",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-006",
+      "kind": "changed_line",
+      "value": "[tool.flit.sdist]",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-007",
+      "kind": "changed_line",
+      "value": "current_version = 11.2.1",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

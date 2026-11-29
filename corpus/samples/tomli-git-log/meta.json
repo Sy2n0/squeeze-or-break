@@ -1,0 +1,36 @@
+{
+  "sample_id": "tomli-git-log",
+  "kind": "git-log",
+  "category": "git-log",
+  "recipe": "tomli",
+  "repo": "https://github.com/hukkin/tomli.git",
+  "commit": "43a86ade8b795c6ef9b4ec53372a607cd1ed426f",
+  "license": "MIT",
+  "command": [
+    "git",
+    "log",
+    "-n",
+    "30",
+    "--no-merges"
+  ],
+  "mutation": null,
+  "exit_code": 0,
+  "output_sha256": "a8bf2bdc62c704d5cc3f311d8accd75828fc7ed1eee68e8fbea37d3fa7cf6b6b",
+  "output_bytes": 6068,
+  "output_lines": 219,
+  "facts_required": 60,
+  "collected_at": "2026-11-29",
+  "collector": {
+    "python": "3.13.17",
+    "pytest": null,
+    "git": "git version 2.56.1.windows.1",
+    "platform": "Windows"
+  },
+  "env": {
+    "TZ": "UTC",
+    "LANG": "C.UTF-8",
+    "NO_COLOR": "1",
+    "COLUMNS": "120",
+    "TERM": "dumb"
+  }
+}

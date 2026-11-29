@@ -1,0 +1,24 @@
+# tomli (MIT). 순수 파이썬 TOML 파서. 테스트는 src/를 PYTHONPATH에 두고 돈다.
+id: tomli
+repo: https://github.com/hukkin/tomli.git
+commit: 43a86ade8b795c6ef9b4ec53372a607cd1ed426f
+license: MIT
+samples:
+  - id: tomli-pytest-unicode-escape
+    kind: pytest
+    category: pytest-failure
+    pythonpath: ["src"]
+    mutation:
+      file: src/tomli/_parser.py
+      find: "return parse_hex_char(src, pos, 4)"
+      replace: "return parse_hex_char(src, pos, 5)"
+      why: 'backslash-u escape reads 5 hex digits instead of 4; subtest failures in the toml-test data'
+    args: ["-v", "tests"]
+  - id: tomli-git-log
+    kind: git-log
+    category: git-log
+    args: ["-n", "30", "--no-merges"]
+  - id: tomli-git-show-tomllib-compat
+    kind: git-show
+    category: git-show
+    args: ["eb93c1225a5540e61a3a4054673e364fc6efe307"]

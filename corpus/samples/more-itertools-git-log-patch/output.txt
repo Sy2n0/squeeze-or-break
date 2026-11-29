@@ -1,0 +1,135 @@
+commit 1c87eea3c821edc8d3c9cbf43961a97ac0689e04
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Nov 23 16:47:59 2026 -0600
+
+    Keep the testing intro simple
+
+diff --git a/docs/testing.rst b/docs/testing.rst
+index 31edfac..ecd0690 100644
+--- a/docs/testing.rst
++++ b/docs/testing.rst
+@@ -2,16 +2,10 @@
+ Testing
+ =======
+ 
+-From the repository root, run the test suite with Python's built-in
+-``unittest`` runner (no extra dependencies are required)::
++To run the test suite, use this command::
+ 
+     python -m unittest
+ 
+-To run just the tests for a function, pass the dotted path to its test class.
+-For example, to test ``chunked``::
+-
+-    python -m unittest tests.test_more.ChunkedTests
+-
+ Multiple Python Versions
+ ========================
+ 
+
+commit 45bb29bbd27daf885ab5bebfa03a79505d373737
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Nov 23 16:10:03 2026 +0800
+
+    Clarify how to run the test suite and focused tests
+
+diff --git a/docs/testing.rst b/docs/testing.rst
+index a67c90e..31edfac 100644
+--- a/docs/testing.rst
++++ b/docs/testing.rst
+@@ -2,10 +2,16 @@
+ Testing
+ =======
+ 
+-To run install dependencies and run tests, use this command::
++From the repository root, run the test suite with Python's built-in
++``unittest`` runner (no extra dependencies are required)::
+ 
+     python -m unittest
+ 
++To run just the tests for a function, pass the dotted path to its test class.
++For example, to test ``chunked``::
++
++    python -m unittest tests.test_more.ChunkedTests
++
+ Multiple Python Versions
+ ========================
+ 
+
+commit d023d35324f3015320700675b47c302221970f34
+Author: <AUTHOR> <<EMAIL>>
+Date:   Thu Nov 19 19:59:47 2026 +0800
+
+    Correct the sample() API reference and weighted example
+
+diff --git a/docs/api.rst b/docs/api.rst
+index 7b40a8e..5abf278 100644
+--- a/docs/api.rst
++++ b/docs/api.rst
+@@ -157,7 +157,7 @@ These tools return summarized or aggregated data from an iterable.
+ 
+ .. autofunction:: ilen
+ .. autofunction:: unique_to_each
+-.. autofunction:: sample(iterable, k=1, weights=None)
++.. autofunction:: sample
+ .. autofunction:: consecutive_groups(iterable, ordering=lambda x: x)
+ .. autoclass:: run_length
+ .. autofunction:: map_reduce
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index b99a871..a4545e5 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4003,8 +4003,9 @@ def sample(iterable, k, weights=None, *, counts=None, strict=False):
+ 
+     >>> iterable = range(100)
+     >>> weights = (i * i + 1 for i in range(100))
+-    >>> sampled = sample(iterable, 5, weights=weights)  # doctest: +SKIP
+-    [79, 67, 74, 66, 78]
++    >>> sampled = sample(iterable, 5, weights=weights)
++    >>> len(sampled), len(set(sampled))
++    (5, 5)
+ 
+     Weighted selections are made without replacement.
+     After an element is selected, it is removed from the pool and the
+
+commit 5f87eb4316aa11877963fca1a755257c39a2b70a
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Nov 18 01:27:49 2026 +0530
+
+    Fix capitalization in combinatoric exception docstrings
+
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 068ed68..d556bc3 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -4353,7 +4353,7 @@ def nth_permutation(iterable, r, index):
+         >>> nth_permutation('ghijk', 2, 5)
+         ('h', 'i')
+ 
+-    ``ValueError`` will be raised If *r* is negative.
++    ``ValueError`` will be raised if *r* is negative.
+     ``IndexError`` will be raised if the given *index* is invalid.
+     """
+     pool = list(iterable)
+@@ -4391,7 +4391,7 @@ def nth_combination_with_replacement(iterable, r, index):
+         >>> nth_combination_with_replacement(range(5), 3, 5)
+         (0, 1, 1)
+ 
+-    ``ValueError`` will be raised If *r* is negative.
++    ``ValueError`` will be raised if *r* is negative.
+     ``IndexError`` will be raised if the given *index* is invalid.
+     """
+     pool = tuple(iterable)
+diff --git a/more_itertools/recipes.py b/more_itertools/recipes.py
+index 4ab1721..7c458d3 100644
+--- a/more_itertools/recipes.py
++++ b/more_itertools/recipes.py
+@@ -667,7 +667,7 @@ def nth_combination(iterable, r, index):
+         >>> nth_combination(range(5), 3, 5)
+         (0, 3, 4)
+ 
+-    ``ValueError`` will be raised If *r* is negative.
++    ``ValueError`` will be raised if *r* is negative.
+     ``IndexError`` will be raised if the given *index* is invalid.
+     """
+     pool = tuple(iterable)

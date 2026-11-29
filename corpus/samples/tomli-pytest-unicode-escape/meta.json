@@ -1,0 +1,45 @@
+{
+  "sample_id": "tomli-pytest-unicode-escape",
+  "kind": "pytest",
+  "category": "pytest-failure",
+  "recipe": "tomli",
+  "repo": "https://github.com/hukkin/tomli.git",
+  "commit": "43a86ade8b795c6ef9b4ec53372a607cd1ed426f",
+  "license": "MIT",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "-p",
+    "squeeze_or_break.corpus.pytest_facts",
+    "-p",
+    "no:cacheprovider",
+    "-v",
+    "tests"
+  ],
+  "mutation": {
+    "file": "src/tomli/_parser.py",
+    "find": "return parse_hex_char(src, pos, 4)",
+    "replace": "return parse_hex_char(src, pos, 5)",
+    "why": "backslash-u escape reads 5 hex digits instead of 4; subtest failures in the toml-test data"
+  },
+  "exit_code": 1,
+  "output_sha256": "393011c76171b947a9bb08f9dfff475d8f5cb1e4040583409bfb98f303df1ac4",
+  "output_bytes": 26663,
+  "output_lines": 461,
+  "facts_required": 23,
+  "collected_at": "2026-11-29",
+  "collector": {
+    "python": "3.13.17",
+    "pytest": "9.2.0",
+    "git": "git version 2.56.1.windows.1",
+    "platform": "Windows"
+  },
+  "env": {
+    "TZ": "UTC",
+    "LANG": "C.UTF-8",
+    "NO_COLOR": "1",
+    "COLUMNS": "120",
+    "TERM": "dumb"
+  }
+}

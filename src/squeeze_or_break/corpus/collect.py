@@ -1,0 +1,336 @@
+"""레시피대로 공개 레포에서 명령을 실행해 corpus 샘플을 모은다.
+
+레시피 (corpus/recipes/<id>.yaml)
+    id, repo, commit, license
+    samples:
+      - id, kind (pytest | git-log | git-show | git-diff), category
+        mutation: {file, find, replace, why}   # pytest: 결정적으로 버그를 넣어 실패 로그를 만든다
+        args: [...]                            # 명령 인자 (kind별 기본 명령 뒤에 붙는다)
+
+샘플 (corpus/samples/<sample_id>/)
+    output.txt  # 에이전트가 볼 장황한 출력 (자리표시자로 치환, LF)
+    facts.json  # 반드시 남아야 하는 정보 (구조화 부수 채널에서 추출, 같은 치환 적용)
+    meta.json   # 출처·라이선스·명령·버전·sha256
+
+수집 자체는 네트워크와 PC에 따라 달라질 수 있다. 그래서 수집 결과를 스냅샷으로 커밋하고,
+측정은 항상 이 스냅샷으로 한다 (같은 입력 → 어느 PC에서든 같은 결과).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from .facts import Fact, fact_found, normalize, short_error
+from .scrub import Scrubber, git_people
+
+KINDS = ("pytest", "git-log", "git-show", "git-diff")
+MAX_OUTPUT_BYTES = 400_000  # 이보다 크면 레시피를 좁힌다 (토큰 카운팅 요청 크기·레포 크기 관리)
+
+# 출력 형식을 고정하는 환경. 사용자의 git 설정(이름·색상 등)이 섞이지 않게 전역 설정도 끈다.
+FIXED_ENV = {
+    "TZ": "UTC",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "NO_COLOR": "1",
+    "COLUMNS": "120",
+    "TERM": "dumb",
+    "PYTHONHASHSEED": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8",
+    "GIT_PAGER": "cat",
+    "PAGER": "cat",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": os.devnull,
+    "GIT_TERMINAL_PROMPT": "0",
+}
+OS_ENV = ("PATH", "PATHEXT", "SYSTEMROOT", "SystemRoot", "WINDIR", "COMSPEC", "TEMP", "TMP",
+          "HOME", "USERPROFILE")
+
+
+class RecipeError(RuntimeError):
+    pass
+
+
+@dataclass
+class Sample:
+    sample_id: str
+    output: str
+    facts: list[Fact]
+    meta: dict[str, Any]
+
+    def save(self, root: Path) -> Path:
+        d = root / self.sample_id
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "output.txt").write_text(self.output, encoding="utf-8", newline="\n")
+        (d / "facts.json").write_text(
+            json.dumps({"sample_id": self.sample_id, "facts": [f.to_dict() for f in self.facts]},
+                       ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8", newline="\n")
+        (d / "meta.json").write_text(json.dumps(self.meta, ensure_ascii=False, indent=2) + "\n",
+                                     encoding="utf-8", newline="\n")
+        return d
+
+
+def load_sample(d: Path) -> Sample:
+    facts = json.loads((d / "facts.json").read_text(encoding="utf-8"))["facts"]
+    return Sample(
+        sample_id=d.name,
+        output=(d / "output.txt").read_text(encoding="utf-8"),
+        facts=[Fact(**f) for f in facts],
+        meta=json.loads((d / "meta.json").read_text(encoding="utf-8")),
+    )
+
+
+def load_corpus(root: Path) -> list[Sample]:
+    return [load_sample(d) for d in sorted(root.iterdir()) if (d / "facts.json").is_file()]
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def load_recipe(path: Path) -> dict[str, Any]:
+    r = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    for k in ("id", "repo", "commit", "license", "samples"):
+        if k not in r:
+            raise RecipeError(f"{path}: missing {k!r}")
+    ids = [s["id"] for s in r["samples"]]
+    if len(ids) != len(set(ids)):
+        raise RecipeError(f"{path}: duplicate sample ids")
+    for s in r["samples"]:
+        if s.get("kind") not in KINDS:
+            raise RecipeError(f"{path}:{s.get('id')}: kind must be one of {KINDS}")
+    return r
+
+
+class Collector:
+    def __init__(self, recipe: dict[str, Any], *, recipe_path: Path | None = None) -> None:
+        self.recipe = recipe
+        self.recipe_path = recipe_path
+        self.git = shutil.which("git")
+        if self.git is None:
+            raise RecipeError("git is required")
+
+    def env(self) -> dict[str, str]:
+        env = {k: os.environ[k] for k in OS_ENV if k in os.environ}
+        env["PATH"] = os.pathsep.join([str(Path(sys.executable).parent), env.get("PATH", "")])
+        env.update(FIXED_ENV)
+        return env
+
+    def _run(self, args: list[str], cwd: Path, env: dict[str, str], check: bool = True) -> subprocess.CompletedProcess:
+        return subprocess.run(args, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, check=check, timeout=900)
+
+    def checkout(self, dest: Path) -> Path:
+        env = self.env()
+        repo = dest / "repo"
+        self._run([self.git, "clone", "--quiet", self.recipe["repo"], str(repo)], dest, env)
+        self._run([self.git, "-c", "advice.detachedHead=false", "checkout", "--quiet",
+                   self.recipe["commit"]], repo, env)
+        head = self._run([self.git, "rev-parse", "HEAD"], repo, env).stdout.decode().strip()
+        if head != self.recipe["commit"]:
+            raise RecipeError(f"checkout gave {head}, want {self.recipe['commit']}")
+        return repo
+
+    def collect(self, only: set[str] | None = None) -> list[Sample]:
+        tmp = Path(tempfile.mkdtemp(prefix="sob-corpus-"))
+        try:
+            repo = self.checkout(tmp)
+            env = self.env()
+            scrub = Scrubber.for_machine(workdir=repo)
+            scrub.add_path(str(tmp), "<TMP>")
+            names, emails = git_people(self.git, repo, env)
+            scrub.add_git_people(names, emails)
+            out = []
+            for spec in self.recipe["samples"]:
+                if only and spec["id"] not in only:
+                    continue
+                self._reset(repo, env)
+                out.append(self._collect_one(spec, repo, env, scrub, tmp))
+            return out
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def _reset(self, repo: Path, env: dict[str, str]) -> None:
+        self._run([self.git, "checkout", "--quiet", "--", "."], repo, env)
+        self._run([self.git, "clean", "-fdxq"], repo, env)
+
+    # --- kind별 수집 ---------------------------------------------------------
+
+    def _collect_one(self, spec, repo, env, scrub: Scrubber, tmp: Path) -> Sample:
+        kind = spec["kind"]
+        args = [str(a) for a in spec.get("args", [])]
+        facts: list[Fact]
+        mutation_note = None
+        if kind == "pytest":
+            mutation_note = self._mutate(repo, spec)
+            facts_path = tmp / f"{spec['id']}.pytest-facts.json"
+            env = dict(env, SOB_PYTEST_FACTS=str(facts_path))
+            if spec.get("pythonpath"):
+                env["PYTHONPATH"] = os.pathsep.join(str(repo / p) for p in spec["pythonpath"])
+            cmd = [sys.executable, "-m", "pytest", "-p", "squeeze_or_break.corpus.pytest_facts",
+                   "-p", "no:cacheprovider", *args]
+            proc = self._run(cmd, repo, env, check=False)
+            facts = self._pytest_facts(facts_path, repo)
+        elif kind == "git-log":
+            cmd = [self.git, "log", *args]
+            proc = self._run(cmd, repo, env)
+            facts = self._git_log_facts(repo, env, args)
+        elif kind == "git-show":
+            cmd = [self.git, "show", *args]
+            proc = self._run(cmd, repo, env)
+            facts = self._git_show_facts(repo, env, args)
+        else:  # git-diff
+            cmd = [self.git, "diff", *args]
+            proc = self._run(cmd, repo, env)
+            facts = self._git_diff_facts(repo, env, args)
+
+        raw = proc.stdout.decode("utf-8", errors="replace")
+        output = scrub(raw)
+        facts = [Fact(f.id, f.kind, scrub(f.value), f.match, f.required) for f in facts]
+        if len(output.encode("utf-8")) > MAX_OUTPUT_BYTES:
+            raise RecipeError(f"{spec['id']}: output {len(output)} bytes > {MAX_OUTPUT_BYTES}")
+        if not [f for f in facts if f.required]:
+            raise RecipeError(f"{spec['id']}: no required facts extracted")
+        # 정답은 원문(치환 후)에 반드시 있어야 한다. 없으면 추출 규칙이 틀린 것이므로 멈춘다.
+        norm = normalize(output)
+        missing = [f.id for f in facts if not fact_found(f, output, normalized=norm)]
+        if missing:
+            raise RecipeError(f"{spec['id']}: facts not found in raw output: {missing[:10]}")
+
+        shown_cmd = ["python" if c == sys.executable else ("git" if c == self.git else c) for c in cmd]
+        meta = {
+            "sample_id": spec["id"],
+            "kind": kind,
+            "category": spec.get("category", kind),
+            "recipe": self.recipe["id"],
+            "repo": self.recipe["repo"],
+            "commit": self.recipe["commit"],
+            "license": self.recipe["license"],
+            "command": [scrub(c) for c in shown_cmd],
+            "mutation": mutation_note,
+            "exit_code": proc.returncode,
+            "output_sha256": sha256_text(output),
+            "output_bytes": len(output.encode("utf-8")),
+            "output_lines": output.count("\n"),
+            "facts_required": sum(f.required for f in facts),
+            "collected_at": datetime.now(timezone.utc).date().isoformat(),
+            "collector": {
+                "python": platform.python_version(),
+                "pytest": _pytest_version() if kind == "pytest" else None,
+                "git": self._run([self.git, "--version"], repo, env).stdout.decode().strip(),
+                "platform": platform.system(),
+            },
+            "env": {k: FIXED_ENV[k] for k in ("TZ", "LANG", "NO_COLOR", "COLUMNS", "TERM")},
+        }
+        return Sample(spec["id"], output, facts, meta)
+
+    def _mutate(self, repo: Path, spec) -> dict | None:
+        m = spec.get("mutation")
+        if not m:
+            return None
+        p = repo / m["file"]
+        src = p.read_text(encoding="utf-8")
+        if src.count(m["find"]) != 1:
+            raise RecipeError(f"{spec['id']}: mutation target must occur exactly once in {m['file']}")
+        p.write_text(src.replace(m["find"], m["replace"]), encoding="utf-8", newline="")
+        return {"file": m["file"], "find": m["find"], "replace": m["replace"], "why": m.get("why")}
+
+    def _pytest_facts(self, path: Path, repo: Path) -> list[Fact]:
+        if not path.is_file():
+            raise RecipeError("pytest facts plugin produced no output")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        facts: list[Fact] = []
+        seen: set[tuple[str, str]] = set()
+        for i, f in enumerate(data["failures"]):
+            def add(kind, value, match="substring"):
+                if value and (kind, value) not in seen:
+                    seen.add((kind, value))
+                    facts.append(Fact(f"{kind}-{len(facts):03d}", kind, value, match, True))
+            add("test_id", f["nodeid"])
+            if f.get("subtest"):
+                add("subtest", f["subtest"])
+            add("error", short_error(f["message"]))
+            # 예외가 난 위치가 레포 안이면 그것을, 아니면(표준 라이브러리 등) 트레이스백에서 레포 안의 마지막 위치를 쓴다
+            candidates = [[f.get("path"), f.get("lineno")]] + list(reversed(f.get("locations") or []))
+            for path, lineno in candidates:
+                if not path or not lineno:
+                    continue
+                p = Path(path)
+                p = p if p.is_absolute() else (repo / p)
+                try:
+                    rel = p.resolve().relative_to(repo.resolve())
+                except ValueError:
+                    continue
+                add("location", f"{rel.as_posix()}:{lineno}")
+                break
+        if not facts:
+            raise RecipeError("mutation produced no failing tests")
+        return facts
+
+    def _git(self, repo, env, *args) -> str:
+        return self._run([self.git, *args], repo, env).stdout.decode("utf-8", errors="replace")
+
+    def _git_log_facts(self, repo, env, args) -> list[Fact]:
+        fmt = self._git(repo, env, "log", *args, "--format=%x01%H%x00%s")
+        facts = []
+        for rec in fmt.split("\x01"):
+            rec = rec.strip("\n")
+            if "\x00" not in rec:
+                continue
+            h, subj = rec.split("\x00", 1)
+            subj = subj.splitlines()[0] if subj else ""
+            facts.append(Fact(f"commit_hash-{len(facts):03d}", "commit_hash", h.strip(), "hash"))
+            if subj.strip():
+                facts.append(Fact(f"commit_subject-{len(facts):03d}", "commit_subject", subj.strip()))
+        return facts
+
+    def _git_show_facts(self, repo, env, args) -> list[Fact]:
+        rev = [a for a in args if not a.startswith("-")][:1] or ["HEAD"]
+        h, subj = self._git(repo, env, "show", "-s", "--format=%H%x00%s", rev[0]).strip().split("\x00", 1)
+        facts = [Fact("commit_hash-000", "commit_hash", h, "hash"),
+                 Fact("commit_subject-001", "commit_subject", subj.strip())]
+        for path in self._git(repo, env, "show", "--format=", "--name-only", "-z", rev[0]).split("\x00"):
+            if path.strip():
+                facts.append(Fact(f"changed_file-{len(facts):03d}", "changed_file", path.strip()))
+        return facts
+
+    def _git_diff_facts(self, repo, env, args) -> list[Fact]:
+        facts: list[Fact] = []
+        for path in self._git(repo, env, "diff", "--name-only", "-z", *args).split("\x00"):
+            if path.strip():
+                facts.append(Fact(f"changed_file-{len(facts):03d}", "changed_file", path.strip()))
+        # 각 파일에서 처음 추가된 의미 있는 줄 하나 (무엇이 바뀌었는지)
+        current, taken = None, set()
+        for line in self._git(repo, env, "diff", "-U0", *args).splitlines():
+            if line.startswith("+++ b/"):
+                current = line[6:]
+            elif line.startswith("+") and not line.startswith("+++") and current and current not in taken:
+                text = line[1:].strip()
+                if len(text) >= 8:
+                    taken.add(current)
+                    facts.append(Fact(f"changed_line-{len(facts):03d}", "changed_line", text))
+        return facts
+
+
+def _pytest_version() -> str | None:
+    try:
+        import pytest
+
+        return pytest.__version__
+    except ImportError:
+        return None

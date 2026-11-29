@@ -1,0 +1,914 @@
+================================================= test session starts =================================================
+platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- <PYENV>\python.exe
+rootdir: <WORKDIR>
+configfile: pyproject.toml
+collecting ... collected 627 items
+
+tests/test_more.py::ChunkedTests::test_even PASSED                                                               [  0%]
+tests/test_more.py::ChunkedTests::test_negative PASSED                                                           [  0%]
+tests/test_more.py::ChunkedTests::test_none PASSED                                                               [  0%]
+tests/test_more.py::ChunkedTests::test_odd PASSED                                                                [  0%]
+tests/test_more.py::ChunkedTests::test_strict_being_true PASSED                                                  [  0%]
+tests/test_more.py::ChunkedTests::test_strict_being_true_with_size_none PASSED                                   [  0%]
+tests/test_more.py::ChunkedTests::test_strict_false PASSED                                                       [  1%]
+tests/test_more.py::FirstTests::test_default PASSED                                                              [  1%]
+tests/test_more.py::FirstTests::test_empty PASSED                                                                [  1%]
+tests/test_more.py::FirstTests::test_many PASSED                                                                 [  1%]
+tests/test_more.py::FirstTests::test_one PASSED                                                                  [  1%]
+tests/test_more.py::LastTests::test_basic 
+tests/test_more.py::LastTests::test_basic PASSED                                                                 [  1%]
+tests/test_more.py::LastTests::test_default 
+tests/test_more.py::LastTests::test_default PASSED                                                               [  2%]
+tests/test_more.py::LastTests::test_empty 
+tests/test_more.py::LastTests::test_empty PASSED                                                                 [  2%]
+tests/test_more.py::LastTests::test_reversed_is_none PASSED                                                      [  2%]
+tests/test_more.py::NthOrLastTests::test_basic PASSED                                                            [  2%]
+tests/test_more.py::NthOrLastTests::test_default_value PASSED                                                    [  2%]
+tests/test_more.py::NthOrLastTests::test_empty_iterable_no_default PASSED                                        [  2%]
+tests/test_more.py::PeekableTests::test_class_getitem PASSED                                                     [  3%]
+tests/test_more.py::PeekableTests::test_empty PASSED                                                             [  3%]
+tests/test_more.py::PeekableTests::test_indexing PASSED                                                          [  3%]
+tests/test_more.py::PeekableTests::test_multi_prepend PASSED                                                     [  3%]
+tests/test_more.py::PeekableTests::test_multi_prepend_peek PASSED                                                [  3%]
+tests/test_more.py::PeekableTests::test_passthrough PASSED                                                       [  3%]
+tests/test_more.py::PeekableTests::test_peek_default PASSED                                                      [  3%]
+tests/test_more.py::PeekableTests::test_prepend PASSED                                                           [  4%]
+tests/test_more.py::PeekableTests::test_prepend_after_stop PASSED                                                [  4%]
+tests/test_more.py::PeekableTests::test_prepend_indexing PASSED                                                  [  4%]
+tests/test_more.py::PeekableTests::test_prepend_iterable PASSED                                                  [  4%]
+tests/test_more.py::PeekableTests::test_prepend_many PASSED                                                      [  4%]
+tests/test_more.py::PeekableTests::test_prepend_reversed PASSED                                                  [  4%]
+tests/test_more.py::PeekableTests::test_prepend_slicing PASSED                                                   [  5%]
+tests/test_more.py::PeekableTests::test_prepend_truthiness PASSED                                                [  5%]
+tests/test_more.py::PeekableTests::test_simple_peeking PASSED                                                    [  5%]
+tests/test_more.py::PeekableTests::test_slicing PASSED                                                           [  5%]
+tests/test_more.py::PeekableTests::test_slicing_error PASSED                                                     [  5%]
+tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop PASSED                                [  5%]
+tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop_read_bound PASSED                     [  6%]
+tests/test_more.py::PeekableTests::test_slicing_reset PASSED                                                     [  6%]
+tests/test_more.py::PeekableTests::test_truthiness PASSED                                                        [  6%]
+tests/test_more.py::ConsumerTests::test_consumer PASSED                                                          [  6%]
+tests/test_more.py::DistinctPermutationsTests::test_basic PASSED                                                 [  6%]
+tests/test_more.py::DistinctPermutationsTests::test_r 
+tests/test_more.py::DistinctPermutationsTests::test_r PASSED                                                     [  6%]
+tests/test_more.py::DistinctPermutationsTests::test_sortable_input_produces_sorted_output 
+tests/test_more.py::DistinctPermutationsTests::test_sortable_input_produces_sorted_output PASSED                 [  7%]
+tests/test_more.py::DistinctPermutationsTests::test_unhashable PASSED                                            [  7%]
+tests/test_more.py::DistinctPermutationsTests::test_unsortable PASSED                                            [  7%]
+tests/test_more.py::DistinctPermutationsTests::test_unsortable_r 
+tests/test_more.py::DistinctPermutationsTests::test_unsortable_r PASSED                                          [  7%]
+tests/test_more.py::DistinctPermutationsTests::test_unsorted_equivalent PASSED                                   [  7%]
+tests/test_more.py::DerangementsTests::test_r 
+tests/test_more.py::DerangementsTests::test_r PASSED                                                             [  7%]
+tests/test_more.py::DerangementsTests::test_repeated_values PASSED                                               [  7%]
+tests/test_more.py::DerangementsTests::test_unique_values PASSED                                                 [  8%]
+tests/test_more.py::DerangementsTests::test_unsortable_unhashable PASSED                                         [  8%]
+tests/test_more.py::IlenTests::test_ilen PASSED                                                                  [  8%]
+tests/test_more.py::MinMaxTests::test_basic 
+tests/test_more.py::MinMaxTests::test_basic PASSED                                                               [  8%]
+tests/test_more.py::MinMaxTests::test_default PASSED                                                             [  8%]
+tests/test_more.py::MinMaxTests::test_iterables PASSED                                                           [  8%]
+tests/test_more.py::MinMaxTests::test_key PASSED                                                                 [  9%]
+tests/test_more.py::MinMaxTests::test_key_matches_builtins 
+tests/test_more.py::MinMaxTests::test_key_matches_builtins PASSED                                                [  9%]
+tests/test_more.py::MinMaxTests::test_unpacked PASSED                                                            [  9%]
+tests/test_more.py::WithIterTests::test_with_iter PASSED                                                         [  9%]
+tests/test_more.py::SizedIteratorTests::test_sized_iterator PASSED                                               [  9%]
+tests/test_more.py::OneTests::test_basic PASSED                                                                  [  9%]
+tests/test_more.py::OneTests::test_falsy_custom_exception PASSED                                                 [ 10%]
+tests/test_more.py::OneTests::test_too_long PASSED                                                               [ 10%]
+tests/test_more.py::OneTests::test_too_long_default_message PASSED                                               [ 10%]
+tests/test_more.py::OneTests::test_too_long_does_not_evaluate_repr PASSED                                        [ 10%]
+tests/test_more.py::OneTests::test_too_short_new PASSED                                                          [ 10%]
+tests/test_more.py::IntersperseTest::test_even PASSED                                                            [ 10%]
+tests/test_more.py::IntersperseTest::test_n PASSED                                                               [ 11%]
+tests/test_more.py::IntersperseTest::test_n_zero PASSED                                                          [ 11%]
+tests/test_more.py::IntersperseTest::test_nested PASSED                                                          [ 11%]
+tests/test_more.py::IntersperseTest::test_not_iterable PASSED                                                    [ 11%]
+tests/test_more.py::IntersperseTest::test_odd PASSED                                                             [ 11%]
+tests/test_more.py::UniqueToEachTests::test_all_unique PASSED                                                    [ 11%]
+tests/test_more.py::UniqueToEachTests::test_duplicates PASSED                                                    [ 11%]
+tests/test_more.py::UniqueToEachTests::test_mixed PASSED                                                         [ 12%]
+tests/test_more.py::WindowedTests::test_basic 
+tests/test_more.py::WindowedTests::test_basic PASSED                                                             [ 12%]
+tests/test_more.py::WindowedTests::test_empty_seq PASSED                                                         [ 12%]
+tests/test_more.py::WindowedTests::test_fillvalue PASSED                                                         [ 12%]
+tests/test_more.py::WindowedTests::test_fillvalue_step PASSED                                                    [ 12%]
+tests/test_more.py::WindowedTests::test_invalid_n PASSED                                                         [ 12%]
+tests/test_more.py::WindowedTests::test_invalid_step PASSED                                                      [ 13%]
+tests/test_more.py::WindowedTests::test_step 
+tests/test_more.py::WindowedTests::test_step PASSED                                                              [ 13%]
+tests/test_more.py::SubstringsTests::test_basic PASSED                                                           [ 13%]
+tests/test_more.py::SubstringsTests::test_empty PASSED                                                           [ 13%]
+tests/test_more.py::SubstringsTests::test_order PASSED                                                           [ 13%]
+tests/test_more.py::SubstringsTests::test_strings PASSED                                                         [ 13%]
+tests/test_more.py::SubstringsIndexesTests::test_basic PASSED                                                    [ 14%]
+tests/test_more.py::SubstringsIndexesTests::test_empty PASSED                                                    [ 14%]
+tests/test_more.py::SubstringsIndexesTests::test_order PASSED                                                    [ 14%]
+tests/test_more.py::SubstringsIndexesTests::test_reverse PASSED                                                  [ 14%]
+tests/test_more.py::SubstringsIndexesTests::test_strings PASSED                                                  [ 14%]
+tests/test_more.py::BucketTests::test_basic PASSED                                                               [ 14%]
+tests/test_more.py::BucketTests::test_falsey_validator_is_honoured PASSED                                        [ 14%]
+tests/test_more.py::BucketTests::test_getitem_miss_does_not_add_key PASSED                                       [ 15%]
+tests/test_more.py::BucketTests::test_in PASSED                                                                  [ 15%]
+tests/test_more.py::BucketTests::test_in_does_not_add_key PASSED                                                 [ 15%]
+tests/test_more.py::BucketTests::test_in_does_not_add_key_with_validator PASSED                                  [ 15%]
+tests/test_more.py::BucketTests::test_keys_are_only_those_seen PASSED                                            [ 15%]
+tests/test_more.py::BucketTests::test_list PASSED                                                                [ 15%]
+tests/test_more.py::BucketTests::test_list_validator PASSED                                                      [ 16%]
+tests/test_more.py::BucketTests::test_validator PASSED                                                           [ 16%]
+tests/test_more.py::SpyTests::test_basic PASSED                                                                  [ 16%]
+tests/test_more.py::SpyTests::test_immutable PASSED                                                              [ 16%]
+tests/test_more.py::SpyTests::test_too_many PASSED                                                               [ 16%]
+tests/test_more.py::SpyTests::test_unpacking PASSED                                                              [ 16%]
+tests/test_more.py::SpyTests::test_zero PASSED                                                                   [ 17%]
+tests/test_more.py::InterleaveTests::test_even PASSED                                                            [ 17%]
+tests/test_more.py::InterleaveTests::test_mixed_types PASSED                                                     [ 17%]
+tests/test_more.py::InterleaveTests::test_short PASSED                                                           [ 17%]
+tests/test_more.py::InterleaveLongestTests::test_even PASSED                                                     [ 17%]
+tests/test_more.py::InterleaveLongestTests::test_mixed_types PASSED                                              [ 17%]
+tests/test_more.py::InterleaveLongestTests::test_short PASSED                                                    [ 18%]
+tests/test_more.py::InterleaveEvenlyTests::test_argument_mismatch_raises PASSED                                  [ 18%]
+tests/test_more.py::InterleaveEvenlyTests::test_degenerate_empty PASSED                                          [ 18%]
+tests/test_more.py::InterleaveEvenlyTests::test_degenerate_one PASSED                                            [ 18%]
+tests/test_more.py::InterleaveEvenlyTests::test_equal_lengths PASSED                                             [ 18%]
+tests/test_more.py::InterleaveEvenlyTests::test_manual_lengths PASSED                                            [ 18%]
+tests/test_more.py::InterleaveEvenlyTests::test_many_iters PASSED                                                [ 18%]
+tests/test_more.py::InterleaveEvenlyTests::test_no_iterables PASSED                                              [ 19%]
+tests/test_more.py::InterleaveEvenlyTests::test_no_length_raises PASSED                                          [ 19%]
+tests/test_more.py::InterleaveEvenlyTests::test_not_proportional PASSED                                          [ 19%]
+tests/test_more.py::InterleaveEvenlyTests::test_proportional PASSED                                              [ 19%]
+tests/test_more.py::InterleaveEvenlyTests::test_three_iters PASSED                                               [ 19%]
+tests/test_more.py::InterleaveRandomlyTests::test_all_empty PASSED                                               [ 19%]
+tests/test_more.py::InterleaveRandomlyTests::test_bad_type PASSED                                                [ 20%]
+tests/test_more.py::InterleaveRandomlyTests::test_basic PASSED                                                   [ 20%]
+tests/test_more.py::InterleaveRandomlyTests::test_no_args PASSED                                                 [ 20%]
+tests/test_more.py::InterleaveRandomlyTests::test_some_empty PASSED                                              [ 20%]
+tests/test_more.py::TestCollapse::test_collapse PASSED                                                           [ 20%]
+tests/test_more.py::TestCollapse::test_collapse_flatten PASSED                                                   [ 20%]
+tests/test_more.py::TestCollapse::test_collapse_to_bytes PASSED                                                  [ 21%]
+tests/test_more.py::TestCollapse::test_collapse_to_level PASSED                                                  [ 21%]
+tests/test_more.py::TestCollapse::test_collapse_to_list PASSED                                                   [ 21%]
+tests/test_more.py::TestCollapse::test_collapse_to_string PASSED                                                 [ 21%]
+tests/test_more.py::SideEffectTests::test_before_after PASSED                                                    [ 21%]
+tests/test_more.py::SideEffectTests::test_before_fails PASSED                                                    [ 21%]
+tests/test_more.py::SideEffectTests::test_chunked PASSED                                                         [ 22%]
+tests/test_more.py::SideEffectTests::test_individual PASSED                                                      [ 22%]
+tests/test_more.py::SlicedTests::test_even PASSED                                                                [ 22%]
+tests/test_more.py::SlicedTests::test_negative PASSED                                                            [ 22%]
+tests/test_more.py::SlicedTests::test_not_sliceable PASSED                                                       [ 22%]
+tests/test_more.py::SlicedTests::test_numpy_like_array PASSED                                                    [ 22%]
+tests/test_more.py::SlicedTests::test_odd PASSED                                                                 [ 22%]
+tests/test_more.py::SlicedTests::test_odd_and_strict PASSED                                                      [ 23%]
+tests/test_more.py::SplitAtTests::test_basic 
+tests/test_more.py::SplitAtTests::test_basic PASSED                                                              [ 23%]
+tests/test_more.py::SplitAtTests::test_combination PASSED                                                        [ 23%]
+tests/test_more.py::SplitAtTests::test_keep_separator 
+tests/test_more.py::SplitAtTests::test_keep_separator PASSED                                                     [ 23%]
+tests/test_more.py::SplitAtTests::test_maxsplit 
+tests/test_more.py::SplitAtTests::test_maxsplit PASSED                                                           [ 23%]
+tests/test_more.py::SplitBeforeTest::test_empty_collection 
+tests/test_more.py::SplitBeforeTest::test_empty_collection PASSED                                                [ 23%]
+tests/test_more.py::SplitBeforeTest::test_ends_with_sep PASSED                                                   [ 24%]
+tests/test_more.py::SplitBeforeTest::test_max_split PASSED                                                       [ 24%]
+tests/test_more.py::SplitBeforeTest::test_no_sep PASSED                                                          [ 24%]
+tests/test_more.py::SplitBeforeTest::test_starts_with_sep PASSED                                                 [ 24%]
+tests/test_more.py::SplitAfterTest::test_empty_collection 
+tests/test_more.py::SplitAfterTest::test_empty_collection PASSED                                                 [ 24%]
+tests/test_more.py::SplitAfterTest::test_ends_with_sep PASSED                                                    [ 24%]
+tests/test_more.py::SplitAfterTest::test_max_split PASSED                                                        [ 25%]
+tests/test_more.py::SplitAfterTest::test_no_sep PASSED                                                           [ 25%]
+tests/test_more.py::SplitAfterTest::test_starts_with_sep PASSED                                                  [ 25%]
+tests/test_more.py::SplitWhenTests::test_after_emulation_ends_with_sep PASSED                                    [ 25%]
+tests/test_more.py::SplitWhenTests::test_after_emulation_no_sep PASSED                                           [ 25%]
+tests/test_more.py::SplitWhenTests::test_after_emulation_starts_with_sep PASSED                                  [ 25%]
+tests/test_more.py::SplitWhenTests::test_before_emulation_ends_with_sep PASSED                                   [ 25%]
+tests/test_more.py::SplitWhenTests::test_before_emulation_no_sep PASSED                                          [ 26%]
+tests/test_more.py::SplitWhenTests::test_before_emulation_starts_with_sep PASSED                                 [ 26%]
+tests/test_more.py::SplitWhenTests::test_empty_iterable 
+tests/test_more.py::SplitWhenTests::test_empty_iterable PASSED                                                   [ 26%]
+tests/test_more.py::SplitWhenTests::test_max_split PASSED                                                        [ 26%]
+tests/test_more.py::SplitWhenTests::test_one_element PASSED                                                      [ 26%]
+tests/test_more.py::SplitWhenTests::test_one_element_is_first_item PASSED                                        [ 26%]
+tests/test_more.py::SplitWhenTests::test_one_element_is_second_item PASSED                                       [ 27%]
+tests/test_more.py::SplitIntoTests::test_bool_in_sizes PASSED                                                    [ 27%]
+tests/test_more.py::SplitIntoTests::test_both_empty PASSED                                                       [ 27%]
+tests/test_more.py::SplitIntoTests::test_generator_iterable_integrity PASSED                                     [ 27%]
+tests/test_more.py::SplitIntoTests::test_generator_sizes_integrity PASSED                                        [ 27%]
+tests/test_more.py::SplitIntoTests::test_invalid_in_sizes PASSED                                                 [ 27%]
+tests/test_more.py::SplitIntoTests::test_invalid_in_sizes_after_none PASSED                                      [ 28%]
+tests/test_more.py::SplitIntoTests::test_iterable_empty PASSED                                                   [ 28%]
+tests/test_more.py::SplitIntoTests::test_iterable_empty_using_none PASSED                                        [ 28%]
+tests/test_more.py::SplitIntoTests::test_iterable_just_right PASSED                                              [ 28%]
+tests/test_more.py::SplitIntoTests::test_iterable_too_large PASSED                                               [ 28%]
+tests/test_more.py::SplitIntoTests::test_iterable_too_small PASSED                                               [ 28%]
+tests/test_more.py::SplitIntoTests::test_iterable_too_small_extra PASSED                                         [ 29%]
+tests/test_more.py::SplitIntoTests::test_sizes_empty PASSED                                                      [ 29%]
+tests/test_more.py::SplitIntoTests::test_using_none_mid_sizes PASSED                                             [ 29%]
+tests/test_more.py::SplitIntoTests::test_using_none_with_leftover PASSED                                         [ 29%]
+tests/test_more.py::SplitIntoTests::test_using_none_without_leftover PASSED                                      [ 29%]
+tests/test_more.py::PaddedTest::test_invalid_n PASSED                                                            [ 29%]
+tests/test_more.py::PaddedTest::test_next_multiple PASSED                                                        [ 29%]
+tests/test_more.py::PaddedTest::test_no_n PASSED                                                                 [ 30%]
+tests/test_more.py::PaddedTest::test_valid_n PASSED                                                              [ 30%]
+tests/test_more.py::RepeatEachTests::test_basic PASSED                                                           [ 30%]
+tests/test_more.py::RepeatEachTests::test_default PASSED                                                         [ 30%]
+tests/test_more.py::RepeatEachTests::test_empty PASSED                                                           [ 30%]
+tests/test_more.py::RepeatEachTests::test_infinite_input PASSED                                                  [ 30%]
+tests/test_more.py::RepeatEachTests::test_negative_repeat PASSED                                                 [ 31%]
+tests/test_more.py::RepeatEachTests::test_no_repeat PASSED                                                       [ 31%]
+tests/test_more.py::RepeatLastTests::test_basic PASSED                                                           [ 31%]
+tests/test_more.py::RepeatLastTests::test_default_value PASSED                                                   [ 31%]
+tests/test_more.py::RepeatLastTests::test_empty_iterable PASSED                                                  [ 31%]
+tests/test_more.py::DistributeTest::test_basic PASSED                                                            [ 31%]
+tests/test_more.py::DistributeTest::test_invalid_n PASSED                                                        [ 32%]
+tests/test_more.py::DistributeTest::test_large_n PASSED                                                          [ 32%]
+tests/test_more.py::StaggerTest::test_default PASSED                                                             [ 32%]
+tests/test_more.py::StaggerTest::test_longest PASSED                                                             [ 32%]
+tests/test_more.py::StaggerTest::test_offsets PASSED                                                             [ 32%]
+tests/test_more.py::ZipOffsetTest::test_longest PASSED                                                           [ 32%]
+tests/test_more.py::ZipOffsetTest::test_mismatch PASSED                                                          [ 33%]
+tests/test_more.py::ZipOffsetTest::test_shortest PASSED                                                          [ 33%]
+tests/test_more.py::UnzipTests::test_empty_iterable PASSED                                                       [ 33%]
+tests/test_more.py::UnzipTests::test_improperly_zipped PASSED                                                    [ 33%]
+tests/test_more.py::UnzipTests::test_increasingly_zipped PASSED                                                  [ 33%]
+tests/test_more.py::UnzipTests::test_length_one_iterable PASSED                                                  [ 33%]
+tests/test_more.py::UnzipTests::test_normal_case PASSED                                                          [ 33%]
+tests/test_more.py::SortTogetherTest::test_invalid_key_list PASSED                                               [ 34%]
+tests/test_more.py::SortTogetherTest::test_key_function PASSED                                                   [ 34%]
+tests/test_more.py::SortTogetherTest::test_key_list PASSED                                                       [ 34%]
+tests/test_more.py::SortTogetherTest::test_reverse PASSED                                                        [ 34%]
+tests/test_more.py::SortTogetherTest::test_strict PASSED                                                         [ 34%]
+tests/test_more.py::SortTogetherTest::test_uneven_iterables PASSED                                               [ 34%]
+tests/test_more.py::DivideTest::test_basic PASSED                                                                [ 35%]
+tests/test_more.py::DivideTest::test_invalid_n PASSED                                                            [ 35%]
+tests/test_more.py::DivideTest::test_large_n PASSED                                                              [ 35%]
+tests/test_more.py::TestAlwaysIterable::test_base_type PASSED                                                    [ 35%]
+tests/test_more.py::TestAlwaysIterable::test_generator PASSED                                                    [ 35%]
+tests/test_more.py::TestAlwaysIterable::test_iterables PASSED                                                    [ 35%]
+tests/test_more.py::TestAlwaysIterable::test_none PASSED                                                         [ 36%]
+tests/test_more.py::TestAlwaysIterable::test_single PASSED                                                       [ 36%]
+tests/test_more.py::TestAlwaysIterable::test_strings PASSED                                                      [ 36%]
+tests/test_more.py::AdjacentTests::test_call_once PASSED                                                         [ 36%]
+tests/test_more.py::AdjacentTests::test_consecutive_true PASSED                                                  [ 36%]
+tests/test_more.py::AdjacentTests::test_distance PASSED                                                          [ 36%]
+tests/test_more.py::AdjacentTests::test_empty_iterable PASSED                                                    [ 37%]
+tests/test_more.py::AdjacentTests::test_grouping PASSED                                                          [ 37%]
+tests/test_more.py::AdjacentTests::test_large_distance PASSED                                                    [ 37%]
+tests/test_more.py::AdjacentTests::test_length_one PASSED                                                        [ 37%]
+tests/test_more.py::AdjacentTests::test_negative_distance PASSED                                                 [ 37%]
+tests/test_more.py::AdjacentTests::test_typical PASSED                                                           [ 37%]
+tests/test_more.py::AdjacentTests::test_zero_distance PASSED                                                     [ 37%]
+tests/test_more.py::GroupByTransformTests::test_default_funcs PASSED                                             [ 38%]
+tests/test_more.py::GroupByTransformTests::test_no_valuefunc PASSED                                              [ 38%]
+tests/test_more.py::GroupByTransformTests::test_reducefunc PASSED                                                [ 38%]
+tests/test_more.py::GroupByTransformTests::test_valuefunc PASSED                                                 [ 38%]
+tests/test_more.py::NumericRangeTests::test_arg_count PASSED                                                     [ 38%]
+tests/test_more.py::NumericRangeTests::test_bad_key PASSED                                                       [ 38%]
+tests/test_more.py::NumericRangeTests::test_basic PASSED                                                         [ 39%]
+tests/test_more.py::NumericRangeTests::test_bool PASSED                                                          [ 39%]
+tests/test_more.py::NumericRangeTests::test_contains PASSED                                                      [ 39%]
+tests/test_more.py::NumericRangeTests::test_contains_items_with_inexact_step PASSED                              [ 39%]
+tests/test_more.py::NumericRangeTests::test_contains_non_items_with_inexact_step PASSED                          [ 39%]
+tests/test_more.py::NumericRangeTests::test_count PASSED                                                         [ 39%]
+tests/test_more.py::NumericRangeTests::test_empty_reversed PASSED                                                [ 40%]
+tests/test_more.py::NumericRangeTests::test_eq PASSED                                                            [ 40%]
+tests/test_more.py::NumericRangeTests::test_eq_above_maxsize 
+tests/test_more.py::NumericRangeTests::test_eq_above_maxsize PASSED                                              [ 40%]
+tests/test_more.py::NumericRangeTests::test_get_item_by_index PASSED                                             [ 40%]
+tests/test_more.py::NumericRangeTests::test_get_item_by_slice PASSED                                             [ 40%]
+tests/test_more.py::NumericRangeTests::test_hash_above_maxsize 
+tests/test_more.py::NumericRangeTests::test_hash_above_maxsize PASSED                                            [ 40%]
+tests/test_more.py::NumericRangeTests::test_index PASSED                                                         [ 40%]
+tests/test_more.py::NumericRangeTests::test_iter_twice PASSED                                                    [ 41%]
+tests/test_more.py::NumericRangeTests::test_len PASSED                                                           [ 41%]
+tests/test_more.py::NumericRangeTests::test_len_matches_iteration PASSED                                         [ 41%]
+tests/test_more.py::NumericRangeTests::test_parent_classes PASSED                                                [ 41%]
+tests/test_more.py::NumericRangeTests::test_pickle PASSED                                                        [ 41%]
+tests/test_more.py::NumericRangeTests::test_repr 
+tests/test_more.py::NumericRangeTests::test_repr PASSED                                                          [ 41%]
+tests/test_more.py::NumericRangeTests::test_reversed PASSED                                                      [ 42%]
+tests/test_more.py::NumericRangeTests::test_reversed_datetime_limits 
+tests/test_more.py::NumericRangeTests::test_reversed_datetime_limits PASSED                                      [ 42%]
+tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values 
+tests/test_more.py::NumericRangeTests::test_reversed_preserves_float_values PASSED                               [ 42%]
+tests/test_more.py::NumericRangeTests::test_zero_step PASSED                                                     [ 42%]
+tests/test_more.py::CountCycleTests::test_basic PASSED                                                           [ 42%]
+tests/test_more.py::CountCycleTests::test_empty PASSED                                                           [ 42%]
+tests/test_more.py::CountCycleTests::test_negative PASSED                                                        [ 43%]
+tests/test_more.py::MarkEndsTests::test_basic 
+tests/test_more.py::MarkEndsTests::test_basic PASSED                                                             [ 43%]
+tests/test_more.py::LocateTests::test_custom_pred PASSED                                                         [ 43%]
+tests/test_more.py::LocateTests::test_default_pred PASSED                                                        [ 43%]
+tests/test_more.py::LocateTests::test_no_matches PASSED                                                          [ 43%]
+tests/test_more.py::LocateTests::test_window_size PASSED                                                         [ 43%]
+tests/test_more.py::LocateTests::test_window_size_large PASSED                                                   [ 44%]
+tests/test_more.py::LocateTests::test_window_size_zero PASSED                                                    [ 44%]
+tests/test_more.py::StripFunctionTests::test_hashable PASSED                                                     [ 44%]
+tests/test_more.py::StripFunctionTests::test_math PASSED                                                         [ 44%]
+tests/test_more.py::StripFunctionTests::test_not_hashable PASSED                                                 [ 44%]
+tests/test_more.py::IsliceExtendedTests::test_all 
+tests/test_more.py::IsliceExtendedTests::test_all PASSED                                                         [ 44%]
+tests/test_more.py::IsliceExtendedTests::test_elements_lifecycle 
+tests/test_more.py::IsliceExtendedTests::test_elements_lifecycle PASSED                                          [ 44%]
+tests/test_more.py::IsliceExtendedTests::test_invalid_slice PASSED                                               [ 45%]
+tests/test_more.py::IsliceExtendedTests::test_slicing PASSED                                                     [ 45%]
+tests/test_more.py::IsliceExtendedTests::test_slicing_extensive 
+tests/test_more.py::IsliceExtendedTests::test_slicing_extensive PASSED                                           [ 45%]
+tests/test_more.py::IsliceExtendedTests::test_zero_step PASSED                                                   [ 45%]
+tests/test_more.py::ConsecutiveGroupsTest::test_custom_ordering PASSED                                           [ 45%]
+tests/test_more.py::ConsecutiveGroupsTest::test_exotic_ordering PASSED                                           [ 45%]
+tests/test_more.py::ConsecutiveGroupsTest::test_numbers PASSED                                                   [ 46%]
+tests/test_more.py::DifferenceTest::test_custom PASSED                                                           [ 46%]
+tests/test_more.py::DifferenceTest::test_empty PASSED                                                            [ 46%]
+tests/test_more.py::DifferenceTest::test_initial PASSED                                                          [ 46%]
+tests/test_more.py::DifferenceTest::test_normal PASSED                                                           [ 46%]
+tests/test_more.py::DifferenceTest::test_one PASSED                                                              [ 46%]
+tests/test_more.py::DifferenceTest::test_roundtrip PASSED                                                        [ 47%]
+tests/test_more.py::SeekableTest::test_elements PASSED                                                           [ 47%]
+tests/test_more.py::SeekableTest::test_exhaustion_reset PASSED                                                   [ 47%]
+tests/test_more.py::SeekableTest::test_forward PASSED                                                            [ 47%]
+tests/test_more.py::SeekableTest::test_getitem PASSED                                                            [ 47%]
+tests/test_more.py::SeekableTest::test_getitem_maxlen PASSED                                                     [ 47%]
+tests/test_more.py::SeekableTest::test_maxlen PASSED                                                             [ 48%]
+tests/test_more.py::SeekableTest::test_maxlen_zero PASSED                                                        [ 48%]
+tests/test_more.py::SeekableTest::test_maxlen_zero_bool_does_not_drop_items PASSED                               [ 48%]
+tests/test_more.py::SeekableTest::test_maxlen_zero_peek_does_not_drop_items PASSED                               [ 48%]
+tests/test_more.py::SeekableTest::test_partial_reset PASSED                                                      [ 48%]
+tests/test_more.py::SeekableTest::test_passthrough PASSED                                                        [ 48%]
+tests/test_more.py::SeekableTest::test_past_end PASSED                                                           [ 48%]
+tests/test_more.py::SeekableTest::test_peek_default PASSED                                                       [ 49%]
+tests/test_more.py::SeekableTest::test_relative_seek PASSED                                                      [ 49%]
+tests/test_more.py::SeekableTest::test_repeated_zero_cache_peek_has_bounded_memory PASSED                        [ 49%]
+tests/test_more.py::SeekableTest::test_simple_peeking PASSED                                                     [ 49%]
+tests/test_more.py::SeekableTest::test_truthiness PASSED                                                         [ 49%]
+tests/test_more.py::SequenceViewTests::test_abc_methods PASSED                                                   [ 49%]
+tests/test_more.py::SequenceViewTests::test_indexing PASSED                                                      [ 50%]
+tests/test_more.py::SequenceViewTests::test_init PASSED                                                          [ 50%]
+tests/test_more.py::SequenceViewTests::test_slicing PASSED                                                       [ 50%]
+tests/test_more.py::SequenceViewTests::test_update PASSED                                                        [ 50%]
+tests/test_more.py::RunLengthTest::test_decode PASSED                                                            [ 50%]
+tests/test_more.py::RunLengthTest::test_encode PASSED                                                            [ 50%]
+tests/test_more.py::ExactlyNTests::test_empty PASSED                                                             [ 51%]
+tests/test_more.py::ExactlyNTests::test_false PASSED                                                             [ 51%]
+tests/test_more.py::ExactlyNTests::test_true PASSED                                                              [ 51%]
+tests/test_more.py::AlwaysReversibleTests::test_nonseq_reversed PASSED                                           [ 51%]
+tests/test_more.py::AlwaysReversibleTests::test_regular_reversed PASSED                                          [ 51%]
+tests/test_more.py::CircularShiftsTests::test_duplicates PASSED                                                  [ 51%]
+tests/test_more.py::CircularShiftsTests::test_empty PASSED                                                       [ 51%]
+tests/test_more.py::CircularShiftsTests::test_simple_circular_shifts PASSED                                      [ 52%]
+tests/test_more.py::CircularShiftsTests::test_steps_negative PASSED                                              [ 52%]
+tests/test_more.py::CircularShiftsTests::test_steps_positive PASSED                                              [ 52%]
+tests/test_more.py::CircularShiftsTests::test_steps_zero PASSED                                                  [ 52%]
+tests/test_more.py::MakeDecoratorTests::test_basic PASSED                                                        [ 52%]
+tests/test_more.py::MakeDecoratorTests::test_result_index PASSED                                                 [ 52%]
+tests/test_more.py::MakeDecoratorTests::test_wrap_class PASSED                                                   [ 53%]
+tests/test_more.py::MapReduceTests::test_default PASSED                                                          [ 53%]
+tests/test_more.py::MapReduceTests::test_reducefunc PASSED                                                       [ 53%]
+tests/test_more.py::MapReduceTests::test_ret PASSED                                                              [ 53%]
+tests/test_more.py::MapReduceTests::test_valuefunc PASSED                                                        [ 53%]
+tests/test_more.py::RlocateTests::test_custom_pred PASSED                                                        [ 53%]
+tests/test_more.py::RlocateTests::test_default_pred PASSED                                                       [ 54%]
+tests/test_more.py::RlocateTests::test_efficient_reversal PASSED                                                 [ 54%]
+tests/test_more.py::RlocateTests::test_no_matches PASSED                                                         [ 54%]
+tests/test_more.py::RlocateTests::test_window_size PASSED                                                        [ 54%]
+tests/test_more.py::RlocateTests::test_window_size_large PASSED                                                  [ 54%]
+tests/test_more.py::RlocateTests::test_window_size_zero PASSED                                                   [ 54%]
+tests/test_more.py::ReplaceTests::test_basic PASSED                                                              [ 55%]
+tests/test_more.py::ReplaceTests::test_count PASSED                                                              [ 55%]
+tests/test_more.py::ReplaceTests::test_iterable_substitutes PASSED                                               [ 55%]
+tests/test_more.py::ReplaceTests::test_window_size FAILED                                                        [ 55%]
+tests/test_more.py::ReplaceTests::test_window_size_count FAILED                                                  [ 55%]
+tests/test_more.py::ReplaceTests::test_window_size_end FAILED                                                    [ 55%]
+tests/test_more.py::ReplaceTests::test_window_size_large PASSED                                                  [ 55%]
+tests/test_more.py::ReplaceTests::test_window_size_zero PASSED                                                   [ 56%]
+tests/test_more.py::PartitionsTest::test_duplicates PASSED                                                       [ 56%]
+tests/test_more.py::PartitionsTest::test_empty PASSED                                                            [ 56%]
+tests/test_more.py::PartitionsTest::test_order PASSED                                                            [ 56%]
+tests/test_more.py::PartitionsTest::test_types 
+tests/test_more.py::PartitionsTest::test_types PASSED                                                            [ 56%]
+tests/test_more.py::SetPartitionsTests::test_duplicates PASSED                                                   [ 56%]
+tests/test_more.py::SetPartitionsTests::test_each_correct PASSED                                                 [ 57%]
+tests/test_more.py::SetPartitionsTests::test_found_all PASSED                                                    [ 57%]
+tests/test_more.py::SetPartitionsTests::test_max_size PASSED                                                     [ 57%]
+tests/test_more.py::SetPartitionsTests::test_min_max PASSED                                                      [ 57%]
+tests/test_more.py::SetPartitionsTests::test_min_size PASSED                                                     [ 57%]
+tests/test_more.py::SetPartitionsTests::test_no_group PASSED                                                     [ 57%]
+tests/test_more.py::SetPartitionsTests::test_repeated PASSED                                                     [ 58%]
+tests/test_more.py::SetPartitionsTests::test_stirling_numbers PASSED                                             [ 58%]
+tests/test_more.py::SetPartitionsTests::test_to_many_groups PASSED                                               [ 58%]
+tests/test_more.py::TimeLimitedTests::test_basic PASSED                                                          [ 58%]
+tests/test_more.py::TimeLimitedTests::test_complete PASSED                                                       [ 58%]
+tests/test_more.py::TimeLimitedTests::test_invalid_limit PASSED                                                  [ 58%]
+tests/test_more.py::TimeLimitedTests::test_zero_limit PASSED                                                     [ 59%]
+tests/test_more.py::OnlyTests::test_custom_exception PASSED                                                      [ 59%]
+tests/test_more.py::OnlyTests::test_custom_value PASSED                                                          [ 59%]
+tests/test_more.py::OnlyTests::test_default_exception_message PASSED                                             [ 59%]
+tests/test_more.py::OnlyTests::test_defaults PASSED                                                              [ 59%]
+tests/test_more.py::OnlyTests::test_falsy_custom_exception PASSED                                                [ 59%]
+tests/test_more.py::OnlyTests::test_too_long_does_not_evaluate_repr PASSED                                       [ 59%]
+tests/test_more.py::IchunkedTests::test_even PASSED                                                              [ 60%]
+tests/test_more.py::IchunkedTests::test_laziness PASSED                                                          [ 60%]
+tests/test_more.py::IchunkedTests::test_memory_in_order PASSED                                                   [ 60%]
+tests/test_more.py::IchunkedTests::test_negative PASSED                                                          [ 60%]
+tests/test_more.py::IchunkedTests::test_odd PASSED                                                               [ 60%]
+tests/test_more.py::IchunkedTests::test_out_of_order PASSED                                                      [ 60%]
+tests/test_more.py::IchunkedTests::test_zero PASSED                                                              [ 61%]
+tests/test_more.py::IchunkedTests::test_zero_nonempty PASSED                                                     [ 61%]
+tests/test_more.py::DistinctCombinationsTests::test_basic 
+tests/test_more.py::DistinctCombinationsTests::test_basic PASSED                                                 [ 61%]
+tests/test_more.py::DistinctCombinationsTests::test_empty PASSED                                                 [ 61%]
+tests/test_more.py::DistinctCombinationsTests::test_negative PASSED                                              [ 61%]
+tests/test_more.py::FilterExceptTests::test_false PASSED                                                         [ 61%]
+tests/test_more.py::FilterExceptTests::test_multiple PASSED                                                      [ 62%]
+tests/test_more.py::FilterExceptTests::test_no_exceptions_pass PASSED                                            [ 62%]
+tests/test_more.py::FilterExceptTests::test_no_exceptions_raise PASSED                                           [ 62%]
+tests/test_more.py::FilterExceptTests::test_raise PASSED                                                         [ 62%]
+tests/test_more.py::MapExceptTests::test_multiple PASSED                                                         [ 62%]
+tests/test_more.py::MapExceptTests::test_no_exceptions_pass PASSED                                               [ 62%]
+tests/test_more.py::MapExceptTests::test_no_exceptions_raise PASSED                                              [ 62%]
+tests/test_more.py::MapExceptTests::test_raise PASSED                                                            [ 63%]
+tests/test_more.py::MapIfTests::test_empty PASSED                                                                [ 63%]
+tests/test_more.py::MapIfTests::test_with_func_else PASSED                                                       [ 63%]
+tests/test_more.py::MapIfTests::test_without_func_else PASSED                                                    [ 63%]
+tests/test_more.py::SampleTests::test_counts PASSED                                                              [ 63%]
+tests/test_more.py::SampleTests::test_counts_all PASSED                                                          [ 63%]
+tests/test_more.py::SampleTests::test_error_cases PASSED                                                         [ 64%]
+tests/test_more.py::SampleTests::test_invariance_under_permutations_unweighted PASSED                            [ 64%]
+tests/test_more.py::SampleTests::test_invariance_under_permutations_weighted PASSED                              [ 64%]
+tests/test_more.py::SampleTests::test_length PASSED                                                              [ 64%]
+tests/test_more.py::SampleTests::test_negative PASSED                                                            [ 64%]
+tests/test_more.py::SampleTests::test_sampling_entire_iterable PASSED                                            [ 64%]
+tests/test_more.py::SampleTests::test_scale_invariance_of_weights PASSED                                         [ 65%]
+tests/test_more.py::SampleTests::test_specific_sample PASSED                                                     [ 65%]
+tests/test_more.py::SampleTests::test_strict PASSED                                                              [ 65%]
+tests/test_more.py::SampleTests::test_unit_case PASSED                                                           [ 65%]
+tests/test_more.py::IsSortedTests::test_basic 
+tests/test_more.py::IsSortedTests::test_basic PASSED                                                             [ 65%]
+tests/test_more.py::CallbackIterTests::test_abort PASSED                                                         [ 65%]
+tests/test_more.py::CallbackIterTests::test_basic PASSED                                                         [ 66%]
+tests/test_more.py::CallbackIterTests::test_callback_kwd PASSED                                                  [ 66%]
+tests/test_more.py::CallbackIterTests::test_exception PASSED                                                     [ 66%]
+tests/test_more.py::CallbackIterTests::test_no_result PASSED                                                     [ 66%]
+tests/test_more.py::CallbackIterTests::test_no_result_while_running PASSED                                       [ 66%]
+tests/test_more.py::CallbackIterTests::test_partial_consumption PASSED                                           [ 66%]
+tests/test_more.py::WindowedCompleteTests::test_basic PASSED                                                     [ 66%]
+tests/test_more.py::WindowedCompleteTests::test_every_partition PASSED                                           [ 67%]
+tests/test_more.py::WindowedCompleteTests::test_wrong_length 
+tests/test_more.py::WindowedCompleteTests::test_wrong_length PASSED                                              [ 67%]
+tests/test_more.py::WindowedCompleteTests::test_zero_length PASSED                                               [ 67%]
+tests/test_more.py::AllUniqueTests::test_basic 
+tests/test_more.py::AllUniqueTests::test_basic PASSED                                                            [ 67%]
+tests/test_more.py::AllUniqueTests::test_falsey_key_is_honoured PASSED                                           [ 67%]
+tests/test_more.py::AllUniqueTests::test_infinite PASSED                                                         [ 67%]
+tests/test_more.py::AllUniqueTests::test_key PASSED                                                              [ 68%]
+tests/test_more.py::AllUniqueTests::test_non_hashable PASSED                                                     [ 68%]
+tests/test_more.py::AllUniqueTests::test_partially_hashable PASSED                                               [ 68%]
+tests/test_more.py::NthProductTests::test_basic PASSED                                                           [ 68%]
+tests/test_more.py::NthProductTests::test_invalid_index PASSED                                                   [ 68%]
+tests/test_more.py::NthProductTests::test_long PASSED                                                            [ 68%]
+tests/test_more.py::NthProductTests::test_negative PASSED                                                        [ 69%]
+tests/test_more.py::NthProductTests::test_repeat PASSED                                                          [ 69%]
+tests/test_more.py::NthCombinationWithReplacementTests::test_basic PASSED                                        [ 69%]
+tests/test_more.py::NthCombinationWithReplacementTests::test_invalid_index PASSED                                [ 69%]
+tests/test_more.py::NthCombinationWithReplacementTests::test_invalid_r PASSED                                    [ 69%]
+tests/test_more.py::NthCombinationWithReplacementTests::test_long PASSED                                         [ 69%]
+tests/test_more.py::ValueChainTests::test_complex PASSED                                                         [ 70%]
+tests/test_more.py::ValueChainTests::test_empty PASSED                                                           [ 70%]
+tests/test_more.py::ValueChainTests::test_empty_lists PASSED                                                     [ 70%]
+tests/test_more.py::ValueChainTests::test_more PASSED                                                            [ 70%]
+tests/test_more.py::ValueChainTests::test_simple PASSED                                                          [ 70%]
+tests/test_more.py::ValueChainTests::test_type_error_from_iter PASSED                                            [ 70%]
+tests/test_more.py::ValueChainTests::test_type_error_while_iterating PASSED                                      [ 70%]
+tests/test_more.py::ProductIndexTests::test_basic PASSED                                                         [ 71%]
+tests/test_more.py::ProductIndexTests::test_invalid_empty PASSED                                                 [ 71%]
+tests/test_more.py::ProductIndexTests::test_invalid_large PASSED                                                 [ 71%]
+tests/test_more.py::ProductIndexTests::test_invalid_match PASSED                                                 [ 71%]
+tests/test_more.py::ProductIndexTests::test_invalid_small PASSED                                                 [ 71%]
+tests/test_more.py::ProductIndexTests::test_iterator_input PASSED                                                [ 71%]
+tests/test_more.py::ProductIndexTests::test_long PASSED                                                          [ 72%]
+tests/test_more.py::ProductIndexTests::test_multiplicity PASSED                                                  [ 72%]
+tests/test_more.py::ProductIndexTests::test_repeat PASSED                                                        [ 72%]
+tests/test_more.py::CombinationIndexTests::test_invalid_large PASSED                                             [ 72%]
+tests/test_more.py::CombinationIndexTests::test_invalid_match PASSED                                             [ 72%]
+tests/test_more.py::CombinationIndexTests::test_invalid_order PASSED                                             [ 72%]
+tests/test_more.py::CombinationIndexTests::test_long PASSED                                                      [ 73%]
+tests/test_more.py::CombinationIndexTests::test_multiplicity PASSED                                              [ 73%]
+tests/test_more.py::CombinationIndexTests::test_null PASSED                                                      [ 73%]
+tests/test_more.py::CombinationIndexTests::test_r_equal_to_n PASSED                                              [ 73%]
+tests/test_more.py::CombinationIndexTests::test_r_less_than_n PASSED                                             [ 73%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_invalid_large PASSED                              [ 73%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_invalid_match PASSED                              [ 74%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_invalid_none_values 
+tests/test_more.py::CombinationWithReplacementIndexTests::test_invalid_none_values PASSED                        [ 74%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_invalid_order PASSED                              [ 74%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_long PASSED                                       [ 74%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_multiplicity PASSED                               [ 74%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_none_values 
+tests/test_more.py::CombinationWithReplacementIndexTests::test_none_values PASSED                                [ 74%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_null PASSED                                       [ 74%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_r_equal_to_n PASSED                               [ 75%]
+tests/test_more.py::CombinationWithReplacementIndexTests::test_r_less_than_n PASSED                              [ 75%]
+tests/test_more.py::PermutationIndexTests::test_invalid_large PASSED                                             [ 75%]
+tests/test_more.py::PermutationIndexTests::test_invalid_match PASSED                                             [ 75%]
+tests/test_more.py::PermutationIndexTests::test_long PASSED                                                      [ 75%]
+tests/test_more.py::PermutationIndexTests::test_multiplicity PASSED                                              [ 75%]
+tests/test_more.py::PermutationIndexTests::test_null PASSED                                                      [ 76%]
+tests/test_more.py::PermutationIndexTests::test_r_equal_to_n PASSED                                              [ 76%]
+tests/test_more.py::PermutationIndexTests::test_r_less_than_n PASSED                                             [ 76%]
+tests/test_more.py::CountableTests::test_basic PASSED                                                            [ 76%]
+tests/test_more.py::CountableTests::test_empty PASSED                                                            [ 76%]
+tests/test_more.py::ChunkedEvenTests::test_0 PASSED                                                              [ 76%]
+tests/test_more.py::ChunkedEvenTests::test_1 PASSED                                                              [ 77%]
+tests/test_more.py::ChunkedEvenTests::test_4 PASSED                                                              [ 77%]
+tests/test_more.py::ChunkedEvenTests::test_5 PASSED                                                              [ 77%]
+tests/test_more.py::ChunkedEvenTests::test_6 PASSED                                                              [ 77%]
+tests/test_more.py::ChunkedEvenTests::test_7 PASSED                                                              [ 77%]
+tests/test_more.py::ChunkedEvenTests::test_evenness PASSED                                                       [ 77%]
+tests/test_more.py::ChunkedEvenTests::test_infinite PASSED                                                       [ 77%]
+tests/test_more.py::ChunkedEvenTests::test_negative_chunk_size PASSED                                            [ 78%]
+tests/test_more.py::ChunkedEvenTests::test_zero_chunk_size PASSED                                                [ 78%]
+tests/test_more.py::ZipBroadcastTests::test_scalar_types PASSED                                                  [ 78%]
+tests/test_more.py::ZipBroadcastTests::test_single_use_iterable 
+tests/test_more.py::ZipBroadcastTests::test_single_use_iterable PASSED                                           [ 78%]
+tests/test_more.py::ZipBroadcastTests::test_zip 
+tests/test_more.py::ZipBroadcastTests::test_zip PASSED                                                           [ 78%]
+tests/test_more.py::UniqueInWindowTests::test_basic 
+tests/test_more.py::UniqueInWindowTests::test_basic PASSED                                                       [ 78%]
+tests/test_more.py::UniqueInWindowTests::test_invalid_n PASSED                                                   [ 79%]
+tests/test_more.py::UniqueInWindowTests::test_key PASSED                                                         [ 79%]
+tests/test_more.py::StrictlyNTests::test_basic PASSED                                                            [ 79%]
+tests/test_more.py::StrictlyNTests::test_too_long_custom PASSED                                                  [ 79%]
+tests/test_more.py::StrictlyNTests::test_too_long_default PASSED                                                 [ 79%]
+tests/test_more.py::StrictlyNTests::test_too_short_custom PASSED                                                 [ 79%]
+tests/test_more.py::StrictlyNTests::test_too_short_default PASSED                                                [ 80%]
+tests/test_more.py::DuplicatesEverSeenTests::test_basic 
+tests/test_more.py::DuplicatesEverSeenTests::test_basic PASSED                                                   [ 80%]
+tests/test_more.py::DuplicatesEverSeenTests::test_key_hashable PASSED                                            [ 80%]
+tests/test_more.py::DuplicatesEverSeenTests::test_key_non_hashable PASSED                                        [ 80%]
+tests/test_more.py::DuplicatesEverSeenTests::test_key_partially_hashable PASSED                                  [ 80%]
+tests/test_more.py::DuplicatesEverSeenTests::test_non_hashable PASSED                                            [ 80%]
+tests/test_more.py::DuplicatesEverSeenTests::test_partially_hashable PASSED                                      [ 81%]
+tests/test_more.py::DuplicatesJustSeenTests::test_basic 
+tests/test_more.py::DuplicatesJustSeenTests::test_basic PASSED                                                   [ 81%]
+tests/test_more.py::DuplicatesJustSeenTests::test_key_hashable PASSED                                            [ 81%]
+tests/test_more.py::DuplicatesJustSeenTests::test_key_non_hashable PASSED                                        [ 81%]
+tests/test_more.py::DuplicatesJustSeenTests::test_key_partially_hashable PASSED                                  [ 81%]
+tests/test_more.py::DuplicatesJustSeenTests::test_nested PASSED                                                  [ 81%]
+tests/test_more.py::DuplicatesJustSeenTests::test_non_hashable PASSED                                            [ 81%]
+tests/test_more.py::DuplicatesJustSeenTests::test_partially_hashable PASSED                                      [ 82%]
+tests/test_more.py::ClassifyUniqueTests::test_basic PASSED                                                       [ 82%]
+tests/test_more.py::ClassifyUniqueTests::test_key_hashable PASSED                                                [ 82%]
+tests/test_more.py::ClassifyUniqueTests::test_key_non_hashable PASSED                                            [ 82%]
+tests/test_more.py::ClassifyUniqueTests::test_key_partially_hashable PASSED                                      [ 82%]
+tests/test_more.py::ClassifyUniqueTests::test_non_hashable PASSED                                                [ 82%]
+tests/test_more.py::ClassifyUniqueTests::test_partially_hashable PASSED                                          [ 83%]
+tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_everseen PASSED                                      [ 83%]
+tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_everseen_key PASSED                                  [ 83%]
+tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_justseen PASSED                                      [ 83%]
+tests/test_more.py::ClassifyUniqueTests::test_vs_duplicates_justseen_key PASSED                                  [ 83%]
+tests/test_more.py::ClassifyUniqueTests::test_vs_unique_everseen PASSED                                          [ 83%]
+tests/test_more.py::ClassifyUniqueTests::test_vs_unique_everseen_key PASSED                                      [ 84%]
+tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen PASSED                                          [ 84%]
+tests/test_more.py::ClassifyUniqueTests::test_vs_unique_justseen_key PASSED                                      [ 84%]
+tests/test_more.py::LongestCommonPrefixTests::test_basic PASSED                                                  [ 84%]
+tests/test_more.py::LongestCommonPrefixTests::test_contains_infinite_iterables PASSED                            [ 84%]
+tests/test_more.py::LongestCommonPrefixTests::test_empty_iterables_only PASSED                                   [ 84%]
+tests/test_more.py::LongestCommonPrefixTests::test_includes_empty_iterables PASSED                               [ 85%]
+tests/test_more.py::LongestCommonPrefixTests::test_infinite_iterables PASSED                                     [ 85%]
+tests/test_more.py::LongestCommonPrefixTests::test_iterators PASSED                                              [ 85%]
+tests/test_more.py::LongestCommonPrefixTests::test_no_iterables PASSED                                           [ 85%]
+tests/test_more.py::LongestCommonPrefixTests::test_non_hashable PASSED                                           [ 85%]
+tests/test_more.py::LongestCommonPrefixTests::test_prefix_contains_elements_of_the_first_iterable PASSED         [ 85%]
+tests/test_more.py::IequalsTests::test_basic PASSED                                                              [ 85%]
+tests/test_more.py::IequalsTests::test_empty_iterables PASSED                                                    [ 86%]
+tests/test_more.py::IequalsTests::test_fillvalue_not_fakeable PASSED                                             [ 86%]
+tests/test_more.py::IequalsTests::test_more_than_two_iterable PASSED                                             [ 86%]
+tests/test_more.py::IequalsTests::test_no_iterables PASSED                                                       [ 86%]
+tests/test_more.py::IequalsTests::test_none_is_not_a_sentinel PASSED                                             [ 86%]
+tests/test_more.py::IequalsTests::test_not_equal_lengths PASSED                                                  [ 86%]
+tests/test_more.py::IequalsTests::test_not_identical_but_equal PASSED                                            [ 87%]
+tests/test_more.py::IequalsTests::test_one_iterable PASSED                                                       [ 87%]
+tests/test_more.py::IequalsTests::test_order_matters PASSED                                                      [ 87%]
+tests/test_more.py::ConstrainedBatchesTests::test_bad_max PASSED                                                 [ 87%]
+tests/test_more.py::ConstrainedBatchesTests::test_basic 
+tests/test_more.py::ConstrainedBatchesTests::test_basic PASSED                                                   [ 87%]
+tests/test_more.py::ConstrainedBatchesTests::test_get_len PASSED                                                 [ 87%]
+tests/test_more.py::ConstrainedBatchesTests::test_max_count PASSED                                               [ 88%]
+tests/test_more.py::ConstrainedBatchesTests::test_max_count_one PASSED                                           [ 88%]
+tests/test_more.py::ConstrainedBatchesTests::test_nonpositive_max_count 
+tests/test_more.py::ConstrainedBatchesTests::test_nonpositive_max_count PASSED                                   [ 88%]
+tests/test_more.py::ConstrainedBatchesTests::test_strict PASSED                                                  [ 88%]
+tests/test_more.py::GrayProductTests::test_basic PASSED                                                          [ 88%]
+tests/test_more.py::GrayProductTests::test_errors PASSED                                                         [ 88%]
+tests/test_more.py::GrayProductTests::test_repeat PASSED                                                         [ 88%]
+tests/test_more.py::GrayProductTests::test_repeat_with_iterators PASSED                                          [ 89%]
+tests/test_more.py::GrayProductTests::test_vs_product PASSED                                                     [ 89%]
+tests/test_more.py::PartialProductTests::test_basic PASSED                                                       [ 89%]
+tests/test_more.py::PartialProductTests::test_empty_iterable PASSED                                              [ 89%]
+tests/test_more.py::PartialProductTests::test_no_iterables PASSED                                                [ 89%]
+tests/test_more.py::PartialProductTests::test_one_iterable PASSED                                                [ 89%]
+tests/test_more.py::PartialProductTests::test_repeat PASSED                                                      [ 90%]
+tests/test_more.py::PartialProductTests::test_repeat_with_iterators PASSED                                       [ 90%]
+tests/test_more.py::PartialProductTests::test_two_iterables PASSED                                               [ 90%]
+tests/test_more.py::PartialProductTests::test_uneven_length_iterables PASSED                                     [ 90%]
+tests/test_more.py::IterateTests::test_basic PASSED                                                              [ 90%]
+tests/test_more.py::IterateTests::test_func_controls_iteration_stop PASSED                                       [ 90%]
+tests/test_more.py::TakewhileInclusiveTests::test_basic PASSED                                                   [ 91%]
+tests/test_more.py::TakewhileInclusiveTests::test_collatz_sequence PASSED                                        [ 91%]
+tests/test_more.py::TakewhileInclusiveTests::test_empty_iterator PASSED                                          [ 91%]
+tests/test_more.py::OuterProductTests::test_basic PASSED                                                         [ 91%]
+tests/test_more.py::IterSuppressTests::test_early_suppression PASSED                                             [ 91%]
+tests/test_more.py::IterSuppressTests::test_no_error PASSED                                                      [ 91%]
+tests/test_more.py::IterSuppressTests::test_raises_error PASSED                                                  [ 92%]
+tests/test_more.py::IterSuppressTests::test_suppression PASSED                                                   [ 92%]
+tests/test_more.py::FilterMapTests::test_filter PASSED                                                           [ 92%]
+tests/test_more.py::FilterMapTests::test_filter_map PASSED                                                       [ 92%]
+tests/test_more.py::FilterMapTests::test_map PASSED                                                              [ 92%]
+tests/test_more.py::FilterMapTests::test_no_iterables PASSED                                                     [ 92%]
+tests/test_more.py::PowersetOfSetsTests::test_baseset PASSED                                                     [ 92%]
+tests/test_more.py::PowersetOfSetsTests::test_hash_count PASSED                                                  [ 93%]
+tests/test_more.py::PowersetOfSetsTests::test_simple PASSED                                                      [ 93%]
+tests/test_more.py::JoinMappingTests::test_basic PASSED                                                          [ 93%]
+tests/test_more.py::JoinMappingTests::test_empty PASSED                                                          [ 93%]
+tests/test_more.py::DiscreteFourierTransformTests::test_basic PASSED                                             [ 93%]
+tests/test_more.py::DiscreteFourierTransformTests::test_roundtrip PASSED                                         [ 93%]
+tests/test_more.py::DoubleStarMapTests::test_adding PASSED                                                       [ 94%]
+tests/test_more.py::DoubleStarMapTests::test_construction PASSED                                                 [ 94%]
+tests/test_more.py::DoubleStarMapTests::test_empty PASSED                                                        [ 94%]
+tests/test_more.py::DoubleStarMapTests::test_identity PASSED                                                     [ 94%]
+tests/test_more.py::DoubleStarMapTests::test_mismatch_function_different PASSED                                  [ 94%]
+tests/test_more.py::DoubleStarMapTests::test_mismatch_function_larger PASSED                                     [ 94%]
+tests/test_more.py::DoubleStarMapTests::test_mismatch_function_smaller PASSED                                    [ 95%]
+tests/test_more.py::DoubleStarMapTests::test_no_mapping PASSED                                                   [ 95%]
+tests/test_more.py::ArgMinArgMaxTests::test_basic 
+tests/test_more.py::ArgMinArgMaxTests::test_basic PASSED                                                         [ 95%]
+tests/test_more.py::ArgMinArgMaxTests::test_key 
+tests/test_more.py::ArgMinArgMaxTests::test_key PASSED                                                           [ 95%]
+tests/test_more.py::ExtractTests::test_all_orderings 
+tests/test_more.py::ExtractTests::test_all_orderings PASSED                                                      [ 95%]
+tests/test_more.py::ExtractTests::test_basics PASSED                                                             [ 95%]
+tests/test_more.py::ExtractTests::test_early_free PASSED                                                         [ 96%]
+tests/test_more.py::ExtractTests::test_lazy_consumption PASSED                                                   [ 96%]
+tests/test_more.py::ExtractTests::test_monotonic PASSED                                                          [ 96%]
+tests/test_more.py::ExtractTests::test_negative_one_bug PASSED                                                   [ 96%]
+tests/test_more.py::ExtractTests::test_none_value_bug PASSED                                                     [ 96%]
+tests/test_more.py::TestSerialize::test_concurrent_calls PASSED                                                  [ 96%]
+tests/test_more.py::TestSerialize::test_serialize_generator_methods PASSED                                       [ 96%]
+tests/test_more.py::TestSerialize::test_serialize_generator_methods_locking PASSED                               [ 97%]
+tests/test_more.py::TestSerialize::test_serialize_methods_attribute_error PASSED                                 [ 97%]
+tests/test_more.py::TestSynchronized::test_concurrent_calls PASSED                                               [ 97%]
+tests/test_more.py::TestConcurrentTee::test_concurrent_consumers PASSED                                          [ 97%]
+tests/test_more.py::TestRunningMin::test_basic 
+tests/test_more.py::TestRunningMin::test_basic PASSED                                                            [ 97%]
+tests/test_more.py::TestRunningMin::test_maxlen 
+tests/test_more.py::TestRunningMin::test_maxlen PASSED                                                           [ 97%]
+tests/test_more.py::TestRunningMin::test_stability PASSED                                                        [ 98%]
+tests/test_more.py::TestRunningMax::test_basic 
+tests/test_more.py::TestRunningMax::test_basic PASSED                                                            [ 98%]
+tests/test_more.py::TestRunningMax::test_maxlen 
+tests/test_more.py::TestRunningMax::test_maxlen PASSED                                                           [ 98%]
+tests/test_more.py::TestRunningMax::test_stability PASSED                                                        [ 98%]
+tests/test_more.py::TestRunningStats::test_datatypes PASSED                                                      [ 98%]
+tests/test_more.py::TestRunningStats::test_early_error_detection PASSED                                          [ 98%]
+tests/test_more.py::TestRunningStats::test_single_example PASSED                                                 [ 99%]
+tests/test_more.py::TestRunningStats::test_stat_properties PASSED                                                [ 99%]
+tests/test_more.py::TestSubfactorial::test_error_cases PASSED                                                    [ 99%]
+tests/test_more.py::TestSubfactorial::test_oeis_baseline 
+tests/test_more.py::TestSubfactorial::test_oeis_baseline PASSED                                                  [ 99%]
+tests/test_more.py::TestSubfactorial::test_vs_derangements 
+tests/test_more.py::TestSubfactorial::test_vs_derangements PASSED                                                [ 99%]
+tests/test_more.py::TestRandomOrderedRange::test_lcg_mitigation PASSED                                           [ 99%]
+tests/test_more.py::TestRandomOrderedRange::test_vs_ordered_baseline 
+tests/test_more.py::TestRandomOrderedRange::test_vs_ordered_baseline PASSED                                      [100%]
+
+====================================================== FAILURES =======================================================
+___________________________________________ WindowedTests.test_basic (n=5) ____________________________________________
+
+self = <tests.test_more.WindowedTests testMethod=test_basic>
+
+    def test_basic(self):
+        iterable = [1, 2, 3, 4, 5]
+    
+        for n, expected in (
+            (6, [(1, 2, 3, 4, 5, None)]),
+            (5, [(1, 2, 3, 4, 5)]),
+            (4, [(1, 2, 3, 4), (2, 3, 4, 5)]),
+            (3, [(1, 2, 3), (2, 3, 4), (3, 4, 5)]),
+            (2, [(1, 2), (2, 3), (3, 4), (4, 5)]),
+            (1, [(1,), (2,), (3,), (4,), (5,)]),
+        ):
+            with self.subTest(n=n):
+                actual = list(mi.windowed(iterable, n))
+>               self.assertEqual(actual, expected)
+E               AssertionError: Lists differ: [(1, 2, 3, 4, 5), (2, 3, 4, 5, None)] != [(1, 2, 3, 4, 5)]
+E               
+E               First list contains 1 additional elements.
+E               First extra element 1:
+E               (2, 3, 4, 5, None)
+E               
+E               - [(1, 2, 3, 4, 5), (2, 3, 4, 5, None)]
+E               + [(1, 2, 3, 4, 5)]
+
+tests\test_more.py:937: AssertionError
+___________________________________________ WindowedTests.test_basic (n=4) ____________________________________________
+
+self = <tests.test_more.WindowedTests testMethod=test_basic>
+
+    def test_basic(self):
+        iterable = [1, 2, 3, 4, 5]
+    
+        for n, expected in (
+            (6, [(1, 2, 3, 4, 5, None)]),
+            (5, [(1, 2, 3, 4, 5)]),
+            (4, [(1, 2, 3, 4), (2, 3, 4, 5)]),
+            (3, [(1, 2, 3), (2, 3, 4), (3, 4, 5)]),
+            (2, [(1, 2), (2, 3), (3, 4), (4, 5)]),
+            (1, [(1,), (2,), (3,), (4,), (5,)]),
+        ):
+            with self.subTest(n=n):
+                actual = list(mi.windowed(iterable, n))
+>               self.assertEqual(actual, expected)
+E               AssertionError: Lists differ: [(1, 2, 3, 4), (2, 3, 4, 5), (3, 4, 5, None)] != [(1, 2, 3, 4), (2, 3, 4, 5)]
+E               
+E               First list contains 1 additional elements.
+E               First extra element 2:
+E               (3, 4, 5, None)
+E               
+E               - [(1, 2, 3, 4), (2, 3, 4, 5), (3, 4, 5, None)]
+E               ?                            -----------------
+E               
+E               + [(1, 2, 3, 4), (2, 3, 4, 5)]
+
+tests\test_more.py:937: AssertionError
+___________________________________________ WindowedTests.test_basic (n=3) ____________________________________________
+
+self = <tests.test_more.WindowedTests testMethod=test_basic>
+
+    def test_basic(self):
+        iterable = [1, 2, 3, 4, 5]
+    
+        for n, expected in (
+            (6, [(1, 2, 3, 4, 5, None)]),
+            (5, [(1, 2, 3, 4, 5)]),
+            (4, [(1, 2, 3, 4), (2, 3, 4, 5)]),
+            (3, [(1, 2, 3), (2, 3, 4), (3, 4, 5)]),
+            (2, [(1, 2), (2, 3), (3, 4), (4, 5)]),
+            (1, [(1,), (2,), (3,), (4,), (5,)]),
+        ):
+            with self.subTest(n=n):
+                actual = list(mi.windowed(iterable, n))
+>               self.assertEqual(actual, expected)
+E               AssertionError: Lists differ: [(1, 2, 3), (2, 3, 4), (3, 4, 5), (4, 5, None)] != [(1, 2, 3), (2, 3, 4), (3, 4, 5)]
+E               
+E               First list contains 1 additional elements.
+E               First extra element 3:
+E               (4, 5, None)
+E               
+E               - [(1, 2, 3), (2, 3, 4), (3, 4, 5), (4, 5, None)]
+E               ?                                 --------------
+E               
+E               + [(1, 2, 3), (2, 3, 4), (3, 4, 5)]
+
+tests\test_more.py:937: AssertionError
+___________________________________________ WindowedTests.test_basic (n=2) ____________________________________________
+
+self = <tests.test_more.WindowedTests testMethod=test_basic>
+
+    def test_basic(self):
+        iterable = [1, 2, 3, 4, 5]
+    
+        for n, expected in (
+            (6, [(1, 2, 3, 4, 5, None)]),
+            (5, [(1, 2, 3, 4, 5)]),
+            (4, [(1, 2, 3, 4), (2, 3, 4, 5)]),
+            (3, [(1, 2, 3), (2, 3, 4), (3, 4, 5)]),
+            (2, [(1, 2), (2, 3), (3, 4), (4, 5)]),
+            (1, [(1,), (2,), (3,), (4,), (5,)]),
+        ):
+            with self.subTest(n=n):
+                actual = list(mi.windowed(iterable, n))
+>               self.assertEqual(actual, expected)
+E               AssertionError: Lists differ: [(1, 2), (2, 3), (3, 4), (4, 5), (5, None)] != [(1, 2), (2, 3), (3, 4), (4, 5)]
+E               
+E               First list contains 1 additional elements.
+E               First extra element 4:
+E               (5, None)
+E               
+E               - [(1, 2), (2, 3), (3, 4), (4, 5), (5, None)]
+E               ?                                -----------
+E               
+E               + [(1, 2), (2, 3), (3, 4), (4, 5)]
+
+tests\test_more.py:937: AssertionError
+________________________________________ WindowedTests.test_step (n=3, step=2) ________________________________________
+
+self = <tests.test_more.WindowedTests testMethod=test_step>
+
+    def test_step(self):
+        iterable = [1, 2, 3, 4, 5, 6, 7]
+        for n, step, expected in [
+            (3, 2, [(1, 2, 3), (3, 4, 5), (5, 6, 7)]),  # n > step
+            (3, 3, [(1, 2, 3), (4, 5, 6), (7, None, None)]),  # n == step
+            (3, 4, [(1, 2, 3), (5, 6, 7)]),  # lines up nicely
+            (3, 5, [(1, 2, 3), (6, 7, None)]),  # off by one
+            (3, 6, [(1, 2, 3), (7, None, None)]),  # off by two
+            (3, 7, [(1, 2, 3)]),  # step past the end
+            (7, 8, [(1, 2, 3, 4, 5, 6, 7)]),  # step > len(iterable)
+        ]:
+            with self.subTest(n=n, step=step):
+                actual = list(mi.windowed(iterable, n, step=step))
+>               self.assertEqual(actual, expected)
+E               AssertionError: Lists differ: [(1, 2, 3), (3, 4, 5), (5, 6, 7), (7, None, None)] != [(1, 2, 3), (3, 4, 5), (5, 6, 7)]
+E               
+E               First list contains 1 additional elements.
+E               First extra element 3:
+E               (7, None, None)
+E               
+E               - [(1, 2, 3), (3, 4, 5), (5, 6, 7), (7, None, None)]
+E               ?                                 -----------------
+E               
+E               + [(1, 2, 3), (3, 4, 5), (5, 6, 7)]
+
+tests\test_more.py:957: AssertionError
+____________________________________________ ReplaceTests.test_window_size ____________________________________________
+
+self = <tests.test_more.ReplaceTests testMethod=test_window_size>
+
+    def test_window_size(self):
+        iterable = range(10)
+        pred = lambda *args: args == (0, 1, 2)
+        substitutes = []
+        actual = list(mi.replace(iterable, pred, substitutes, window_size=3))
+        expected = [3, 4, 5, 6, 7, 8, 9]
+>       self.assertEqual(actual, expected)
+E       AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9, None] != [3, 4, 5, 6, 7, 8, 9]
+E       
+E       First list contains 1 additional elements.
+E       First extra element 7:
+E       None
+E       
+E       - [3, 4, 5, 6, 7, 8, 9, None]
+E       ?                     ------
+E       
+E       + [3, 4, 5, 6, 7, 8, 9]
+
+tests\test_more.py:4269: AssertionError
+_________________________________________ ReplaceTests.test_window_size_count _________________________________________
+
+self = <tests.test_more.ReplaceTests testMethod=test_window_size_count>
+
+    def test_window_size_count(self):
+        iterable = range(10)
+        pred = lambda *args: (args == (0, 1, 2)) or (args == (7, 8, 9))
+        substitutes = []
+        actual = list(
+            mi.replace(iterable, pred, substitutes, count=1, window_size=3)
+        )
+        expected = [3, 4, 5, 6, 7, 8, 9]
+>       self.assertEqual(actual, expected)
+E       AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9, None] != [3, 4, 5, 6, 7, 8, 9]
+E       
+E       First list contains 1 additional elements.
+E       First extra element 7:
+E       None
+E       
+E       - [3, 4, 5, 6, 7, 8, 9, None]
+E       ?                     ------
+E       
+E       + [3, 4, 5, 6, 7, 8, 9]
+
+tests\test_more.py:4287: AssertionError
+__________________________________________ ReplaceTests.test_window_size_end __________________________________________
+
+self = <tests.test_more.ReplaceTests testMethod=test_window_size_end>
+
+    def test_window_size_end(self):
+        iterable = range(10)
+        pred = lambda *args: args == (7, 8, 9)
+        substitutes = []
+        actual = list(mi.replace(iterable, pred, substitutes, window_size=3))
+        expected = [0, 1, 2, 3, 4, 5, 6]
+>       self.assertEqual(actual, expected)
+E       AssertionError: Lists differ: [0, 1, 2, 3, 4, 5, 6, None] != [0, 1, 2, 3, 4, 5, 6]
+E       
+E       First list contains 1 additional elements.
+E       First extra element 7:
+E       None
+E       
+E       - [0, 1, 2, 3, 4, 5, 6, None]
+E       ?                     ------
+E       
+E       + [0, 1, 2, 3, 4, 5, 6]
+
+tests\test_more.py:4277: AssertionError
+=============================================== short test summary info ===============================================
+SUBFAILED(n=5) tests/test_more.py::WindowedTests::test_basic - AssertionError: Lists differ: [(1, 2, 3, 4, 5), (2, 3,...
+SUBFAILED(n=4) tests/test_more.py::WindowedTests::test_basic - AssertionError: Lists differ: [(1, 2, 3, 4), (2, 3, 4,...
+SUBFAILED(n=3) tests/test_more.py::WindowedTests::test_basic - AssertionError: Lists differ: [(1, 2, 3), (2, 3, 4), (...
+SUBFAILED(n=2) tests/test_more.py::WindowedTests::test_basic - AssertionError: Lists differ: [(1, 2), (2, 3), (3, 4),...
+SUBFAILED(n=3, step=2) tests/test_more.py::WindowedTests::test_step - AssertionError: Lists differ: [(1, 2, 3), (3, 4...
+FAILED tests/test_more.py::ReplaceTests::test_window_size - AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9, None]...
+FAILED tests/test_more.py::ReplaceTests::test_window_size_count - AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9,...
+FAILED tests/test_more.py::ReplaceTests::test_window_size_end - AssertionError: Lists differ: [0, 1, 2, 3, 4, 5, 6, N...
+================================ 8 failed, 624 passed, 11322 subtests passed in 3.80s =================================
