@@ -1,0 +1,26 @@
+# 토큰 카운터 설정. 카운터는 교체 가능하고, 캐시는 카운터 id(버전 포함)별로 따로 저장된다.
+#
+# 현재 상태 (2026-11-30): Anthropic 토큰 카운팅 API는 잔액 0에서 400 "Your credit balance is too low"
+# (`sob tokens check`로 확인). 그래서 헤드라인은 오프라인 근사치(o200k_base)다.
+# 크레딧을 충전하면 headline을 anthropic-claude-sonnet-5-5 로 바꾸면 된다. 기존 근사치 캐시는 그대로 남는다.
+
+headline: tiktoken-o200k_base   # 리포트의 "토큰 절감률"에 쓰는 카운터
+secondary: [utf8-bytes]         # 보조 열
+
+cache_dir: token_counts          # <cache_dir>/<counter id>.jsonl (커밋한다)
+vocab_dir: .sob/cache/tiktoken   # 어휘 파일 (각자 `sob tokens fetch`로 받는다. 공개 이미지에 넣지 않는다)
+
+counters:
+  utf8-bytes:
+    type: bytes
+
+  tiktoken-o200k_base:
+    type: tiktoken
+    encoding: o200k_base
+    # tiktoken 0.14.0 소스(tiktoken_ext/openai_public.py)의 URL과 expected_hash와 같다.
+    url: https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken
+    sha256: 446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d
+
+  anthropic-claude-sonnet-5-5:
+    type: anthropic
+    model: claude-sonnet-5-5

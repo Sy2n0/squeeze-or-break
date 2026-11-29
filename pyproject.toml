@@ -11,6 +11,7 @@ dependencies = [
     "aiohttp>=3.10",
     "brotli>=1.1",  # meter: br 응답 사본 해제
     "zstandard>=0.23",  # meter: zstd 응답 사본 해제
+    "tiktoken==0.14.0",
 ]
 
 [project.scripts]

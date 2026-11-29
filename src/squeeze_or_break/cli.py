@@ -188,6 +188,74 @@ def corpus_fetch(
         typer.echo(f"{p.name}: {dest.as_posix()}")
 
 
+@corpus_app.command("measure")
+def corpus_measure(
+    tool: Optional[list[str]] = typer.Option(None, "--tool", help="Compressors (default: identity)."),
+    repeats: int = typer.Option(3, help="Runs per sample for the determinism check."),
+    root: Path = typer.Option(Path("corpus/samples"), help="Corpus directory."),
+    out: Path = typer.Option(Path("results/corpus"), help="Where results are written."),
+    docker: bool = typer.Option(False, "--docker", help="Measure inside sob-runtime with --network none."),
+) -> None:
+    """Compress every sample with each tool; record token reduction and fact preservation."""
+    import subprocess
+    import sys
+
+    tools = tool or ["identity"]
+    if docker:
+        from . import containers as C
+
+        try:
+            d = C.docker_bin()
+            ref, info = C.ensure_image(d, C.RUNTIME, Path(".").resolve())
+        except C.ContainerError as e:
+            typer.secho(f"error: {e}", fg="red", err=True)
+            raise typer.Exit(2)
+        cmd = ["python", "-m", "squeeze_or_break.cli", "corpus", "measure", "--repeats", str(repeats),
+               "--root", root.as_posix(), "--out", out.as_posix()]
+        for t in tools:
+            cmd += ["--tool", t]
+        args = C.run_args(d, ref, Path(".").resolve(), cmd, image_info=info, network="none",
+                          env={"SOB_COLLECTOR_RUNTIME": "docker"})
+        raise typer.Exit(subprocess.run(args).returncode)
+
+    from .corpus import load_corpus
+    from .corpus.compressors import get_compressor
+    from .corpus.measure import run_measure
+    from .counters import CounterError, load_counters
+
+    try:
+        comps = [get_compressor(t) for t in tools]
+        run_id, path = run_measure(load_corpus(root), comps, load_counters(), out, repeats=repeats,
+                                   argv=["sob", *sys.argv[1:]])
+    except (CounterError, ValueError) as e:
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
+    typer.echo(f"run_id={run_id}\nresults: {path.as_posix()}")
+
+
+@corpus_app.command("report")
+def corpus_report(
+    run: Optional[Path] = typer.Argument(None, help="Run JSONL (default: latest in results/corpus)."),
+    out: Path = typer.Option(Path("results/corpus"), help="Results directory."),
+    categories: bool = typer.Option(False, help="Also show the per-category table."),
+    readme: bool = typer.Option(False, help="Write the table into README.md between the markers."),
+) -> None:
+    """Render the leaderboard from a corpus run (never write numbers by hand)."""
+    from .corpus.measure import latest_run, load_run
+    from .corpus.report import render, render_categories, update_readme
+
+    path = run or latest_run(out)
+    rows, meta = load_run(path)
+    table = render(rows, meta)
+    typer.echo(table)
+    if categories:
+        typer.echo("\n" + render_categories(rows, meta))
+    if readme:
+        p = Path("README.md")
+        p.write_text(update_readme(p.read_text(encoding="utf-8"), table), encoding="utf-8", newline="\n")
+        typer.echo(f"\nREADME.md leaderboard updated from {path.as_posix()}")
+
+
 @corpus_app.command("list")
 def corpus_list(root: Path = typer.Option(Path("corpus/samples"), help="Corpus directory.")) -> None:
     """List samples."""
@@ -340,6 +408,64 @@ def tokens_check(
         typer.echo(f"request-id:   {r.request_id}")
     typer.secho(explain(r), fg="green" if r.ok else "red")
     raise typer.Exit(0 if r.ok else 1)
+
+
+@tokens_app.command("fetch")
+def tokens_fetch() -> None:
+    """Download tokenizer vocab files (sha256-pinned). The only token step that needs the network."""
+    from .counters import CounterError, TiktokenCounter, build_counter
+    import yaml
+
+    cfg = yaml.safe_load(Path("configs/tokens.yaml").read_text(encoding="utf-8"))
+    for name, spec in cfg["counters"].items():
+        c = build_counter(name, spec, Path(cfg["vocab_dir"]))
+        if isinstance(c, TiktokenCounter):
+            try:
+                typer.echo(f"{name}: {c.fetch().as_posix()} (sha256 verified)")
+            except CounterError as e:
+                typer.secho(f"error: {e}", fg="red", err=True)
+                raise typer.Exit(2)
+
+
+@tokens_app.command("count")
+def tokens_count(files: list[Path] = typer.Argument(..., help="Text files to count.")) -> None:
+    """Count a file with the headline and secondary counters."""
+    from .counters import CounterError, load_counters
+
+    try:
+        cs = load_counters()
+        for f in files:
+            counts = cs.counts(f.read_text(encoding="utf-8"))
+            typer.echo(f"{f}: " + ", ".join(f"{k}={v}" for k, v in counts.items()))
+    except CounterError as e:
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
+
+
+@tokens_app.command("verify")
+def tokens_verify() -> None:
+    """Recount corpus samples with offline counters and compare with the committed cache."""
+    from .corpus import load_corpus
+    from .counters import CounterError, TokenCache, load_counters, sha256_text
+
+    try:
+        cs = load_counters()
+        bad = 0
+        for c in cs.all:
+            if not c.cacheable or c.kind == "estimate":
+                continue  # API 값은 다시 셀 수 없다(비용·네트워크)
+            cache = TokenCache(cs.cache_dir, c.id)
+            for s in load_corpus(Path("corpus/samples")):
+                key = sha256_text(s.output)
+                if key in cache.data and cache.data[key] != c.count(s.output):
+                    bad += 1
+                    typer.secho(f"{c.id}: {s.sample_id} cached {cache.data[key]} != recount", fg="red")
+    except CounterError as e:
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
+    if bad:
+        raise typer.Exit(1)
+    typer.secho("token cache OK", fg="green")
 
 
 meter_app = typer.Typer(help="Metering proxy (records API usage, passes bytes through).")
