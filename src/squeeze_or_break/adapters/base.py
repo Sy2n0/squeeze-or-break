@@ -33,6 +33,13 @@ class Adapter(ABC):
     def setup(self, workdir: Path, env: dict[str, str]) -> dict[str, str]:
         """태스크 실행 한 건 직전에 호출. 에이전트에 넘길 env를 돌려준다."""
 
+    def extra_allowed_tools(self) -> list[str]:
+        """이 도구 실행에서만 추가로 허용할 에이전트 명령 (예: 래퍼 명령 `Bash(rtk *)`).
+
+        공통 허용 목록(configs/agents/*.yaml)은 모든 도구가 같다. 여기에는 도구 자신의 명령만 넣는다.
+        """
+        return []
+
     @abstractmethod
     def teardown(self) -> None:
         """태스크 실행 한 건 직후에 호출 (실패해도 호출된다)."""

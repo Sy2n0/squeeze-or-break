@@ -25,6 +25,8 @@ from pathlib import Path
 from typing import Any
 
 import aiohttp
+import brotli
+import zstandard
 from aiohttp import hdrs, web
 from multidict import CIMultiDict
 from yarl import URL
@@ -103,32 +105,49 @@ def _pick(headers: list[tuple[str, str]], allow: tuple[str, ...]) -> dict[str, s
     return out
 
 
+def _single_decoder(enc: str):
+    """한 가지 Content-Encoding을 푸는 증분 함수. 모르는 형식이면 None."""
+    if enc in ("gzip", "x-gzip"):
+        return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress
+    if enc == "deflate":
+        return zlib.decompressobj().decompress
+    if enc == "br":
+        # Claude Code는 Accept-Encoding: gzip, deflate, br, zstd 를 보낸다 (실측)
+        return brotli.Decompressor().process
+    if enc == "zstd":
+        return zstandard.ZstdDecompressor().decompressobj().decompress
+    return None
+
+
 class _Decoder:
-    """Content-Encoding을 푸는 증분 디코더 (파싱용 사본에만 쓴다)."""
+    """Content-Encoding을 푸는 증분 디코더 (파싱용 사본에만 쓴다. 전달하는 바이트는 건드리지 않는다)."""
+
+    _ERRORS = (zlib.error, brotli.error, zstandard.ZstdError)
 
     def __init__(self, encoding: str | None) -> None:
-        enc = (encoding or "identity").strip().lower()
         self.error: str | None = None
-        if enc in ("identity", ""):
-            self._d = None
-        elif enc in ("gzip", "x-gzip"):
-            self._d = zlib.decompressobj(16 + zlib.MAX_WBITS)
-        elif enc == "deflate":
-            self._d = zlib.decompressobj()
-        else:
-            self._d = None
-            self.error = f"unsupported_content_encoding:{enc}"
+        # "gzip, br"처럼 여러 번 적용된 경우 적용 역순으로 푼다 (RFC 9110 8.4)
+        encs = [e.strip().lower() for e in (encoding or "").split(",") if e.strip()]
+        encs = [e for e in encs if e != "identity"]
+        self._steps = []
+        for enc in reversed(encs):
+            step = _single_decoder(enc)
+            if step is None:
+                self.error = f"unsupported_content_encoding:{enc}"
+                self._steps = []
+                break
+            self._steps.append(step)
 
     def feed(self, chunk: bytes) -> bytes:
         if self.error:
             return b""
-        if self._d is None:
-            return chunk
         try:
-            return self._d.decompress(chunk)
-        except zlib.error:
+            for step in self._steps:
+                chunk = step(chunk)
+        except self._ERRORS:
             self.error = "bad_compressed_body"
             return b""
+        return chunk
 
 
 def _mask_bytes(data: bytes) -> bytes:
@@ -144,7 +163,9 @@ class Meter:
         price_table: PriceTable,
         results_dir: Path,
         bodies_dir: Path | None = None,
+        expected_model: str | None = None,
     ) -> None:
+        self.expected_model = expected_model  # 다르면 요청에 model_mismatch 플래그
         self.upstream = URL(upstream.rstrip("/"))
         self.price_table = price_table
         self.results_dir = Path(results_dir)
@@ -247,6 +268,7 @@ class Meter:
             metered=metered,
             stream=bool(req_json.get("stream")),
             model=req_json.get("model"),
+            request_model=req_json.get("model"),
             request_speed=req_json.get("speed"),
             request_inference_geo=req_json.get("inference_geo"),
             request_bytes=len(body),
@@ -375,3 +397,7 @@ class Meter:
         )
         rec.cost_usd = cost.cost_usd
         rec.flags = cost.flags
+        if self.expected_model is not None:
+            seen = {m for m in (rec.request_model, rec.model) if m}
+            for m in sorted(seen - {self.expected_model}):
+                rec.flags.append(f"model_mismatch:{m}")

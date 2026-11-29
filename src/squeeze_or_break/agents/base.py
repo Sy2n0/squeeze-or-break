@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -24,6 +24,14 @@ class AgentRun:
     cost_usd: float = 0.0
     log: str = ""
     error: str | None = None
+    # 에이전트가 알려 주는 실행 정보 (토큰·비용이 아니므로 meter와 무관)
+    num_turns: int | None = None
+    terminal_reason: str | None = None  # 예: Claude Code의 terminal_reason (max_turns 등), sob_timeout
+    permission_denials: int = 0
+    self_reported_cost_usd: float | None = None  # 참고용. 결과 비용은 meter 값만 쓴다
+    fast_mode_state: str | None = None
+    warnings: list[str] = field(default_factory=list)
+    raw: dict[str, Any] = field(default_factory=dict)  # 에이전트 원본 결과 (results/<run>/agent/에 저장)
 
 
 class Agent(ABC):
@@ -38,11 +46,23 @@ class Agent(ABC):
     @abstractmethod
     def version(self) -> str: ...
 
-    def estimate_cost_usd(self, task: "Task", model: str) -> float:
+    def estimate_cost_usd(self, task: "Task", model: str, price_table: Any = None) -> float:
         """실행 한 건의 예상 비용. 예산 계산과 dry-run에 쓴다."""
         return 0.0
 
+    def describe(self) -> dict[str, Any]:
+        """meta에 남길 재현 정보 (버전, 설정 등)."""
+        return {"version": self.version(), "options": self.options}
+
     @abstractmethod
     def run(
-        self, task: "Task", workdir: Path, env: dict[str, str], model: str, seed: int
+        self,
+        task: "Task",
+        workdir: Path,
+        env: dict[str, str],
+        model: str,
+        seed: int,
+        *,
+        extra_allowed_tools: list[str] = (),  # 도구 래퍼 명령 (어댑터가 지정)
+        max_budget_usd: float | None = None,  # 남은 예산. 에이전트 자체 상한에도 건다
     ) -> AgentRun: ...

@@ -15,7 +15,7 @@ SCHEMA = [
     "run_id", "timestamp", "tool", "tool_version", "agent", "agent_version", "model",
     "suite", "task_id", "repeat", "passed", "input_tokens", "output_tokens",
     "cache_read_tokens", "cache_write_tokens", "api_requests", "cost_usd", "wall_time_s",
-    "error", "warnings",
+    "error", "warnings", "num_turns", "terminal_reason", "permission_denials",
 ]
 
 

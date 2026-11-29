@@ -56,3 +56,17 @@ def test_paid_run_asks_for_confirmation(tmp_path):
 def test_bad_tool_exit_code():
     r = runner.invoke(app, ["run", "--tool", "nope", "--dry-run"])
     assert r.exit_code == 2
+
+
+def test_report_refuses_mixed_models(tmp_path):
+    from squeeze_or_break.results import RunResult, append_results
+
+    def row(model):
+        return RunResult(run_id="r", timestamp="t", tool="baseline", tool_version="1", agent="a",
+                         agent_version="1", model=model, suite="s", task_id="x", repeat=0, passed=True)
+
+    append_results(tmp_path / "a.jsonl", [row("claude-haiku-5-5"), row("claude-opus-5-5")])
+    r = runner.invoke(app, ["report", "--results-dir", str(tmp_path)])
+    assert r.exit_code == 2 and "mix models" in r.output
+    r = runner.invoke(app, ["report", "--results-dir", str(tmp_path), "--model", "claude-haiku-5-5"])
+    assert r.exit_code == 0 and "| baseline | 1 |" in r.output

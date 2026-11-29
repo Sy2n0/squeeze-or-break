@@ -351,3 +351,60 @@ def test_upstream_down_returns_502_and_records_error(tmp_path):
         rec = srv.meter.records_for(TAG)[0]
     assert resp.status == 502
     assert rec.error.startswith("upstream_connect_error")
+
+
+@pytest.mark.parametrize("encoding", ["br", "zstd", "gzip, br"])
+def test_br_and_zstd_responses_pass_through_and_are_metered(tmp_path, encoding):
+    # Claude Code는 Accept-Encoding: gzip, deflate, br, zstd 를 보낸다 (실측). 사본만 풀어 읽는다.
+    import brotli
+    import zstandard
+
+    raw = streaming_events()
+    enc = {"br": brotli.compress, "zstd": zstandard.ZstdCompressor().compress, "gzip": gzip_bytes}
+    data = raw
+    for e in [x.strip() for x in encoding.split(",")]:
+        data = enc[e](data)
+    scripted = ScriptedResponse(
+        headers=UPSTREAM_HEADERS + [("Content-Type", "text/event-stream"), ("Content-Encoding", encoding)],
+        chunks=split_awkwardly(data))
+    with stack(tmp_path, lambda r: scripted) as (up, srv):
+        sock, resp = raw_request(srv.port, "POST", TAG.path_prefix + "/v1/messages",
+                                 CLIENT_HEADERS, body_json(stream=True))
+        got = resp.read()
+        sock.close()
+        srv.meter.wait_idle()
+        rec = srv.meter.records_for(TAG)[0]
+    assert got == data  # 압축된 바이트 그대로
+    assert rec.error is None and rec.usage_complete
+    assert (rec.output_tokens, rec.cache_read_tokens) == (15, 5000)
+
+
+def test_unknown_encoding_passes_through_with_warning(tmp_path):
+    scripted = ScriptedResponse(
+        headers=[("Content-Type", "text/event-stream"), ("Content-Encoding", "x-weird")],
+        chunks=[b"\x00\x01opaque"])
+    with stack(tmp_path, lambda r: scripted) as (up, srv):
+        sock, resp = raw_request(srv.port, "POST", TAG.path_prefix + "/v1/messages",
+                                 CLIENT_HEADERS, body_json(stream=True))
+        got = resp.read()
+        sock.close()
+        srv.meter.wait_idle()
+        rec = srv.meter.records_for(TAG)[0]
+    assert got == b"\x00\x01opaque"
+    assert rec.error == "unsupported_content_encoding:x-weird"
+    assert "usage_incomplete" in aggregate([rec]).warnings
+
+
+def test_model_mismatch_is_flagged(tmp_path):
+    with FakeUpstream(stream_handler(streaming_events(model="claude-opus-5-5"))) as up:
+        meter = Meter(upstream=up.url, price_table=TABLE, results_dir=tmp_path,
+                      expected_model="claude-haiku-5-5")
+        with MeterServer(meter) as srv:
+            sock, resp = raw_request(srv.port, "POST", TAG.path_prefix + "/v1/messages",
+                                     CLIENT_HEADERS, body_json(stream=True, model="claude-sonnet-5-5"))
+            resp.read()
+            sock.close()
+            srv.meter.wait_idle()
+            rec = srv.meter.records_for(TAG)[0]
+    assert "model_mismatch:claude-opus-5-5" in rec.flags
+    assert "model_mismatch:claude-sonnet-5-5" in rec.flags

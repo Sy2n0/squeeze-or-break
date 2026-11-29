@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import math
 import os
 import platform
 import sys
@@ -20,7 +22,7 @@ from .agents import Agent, get_agent
 from .config import RunConfig
 from .meter import Meter, MeterServer, Tag, aggregate, load_price_table
 from .meter.pricing import DEFAULT_INFERENCE_GEO, STANDARD_SPEED
-from .results import RunMeta, RunResult, append_results, write_meta, write_raw_log
+from .results import RunMeta, RunResult, append_results, mask_secrets, write_meta, write_raw_log
 from .suites import Task, load_suite
 
 
@@ -76,7 +78,15 @@ def make_plan(cfg: RunConfig, agent: Agent | None = None) -> RunPlan:
     get_adapter(cfg.tool, cfg.tool_options)  # 잘못된 도구 이름은 dry-run에서도 바로 잡는다
     agent = agent or get_agent(cfg.agent, cfg.agent_options)
     tasks = select_tasks(cfg)
-    est = sum(agent.estimate_cost_usd(t, cfg.model) for t in tasks) * cfg.repeats
+    table = None
+    if agent.uses_api:
+        table = load_price_table(Path(cfg.pricing_file))
+        if table.lookup(cfg.model) is None:
+            # 가격을 모르는 모델은 예산을 지킬 수 없으므로 시작하지 않는다.
+            raise ValueError(f"model {cfg.model!r} is not in {cfg.pricing_file}")
+    est = sum(agent.estimate_cost_usd(t, cfg.model, table) for t in tasks) * cfg.repeats
+    if math.isnan(est):
+        raise ValueError(f"cannot estimate cost for model {cfg.model!r}")
     return RunPlan(config=cfg, tasks=tasks, estimated_cost_usd=est)
 
 
@@ -97,6 +107,7 @@ def run_one(
     agent_version: str,
     raw_dir: Path,
     meter_server: MeterServer | None = None,
+    remaining_budget_usd: float | None = None,
 ) -> RunResult:
     timestamp = _utcnow()
     passed = False
@@ -114,6 +125,7 @@ def run_one(
     log_parts: list[str] = []
     seed = cfg.seed + repeat
     wall = 0.0
+    ar = None
 
     with tempfile.TemporaryDirectory(prefix=f"sob-{task.id}-", ignore_cleanup_errors=True) as tmp:
         workdir = Path(tmp)
@@ -128,7 +140,15 @@ def run_one(
             try:
                 t0 = time.perf_counter()
                 try:
-                    ar = agent.run(task, workdir, env, cfg.model, seed)
+                    ar = agent.run(
+                        task,
+                        workdir,
+                        env,
+                        cfg.model,
+                        seed,
+                        extra_allowed_tools=adapter.extra_allowed_tools(),
+                        max_budget_usd=remaining_budget_usd if agent.uses_api else None,
+                    )
                 finally:
                     wall = time.perf_counter() - t0
                 if meter_server is None:
@@ -140,6 +160,15 @@ def run_one(
                     )
                 log_parts.append(ar.log)
                 error = ar.error
+                warnings.extend(ar.warnings)
+                if ar.raw:
+                    agent_dir = raw_dir.parent / "agent"
+                    agent_dir.mkdir(parents=True, exist_ok=True)
+                    (agent_dir / f"{task.id}-r{repeat}.json").write_text(
+                        mask_secrets(json.dumps(ar.raw, ensure_ascii=False, indent=2)),
+                        encoding="utf-8",
+                        newline="\n",
+                    )
                 ok, check_out = task.check(workdir)
                 log_parts.append(f"[check] passed={ok}\n{check_out}")
                 passed = ok and error is None
@@ -182,6 +211,9 @@ def run_one(
         wall_time_s=round(wall, 4),
         error=error,
         warnings=sorted(set(warnings)),
+        num_turns=ar.num_turns if ar else None,
+        terminal_reason=ar.terminal_reason if ar else None,
+        permission_denials=ar.permission_denials if ar else 0,
         **tokens,
     )
 
@@ -210,6 +242,7 @@ def execute(
 
     meter_server: MeterServer | None = None
     meter_meta: dict | None = None
+    table = None
     if agent.uses_api:
         table = load_price_table(Path(cfg.pricing_file))
         meter_server = MeterServer(
@@ -217,6 +250,7 @@ def execute(
                 upstream=cfg.upstream_url,
                 price_table=table,
                 results_dir=out_dir,
+                expected_model=cfg.model,  # 한 결과 안에서는 모델 하나
                 # 본문은 공개 결과와 분리된 폴더에 둔다 (.gitignore: results/_bodies/)
                 bodies_dir=out_dir / "_bodies" if cfg.save_bodies else None,
             )
@@ -229,6 +263,7 @@ def execute(
             "priced_speed": STANDARD_SPEED,
             "priced_inference_geo": DEFAULT_INFERENCE_GEO,
             "save_bodies": cfg.save_bodies,
+            "expected_model": cfg.model,
         }
 
     meta = RunMeta(
@@ -249,6 +284,8 @@ def execute(
         platform=platform.platform(),
         argv=list(argv or []),
         meter=meter_meta,
+        agent_info=agent.describe(),
+        tool_info={"version": tool_version, "extra_allowed_tools": adapter.extra_allowed_tools()},
     )
     write_meta(meta_path, meta)
 
@@ -256,7 +293,7 @@ def execute(
     with meter_server if meter_server is not None else nullcontext():
         for repeat in range(cfg.repeats):
             for task in plan.tasks:
-                est = agent.estimate_cost_usd(task, cfg.model)
+                est = agent.estimate_cost_usd(task, cfg.model, table if agent.uses_api else None)
                 if summary.spent_usd + est > cfg.budget_usd:
                     summary.stopped_reason = (
                         f"budget cap ${cfg.budget_usd:.2f} reached "
@@ -274,6 +311,7 @@ def execute(
                     agent_version=agent_version,
                     raw_dir=raw_dir,
                     meter_server=meter_server,
+                    remaining_budget_usd=max(0.0, cfg.budget_usd - summary.spent_usd),
                 )
                 append_results(results_path, [r])  # 중간에 죽어도 끝난 건은 남는다
                 summary.results.append(r)

@@ -98,12 +98,39 @@ def list_cmd() -> None:
 @app.command()
 def report(
     results_dir: Path = typer.Option(Path("results"), help="Results file or directory."),
+    model: Optional[str] = typer.Option(None, help="Only results for this model."),
 ) -> None:
     """Print a markdown summary table from result JSONL files."""
     if not results_dir.exists():
         typer.secho(f"error: not found: {results_dir}", fg="red", err=True)
         raise typer.Exit(2)
-    typer.echo(summarize(load_results(results_dir)))
+    results = load_results(results_dir)
+    if model:
+        results = [r for r in results if r.model == model]
+    models = sorted({r.model for r in results})
+    if len(models) > 1:
+        # 4.7 이후 모델은 토크나이저가 달라 모델 간 토큰 비교가 성립하지 않는다.
+        typer.secho(
+            f"error: results mix models {models}; pick one with --model", fg="red", err=True
+        )
+        raise typer.Exit(2)
+    typer.echo(summarize(results))
+
+
+@app.command("install")
+def install_cmd(
+    agent: str = typer.Argument(..., help="Agent to install (claude-code)."),
+    config: Path = typer.Option(Path("configs/agents/claude-code.yaml"), help="Agent config."),
+) -> None:
+    """Install the pinned agent version into .sob/tools/."""
+    if agent != "claude-code":
+        typer.secho(f"error: unknown agent {agent!r}", fg="red", err=True)
+        raise typer.Exit(2)
+    from .agents.claude_code import ClaudeCodeAgent, install, load_agent_config
+
+    version = load_agent_config(config)["version"]
+    path = install(version)
+    typer.echo(f"installed Claude Code {ClaudeCodeAgent({'config': str(config)}).version()} at {path}")
 
 
 meter_app = typer.Typer(help="Metering proxy (records API usage, passes bytes through).")

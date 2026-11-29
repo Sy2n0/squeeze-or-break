@@ -36,6 +36,9 @@ class RunResult:
     wall_time_s: float = 0.0
     error: str | None = None
     warnings: list[str] = field(default_factory=list)
+    num_turns: int | None = None
+    terminal_reason: str | None = None  # 에이전트 종료 사유 (max_turns, sob_timeout 등)
+    permission_denials: int = 0  # 허용 목록 밖이라 거부된 도구 호출 수
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False)
@@ -74,6 +77,8 @@ class RunMeta:
     argv: list[str] = field(default_factory=list)
     stopped_reason: str | None = None
     meter: dict[str, Any] | None = None  # meter를 썼다면 업스트림, 가격표 기준일, 고정 조건
+    agent_info: dict[str, Any] | None = None  # 에이전트 버전·바이너리 해시·설정
+    tool_info: dict[str, Any] | None = None  # 도구 버전·추가 허용 명령
 
 
 def append_results(path: Path, results: Iterable[RunResult]) -> None:

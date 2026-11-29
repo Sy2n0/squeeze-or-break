@@ -29,10 +29,11 @@ class FakeAgent(Agent):
     def version(self) -> str:
         return f"builtin-{__version__}"
 
-    def estimate_cost_usd(self, task, model: str) -> float:
+    def estimate_cost_usd(self, task, model: str, price_table=None) -> float:
         return float(self.options.get("cost_per_run", 0.0))
 
-    def run(self, task, workdir: Path, env: dict[str, str], model: str, seed: int) -> AgentRun:
+    def run(self, task, workdir: Path, env: dict[str, str], model: str, seed: int,
+            *, extra_allowed_tools=(), max_budget_usd=None) -> AgentRun:
         if self.options.get("fail_with"):
             raise RuntimeError(str(self.options["fail_with"]))
 

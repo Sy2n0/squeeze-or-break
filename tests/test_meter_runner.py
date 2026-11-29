@@ -25,7 +25,7 @@ class FakeHttpAgent(Agent):
     def version(self):
         return "test"
 
-    def run(self, task, workdir, env, model, seed):
+    def run(self, task, workdir, env, model, seed, **kw):
         base = env["ANTHROPIC_BASE_URL"]
         for _ in range(2):
             req = urllib.request.Request(
@@ -88,10 +88,20 @@ def test_runner_uses_meter_numbers_not_agent_self_report(tmp_path, monkeypatch):
     assert any((out / "_bodies" / s.run_id).iterdir())
 
 
-def test_unpriced_model_stops_run(tmp_path):
+def test_unpriced_configured_model_refused_before_start(tmp_path):
+    with FakeUpstream(handler()) as up:
+        with pytest.raises(ValueError, match="not in"):
+            execute(cfg(tmp_path, up.url, model="claude-imaginary-9"), agent=FakeHttpAgent())
+        assert up.received == []  # 요청이 한 건도 나가지 않았다
+
+
+def test_response_model_mismatch_and_unpriced_stops_run(tmp_path):
+    # 설정은 opus-5-5인데 업스트림이 다른(가격표에 없는) 모델로 답한 경우
     with FakeUpstream(handler(model="claude-imaginary-9")) as up:
-        s = execute(cfg(tmp_path, up.url, model="claude-imaginary-9"), agent=FakeHttpAgent())
+        s = execute(cfg(tmp_path, up.url), agent=FakeHttpAgent())
     assert len(s.results) == 1
-    assert s.results[0].cost_usd is None
-    assert "unpriced_model:claude-imaginary-9" in s.results[0].warnings
+    r = s.results[0]
+    assert r.cost_usd is None
+    assert "unpriced_model:claude-imaginary-9" in r.warnings
+    assert "model_mismatch:claude-imaginary-9" in r.warnings
     assert "cost unknown" in s.stopped_reason

@@ -1,0 +1,15 @@
+# M3 첫 실제 실행: 태스크 1개, 반복 1회, Haiku 5.5. Console 사용량과 meter 집계를 대조하기 위한 최소 실행.
+tool: baseline
+agent: claude-code
+agent_options:
+  config: configs/agents/claude-code.yaml
+model: claude-haiku-5-5   # 한 결과 안에서는 이 모델 하나만 쓴다
+suite: small
+tasks: [fix-typo]
+repeats: 1
+seed: 0
+budget_usd: 0.50          # 첫 실행 상한. Claude Code에도 --max-budget-usd로 남은 예산을 건다
+output_dir: results
+upstream_url: https://api.anthropic.com
+pricing_file: configs/pricing/anthropic.yaml
+save_bodies: true

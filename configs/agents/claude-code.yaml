@@ -1,0 +1,86 @@
+# Claude Code 헤드리스 실행 설정. 모든 압축 도구 실행에 같은 값을 쓴다 (도구 래퍼 명령만 어댑터가 추가).
+#
+# 근거 문서 (2026-11-29 확인)
+#   https://code.claude.com/docs/en/cli-reference
+#   https://code.claude.com/docs/en/env-vars
+#   https://code.claude.com/docs/en/headless
+#   https://code.claude.com/docs/en/setup
+
+# stable 채널 (2026-11-29 기준 stable=2.1.326, latest=2.1.332).
+# `sob install claude-code`가 npm @anthropic-ai/claude-code@<version>을 .sob/tools/ 아래에 설치한다.
+version: "2.1.326"
+
+# --bare를 쓰지 않는다: --bare는 settings의 hook을 건너뛰어 hook형 도구(RTK 등)가 붙지 못한다.
+# 대신 실행마다 HOME/USERPROFILE/CLAUDE_CONFIG_DIR를 새 임시 폴더로 돌리고, 환경변수는 허용 목록으로만 만든다.
+
+# 내장 도구를 이것으로 제한한다 (WebFetch/WebSearch/서브에이전트 등 제외). 모든 도구 실행에 동일.
+tools: [Bash, Read, Edit, Write, Glob, Grep]
+
+permission_mode: acceptEdits
+
+# 압축 도구가 줄이는 대상(ls/cat/grep/git 등 명령 출력)이 실제로 생기도록 읽기 위주 개발 명령을 허용한다.
+# 주의: 허용 목록은 샌드박스가 아니다. 특히 python은 임의 코드를 실행할 수 있다.
+# 네이티브 Windows는 Claude Code 샌드박스를 지원하지 않으므로, M6(Terminal-Bench)부터 컨테이너 실행으로 바꾼다.
+allowed_tools:
+  - Read
+  - Glob
+  - Grep
+  - Edit
+  - Write
+  - Bash(ls)
+  - Bash(ls *)
+  - Bash(cat *)
+  - Bash(head *)
+  - Bash(tail *)
+  - Bash(wc *)
+  - Bash(grep *)
+  - Bash(rg *)
+  - Bash(find *)
+  - Bash(git status)
+  - Bash(git status *)
+  - Bash(git diff)
+  - Bash(git diff *)
+  - Bash(git log)
+  - Bash(git log *)
+  - Bash(git show)
+  - Bash(git show *)
+  - Bash(python *)
+  - Bash(python3 *)
+  - Bash(pytest)
+  - Bash(pytest *)
+
+# 계속 차단: 삭제와 네트워크. deny가 allow보다 우선한다.
+disallowed_tools:
+  - WebFetch
+  - WebSearch
+  - Bash(rm)
+  - Bash(rm *)
+  - Bash(rmdir *)
+  - Bash(find * -delete*)
+  - Bash(find * -exec *)
+  - Bash(find * -execdir *)
+  - Bash(git clean *)
+  - Bash(git reset *)
+  - Bash(git checkout *)
+  - Bash(curl *)
+  - Bash(wget *)
+  - Bash(ssh *)
+  - Bash(scp *)
+  - Bash(pip *)
+  - Bash(python -m pip *)
+  - Bash(npm *)
+
+# --settings로 넘기는 값. fast 모드는 env(CLAUDE_CODE_DISABLE_FAST_MODE=1)와 함께 이중으로 끈다.
+settings:
+  fastMode: false
+  autoMemoryEnabled: false
+
+# 기본값. 태스크의 task.yaml(max_turns, agent_timeout_s)이 있으면 그것을 쓴다.
+default_max_turns: 10
+default_agent_timeout_s: 600
+
+# 실행 전 예상 비용 계산용 가정 (상한 쪽으로 잡는다): 매 턴 프롬프트 전체를 5분 캐시 쓰기 가격으로,
+# 출력은 턴당 아래 토큰으로 계산. 실제 비용은 meter가 잰다.
+estimate:
+  prompt_tokens_per_turn: 40000
+  output_tokens_per_turn: 2000

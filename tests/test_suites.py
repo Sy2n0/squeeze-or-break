@@ -17,7 +17,18 @@ def test_toy_suite_listed_and_loaded():
         assert t.files_dir is not None and t.solution_dir is not None
 
 
-@pytest.mark.parametrize("task", load_suite("toy"), ids=lambda t: t.id)
+ALL_TASKS = [t for s in list_suites() for t in load_suite(s)]
+
+
+def test_small_suite_has_five_tasks_with_limits():
+    tasks = {t.id: t for t in load_suite("small")}
+    assert set(tasks) == {"fix-typo", "add-function", "count-lines", "fix-import-error",
+                          "fix-failing-test"}
+    assert tasks["fix-failing-test"].max_turns == 20
+    assert all(t.max_turns and t.agent_timeout_s and t.git_init for t in tasks.values())
+
+
+@pytest.mark.parametrize("task", ALL_TASKS, ids=lambda t: f"{t.task_dir.parent.name}/{t.id}")
 def test_check_fails_on_initial_files_and_passes_on_solution(task, tmp_path):
     work = tmp_path / "w"
     task.prepare(work)
@@ -40,3 +51,13 @@ def test_shell_check_rejected(tmp_path):
 def test_unknown_suite():
     with pytest.raises(ValueError, match="unknown suite"):
         load_suite("does-not-exist")
+
+
+def test_git_init_commits_initial_state(tmp_path):
+    import subprocess
+
+    task = {t.id: t for t in load_suite("small")}["fix-typo"]
+    task.prepare(tmp_path)
+    log = subprocess.run(["git", "log", "--oneline"], cwd=tmp_path, capture_output=True, text=True)
+    st = subprocess.run(["git", "status", "--porcelain"], cwd=tmp_path, capture_output=True, text=True)
+    assert "initial state" in log.stdout and st.stdout == ""

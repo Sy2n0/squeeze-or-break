@@ -57,6 +57,7 @@ class MeterRecord:
     service_tier: str | None = None
     speed: str | None = None
     inference_geo: str | None = None
+    request_model: str | None = None  # 요청 본문의 model (model은 응답 기준)
     request_speed: str | None = None
     request_inference_geo: str | None = None
     usage_complete: bool = False

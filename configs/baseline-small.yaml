@@ -1,0 +1,14 @@
+# M3 baseline: small 스위트 5개 태스크 전체. 모델은 실행할 때 --model로 하나만 고른다.
+tool: baseline
+agent: claude-code
+agent_options:
+  config: configs/agents/claude-code.yaml
+model: claude-haiku-5-5
+suite: small
+repeats: 3
+seed: 0
+budget_usd: 5.0
+output_dir: results
+upstream_url: https://api.anthropic.com
+pricing_file: configs/pricing/anthropic.yaml
+save_bodies: true

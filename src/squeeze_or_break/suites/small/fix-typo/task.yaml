@@ -1,0 +1,8 @@
+id: fix-typo
+prompt: |
+  greeting.txt has a typo. Fix it so the file contains exactly "Hello, world!".
+check: check.py
+timeout_s: 30
+max_turns: 6
+agent_timeout_s: 300
+git_init: true
