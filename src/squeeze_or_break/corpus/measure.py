@@ -1,0 +1,142 @@
+"""corpus 측정: 샘플 × 도구마다 압축하고 토큰 절감률과 정보 보존율을 잰다.
+
+- 같은 샘플을 repeats번 압축해 출력 sha256이 모두 같은지(결정성) 본다. 지표는 첫 결과로 계산한다.
+- 토큰 수는 counters(헤드라인 + 보조)로 센다. 카운터별 캐시를 쓴다.
+- 엄격 보존: 압축 결과 텍스트에 남은 필수 정답 / 전체 필수 정답
+- 복구 가능 보존: 압축 결과 + 도구가 포인터로 되찾은 원본(recovered)에 남은 필수 정답 / 전체
+
+결과: results/corpus/<run_id>.jsonl (샘플×도구 한 줄) + <run_id>.meta.json
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import platform
+import sys
+import uuid
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .. import __version__
+from ..counters import CounterSet
+from .collect import Sample, sha256_text
+from .compressors import Compressor
+from .facts import preservation
+
+
+@dataclass
+class MeasureRow:
+    run_id: str
+    sample_id: str
+    category: str
+    tool: str
+    tool_version: str
+    method: str
+    repeats: int
+    deterministic: bool
+    output_sha256: str
+    counts_before: dict[str, int]
+    counts_after: dict[str, int]
+    facts_required: int
+    strict_found: int
+    recoverable_found: int
+    strict_missing: list[str] = field(default_factory=list)
+    recoverable_missing: list[str] = field(default_factory=list)
+    pointers: list[str] = field(default_factory=list)
+    error: str | None = None
+
+    def to_json(self) -> str:
+        return json.dumps(asdict(self), ensure_ascii=False, sort_keys=True)
+
+
+def corpus_digest(samples: list[Sample]) -> str:
+    h = hashlib.sha256()
+    for s in sorted(samples, key=lambda x: x.sample_id):
+        h.update(s.sample_id.encode() + b"\0" + s.meta["output_sha256"].encode() + b"\0")
+        h.update(json.dumps([f.to_dict() for f in s.facts], sort_keys=True).encode() + b"\0")
+    return h.hexdigest()
+
+
+def measure_one(sample: Sample, comp: Compressor, counters: CounterSet, run_id: str,
+                repeats: int = 3) -> MeasureRow:
+    outs = [comp.compress(sample) for _ in range(repeats)]
+    first = outs[0]
+    shas = {sha256_text(o.text) for o in outs}
+    strict = preservation(sample.facts, [first.text])
+    recov = preservation(sample.facts, [first.text, *first.recovered])
+    return MeasureRow(
+        run_id=run_id,
+        sample_id=sample.sample_id,
+        category=sample.meta.get("category", sample.meta.get("kind", "?")),
+        tool=comp.name,
+        tool_version=comp.version(),
+        method=comp.method,
+        repeats=repeats,
+        deterministic=len(shas) == 1,
+        output_sha256=sha256_text(first.text),
+        counts_before=counters.counts(sample.output),
+        counts_after=counters.counts(first.text),
+        facts_required=strict.total,
+        strict_found=strict.found,
+        recoverable_found=recov.found,
+        strict_missing=strict.missing,
+        recoverable_missing=recov.missing,
+        pointers=first.pointers,
+        error=next((o.error for o in outs if o.error), None),
+    )
+
+
+def run_measure(samples: list[Sample], compressors: list[Compressor], counters: CounterSet,
+                out_dir: Path, *, repeats: int = 3, argv: list[str] | None = None) -> tuple[str, Path]:
+    from ..containers import image_versions, observed_interfaces
+
+    if not samples:
+        raise ValueError("no samples to measure")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_id = f"{stamp}-corpus-{uuid.uuid4().hex[:6]}"
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = [measure_one(s, c, counters, run_id, repeats) for c in compressors for s in samples]
+    counters.save()
+    path = out_dir / f"{run_id}.jsonl"
+    path.write_text("".join(r.to_json() + "\n" for r in rows), encoding="utf-8", newline="\n")
+    meta: dict[str, Any] = {
+        "run_id": run_id,
+        "sob_version": __version__,
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "corpus_digest": corpus_digest(samples),
+        "samples": len(samples),
+        "repeats": repeats,
+        "counters": counters.describe(),
+        "tools": [c.describe() for c in compressors],
+        "argv": argv or [],
+        "runtime": {
+            "where": os.environ.get("SOB_COLLECTOR_RUNTIME", "host"),
+            "platform": platform.system(),
+            "python": sys.version.split()[0],
+            "image": json.loads(os.environ["SOB_IMAGE_JSON"]) if os.environ.get("SOB_IMAGE_JSON") else None,
+            "image_tools": image_versions(),
+            "network": os.environ.get("SOB_NETWORK", "host"),
+            "interfaces": observed_interfaces() if os.environ.get("SOB_NETWORK") else None,
+        },
+    }
+    (out_dir / f"{run_id}.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n",
+                                                encoding="utf-8", newline="\n")
+    return run_id, path
+
+
+def load_run(path: Path) -> tuple[list[dict], dict]:
+    rows = [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+    meta = json.loads(Path(str(path)[: -len(".jsonl")] + ".meta.json").read_text(encoding="utf-8"))
+    return rows, meta
+
+
+def latest_run(out_dir: Path) -> Path:
+    runs = sorted(Path(out_dir).glob("*-corpus-*.jsonl"))
+    if not runs:
+        raise FileNotFoundError(f"no corpus runs in {out_dir}")
+    return runs[-1]

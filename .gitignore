@@ -13,3 +13,5 @@ results/_bodies/
 
 # 고정 버전 에이전트 바이너리 (sob install)
 .sob/
+# corpus 측정 결과는 공개 결과로 커밋한다 (수치·샘플 id뿐, 비밀값 없음)
+!results/corpus/
