@@ -1,0 +1,222 @@
+{
+  "sample_id": "idna-pytest-hyphen-position",
+  "facts": [
+    {
+      "id": "test_id-000",
+      "kind": "test_id",
+      "value": "tests/test_idna.py::IDNATests::test_check_hyphen_ok",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-001",
+      "kind": "error",
+      "value": "idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-002",
+      "kind": "location",
+      "value": "idna/core.py:321",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-003",
+      "kind": "test_id",
+      "value": "tests/test_idna_errors.py::ErrorAttributeTests::test_every_error_code_is_raisable",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-004",
+      "kind": "error",
+      "value": "AssertionError: IDNAError not raised",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-005",
+      "kind": "location",
+      "value": "tests/test_idna_errors.py:92",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-006",
+      "kind": "test_id",
+      "value": "tests/test_idna_errors.py::ErrorAttributeTests::test_positional_attributes_default_to_none",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-007",
+      "kind": "location",
+      "value": "tests/test_idna_errors.py:127",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-008",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_307",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-009",
+      "kind": "error",
+      "value": "AssertionError: IDNAError not raised by decode",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-010",
+      "kind": "location",
+      "value": "tests/test_idna_uts46.py:735",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-011",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_312",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-012",
+      "kind": "location",
+      "value": "tests/test_idna_uts46.py:755",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-013",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_414",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-014",
+      "kind": "location",
+      "value": "tests/test_idna_uts46.py:1151",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-015",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_415",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-016",
+      "kind": "location",
+      "value": "tests/test_idna_uts46.py:1155",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-017",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4333",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-018",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4334",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-019",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4335",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-020",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4336",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-021",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4337",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-022",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4338",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-023",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4339",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-024",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4340",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-025",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4341",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-026",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_4342",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-027",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_438",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-028",
+      "kind": "location",
+      "value": "tests/test_idna_uts46.py:1247",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-029",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_444",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-030",
+      "kind": "location",
+      "value": "tests/test_idna_uts46.py:1271",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

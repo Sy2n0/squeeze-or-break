@@ -1,0 +1,420 @@
+src/flask/debughelpers.py:28:    def __init__(self, request: Request, key: str) -> None:
+src/flask/debughelpers.py:46:    def __str__(self) -> str:
+src/flask/debughelpers.py:57:    def __init__(self, request: Request) -> None:
+src/flask/debughelpers.py:81:def attach_enctype_error_multidict(request: Request) -> None:
+src/flask/debughelpers.py:91:        def __getitem__(self, key: str) -> t.Any:
+src/flask/debughelpers.py:107:def _dump_loader_info(loader: BaseLoader) -> t.Iterator[str]:
+src/flask/debughelpers.py:124:def explain_template_loading_attempts(
+src/flask/ctx.py:53:    def __getattr__(self, name: str) -> t.Any:
+src/flask/ctx.py:59:    def __setattr__(self, name: str, value: t.Any) -> None:
+src/flask/ctx.py:62:    def __delattr__(self, name: str) -> None:
+src/flask/ctx.py:68:    def get(self, name: str, default: t.Any | None = None) -> t.Any:
+src/flask/ctx.py:79:    def pop(self, name: str, default: t.Any = _sentinel) -> t.Any:
+src/flask/ctx.py:93:    def setdefault(self, name: str, default: t.Any = None) -> t.Any:
+src/flask/ctx.py:105:    def __contains__(self, item: str) -> bool:
+src/flask/ctx.py:108:    def __iter__(self) -> t.Iterator[str]:
+src/flask/ctx.py:111:    def __repr__(self) -> str:
+src/flask/ctx.py:118:def after_this_request(
+src/flask/ctx.py:129:        def index():
+src/flask/ctx.py:131:            def add_header(response):
+src/flask/ctx.py:154:def copy_current_request_context(f: F) -> F:
+src/flask/ctx.py:181:        def index():
+src/flask/ctx.py:183:            def do_some_work():
+src/flask/ctx.py:201:    def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/ctx.py:209:def has_request_context() -> bool:
+src/flask/ctx.py:235:def has_app_context() -> bool:
+src/flask/ctx.py:300:    def __init__(
+src/flask/ctx.py:340:    def from_environ(cls, app: Flask, environ: WSGIEnvironment, /) -> te.Self:
+src/flask/ctx.py:351:    def has_request(self) -> bool:
+src/flask/ctx.py:355:    def copy(self) -> te.Self:
+src/flask/ctx.py:371:    def request(self) -> Request:
+src/flask/ctx.py:381:    def _get_session(self) -> SessionMixin:
+src/flask/ctx.py:396:    def session(self) -> SessionMixin:
+src/flask/ctx.py:405:    def match_request(self) -> None:
+src/flask/ctx.py:416:    def push(self) -> None:
+src/flask/ctx.py:446:    def pop(self, exc: BaseException | None = None) -> None:
+src/flask/ctx.py:506:    def __enter__(self) -> te.Self:
+src/flask/ctx.py:510:    def __exit__(
+src/flask/ctx.py:518:    def __repr__(self) -> str:
+src/flask/ctx.py:528:def __getattr__(name: str) -> t.Any:
+src/flask/testing.py:49:    def __init__(
+src/flask/testing.py:88:    def json_dumps(self, obj: t.Any, **kwargs: t.Any) -> str:
+src/flask/testing.py:100:def _get_werkzeug_version() -> str:
+src/flask/testing.py:125:    def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:
+src/flask/testing.py:136:    def session_transaction(
+src/flask/testing.py:185:    def _copy_environ(self, other: WSGIEnvironment) -> WSGIEnvironment:
+src/flask/testing.py:193:    def _request_from_builder_args(
+src/flask/testing.py:204:    def open(
+src/flask/testing.py:249:    def __enter__(self) -> FlaskClient:
+src/flask/testing.py:255:    def __exit__(
+src/flask/testing.py:271:    def __init__(self, app: Flask, **kwargs: t.Any) -> None:
+src/flask/testing.py:275:    def invoke(  # type: ignore
+src/flask/cli.py:41:def find_best_app(module: ModuleType) -> Flask:
+src/flask/cli.py:94:def _called_with_wrong_args(f: t.Callable[..., Flask]) -> bool:
+src/flask/cli.py:120:def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
+src/flask/cli.py:200:def prepare_import(path: str) -> str:
+src/flask/cli.py:230:def locate_app(
+src/flask/cli.py:236:def locate_app(
+src/flask/cli.py:241:def locate_app(
+src/flask/cli.py:267:def get_version(ctx: click.Context, param: click.Parameter, value: t.Any) -> None:
+src/flask/cli.py:305:    def __init__(
+src/flask/cli.py:333:    def load_app(self) -> Flask:
+src/flask/cli.py:380:def with_appcontext(f: F) -> F:
+src/flask/cli.py:395:    def decorator(ctx: click.Context, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/cli.py:413:    def command(  # type: ignore[override]
+src/flask/cli.py:422:        def decorator(f: t.Callable[..., t.Any]) -> click.Command:
+src/flask/cli.py:429:    def group(  # type: ignore[override]
+src/flask/cli.py:440:def _set_app(ctx: click.Context, param: click.Option, value: str | None) -> str | None:
+src/flask/cli.py:468:def _set_debug(ctx: click.Context, param: click.Option, value: bool) -> bool | None:
+src/flask/cli.py:493:def _env_file_callback(
+src/flask/cli.py:563:    def __init__(
+src/flask/cli.py:600:    def _load_plugin_commands(self) -> None:
+src/flask/cli.py:609:    def get_command(self, ctx: click.Context, name: str) -> click.Command | None:
+src/flask/cli.py:636:    def list_commands(self, ctx: click.Context) -> list[str]:
+src/flask/cli.py:657:    def make_context(
+src/flask/cli.py:678:    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
+src/flask/cli.py:691:def _path_is_ancestor(path: str, other: str) -> bool:
+src/flask/cli.py:698:def load_dotenv(
+src/flask/cli.py:766:def show_server_banner(debug: bool, app_import_path: str | None) -> None:
+src/flask/cli.py:788:    def __init__(self) -> None:
+src/flask/cli.py:791:    def convert(
+src/flask/cli.py:828:def _validate_key(ctx: click.Context, param: click.Parameter, value: t.Any) -> t.Any:
+src/flask/cli.py:873:    def convert(
+src/flask/cli.py:934:def run_command(
+src/flask/cli.py:962:            def app(
+src/flask/cli.py:1000:def shell_command() -> None:
+src/flask/cli.py:1060:def routes_command(sort: str, all_methods: bool) -> None:
+src/flask/cli.py:1121:def main() -> None:
+src/flask/globals.py:18:        def _get_current_object(self) -> T: ...
+src/flask/globals.py:65:def __getattr__(name: str) -> t.Any:
+src/flask/views.py:30:            def dispatch_request(self, name):
+src/flask/views.py:78:    def dispatch_request(self) -> ft.ResponseReturnValue:
+src/flask/views.py:86:    def as_view(
+src/flask/views.py:106:            def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+src/flask/views.py:115:            def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+src/flask/views.py:153:            def get(self):
+src/flask/views.py:156:            def post(self):
+src/flask/views.py:165:    def __init_subclass__(cls, **kwargs: t.Any) -> None:
+src/flask/views.py:182:    def dispatch_request(self, **kwargs: t.Any) -> ft.ResponseReturnValue:
+src/flask/blueprints.py:19:    def __init__(
+src/flask/blueprints.py:55:    def get_send_file_max_age(self, filename: str | None) -> int | None:
+src/flask/blueprints.py:82:    def send_static_file(self, filename: str) -> Response:
+src/flask/blueprints.py:104:    def open_resource(
+src/flask/helpers.py:28:def get_debug_flag() -> bool:
+src/flask/helpers.py:36:def get_load_dotenv(default: bool = True) -> bool:
+src/flask/helpers.py:52:def stream_with_context(
+src/flask/helpers.py:58:def stream_with_context(
+src/flask/helpers.py:63:def stream_with_context(
+src/flask/helpers.py:90:        def streamed_response():
+src/flask/helpers.py:92:            def generate():
+src/flask/helpers.py:106:        def streamed_response():
+src/flask/helpers.py:107:            def generate():
+src/flask/helpers.py:120:        def decorator(*args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/helpers.py:126:    def generator() -> t.Iterator[t.AnyStr]:
+src/flask/helpers.py:151:def make_response(*args: t.Any) -> Response:
+src/flask/helpers.py:160:        def index():
+src/flask/helpers.py:165:        def index():
+src/flask/helpers.py:200:def url_for(
+src/flask/helpers.py:254:def redirect(
+src/flask/helpers.py:281:def abort(code: int | BaseResponse, *args: t.Any, **kwargs: t.Any) -> t.NoReturn:
+src/flask/helpers.py:304:def get_template_attribute(template_name: str, attribute: str) -> t.Any:
+src/flask/helpers.py:326:def flash(message: str, category: str = "message") -> None:
+src/flask/helpers.py:360:def get_flashed_messages(
+src/flask/helpers.py:402:def _prepare_send_file_kwargs(**kwargs: t.Any) -> dict[str, t.Any]:
+src/flask/helpers.py:417:def send_file(
+src/flask/helpers.py:543:def send_from_directory(
+src/flask/helpers.py:553:        def download_file(name):
+src/flask/helpers.py:587:def get_root_path(import_name: str) -> str:
+src/flask/helpers.py:645:def _split_blueprint_path(name: str) -> list[str]:
+src/flask/helpers.py:659:    def __init__(self) -> None:
+src/flask/helpers.py:662:    def __enter__(self) -> None:
+src/flask/helpers.py:665:    def __exit__(
+src/flask/helpers.py:676:    def raise_any(self, message: str) -> None:
+src/flask/templating.py:21:def _default_template_ctx_processor() -> dict[str, t.Any]:
+src/flask/templating.py:42:    def __init__(self, app: App, **options: t.Any) -> None:
+src/flask/templating.py:54:    def __init__(self, app: App) -> None:
+src/flask/templating.py:57:    def get_source(
+src/flask/templating.py:64:    def _get_source_explained(
+src/flask/templating.py:88:    def _get_source_fast(
+src/flask/templating.py:98:    def _iter_loaders(self, template: str) -> t.Iterator[tuple[Scaffold, BaseLoader]]:
+src/flask/templating.py:108:    def list_templates(self) -> list[str]:
+src/flask/templating.py:123:def _render(ctx: AppContext, template: Template, context: dict[str, t.Any]) -> str:
+src/flask/templating.py:136:def render_template(
+src/flask/templating.py:151:def render_template_string(source: str, **context: t.Any) -> str:
+src/flask/templating.py:163:def _stream(
+src/flask/templating.py:172:    def generate() -> t.Iterator[str]:
+src/flask/templating.py:181:def stream_template(
+src/flask/templating.py:200:def stream_template_string(source: str, **context: t.Any) -> t.Iterator[str]:
+src/flask/json/provider.py:38:    def __init__(self, app: App) -> None:
+src/flask/json/provider.py:41:    def dumps(self, obj: t.Any, **kwargs: t.Any) -> str:
+src/flask/json/provider.py:49:    def dump(self, obj: t.Any, fp: t.IO[str], **kwargs: t.Any) -> None:
+src/flask/json/provider.py:59:    def loads(self, s: str | bytes, **kwargs: t.Any) -> t.Any:
+src/flask/json/provider.py:67:    def load(self, fp: t.IO[t.AnyStr], **kwargs: t.Any) -> t.Any:
+src/flask/json/provider.py:75:    def _prepare_response_obj(
+src/flask/json/provider.py:89:    def response(self, *args: t.Any, **kwargs: t.Any) -> Response:
+src/flask/json/provider.py:108:def _default(o: t.Any) -> t.Any:
+src/flask/json/provider.py:166:    def dumps(self, obj: t.Any, **kwargs: t.Any) -> str:
+src/flask/json/provider.py:181:    def loads(self, s: str | bytes, **kwargs: t.Any) -> t.Any:
+src/flask/json/provider.py:189:    def response(self, *args: t.Any, **kwargs: t.Any) -> Response:
+src/flask/json/tag.py:32:        def check(self, value):
+src/flask/json/tag.py:35:        def to_json(self, value):
+src/flask/json/tag.py:38:        def to_python(self, value):
+src/flask/json/tag.py:69:    def __init__(self, serializer: TaggedJSONSerializer) -> None:
+src/flask/json/tag.py:73:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:77:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:82:    def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:87:    def tag(self, value: t.Any) -> dict[str, t.Any]:
+src/flask/json/tag.py:103:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:110:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:114:    def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:122:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:125:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:137:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:140:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:143:    def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:150:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:153:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:163:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:166:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:169:    def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:181:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:184:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:187:    def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:195:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:198:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:201:    def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:209:    def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:212:    def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:215:    def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:249:    def __init__(self) -> None:
+src/flask/json/tag.py:256:    def register(
+src/flask/json/tag.py:289:    def tag(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:297:    def untag(self, value: dict[str, t.Any]) -> t.Any:
+src/flask/json/tag.py:309:    def _untag_scan(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:321:    def dumps(self, value: t.Any) -> str:
+src/flask/json/tag.py:325:    def loads(self, value: str) -> t.Any:
+src/flask/json/__init__.py:13:def dumps(obj: t.Any, **kwargs: t.Any) -> str:
+src/flask/json/__init__.py:47:def dump(obj: t.Any, fp: t.IO[str], **kwargs: t.Any) -> None:
+src/flask/json/__init__.py:77:def loads(s: str | bytes, **kwargs: t.Any) -> t.Any:
+src/flask/json/__init__.py:108:def load(fp: t.IO[t.AnyStr], **kwargs: t.Any) -> t.Any:
+src/flask/json/__init__.py:138:def jsonify(*args: t.Any, **kwargs: t.Any) -> Response:
+src/flask/sessions.py:28:    def permanent(self) -> bool:
+src/flask/sessions.py:33:    def permanent(self, value: bool) -> None:
+src/flask/sessions.py:73:    def __init__(
+src/flask/sessions.py:77:        def on_update(self: te.Self) -> None:
+src/flask/sessions.py:89:    def _fail(self, *args: t.Any, **kwargs: t.Any) -> t.NoReturn:
+src/flask/sessions.py:150:    def make_null_session(self, app: Flask) -> NullSession:
+src/flask/sessions.py:162:    def is_null_session(self, obj: object) -> bool:
+src/flask/sessions.py:171:    def get_cookie_name(self, app: Flask) -> str:
+src/flask/sessions.py:175:    def get_cookie_domain(self, app: Flask) -> str | None:
+src/flask/sessions.py:187:    def get_cookie_path(self, app: Flask) -> str:
+src/flask/sessions.py:195:    def get_cookie_httponly(self, app: Flask) -> bool:
+src/flask/sessions.py:202:    def get_cookie_secure(self, app: Flask) -> bool:
+src/flask/sessions.py:208:    def get_cookie_samesite(self, app: Flask) -> str | None:
+src/flask/sessions.py:215:    def get_cookie_partitioned(self, app: Flask) -> bool:
+src/flask/sessions.py:223:    def get_expiration_time(self, app: Flask, session: SessionMixin) -> datetime | None:
+src/flask/sessions.py:233:    def should_set_cookie(self, app: Flask, session: SessionMixin) -> bool:
+src/flask/sessions.py:249:    def open_session(self, app: Flask, request: Request) -> SessionMixin | None:
+src/flask/sessions.py:263:    def save_session(
+src/flask/sessions.py:276:def _lazy_sha1(string: bytes = b"") -> t.Any:
+src/flask/sessions.py:303:    def get_signing_serializer(self, app: Flask) -> URLSafeTimedSerializer | None:
+src/flask/sessions.py:323:    def open_session(self, app: Flask, request: Request) -> SecureCookieSession | None:
+src/flask/sessions.py:337:    def save_session(
+src/flask/config.py:23:    def __init__(
+src/flask/config.py:30:    def __get__(self, obj: None, owner: None) -> te.Self: ...
+src/flask/config.py:33:    def __get__(self, obj: App, owner: type[App]) -> T: ...
+src/flask/config.py:35:    def __get__(self, obj: App | None, owner: type[App] | None = None) -> T | te.Self:
+src/flask/config.py:46:    def __set__(self, obj: App, value: t.Any) -> None:
+src/flask/config.py:94:    def __init__(
+src/flask/config.py:102:    def from_envvar(self, variable_name: str, silent: bool = False) -> bool:
+src/flask/config.py:126:    def from_prefixed_env(
+src/flask/config.py:187:    def from_pyfile(
+src/flask/config.py:218:    def from_object(self, obj: object | str) -> None:
+src/flask/config.py:256:    def from_file(
+src/flask/config.py:304:    def from_mapping(
+src/flask/config.py:323:    def get_namespace(
+src/flask/config.py:366:    def __repr__(self) -> str:
+src/flask/sansio/scaffold.py:42:def setupmethod(f: F) -> F:
+src/flask/sansio/scaffold.py:45:    def wrapper_func(self: Scaffold, *args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/sansio/scaffold.py:75:    def __init__(
+src/flask/sansio/scaffold.py:217:    def __repr__(self) -> str:
+src/flask/sansio/scaffold.py:220:    def _check_setup_finished(self, f_name: str) -> None:
+src/flask/sansio/scaffold.py:224:    def static_folder(self) -> str | None:
+src/flask/sansio/scaffold.py:234:    def static_folder(self, value: str | os.PathLike[str] | None) -> None:
+src/flask/sansio/scaffold.py:241:    def has_static_folder(self) -> bool:
+src/flask/sansio/scaffold.py:249:    def static_url_path(self) -> str | None:
+src/flask/sansio/scaffold.py:265:    def static_url_path(self, value: str | None) -> None:
+src/flask/sansio/scaffold.py:272:    def jinja_loader(self) -> BaseLoader | None:
+src/flask/sansio/scaffold.py:284:    def _method_route(
+src/flask/sansio/scaffold.py:296:    def get(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:304:    def query(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:312:    def post(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:320:    def put(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:328:    def delete(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:336:    def patch(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:344:    def route(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:352:            def index():
+src/flask/sansio/scaffold.py:368:        def decorator(f: T_route) -> T_route:
+src/flask/sansio/scaffold.py:376:    def add_url_rule(
+src/flask/sansio/scaffold.py:391:            def index():
+src/flask/sansio/scaffold.py:396:            def index():
+src/flask/sansio/scaffold.py:422:            def index():
+src/flask/sansio/scaffold.py:444:    def endpoint(self, endpoint: str) -> t.Callable[[F], F]:
+src/flask/sansio/scaffold.py:454:            def example():
+src/flask/sansio/scaffold.py:461:        def decorator(f: F) -> F:
+src/flask/sansio/scaffold.py:468:    def before_request(self, f: T_before_request) -> T_before_request:
+src/flask/sansio/scaffold.py:477:            def load_user():
+src/flask/sansio/scaffold.py:495:    def after_request(self, f: T_after_request) -> T_after_request:
+src/flask/sansio/scaffold.py:516:    def teardown_request(self, f: T_teardown) -> T_teardown:
+src/flask/sansio/scaffold.py:550:    def context_processor(
+src/flask/sansio/scaffold.py:567:    def url_value_preprocessor(
+src/flask/sansio/scaffold.py:592:    def url_defaults(self, f: T_url_defaults) -> T_url_defaults:
+src/flask/sansio/scaffold.py:606:    def errorhandler(
+src/flask/sansio/scaffold.py:615:            def page_not_found(error):
+src/flask/sansio/scaffold.py:621:            def special_exception_handler(error):
+src/flask/sansio/scaffold.py:643:        def decorator(f: T_error_handler) -> T_error_handler:
+src/flask/sansio/scaffold.py:650:    def register_error_handler(
+src/flask/sansio/scaffold.py:665:    def _get_exc_class_and_code(
+src/flask/sansio/scaffold.py:709:def _endpoint_from_view_func(view_func: ft.RouteCallable) -> str:
+src/flask/sansio/scaffold.py:717:def _find_package_path(import_name: str) -> str:
+src/flask/sansio/scaffold.py:762:def find_package(import_name: str) -> tuple[str | None, str]:
+src/flask/sansio/blueprints.py:41:    def __init__(
+src/flask/sansio/blueprints.py:87:    def add_url_rule(
+src/flask/sansio/blueprints.py:174:    def __init__(
+src/flask/sansio/blueprints.py:213:    def _check_setup_finished(self, f_name: str) -> None:
+src/flask/sansio/blueprints.py:224:    def record(self, func: DeferredSetupFunction) -> None:
+src/flask/sansio/blueprints.py:233:    def record_once(self, func: DeferredSetupFunction) -> None:
+src/flask/sansio/blueprints.py:240:        def wrapper(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:246:    def make_setup_state(
+src/flask/sansio/blueprints.py:256:    def register_blueprint(self, blueprint: Blueprint, **options: t.Any) -> None:
+src/flask/sansio/blueprints.py:273:    def register(self, app: App, options: dict[str, t.Any]) -> None:
+src/flask/sansio/blueprints.py:379:    def _merge_blueprint_funcs(self, app: App, name: str) -> None:
+src/flask/sansio/blueprints.py:380:        def extend(
+src/flask/sansio/blueprints.py:413:    def add_url_rule(
+src/flask/sansio/blueprints.py:444:    def app_template_filter(self, name: T_template_filter) -> T_template_filter: ...
+src/flask/sansio/blueprints.py:446:    def app_template_filter(
+src/flask/sansio/blueprints.py:450:    def app_template_filter(
+src/flask/sansio/blueprints.py:469:        def decorator(f: T_template_filter) -> T_template_filter:
+src/flask/sansio/blueprints.py:476:    def add_app_template_filter(
+src/flask/sansio/blueprints.py:492:        def register_template_filter(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:498:    def app_template_test(self, name: T_template_test) -> T_template_test: ...
+src/flask/sansio/blueprints.py:500:    def app_template_test(
+src/flask/sansio/blueprints.py:504:    def app_template_test(
+src/flask/sansio/blueprints.py:525:        def decorator(f: T_template_test) -> T_template_test:
+src/flask/sansio/blueprints.py:532:    def add_app_template_test(
+src/flask/sansio/blueprints.py:550:        def register_template_test(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:556:    def app_template_global(self, name: T_template_global) -> T_template_global: ...
+src/flask/sansio/blueprints.py:558:    def app_template_global(
+src/flask/sansio/blueprints.py:562:    def app_template_global(
+src/flask/sansio/blueprints.py:583:        def decorator(f: T_template_global) -> T_template_global:
+src/flask/sansio/blueprints.py:590:    def add_app_template_global(
+src/flask/sansio/blueprints.py:608:        def register_template_global(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:614:    def before_app_request(self, f: T_before_request) -> T_before_request:
+src/flask/sansio/blueprints.py:624:    def after_app_request(self, f: T_after_request) -> T_after_request:
+src/flask/sansio/blueprints.py:634:    def teardown_app_request(self, f: T_teardown) -> T_teardown:
+src/flask/sansio/blueprints.py:644:    def app_context_processor(
+src/flask/sansio/blueprints.py:656:    def app_errorhandler(
+src/flask/sansio/blueprints.py:663:        def decorator(f: T_error_handler) -> T_error_handler:
+src/flask/sansio/blueprints.py:664:            def from_blueprint(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:673:    def app_url_value_preprocessor(
+src/flask/sansio/blueprints.py:685:    def app_url_defaults(self, f: T_url_defaults) -> T_url_defaults:
+src/flask/sansio/app.py:53:def _make_timedelta(value: timedelta | int | None) -> timedelta | None:
+src/flask/sansio/app.py:280:    def __init__(
+src/flask/sansio/app.py:395:        #:        def to_python(self, value):
+src/flask/sansio/app.py:397:        #:        def to_url(self, values):
+src/flask/sansio/app.py:411:    def _check_setup_finished(self, f_name: str) -> None:
+src/flask/sansio/app.py:424:    def name(self) -> str:
+src/flask/sansio/app.py:441:    def logger(self) -> logging.Logger:
+src/flask/sansio/app.py:468:    def jinja_env(self) -> Environment:
+src/flask/sansio/app.py:477:    def create_jinja_environment(self) -> Environment:
+src/flask/sansio/app.py:480:    def make_config(self, instance_relative: bool = False) -> Config:
+src/flask/sansio/app.py:496:    def make_aborter(self) -> Aborter:
+src/flask/sansio/app.py:508:    def auto_find_instance_path(self) -> str:
+src/flask/sansio/app.py:521:    def create_global_jinja_loader(self) -> DispatchingJinjaLoader:
+src/flask/sansio/app.py:534:    def select_jinja_autoescape(self, filename: str | None) -> bool:
+src/flask/sansio/app.py:551:    def debug(self) -> bool:
+src/flask/sansio/app.py:564:    def debug(self, value: bool) -> None:
+src/flask/sansio/app.py:571:    def register_blueprint(self, blueprint: Blueprint, **options: t.Any) -> None:
+src/flask/sansio/app.py:598:    def iter_blueprints(self) -> t.ValuesView[Blueprint]:
+src/flask/sansio/app.py:606:    def add_url_rule(
+src/flask/sansio/app.py:665:    def template_filter(self, name: T_template_filter) -> T_template_filter: ...
+src/flask/sansio/app.py:667:    def template_filter(
+src/flask/sansio/app.py:671:    def template_filter(
+src/flask/sansio/app.py:680:            def reverse_filter(s):
+src/flask/sansio/app.py:693:        def decorator(f: T_template_filter) -> T_template_filter:
+src/flask/sansio/app.py:700:    def add_template_filter(
+src/flask/sansio/app.py:715:    def template_test(self, name: T_template_test) -> T_template_test: ...
+src/flask/sansio/app.py:717:    def template_test(
+src/flask/sansio/app.py:721:    def template_test(
+src/flask/sansio/app.py:730:            def is_prime_test(n):
+src/flask/sansio/app.py:750:        def decorator(f: T_template_test) -> T_template_test:
+src/flask/sansio/app.py:757:    def add_template_test(
+src/flask/sansio/app.py:774:    def template_global(self, name: T_template_global) -> T_template_global: ...
+src/flask/sansio/app.py:776:    def template_global(
+src/flask/sansio/app.py:780:    def template_global(
+src/flask/sansio/app.py:789:            def double(n):
+src/flask/sansio/app.py:804:        def decorator(f: T_template_global) -> T_template_global:
+src/flask/sansio/app.py:811:    def add_template_global(
+src/flask/sansio/app.py:828:    def teardown_appcontext(self, f: T_teardown) -> T_teardown:
+src/flask/sansio/app.py:859:    def shell_context_processor(
+src/flask/sansio/app.py:869:    def _find_error_handler(
+src/flask/sansio/app.py:894:    def trap_http_exception(self, e: Exception) -> bool:
+src/flask/sansio/app.py:940:    def redirect(self, location: str, code: int = 303) -> BaseResponse:
+src/flask/sansio/app.py:961:    def inject_url_defaults(self, endpoint: str, values: dict[str, t.Any]) -> None:
+src/flask/sansio/app.py:982:    def handle_url_build_error(
+src/flask/app.py:72:def _make_timedelta(value: timedelta | int | None) -> timedelta | None:
+src/flask/app.py:84:def remove_ctx(f: F) -> F:
+src/flask/app.py:85:    def wrapper(self: Flask, *args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/app.py:96:def add_ctx(f: F) -> F:
+src/flask/app.py:97:    def wrapper(self: Flask, *args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/app.py:251:    def __init_subclass__(cls, **kwargs: t.Any) -> None:
+src/flask/app.py:308:    def __init__(
+src/flask/app.py:363:    def get_send_file_max_age(self, filename: str | None) -> int | None:
+src/flask/app.py:390:    def send_static_file(self, filename: str) -> Response:
+src/flask/app.py:412:    def open_resource(
+src/flask/app.py:445:    def open_instance_resource(
+src/flask/app.py:467:    def create_jinja_environment(self) -> Environment:
+src/flask/app.py:507:    def create_url_adapter(self, request: Request | None) -> MapAdapter | None:
+src/flask/app.py:566:    def raise_routing_exception(self, request: Request) -> t.NoReturn:
+src/flask/app.py:594:    def update_template_context(
+src/flask/app.py:629:    def make_shell_context(self) -> dict[str, t.Any]:
+src/flask/app.py:641:    def run(
+src/flask/app.py:766:    def test_client(self, use_cookies: bool = True, **kwargs: t.Any) -> FlaskClient:
+src/flask/app.py:796:                def __init__(self, *args, **kwargs):
+src/flask/app.py:824:    def test_cli_runner(self, **kwargs: t.Any) -> FlaskCliRunner:
+src/flask/app.py:841:    def handle_http_exception(
+src/flask/app.py:880:    def handle_user_exception(
+src/flask/app.py:916:    def handle_exception(self, ctx: AppContext, e: Exception) -> Response:
+src/flask/app.py:973:    def log_exception(
+src/flask/app.py:993:    def dispatch_request(self, ctx: AppContext) -> ft.ResponseReturnValue:
+src/flask/app.py:1023:    def full_dispatch_request(self, ctx: AppContext) -> Response:
+src/flask/app.py:1056:    def finalize_request(
+src/flask/app.py:1092:    def make_default_options_response(self, ctx: AppContext) -> Response:
+src/flask/app.py:1108:    def ensure_sync(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+src/flask/app.py:1122:    def async_to_sync(
+src/flask/app.py:1145:    def url_for(
+src/flask/app.py:1267:    def make_response(self, rv: ft.ResponseReturnValue) -> Response:
+src/flask/app.py:1409:    def preprocess_request(self, ctx: AppContext) -> ft.ResponseReturnValue | None:
+src/flask/app.py:1441:    def process_response(self, ctx: AppContext, response: Response) -> Response:
+src/flask/app.py:1471:    def do_teardown_request(
+src/flask/app.py:1509:    def do_teardown_appcontext(
+src/flask/app.py:1542:    def app_context(self) -> AppContext:
+src/flask/app.py:1562:    def request_context(self, environ: WSGIEnvironment) -> AppContext:
+src/flask/app.py:1578:    def test_request_context(self, *args: t.Any, **kwargs: t.Any) -> AppContext:
+src/flask/app.py:1627:    def wsgi_app(
+src/flask/app.py:1679:    def __call__(
+src/flask/wrappers.py:60:    def max_content_length(self) -> int | None:
+src/flask/wrappers.py:89:    def max_content_length(self, value: int | None) -> None:
+src/flask/wrappers.py:93:    def max_form_memory_size(self) -> int | None:
+src/flask/wrappers.py:116:    def max_form_memory_size(self, value: int | None) -> None:
+src/flask/wrappers.py:120:    def max_form_parts(self) -> int | None:
+src/flask/wrappers.py:143:    def max_form_parts(self, value: int | None) -> None:
+src/flask/wrappers.py:147:    def endpoint(self) -> str | None:
+src/flask/wrappers.py:162:    def blueprint(self) -> str | None:
+src/flask/wrappers.py:181:    def blueprints(self) -> list[str]:
+src/flask/wrappers.py:197:    def _load_form_data(self) -> None:
+src/flask/wrappers.py:212:    def on_json_loading_failed(self, e: ValueError | None) -> t.Any:
+src/flask/wrappers.py:245:    def max_cookie_size(self) -> int:  # type: ignore
+src/flask/logging.py:16:def wsgi_errors_stream() -> t.TextIO:
+src/flask/logging.py:31:def has_level_handler(logger: logging.Logger) -> bool:
+src/flask/logging.py:58:def create_logger(app: App) -> logging.Logger:

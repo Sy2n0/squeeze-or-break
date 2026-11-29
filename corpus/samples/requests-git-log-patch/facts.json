@@ -1,0 +1,47 @@
+{
+  "sample_id": "requests-git-log-patch",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "Bump the actions group with 4 updates (#7636)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-002",
+      "kind": "commit_hash",
+      "value": "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-003",
+      "kind": "commit_subject",
+      "value": "Bump the actions group with 3 updates (#7628)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-004",
+      "kind": "commit_hash",
+      "value": "dae7ef63b4df6eded86637f251fc4e3a06c3b479",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-005",
+      "kind": "commit_subject",
+      "value": "Bump https://<AUTHOR>.com/astral-sh/ruff-pre-commit (#7616)",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

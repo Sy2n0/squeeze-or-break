@@ -39,6 +39,14 @@ def test_pytest_duration_becomes_TIME_with_same_width(dur):
     assert scrub_pytest_duration(other) == scrub_pytest_duration(line)
 
 
+def test_quiet_mode_plain_summary_is_scrubbed():
+    # pytest -q는 '=' 장식 없이 요약을 찍는다
+    for line in ("19 failed, 6409 passed, 1 skipped, 55 subtests passed in 8.51s",
+                 "3 failed, 23 passed in 65.33s (0:01:05)"):
+        out = scrub_pytest_duration(f"x\n{line}\n")
+        assert "<TIME>" in out and "8.51s" not in out and "65.33s" not in out
+
+
 def test_duration_scrub_leaves_other_lines_alone():
     text = "tests/t.py::test_x PASSED in my words 4.25s\n===== FAILURES =====\n"
     assert scrub_pytest_duration(text) == text
@@ -47,7 +55,7 @@ def test_duration_scrub_leaves_other_lines_alone():
 def test_committed_pytest_samples_have_TIME_placeholder():
     for s in load_corpus(ROOT / "corpus/samples"):
         if s.meta["kind"] == "pytest":
-            summary = [l for l in s.output.splitlines() if l.startswith("=") and " in " in l][-1]
+            summary = [l for l in s.output.splitlines() if " in " in l and ("passed" in l or "failed" in l)][-1]
             assert "in <TIME>" in summary, s.sample_id
 
 

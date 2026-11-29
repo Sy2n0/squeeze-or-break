@@ -1,0 +1,145 @@
+{
+  "sample_id": "click-grep-imports",
+  "facts": [
+    {
+      "id": "location-000",
+      "kind": "location",
+      "value": "src/click/shell_completion.py:9",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-001",
+      "kind": "location",
+      "value": "src/click/shell_completion.py:10",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-002",
+      "kind": "location",
+      "value": "src/click/shell_completion.py:11",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-003",
+      "kind": "location",
+      "value": "src/click/shell_completion.py:12",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-004",
+      "kind": "location",
+      "value": "src/click/shell_completion.py:13",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-005",
+      "kind": "location",
+      "value": "src/click/shell_completion.py:14",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-006",
+      "kind": "location",
+      "value": "src/click/shell_completion.py:15",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-007",
+      "kind": "location",
+      "value": "src/click/_termui_impl.py:29",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-008",
+      "kind": "location",
+      "value": "src/click/__init__.py:10",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-009",
+      "kind": "location",
+      "value": "src/click/__init__.py:11",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-010",
+      "kind": "location",
+      "value": "src/click/__init__.py:12",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-011",
+      "kind": "location",
+      "value": "src/click/__init__.py:13",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-012",
+      "kind": "location",
+      "value": "src/click/__init__.py:14",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-013",
+      "kind": "location",
+      "value": "src/click/__init__.py:15",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-014",
+      "kind": "location",
+      "value": "src/click/__init__.py:16",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-015",
+      "kind": "location",
+      "value": "src/click/__init__.py:17",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-016",
+      "kind": "location",
+      "value": "src/click/__init__.py:30",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-017",
+      "kind": "location",
+      "value": "src/click/__init__.py:31",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-018",
+      "kind": "location",
+      "value": "src/click/__init__.py:32",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-019",
+      "kind": "location",
+      "value": "src/click/__init__.py:33",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

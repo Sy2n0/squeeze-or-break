@@ -1,0 +1,26 @@
+{
+  "sample_id": "toolz-pytest-sliding-window",
+  "facts": [
+    {
+      "id": "test_id-000",
+      "kind": "test_id",
+      "value": "toolz/tests/test_itertoolz.py::test_sliding_window",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-001",
+      "kind": "error",
+      "value": "AssertionError: assert [(2, 3), (3, 4)] == [(1, 2), (2, 3), (3, 4)]",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-002",
+      "kind": "location",
+      "value": "toolz/tests/test_itertoolz.py:329",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "sample_id": "click-git-log-stat",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "34e513b402804d0ab489b586ab3d7eb90a261bda",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-002",
+      "kind": "commit_hash",
+      "value": "884772088134d701385458a99bb6da0a5bb80d42",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-003",
+      "kind": "commit_subject",
+      "value": "Use `t.Self` and `catch_warnings()` filter arguments",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-004",
+      "kind": "commit_hash",
+      "value": "a2b9b2f29580aa253fdbc210718f047a1e98b916",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-005",
+      "kind": "commit_subject",
+      "value": "Drop support for Python 3.10",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-006",
+      "kind": "commit_hash",
+      "value": "cad975587f91ca2c9dde0ccaaaa75aa33a39554c",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-007",
+      "kind": "commit_subject",
+      "value": "The parameter receives an open file object, not a path",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-008",
+      "kind": "commit_hash",
+      "value": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-009",
+      "kind": "commit_subject",
+      "value": "Help pages no longer break a line within a hyphenated word",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-010",
+      "kind": "commit_hash",
+      "value": "94ad94f33ca7e0a04748cf9c084e343e7a608dfa",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-011",
+      "kind": "commit_subject",
+      "value": "Document Click UI scope and give `click-contrib` its own section",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-012",
+      "kind": "commit_hash",
+      "value": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-013",
+      "kind": "commit_subject",
+      "value": "Add `context_settings` parameter to `CliRunner.invoke`",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-014",
+      "kind": "commit_hash",
+      "value": "40134e1a8521d655984877abfbe80b87e3e67b49",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-015",
+      "kind": "commit_subject",
+      "value": "Add Python 3.15 to the test matrix",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-016",
+      "kind": "commit_hash",
+      "value": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-017",
+      "kind": "commit_subject",
+      "value": "Release version 8.5.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-018",
+      "kind": "commit_hash",
+      "value": "1ff766d6a38cf80d9b881e629ec5037e793c2bcf",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-019",
+      "kind": "commit_subject",
+      "value": "Remove documentation changelog entry.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-020",
+      "kind": "commit_hash",
+      "value": "df7fe0b97297d07748dc2f88008e2bd136e0cf43",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-021",
+      "kind": "commit_subject",
+      "value": "Remove issue and PR references outside the changelog",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-022",
+      "kind": "commit_hash",
+      "value": "9048ab0c885f3a5a320f00559d0cbb8769113741",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-023",
+      "kind": "commit_subject",
+      "value": "Bump `pypa/gh-action-pypi-publish` to `v1.14.3`",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-024",
+      "kind": "commit_hash",
+      "value": "ff0c3692a06e3bbf464ab31fe745cce02dfd16ca",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-025",
+      "kind": "commit_subject",
+      "value": "Add a standalone application guide for Nuitka",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-026",
+      "kind": "commit_hash",
+      "value": "c4dd0cd968f61d0ee7a163af810bd695ed893ec3",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-027",
+      "kind": "commit_subject",
+      "value": "Stop passing a deprecated command's help text through `gettext`",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-028",
+      "kind": "commit_hash",
+      "value": "5c1963ae06bf17094f67dcb8f64c089ef1e52209",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-029",
+      "kind": "commit_subject",
+      "value": "Document `less` interruption behavior",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

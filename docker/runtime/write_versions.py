@@ -7,6 +7,7 @@
 import hashlib
 import json
 import platform
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -38,6 +39,8 @@ def main(argv: list[str]) -> None:
             "python": platform.python_version(),
             "pip": run(sys.executable, "-m", "pip", "--version").split()[1],
             "git": run("git", "--version"),
+            "node": run("node", "--version") if shutil.which("node") else None,
+            "npm": run("npm", "--version") if shutil.which("npm") else None,
             "os": os_release(),
             "arch": platform.machine(),
             "packages_sha256": hashlib.sha256(freeze.encode()).hexdigest(),

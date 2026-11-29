@@ -1,0 +1,90 @@
+# uuid (MIT). TypeScript 소스. npm 설치 로그와 tsc 출력 (lint는 biome이라 eslint 샘플은 commander에서).
+id: uuid
+repo: https://github.com/uuidjs/uuid.git
+commit: 766d0d29c1646f37cb2261bbee723f0daf94e44a
+license: MIT
+prefetch:
+  - id: npm
+    run: ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--cache", "{out}/npm-cache"]
+    keep: ["node_modules"]
+    lock: false  # package-lock.json이 버전·무결성 해시를 이미 고정한다
+  - id: left-pad  # lockfile 불일치 샘플용: 오프라인에서도 npm이 불일치를 판정할 수 있도록 메타데이터를 캐시에 둔다
+    run: ["npm", "cache", "add", "left-pad@1.3.0", "--cache", "{prefetch:npm}/npm-cache"]
+    lock: false
+links:
+  - path: node_modules
+    target: "{prefetch:npm}/node_modules"
+samples:
+  - id: uuid-npm-ls
+    kind: command
+    category: npm
+    run: ["npm", "ls", "--all"]
+    facts:
+      - type: npm-ls-json
+        run: ["npm", "ls", "--json", "--depth=0"]
+  - id: uuid-npm-ci-offline
+    kind: command
+    category: npm
+    links: false  # npm ci가 node_modules를 지우므로 캐시 링크를 쓰지 않는다
+    run: ["npm", "ci", "--offline", "--ignore-scripts", "--cache", "{prefetch:npm}/npm-cache"]
+    exit: zero
+    facts:
+      - type: npm-installed  # 설치 수와 deprecated 패키지 (node_modules/.package-lock.json)
+  - id: uuid-npm-ci-lock-mismatch
+    kind: command
+    category: npm
+    links: false
+    mutation:
+      file: package.json
+      find: '"devDependencies": {'
+      replace: "\"dependencies\": {\n    \"left-pad\": \"^1.3.0\"\n  },\n  \"devDependencies\": {"
+      why: "package.json gains a dependency that package-lock.json does not have"
+    run: ["npm", "ci", "--offline", "--ignore-scripts", "--cache", "{prefetch:npm}/npm-cache"]
+    exit: nonzero
+    facts:
+      - type: declared
+        values:
+          - {kind: error, value: "can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync"}
+          - {kind: error, value: "Missing: left-pad@1.3.0 from lock file"}
+  - id: uuid-tsc-validate-param
+    kind: command
+    category: tsc
+    mutation:
+      file: src/validate.ts
+      find: "function validate(uuid: unknown) {"
+      replace: "function validate(uuid: number) {"
+      why: "validate() now only accepts numbers, so string callers fail"
+    run: ["npx", "tsc", "--noEmit", "-p", "tsconfig.json"]
+    exit: nonzero
+    facts:
+      - type: tsc
+        run: ["npx", "tsc", "--noEmit", "-p", "tsconfig.json", "--pretty", "false"]
+        limit: 45
+  - id: uuid-tsc-byte-table
+    kind: command
+    category: tsc
+    mutation:
+      file: src/stringify.ts
+      find: "const byteToHex: string[] = [];"
+      replace: "const byteToHex: number[] = [];"
+      why: "the hex lookup table is typed as numbers but filled with strings"
+    run: ["npx", "tsc", "--noEmit", "-p", "tsconfig.json"]
+    exit: nonzero
+    facts:
+      - type: tsc
+        run: ["npx", "tsc", "--noEmit", "-p", "tsconfig.json", "--pretty", "false"]
+        limit: 45
+  - id: uuid-tsc-v4-overload
+    kind: command
+    category: tsc
+    mutation:
+      file: src/v4.ts
+      find: "): string;\nfunction v4<TBuf"
+      replace: "): number;\nfunction v4<TBuf"
+      why: "the v4() overload claims to return a number"
+    run: ["npx", "tsc", "--noEmit", "-p", "tsconfig.json"]
+    exit: nonzero
+    facts:
+      - type: tsc
+        run: ["npx", "tsc", "--noEmit", "-p", "tsconfig.json", "--pretty", "false"]
+        limit: 45

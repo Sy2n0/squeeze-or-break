@@ -1,0 +1,12 @@
+{
+  "sample_id": "commander-npm-ci-offline",
+  "facts": [
+    {
+      "id": "summary-000",
+      "kind": "summary",
+      "value": "added 214 packages",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

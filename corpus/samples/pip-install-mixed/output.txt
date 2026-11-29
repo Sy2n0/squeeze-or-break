@@ -1,0 +1,52 @@
+Looking in links: <CACHE>/prefetch/pip-install/flask, <CACHE>/prefetch/pip-install/requests, <CACHE>/prefetch/pip-install/black
+Processing <CACHE>/prefetch/pip-install/flask/flask-3.1.0-py3-none-any.whl
+Processing <CACHE>/prefetch/pip-install/requests/requests-2.32.3-py3-none-any.whl
+Processing <CACHE>/prefetch/pip-install/black/black-24.10.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl
+Processing <CACHE>/prefetch/pip-install/flask/werkzeug-3.1.9-py3-none-any.whl (from flask==3.1.0)
+Processing <CACHE>/prefetch/pip-install/flask/jinja2-3.1.6-py3-none-any.whl (from flask==3.1.0)
+Processing <CACHE>/prefetch/pip-install/flask/itsdangerous-2.2.0-py3-none-any.whl (from flask==3.1.0)
+Processing <CACHE>/prefetch/pip-install/black/click-8.5.1-py3-none-any.whl (from flask==3.1.0)
+Processing <CACHE>/prefetch/pip-install/flask/blinker-1.9.0-py3-none-any.whl (from flask==3.1.0)
+Processing <CACHE>/prefetch/pip-install/requests/charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from requests==2.32.3)
+Processing <CACHE>/prefetch/pip-install/requests/idna-3.20-py3-none-any.whl (from requests==2.32.3)
+Processing <CACHE>/prefetch/pip-install/requests/urllib3-2.8.0-py3-none-any.whl (from requests==2.32.3)
+Processing <CACHE>/prefetch/pip-install/requests/certifi-2026.11.20-py3-none-any.whl (from requests==2.32.3)
+Processing <CACHE>/prefetch/pip-install/black/mypy_extensions-1.2.0-py3-none-any.whl (from black==24.10.0)
+Processing <CACHE>/prefetch/pip-install/black/packaging-26.4-py3-none-any.whl (from black==24.10.0)
+Processing <CACHE>/prefetch/pip-install/black/pathspec-1.1.1-py3-none-any.whl (from black==24.10.0)
+Processing <CACHE>/prefetch/pip-install/black/platformdirs-4.14.9-py3-none-any.whl (from black==24.10.0)
+Processing <CACHE>/prefetch/pip-install/flask/markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from Jinja2>=3.1.2->flask==3.1.0)
+Installing collected packages: urllib3, platformdirs, pathspec, packaging, mypy-extensions, MarkupSafe, itsdangerous, idna, click, charset-normalizer, certifi, blinker, Werkzeug, requests, Jinja2, black, flask
+
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 black-24.10.0 blinker-1.9.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 flask-3.1.0 idna-3.20 itsdangerous-2.2.0 mypy-extensions-1.2.0 packaging-26.4 pathspec-1.1.1 platformdirs-4.14.9 requests-2.32.3 urllib3-2.8.0
+WARNING: Target directory <TMP>/site/requests already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/blib2to3 already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/idna already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/certifi already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/packaging-26.4.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/mypy_extensions-1.2.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/platformdirs-4.14.9.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/pathspec already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/jinja2-3.1.6.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/black-24.10.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/blackd already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/platformdirs already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/mypy_extensions.py already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/charset_normalizer-3.5.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/pathspec-1.1.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/packaging already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/jinja2 already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/markupsafe already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/urllib3 already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/certifi-2026.11.20.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/click already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/charset_normalizer already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/urllib3-2.8.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/click-8.5.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/_black_version.py already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/markupsafe-3.0.4.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/idna-3.20.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/black already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/__pycache__ already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/30fcd23745efe32ce681__mypyc.cpython-313-x86_64-linux-gnu.so already exists. Specify --upgrade to force replacement.
+WARNING: Target directory <TMP>/site/bin already exists. Specify --upgrade to force replacement.

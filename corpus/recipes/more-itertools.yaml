@@ -13,6 +13,15 @@ samples:
       replace: "(n - 1 if step >= n else step)"
       why: "off-by-one in windowed() padding when step < n; 8 failures among ~600 passing tests"
     args: ["-v", "tests/test_more.py"]
+  - id: more-itertools-pytest-chunked-strict
+    kind: pytest
+    category: pytest-failure
+    mutation:
+      file: more_itertools/more.py
+      find: "                if len(chunk) != n:"
+      replace: "                if len(chunk) > n:"
+      why: "chunked(strict=True) no longer rejects a short final chunk"
+    args: ["-v", "tests/test_more.py"]
   - id: more-itertools-git-log
     kind: git-log
     category: git-log

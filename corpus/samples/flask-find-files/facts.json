@@ -1,0 +1,215 @@
+{
+  "sample_id": "flask-find-files",
+  "facts": [
+    {
+      "id": "path-000",
+      "kind": "path",
+      "value": "./src/flask/debughelpers.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-001",
+      "kind": "path",
+      "value": "./src/flask/ctx.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-002",
+      "kind": "path",
+      "value": "./src/flask/testing.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-003",
+      "kind": "path",
+      "value": "./src/flask/cli.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-004",
+      "kind": "path",
+      "value": "./src/flask/globals.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-005",
+      "kind": "path",
+      "value": "./src/flask/views.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-006",
+      "kind": "path",
+      "value": "./src/flask/__init__.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-007",
+      "kind": "path",
+      "value": "./src/flask/__main__.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-008",
+      "kind": "path",
+      "value": "./src/flask/blueprints.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-009",
+      "kind": "path",
+      "value": "./src/flask/signals.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-010",
+      "kind": "path",
+      "value": "./src/flask/helpers.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-011",
+      "kind": "path",
+      "value": "./src/flask/templating.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-012",
+      "kind": "path",
+      "value": "./src/flask/sessions.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-013",
+      "kind": "path",
+      "value": "./src/flask/typing.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-014",
+      "kind": "path",
+      "value": "./src/flask/config.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-015",
+      "kind": "path",
+      "value": "./src/flask/app.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-016",
+      "kind": "path",
+      "value": "./src/flask/wrappers.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-017",
+      "kind": "path",
+      "value": "./src/flask/logging.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-018",
+      "kind": "path",
+      "value": "./tests/test_views.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-019",
+      "kind": "path",
+      "value": "./tests/test_async.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-020",
+      "kind": "path",
+      "value": "./tests/test_instance_config.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-021",
+      "kind": "path",
+      "value": "./tests/test_json.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-022",
+      "kind": "path",
+      "value": "./tests/test_helpers.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-023",
+      "kind": "path",
+      "value": "./tests/test_user_error_handler.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-024",
+      "kind": "path",
+      "value": "./tests/test_converters.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-025",
+      "kind": "path",
+      "value": "./tests/test_config.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-026",
+      "kind": "path",
+      "value": "./tests/test_cli.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-027",
+      "kind": "path",
+      "value": "./tests/test_request.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-028",
+      "kind": "path",
+      "value": "./tests/test_json_tag.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-029",
+      "kind": "path",
+      "value": "./tests/test_session_interface.py",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

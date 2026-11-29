@@ -19,7 +19,10 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+# 마지막 도메인 라벨은 영문 2자 이상이어야 이메일로 본다.
+# "eslint@10.0.2", "left-pad@1.3.0" 같은 npm/패키지의 이름@버전은 이메일이 아니다 (예전 규칙은 이것까지 지웠다).
+# 앞부분은 영숫자로 시작해야 한다: diff의 "+@click.argument(...)"(추가 줄 기호 + 데코레이터)는 이메일이 아니다.
+EMAIL_RE = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9._%+-]*@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\b")
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 PLACEHOLDERS = ("<WORKDIR>", "<PYENV>", "<TMP>", "<HOME>", "<USER>", "<HOST>", "<AUTHOR>", "<EMAIL>")
 

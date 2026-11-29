@@ -1,0 +1,26 @@
+{
+  "sample_id": "commander-eslint-unused-variable",
+  "facts": [
+    {
+      "id": "file-000",
+      "kind": "file",
+      "value": "lib/help.js",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "rule-001",
+      "kind": "rule",
+      "value": "@typescript-eslint/no-unused-vars",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-002",
+      "kind": "error",
+      "value": "'unusedWidth' is assigned a value but never used",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

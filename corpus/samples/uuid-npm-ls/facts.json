@@ -1,0 +1,124 @@
+{
+  "sample_id": "uuid-npm-ls",
+  "facts": [
+    {
+      "id": "package-000",
+      "kind": "package",
+      "value": "@biomejs/biome@2.5.13",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-001",
+      "kind": "package",
+      "value": "@commitlint/cli@21.2.2",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-002",
+      "kind": "package",
+      "value": "@commitlint/config-conventional@21.2.2",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-003",
+      "kind": "package",
+      "value": "bundlewatch@0.4.2",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-004",
+      "kind": "package",
+      "value": "commander@15.0.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-005",
+      "kind": "package",
+      "value": "globals@17.12.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-006",
+      "kind": "package",
+      "value": "jest@30.5.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-007",
+      "kind": "package",
+      "value": "lefthook@2.1.12",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-008",
+      "kind": "package",
+      "value": "lint-staged@17.5.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-009",
+      "kind": "package",
+      "value": "neostandard@0.13.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-010",
+      "kind": "package",
+      "value": "npm-run-all2@9.0.3",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-011",
+      "kind": "package",
+      "value": "prettier@3.9.6",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-012",
+      "kind": "package",
+      "value": "publint@0.3.24",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-013",
+      "kind": "package",
+      "value": "release-please@17.11.2",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-014",
+      "kind": "package",
+      "value": "runmd@2.1.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-015",
+      "kind": "package",
+      "value": "standard-version@9.5.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-016",
+      "kind": "package",
+      "value": "typescript@5.4.3",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

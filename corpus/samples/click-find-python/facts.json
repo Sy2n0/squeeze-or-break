@@ -1,0 +1,215 @@
+{
+  "sample_id": "click-find-python",
+  "facts": [
+    {
+      "id": "path-000",
+      "kind": "path",
+      "value": "./src/click/shell_completion.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-001",
+      "kind": "path",
+      "value": "./src/click/_compat.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-002",
+      "kind": "path",
+      "value": "./src/click/_termui_impl.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-003",
+      "kind": "path",
+      "value": "./src/click/formatting.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-004",
+      "kind": "path",
+      "value": "./src/click/testing.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-005",
+      "kind": "path",
+      "value": "./src/click/globals.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-006",
+      "kind": "path",
+      "value": "./src/click/__init__.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-007",
+      "kind": "path",
+      "value": "./src/click/exceptions.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-008",
+      "kind": "path",
+      "value": "./src/click/core.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-009",
+      "kind": "path",
+      "value": "./src/click/decorators.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-010",
+      "kind": "path",
+      "value": "./src/click/termui.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-011",
+      "kind": "path",
+      "value": "./src/click/parser.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-012",
+      "kind": "path",
+      "value": "./src/click/_textwrap.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-013",
+      "kind": "path",
+      "value": "./src/click/types.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-014",
+      "kind": "path",
+      "value": "./src/click/_winconsole.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-015",
+      "kind": "path",
+      "value": "./src/click/utils.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-016",
+      "kind": "path",
+      "value": "./src/click/_utils.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-017",
+      "kind": "path",
+      "value": "./tests/test_normalization.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-018",
+      "kind": "path",
+      "value": "./tests/test_formatting.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-019",
+      "kind": "path",
+      "value": "./tests/test_defaults.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-020",
+      "kind": "path",
+      "value": "./tests/test_parser.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-021",
+      "kind": "path",
+      "value": "./tests/test_info_dict.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-022",
+      "kind": "path",
+      "value": "./tests/test_compat.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-023",
+      "kind": "path",
+      "value": "./tests/test_context.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-024",
+      "kind": "path",
+      "value": "./tests/test_imports.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-025",
+      "kind": "path",
+      "value": "./tests/test_termui.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-026",
+      "kind": "path",
+      "value": "./tests/test_shell_completion.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-027",
+      "kind": "path",
+      "value": "./tests/test_command_decorators.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-028",
+      "kind": "path",
+      "value": "./tests/test_abort_interrupt.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-029",
+      "kind": "path",
+      "value": "./tests/test_commands.py",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

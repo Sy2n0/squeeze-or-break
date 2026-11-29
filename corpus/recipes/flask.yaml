@@ -1,0 +1,50 @@
+# flask (BSD-3-Clause). git 출력과 큰 ls/find/grep 출력.
+# ls·find·grep의 "반드시 남아야 하는 정보"는 레시피가 고른 대상(select)이고, 같은 명령의 기계용 출력에서 뽑는다.
+id: flask
+repo: https://github.com/pallets/flask.git
+commit: 49943b5a94413a530761350f04e896f76e8d620e
+license: BSD-3-Clause
+samples:
+  - id: flask-git-log
+    kind: git-log
+    category: git-log
+    args: ["-n", "30", "--no-merges"]
+  - id: flask-git-show-ctx-signature
+    kind: git-show
+    category: git-show
+    args: ["bfc8f983871dcadf0492578d9ab72d951b34c19c"]
+  - id: flask-ls-recursive
+    kind: command
+    category: ls
+    run: ["ls", "-laR", "src", "tests"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: entry
+        run: ["ls", "-1R", "src", "tests"]
+        select: "^(test_.*|.*_test)\\.py$|^(app|blueprints|ctx|helpers|sessions)\\.py$"
+        limit: 25
+  - id: flask-find-files
+    kind: command
+    category: find
+    run: ["find", ".", "-path", "./.git", "-prune", "-o", "-type", "f", "-print"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: path
+        sep: nul
+        run: ["find", ".", "-path", "./.git", "-prune", "-o", "-type", "f", "-print0"]
+        select: "^\\./(src/flask/[^/]+\\.py|tests/test_[^/]+\\.py)$"
+        limit: 30
+  - id: flask-grep-defs
+    kind: command
+    category: grep
+    run: ["grep", "-rn", "def ", "src"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: location
+        run: ["grep", "-rn", "def ", "src"]
+        select: "def (route|errorhandler|register_blueprint|url_for|make_response|send_file|abort|redirect)\\("
+        capture: "^([^:]+:\\d+):"
+        limit: 20

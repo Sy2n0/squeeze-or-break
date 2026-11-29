@@ -1,0 +1,19 @@
+{
+  "sample_id": "pip-install-conflict-idna",
+  "facts": [
+    {
+      "id": "error-000",
+      "kind": "error",
+      "value": "ResolutionImpossible",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "conflict-001",
+      "kind": "conflict",
+      "value": "requests 2.32.3 depends on idna<4 and >=2.5",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

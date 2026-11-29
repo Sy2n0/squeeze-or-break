@@ -1,9 +1,9 @@
 {
-  "run_id": "20261129T153358Z-corpus-eb67bf",
+  "run_id": "20261129T174331Z-corpus-944828",
   "sob_version": "0.1.0",
-  "created_at": "2026-11-29T15:33:59+00:00",
-  "corpus_digest": "f042cc8081898c2fb934be4058b185f938e9143fcf29080e74357290ed951552",
-  "samples": 9,
+  "created_at": "2026-11-29T17:43:32+00:00",
+  "corpus_digest": "205d6e87675dc3559aec5c3eb8a4c4d55a529edb6f8911671e62565d5451b6aa",
+  "samples": 53,
   "repeats": 3,
   "counters": {
     "headline": {
@@ -47,17 +47,19 @@
     "python": "3.13.18",
     "image": {
       "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
-      "id": "sha256:4a176dc310a577165160a5655654ef14ada53c44ea38439aa3bf04e9f4958084",
+      "id": "sha256:5e21916fdcd7bbc01cb4bbfe65f9df02e3014858030be1b6a1bf2b038881af59",
       "name": "sob-runtime",
       "platform": "linux/amd64",
       "published": false,
-      "recipe_hash": "0b8885bad909014c7e0592b026acbeafe9dd44d7a600df1c19d091a5edf423c4",
-      "ref": "sob-runtime:0b8885bad909014c",
+      "recipe_hash": "211a0bb6370d63e636242552741e3e3cfda014b3c7b6ec76e00cb05e212b4ed2",
+      "ref": "sob-runtime:211a0bb6370d63e6",
       "repo_digest": null
     },
     "image_tools": {
       "arch": "x86_64",
       "git": "git version 2.39.5",
+      "node": "v26.13.1",
+      "npm": "11.20.0",
       "os": {
         "pretty_name": "Debian GNU/Linux 12 (bookworm)",
         "version_id": "12"

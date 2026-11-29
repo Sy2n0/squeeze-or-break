@@ -1,0 +1,201 @@
+{
+  "sample_id": "requests-find-all",
+  "facts": [
+    {
+      "id": "path-000",
+      "kind": "path",
+      "value": "./src/requests/models.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-001",
+      "kind": "path",
+      "value": "./src/requests/compat.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-002",
+      "kind": "path",
+      "value": "./src/requests/cookies.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-003",
+      "kind": "path",
+      "value": "./src/requests/_types.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-004",
+      "kind": "path",
+      "value": "./src/requests/_internal_utils.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-005",
+      "kind": "path",
+      "value": "./src/requests/__version__.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-006",
+      "kind": "path",
+      "value": "./src/requests/help.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-007",
+      "kind": "path",
+      "value": "./src/requests/__init__.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-008",
+      "kind": "path",
+      "value": "./src/requests/exceptions.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-009",
+      "kind": "path",
+      "value": "./src/requests/structures.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-010",
+      "kind": "path",
+      "value": "./src/requests/status_codes.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-011",
+      "kind": "path",
+      "value": "./src/requests/adapters.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-012",
+      "kind": "path",
+      "value": "./src/requests/packages.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-013",
+      "kind": "path",
+      "value": "./src/requests/auth.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-014",
+      "kind": "path",
+      "value": "./src/requests/api.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-015",
+      "kind": "path",
+      "value": "./src/requests/certs.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-016",
+      "kind": "path",
+      "value": "./src/requests/sessions.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-017",
+      "kind": "path",
+      "value": "./src/requests/utils.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-018",
+      "kind": "path",
+      "value": "./src/requests/hooks.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-019",
+      "kind": "path",
+      "value": "./tests/test_adapters.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-020",
+      "kind": "path",
+      "value": "./tests/test_lowlevel.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-021",
+      "kind": "path",
+      "value": "./tests/test_hooks.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-022",
+      "kind": "path",
+      "value": "./tests/test_requests.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-023",
+      "kind": "path",
+      "value": "./tests/test_testserver.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-024",
+      "kind": "path",
+      "value": "./tests/test_utils.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-025",
+      "kind": "path",
+      "value": "./tests/test_packages.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-026",
+      "kind": "path",
+      "value": "./tests/test_help.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "path-027",
+      "kind": "path",
+      "value": "./tests/test_structures.py",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

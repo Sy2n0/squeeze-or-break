@@ -1,0 +1,124 @@
+{
+  "sample_id": "requests-ls-recursive",
+  "facts": [
+    {
+      "id": "entry-000",
+      "kind": "entry",
+      "value": "adapters.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-001",
+      "kind": "entry",
+      "value": "api.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-002",
+      "kind": "entry",
+      "value": "auth.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-003",
+      "kind": "entry",
+      "value": "cookies.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-004",
+      "kind": "entry",
+      "value": "exceptions.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-005",
+      "kind": "entry",
+      "value": "models.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-006",
+      "kind": "entry",
+      "value": "sessions.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-007",
+      "kind": "entry",
+      "value": "utils.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-008",
+      "kind": "entry",
+      "value": "test_adapters.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-009",
+      "kind": "entry",
+      "value": "test_help.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-010",
+      "kind": "entry",
+      "value": "test_hooks.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-011",
+      "kind": "entry",
+      "value": "test_lowlevel.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-012",
+      "kind": "entry",
+      "value": "test_packages.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-013",
+      "kind": "entry",
+      "value": "test_requests.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-014",
+      "kind": "entry",
+      "value": "test_structures.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-015",
+      "kind": "entry",
+      "value": "test_testserver.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-016",
+      "kind": "entry",
+      "value": "test_utils.py",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

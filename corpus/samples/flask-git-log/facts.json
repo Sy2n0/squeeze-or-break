@@ -1,0 +1,425 @@
+{
+  "sample_id": "flask-git-log",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "bfc8f983871dcadf0492578d9ab72d951b34c19c",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "add `versionchanged` for ctx signature change",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-002",
+      "kind": "commit_hash",
+      "value": "d04a0c15a83c78186cf31dc5d226b3110321b9e5",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-003",
+      "kind": "commit_subject",
+      "value": "fix example typo",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-004",
+      "kind": "commit_hash",
+      "value": "f2ef7a553e800989f5e7c4ed4487dfd011c6dd40",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-005",
+      "kind": "commit_subject",
+      "value": "werkzeug 3.2 compat",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-006",
+      "kind": "commit_hash",
+      "value": "d086db856be187255b8ec61ef409357393020f32",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-007",
+      "kind": "commit_subject",
+      "value": "fix typing",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-008",
+      "kind": "commit_hash",
+      "value": "329c32b916938d33fec41f40eb7ed854bf0b3e2b",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-009",
+      "kind": "commit_subject",
+      "value": "fix dev",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-010",
+      "kind": "commit_hash",
+      "value": "41cb747cd5a9b43da43bf809ad974722542603db",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-011",
+      "kind": "commit_subject",
+      "value": "fix link",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-012",
+      "kind": "commit_hash",
+      "value": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-013",
+      "kind": "commit_subject",
+      "value": "drop support for Python 3.10",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-014",
+      "kind": "commit_hash",
+      "value": "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-015",
+      "kind": "commit_subject",
+      "value": "fix docs ref",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-016",
+      "kind": "commit_hash",
+      "value": "d318b683471101618febed18996405ad26462110",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-017",
+      "kind": "commit_subject",
+      "value": "explain seek",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-018",
+      "kind": "commit_hash",
+      "value": "2a8a38b051fc248865730bf3511bf2e2ea325e81",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-019",
+      "kind": "commit_subject",
+      "value": "support query in methodview",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-020",
+      "kind": "commit_hash",
+      "value": "89992954ec71b594b1b911f98977cdc8ad46a057",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-021",
+      "kind": "commit_subject",
+      "value": "add app.query route decorator",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-022",
+      "kind": "commit_hash",
+      "value": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-023",
+      "kind": "commit_subject",
+      "value": "add entry",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-024",
+      "kind": "commit_hash",
+      "value": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-025",
+      "kind": "commit_subject",
+      "value": "Fix IPv6 server name parsing",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-026",
+      "kind": "commit_hash",
+      "value": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-027",
+      "kind": "commit_subject",
+      "value": "Fix IPv6 session transactions",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-028",
+      "kind": "commit_hash",
+      "value": "81798b406f97ffe4795d2c9fc18db7db744a96dc",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-029",
+      "kind": "commit_subject",
+      "value": "fix typos",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-030",
+      "kind": "commit_hash",
+      "value": "8b4fd5d18611e63080b826ecfefe8659dba7d2e4",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-031",
+      "kind": "commit_subject",
+      "value": "use header properties",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-032",
+      "kind": "commit_hash",
+      "value": "30d1c5d6fcbd62d9e902209d7a207f7510e9f5dc",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-033",
+      "kind": "commit_subject",
+      "value": "test Python 3.15",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-034",
+      "kind": "commit_hash",
+      "value": "ff6fa22f4d961a28567db11430208b964620f511",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-035",
+      "kind": "commit_subject",
+      "value": "update dependencies",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-036",
+      "kind": "commit_hash",
+      "value": "5ce121dd841e2dc2594d0ed3954278f4101d3521",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-037",
+      "kind": "commit_subject",
+      "value": "Replace the use of private `monkeypatch` fixture API",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-038",
+      "kind": "commit_hash",
+      "value": "8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-039",
+      "kind": "commit_subject",
+      "value": "update dev dependencies",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-040",
+      "kind": "commit_hash",
+      "value": "36e4a824f340fdee7ed50937ba8e7f6bc7d17f81",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-041",
+      "kind": "commit_subject",
+      "value": "Any for  CertParamType type",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-042",
+      "kind": "commit_hash",
+      "value": "954f5684e4841aad84a8eec7ace7b81a0d3f6831",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-043",
+      "kind": "commit_subject",
+      "value": "update dev dependencies",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-044",
+      "kind": "commit_hash",
+      "value": "1d49747264554dee31f5627d4249d09aaaeced39",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-045",
+      "kind": "commit_subject",
+      "value": "update flask-mongoengine link",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-046",
+      "kind": "commit_hash",
+      "value": "7374c85ddefc3f4b177a698ab9f0cbb6a5c0b392",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-047",
+      "kind": "commit_subject",
+      "value": "remove leftover setuptools",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-048",
+      "kind": "commit_hash",
+      "value": "9368fb3f3c52d74534d14c1bef03c79c103356cd",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-049",
+      "kind": "commit_subject",
+      "value": "case-insensitive comparison",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-050",
+      "kind": "commit_hash",
+      "value": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-051",
+      "kind": "commit_subject",
+      "value": "separate copy per call",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-052",
+      "kind": "commit_hash",
+      "value": "689362089edd09b6d68f7cfe99075e1345e0fede",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-053",
+      "kind": "commit_subject",
+      "value": "fix typo",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-054",
+      "kind": "commit_hash",
+      "value": "a31e6b73469cb2bf7eb8f70b5ff21f710fd2e23c",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-055",
+      "kind": "commit_subject",
+      "value": "remove werkzeug host tests",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-056",
+      "kind": "commit_hash",
+      "value": "b21425d6df207fec0c47e9563faa10a2819984ca",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-057",
+      "kind": "commit_subject",
+      "value": "reduce venv size",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "commit_hash-058",
+      "kind": "commit_hash",
+      "value": "83dbcb222a65a87741c9d96bb183f34528149269",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-059",
+      "kind": "commit_subject",
+      "value": "update dev dependencies",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

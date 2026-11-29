@@ -1,0 +1,19 @@
+{
+  "recipe": "pip-install",
+  "prefetch": "idna-old",
+  "run": [
+    "python",
+    "-m",
+    "pip",
+    "download",
+    "--quiet",
+    "--only-binary=:all:",
+    "--no-deps",
+    "-d",
+    "{out}",
+    "idna==2.0"
+  ],
+  "files": {
+    "idna-2.0-py2.py3-none-any.whl": "9b2fc50bd3c4ba306b9651b69411ef22026d4d8335b93afc2214cef1246ce707"
+  }
+}

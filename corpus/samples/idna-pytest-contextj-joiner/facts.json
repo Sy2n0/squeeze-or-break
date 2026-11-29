@@ -1,0 +1,250 @@
+{
+  "sample_id": "idna-pytest-contextj-joiner",
+  "facts": [
+    {
+      "id": "test_id-000",
+      "kind": "test_id",
+      "value": "tests/test_idna.py::IDNATests::test_check_label_contextj_violation",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-001",
+      "kind": "error",
+      "value": "idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-002",
+      "kind": "location",
+      "value": "idna/core.py:498",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-003",
+      "kind": "test_id",
+      "value": "tests/test_idna.py::IDNATests::test_valid_contextj",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-004",
+      "kind": "error",
+      "value": "AssertionError: False is not true",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-005",
+      "kind": "location",
+      "value": "tests/test_idna.py:221",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-006",
+      "kind": "test_id",
+      "value": "tests/test_idna_errors.py::ErrorAttributeTests::test_every_error_code_is_raisable",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-007",
+      "kind": "error",
+      "value": "AssertionError: 'contextj' != 'unknown_codepoint'",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-008",
+      "kind": "location",
+      "value": "tests/test_idna_errors.py:94",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-009",
+      "kind": "test_id",
+      "value": "tests/test_idna_errors.py::ErrorAttributeTests::test_unknown_codepoint_adjacent_to_joiner",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-010",
+      "kind": "error",
+      "value": "AssertionError: InvalidCodepointContext(\"Joiner U+200C not allowed at position 2",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-011",
+      "kind": "location",
+      "value": "tests/test_idna_errors.py:113",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-012",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_158",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-013",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_159",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-014",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_160",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-015",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_165",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-016",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_263",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-017",
+      "kind": "error",
+      "value": "idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'ن",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-018",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_266",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-019",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_267",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-020",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_268",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-021",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_269",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-022",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_501",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-023",
+      "kind": "error",
+      "value": "idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'ஹ",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-024",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_502",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-025",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_507",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-026",
+      "kind": "error",
+      "value": "idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'ل",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-027",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_510",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-028",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_511",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-029",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_514",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-030",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_515",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-031",
+      "kind": "error",
+      "value": "idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-032",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_518",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-033",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_519",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "test_id-034",
+      "kind": "test_id",
+      "value": "tests/test_idna_uts46.py::UTS46Tests::test_uts46_522",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

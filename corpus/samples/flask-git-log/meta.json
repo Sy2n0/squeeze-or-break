@@ -1,0 +1,106 @@
+{
+  "sample_id": "flask-git-log",
+  "kind": "git-log",
+  "category": "git-log",
+  "recipe": "flask",
+  "repo": "https://github.com/pallets/flask.git",
+  "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "license": "BSD-3-Clause",
+  "command": [
+    "git",
+    "log",
+    "-n",
+    "30",
+    "--no-merges"
+  ],
+  "mutation": null,
+  "exit_code": 0,
+  "output_sha256": "ccf74afcadb13f4ea9f46188fa2524105cdedd73d454a3a7940f7a8c9aa5e079",
+  "output_bytes": 4263,
+  "output_lines": 179,
+  "facts_required": 60,
+  "collected_at": "2026-11-29",
+  "collector": {
+    "python": "3.13.18",
+    "pytest": null,
+    "git": "git version 2.39.5",
+    "platform": "Linux",
+    "runtime": "docker"
+  },
+  "image": {
+    "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
+    "id": "sha256:5e21916fdcd7bbc01cb4bbfe65f9df02e3014858030be1b6a1bf2b038881af59",
+    "name": "sob-runtime",
+    "platform": "linux/amd64",
+    "published": false,
+    "recipe_hash": "211a0bb6370d63e636242552741e3e3cfda014b3c7b6ec76e00cb05e212b4ed2",
+    "ref": "sob-runtime:211a0bb6370d63e6",
+    "repo_digest": null
+  },
+  "tools": {
+    "arch": "x86_64",
+    "git": "git version 2.39.5",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "os": {
+      "pretty_name": "Debian GNU/Linux 12 (bookworm)",
+      "version_id": "12"
+    },
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "attrs": "26.1.0",
+      "brotli": "1.2.1",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "frozenlist": "1.8.0",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "multidict": "7.2.1",
+      "packaging": "26.4",
+      "pip": "26.2.2",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "pyyaml": "6.0.4",
+      "regex": "2026.11.25",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "shellingham": "1.5.4",
+      "tiktoken": "0.14.0",
+      "typer": "0.29.3",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0",
+      "yarl": "1.25.1",
+      "zstandard": "0.25.0"
+    },
+    "packages_sha256": "b79f0de9fd5ffee8c8b74d7b9fa724dd0bc0c4cb57f3508344b4d7981287b9cb",
+    "pip": "26.2.2",
+    "python": "3.13.18",
+    "tools": {}
+  },
+  "network": {
+    "fetch": "bridge",
+    "collect": "none",
+    "collect_interfaces": [
+      "lo"
+    ]
+  },
+  "env": {
+    "TZ": "UTC",
+    "LANG": "C.UTF-8",
+    "NO_COLOR": "1",
+    "COLUMNS": "120",
+    "TERM": "dumb"
+  },
+  "recollect_pending": null
+}

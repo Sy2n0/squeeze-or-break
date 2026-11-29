@@ -1,0 +1,35 @@
+# toolz (BSD-3-Clause; LICENSE.txt는 BSD 3조항 문구). 순수 파이썬.
+# test_package.py는 패키지 메타데이터(설치 여부)를 보므로 실행 범위에서 뺀다.
+id: toolz
+repo: https://github.com/pytoolz/toolz.git
+commit: 451af60dec590a6010e2babdbf391ea8f815122f
+license: BSD-3-Clause
+samples:
+  - id: toolz-pytest-sliding-window
+    kind: pytest
+    category: pytest-failure
+    mutation:
+      file: toolz/itertoolz.py
+      find: "itertools.islice(it, i), 0)"
+      replace: "itertools.islice(it, i + 1), 0)"
+      why: "sliding_window() skips one extra element per window"
+    args: ["-v", "toolz/tests/test_itertoolz.py", "toolz/tests/test_dicttoolz.py", "toolz/tests/test_functoolz.py"]
+  - id: toolz-pytest-partition-pad
+    kind: pytest
+    category: pytest-failure
+    mutation:
+      file: toolz/itertoolz.py
+      find: "return zip_longest(*args, fillvalue=pad)"
+      replace: "return zip(*args)"
+      why: "partition() ignores the pad argument"
+    args: ["-v", "toolz/tests/test_itertoolz.py", "toolz/tests/test_dicttoolz.py", "toolz/tests/test_functoolz.py"]
+  - id: toolz-pytest-frequencies
+    kind: pytest
+    category: pytest-failure
+    # merge_with 변이는 실패 메시지가 메모리 주소가 든 객체 repr의 비교라 실행마다 출력이 달라져 쓰지 않는다.
+    mutation:
+      file: toolz/itertoolz.py
+      find: "        d[item] += 1"
+      replace: "        d[item] += 2"
+      why: "frequencies() counts every occurrence twice"
+    args: ["-v", "toolz/tests/test_itertoolz.py", "toolz/tests/test_dicttoolz.py", "toolz/tests/test_functoolz.py"]

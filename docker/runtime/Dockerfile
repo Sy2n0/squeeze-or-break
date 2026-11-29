@@ -15,6 +15,15 @@ COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir --no-deps --require-hashes -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt
 
+# Node.js (npm·tsc·eslint 샘플용). 공식 tarball을 SHASUMS256 값으로 검증한다.
+# v26.13.1 = 2026-11-10 LTS "Lithium" (npm 11.20.0). 출처: https://nodejs.org/dist/v26.13.1/SHASUMS256.txt
+ARG NODE_VERSION=v26.13.1
+ARG NODE_SHA256=5c063e46bab0fbc1c17cc445d7ff129cbdcd0471be6ed83b6ab864f8143bc864
+RUN curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-linux-x64.tar.xz" \
+    && echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - \
+    && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner \
+    && rm /tmp/node.tar.xz
+
 # 실제로 들어간 도구 버전을 이미지 안에 기록한다. 수집·측정 결과의 meta가 이 파일을 그대로 옮겨 적는다.
 COPY write_versions.py /opt/sob/write_versions.py
 RUN python /opt/sob/write_versions.py

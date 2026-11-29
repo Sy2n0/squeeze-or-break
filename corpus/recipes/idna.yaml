@@ -1,0 +1,35 @@
+# idna (BSD-3-Clause). 테스트 6천여 개라 -v 대신 -q (실패 내용은 그대로 길다).
+# test_idna_properties.py는 hypothesis가 필요해서 뺀다.
+id: idna
+repo: https://github.com/kjd/idna.git
+commit: d357725082245ff90f5cf8800a3fc297b1f2319a
+license: BSD-3-Clause
+samples:
+  - id: idna-pytest-hyphen-position
+    kind: pytest
+    category: pytest-failure
+    mutation:
+      file: idna/core.py
+      find: 'if label[2:4] == "--":'
+      replace: 'if label[1:3] == "--":'
+      why: "the reserved double hyphen is checked at positions 2-3 instead of 3-4"
+    args: ["-q", "tests", "--ignore=tests/test_idna_properties.py"]
+  - id: idna-pytest-contextj-joiner
+    kind: pytest
+    category: pytest-failure
+    mutation:
+      file: idna/core.py
+      find: "    if cp_value == 0x200C:"
+      replace: "    if cp_value == 0x200D:"
+      why: "ZERO WIDTH NON-JOINER rules are applied to ZERO WIDTH JOINER"
+    args: ["-q", "tests", "--ignore=tests/test_idna_properties.py"]
+  - id: idna-pytest-bidi-first
+    kind: pytest
+    category: pytest-failure
+    mutation:
+      file: idna/core.py
+      find: "    if direction in _bidi_rtl_first:\n        rtl = True"
+      replace: "    if direction in _bidi_rtl_first:\n        rtl = False"
+      why: "labels starting with an RTL character are treated as LTR"
+    # 전체 테스트로 돌리면 실패가 수천 개라 1MB를 넘는다. 핵심 테스트 파일로 범위를 좁힌다.
+    args: ["-q", "tests/test_idna.py", "tests/test_idna_codec.py"]

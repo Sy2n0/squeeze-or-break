@@ -1,0 +1,47 @@
+{
+  "sample_id": "pip-install-black",
+  "facts": [
+    {
+      "id": "package-000",
+      "kind": "package",
+      "value": "black-24.10.0",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-001",
+      "kind": "package",
+      "value": "click-8.5.1",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-002",
+      "kind": "package",
+      "value": "mypy_extensions-1.2.0",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-003",
+      "kind": "package",
+      "value": "packaging-26.4",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-004",
+      "kind": "package",
+      "value": "pathspec-1.1.1",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-005",
+      "kind": "package",
+      "value": "platformdirs-4.14.9",
+      "match": "package",
+      "required": true
+    }
+  ]
+}

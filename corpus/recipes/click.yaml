@@ -1,0 +1,49 @@
+# click (BSD-3-Clause). git 출력과 큰 ls/find/grep 출력.
+id: click
+repo: https://github.com/pallets/click.git
+commit: 08b803cf32ceb2ae6a772c62d5da42757a897d44
+license: BSD-3-Clause
+samples:
+  - id: click-git-log-stat
+    kind: git-log
+    category: git-log
+    args: ["-n", "15", "--no-merges", "--stat"]
+  - id: click-git-diff-release
+    kind: git-diff
+    category: git-diff
+    args: ["8b19813f2bfca99f1018a587a8cf54fc959f2e5d", "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"]
+  - id: click-ls-recursive
+    kind: command
+    category: ls
+    run: ["ls", "-laR", "src", "tests", "docs"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: entry
+        run: ["ls", "-1R", "src", "tests", "docs"]
+        select: "^(core|decorators|types|termui|testing|shell_completion)\\.py$|^test_.*\\.py$"
+        limit: 25
+  - id: click-find-python
+    kind: command
+    category: find
+    run: ["find", ".", "-path", "./.git", "-prune", "-o", "-name", "*.py", "-print"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: path
+        sep: nul
+        run: ["find", ".", "-path", "./.git", "-prune", "-o", "-name", "*.py", "-print0"]
+        select: "^\\./(src/click/[^/]+\\.py|tests/test_[^/]+\\.py)$"
+        limit: 30
+  - id: click-grep-imports
+    kind: command
+    category: grep
+    run: ["grep", "-rn", "^from \\|^import ", "src", "tests"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: location
+        run: ["grep", "-rn", "^from \\|^import ", "src", "tests"]
+        select: "(from \\.(core|types|exceptions) import|import click)"
+        capture: "^([^:]+:\\d+):"
+        limit: 20

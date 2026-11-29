@@ -1,0 +1,124 @@
+{
+  "sample_id": "pip-install-mixed",
+  "facts": [
+    {
+      "id": "package-000",
+      "kind": "package",
+      "value": "Flask-3.1.0",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-001",
+      "kind": "package",
+      "value": "requests-2.32.3",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-002",
+      "kind": "package",
+      "value": "black-24.10.0",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-003",
+      "kind": "package",
+      "value": "charset-normalizer-3.5.3",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-004",
+      "kind": "package",
+      "value": "idna-3.20",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-005",
+      "kind": "package",
+      "value": "urllib3-2.8.0",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-006",
+      "kind": "package",
+      "value": "blinker-1.9.0",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-007",
+      "kind": "package",
+      "value": "certifi-2026.11.20",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-008",
+      "kind": "package",
+      "value": "click-8.5.1",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-009",
+      "kind": "package",
+      "value": "itsdangerous-2.2.0",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-010",
+      "kind": "package",
+      "value": "Jinja2-3.1.6",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-011",
+      "kind": "package",
+      "value": "MarkupSafe-3.0.4",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-012",
+      "kind": "package",
+      "value": "mypy_extensions-1.2.0",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-013",
+      "kind": "package",
+      "value": "packaging-26.4",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-014",
+      "kind": "package",
+      "value": "pathspec-1.1.1",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-015",
+      "kind": "package",
+      "value": "platformdirs-4.14.9",
+      "match": "package",
+      "required": true
+    },
+    {
+      "id": "package-016",
+      "kind": "package",
+      "value": "Werkzeug-3.1.9",
+      "match": "package",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "sample_id": "uuid-npm-ci-offline",
+  "facts": [
+    {
+      "id": "summary-000",
+      "kind": "summary",
+      "value": "added 886 packages",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "deprecated-001",
+      "kind": "deprecated",
+      "value": "git-raw-commits@2.0.11",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "deprecated-002",
+      "kind": "deprecated",
+      "value": "git-semver-tags@4.1.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "deprecated-003",
+      "kind": "deprecated",
+      "value": "glob@7.2.3",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "deprecated-004",
+      "kind": "deprecated",
+      "value": "inflight@1.0.6",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "deprecated-005",
+      "kind": "deprecated",
+      "value": "q@1.5.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "deprecated-006",
+      "kind": "deprecated",
+      "value": "stringify-package@1.0.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "deprecated-007",
+      "kind": "deprecated",
+      "value": "glob@10.5.0",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "recipe": "pip-install",
+  "prefetch": "click-old",
+  "run": [
+    "python",
+    "-m",
+    "pip",
+    "download",
+    "--quiet",
+    "--only-binary=:all:",
+    "--no-deps",
+    "-d",
+    "{out}",
+    "click==7.1.2"
+  ],
+  "files": {
+    "click-7.1.2-py2.py3-none-any.whl": "dacca89f4bfadd5de3d7489b7c8a566eee0d3676333fbb50030263894c38c0dc"
+  }
+}

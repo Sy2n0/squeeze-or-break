@@ -37,7 +37,8 @@ import yaml
 from .facts import Fact, fact_found, normalize, short_error
 from .scrub import Scrubber, git_people
 
-KINDS = ("pytest", "git-log", "git-show", "git-diff")
+KINDS = ("pytest", "git-log", "git-show", "git-diff", "command")
+GIT_KINDS = ("git-log", "git-show", "git-diff")
 PACKAGE_ROOT = str(Path(__file__).resolve().parents[2])  # squeeze_or_break 패키지가 들어 있는 폴더
 MAX_OUTPUT_BYTES = 400_000  # 이보다 크면 레시피를 좁힌다 (토큰 카운팅 요청 크기·레포 크기 관리)
 
@@ -58,6 +59,8 @@ FIXED_ENV = {
     "GIT_CONFIG_NOSYSTEM": "1",
     "GIT_CONFIG_GLOBAL": os.devnull,
     "GIT_TERMINAL_PROMPT": "0",
+    # npm: 업데이트 알림은 네트워크를 쓰고 실행마다 달라진다. 그 밖의 npm 출력은 기본값 그대로 둔다.
+    "NPM_CONFIG_UPDATE_NOTIFIER": "false",
 }
 OS_ENV = ("PATH", "PATHEXT", "SYSTEMROOT", "SystemRoot", "WINDIR", "COMSPEC", "TEMP", "TMP",
           "HOME", "USERPROFILE")
@@ -107,15 +110,21 @@ def sha256_text(text: str) -> str:
 
 def load_recipe(path: Path) -> dict[str, Any]:
     r = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
-    for k in ("id", "repo", "commit", "license", "samples"):
+    for k in ("id", "license", "samples"):
         if k not in r:
             raise RecipeError(f"{path}: missing {k!r}")
+    if r.get("repo") and not r.get("commit"):
+        raise RecipeError(f"{path}: repo needs a pinned commit")
     ids = [s["id"] for s in r["samples"]]
     if len(ids) != len(set(ids)):
         raise RecipeError(f"{path}: duplicate sample ids")
     for s in r["samples"]:
         if s.get("kind") not in KINDS:
             raise RecipeError(f"{path}:{s.get('id')}: kind must be one of {KINDS}")
+        if s["kind"] in GIT_KINDS and not r.get("repo"):
+            raise RecipeError(f"{path}:{s['id']}: git samples need a repo")
+        if s["kind"] == "command" and not s.get("run"):
+            raise RecipeError(f"{path}:{s['id']}: command samples need `run`")
     return r
 
 
@@ -126,6 +135,7 @@ class Collector:
         self.git = shutil.which("git")
         if self.git is None:
             raise RecipeError("git is required")
+        self._cache_root: Path | None = None
 
     def env(self) -> dict[str, str]:
         env = {k: os.environ[k] for k in OS_ENV if k in os.environ}
@@ -143,9 +153,74 @@ class Collector:
     def cache_path(self, cache_root: Path) -> Path:
         return Path(cache_root).resolve() / f"{self.recipe['id']}.git"
 
+    def prefetch_root(self, cache_root: Path) -> Path:
+        return Path(cache_root).resolve().parent / "prefetch" / self.recipe["id"]
+
     def fetch(self, cache_root: Path) -> Path:
-        """레포를 bare clone으로 캐시에 받는다 (네트워크가 필요한 유일한 단계). 고정 커밋이 있는지 확인한다."""
+        """네트워크가 필요한 일을 모두 여기서 한다: 레포 bare clone + 레시피의 prefetch 단계.
+
+        prefetch: 패키지 내려받기 등 (예: pip download, npm ci). 결과는 캐시에 두고, collect는 네트워크 없이 쓴다.
+        """
         env = self.env()
+        dest = self._fetch_repo(cache_root, env) if self.recipe.get("repo") else None
+        for pf in self.recipe.get("prefetch", []):
+            self._prefetch(pf, cache_root, env)
+        return dest or self.prefetch_root(cache_root)
+
+    def _prefetch(self, pf: dict, cache_root: Path, env: dict[str, str]) -> None:
+        out = self.prefetch_root(cache_root) / pf["id"]
+        stamp = hashlib.sha256(json.dumps(pf, sort_keys=True).encode()).hexdigest()
+        marker = out / ".sob-prefetch"
+        if marker.is_file() and marker.read_text(encoding="utf-8").strip() == stamp:
+            return
+        shutil.rmtree(out, ignore_errors=True)
+        out.mkdir(parents=True)
+        tmp = Path(tempfile.mkdtemp(prefix="sob-prefetch-"))
+        try:
+            repo = self.checkout(tmp, cache_root if self.recipe.get("repo") else None)
+            self._apply_mutations(repo, pf)
+            cmd = [self._resolve(a, repo=repo, tmp=tmp, out=out, cache_root=cache_root) for a in pf["run"]]
+            proc = self._run(cmd, repo, {**env, **pf.get("env", {})}, check=False)
+            if proc.returncode != 0:
+                raise RecipeError(f"prefetch {pf['id']} failed ({proc.returncode}): "
+                                  + proc.stdout.decode("utf-8", errors="replace")[-1500:])
+            for keep in pf.get("keep", []):  # 레포 안에 생긴 결과물(예: node_modules)을 캐시로 옮긴다
+                src = repo / keep
+                if src.exists():
+                    shutil.move(str(src), str(out / keep))
+            self._check_prefetch_lock(pf, out)
+            marker.write_text(stamp + "\n", encoding="utf-8")
+        finally:
+            if (tmp / "repo").is_dir():
+                self._unlink(tmp / "repo")
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def _check_prefetch_lock(self, pf: dict, out: Path) -> None:
+        """내려받은 파일(이름·sha256)을 lock과 비교한다. 처음이면 lock을 만들고, 다르면 멈춘다.
+
+        의존성 버전은 받는 시점에 따라 바뀔 수 있다. lock이 있으면 같은 파일만 허용해 재현성을 지킨다.
+        node_modules처럼 package-lock.json이 이미 고정하는 큰 결과물은 `lock: false`로 뺀다.
+        """
+        if pf.get("lock", True) is False or self.recipe_path is None:
+            return
+        files = {}
+        for p in sorted(out.rglob("*")):
+            if p.is_file() and p.name != ".sob-prefetch":
+                files[p.relative_to(out).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+        lock_path = Path(self.recipe_path).parent / "locks" / f"{self.recipe['id']}.{pf['id']}.json"
+        if lock_path.is_file():
+            want = json.loads(lock_path.read_text(encoding="utf-8"))["files"]
+            if want != files:
+                diff = sorted(set(want.items()) ^ set(files.items()))[:6]
+                raise RecipeError(f"prefetch {pf['id']} differs from {lock_path.as_posix()} "
+                                  f"(e.g. {diff}); delete the lock only if you mean to accept new files")
+        else:
+            lock_path.parent.mkdir(parents=True, exist_ok=True)
+            lock_path.write_text(json.dumps({"recipe": self.recipe["id"], "prefetch": pf["id"],
+                                             "run": pf["run"], "files": files}, indent=2) + "\n",
+                                 encoding="utf-8", newline="\n")
+
+    def _fetch_repo(self, cache_root: Path, env: dict[str, str]) -> Path:
         dest = self.cache_path(cache_root)
         if not dest.is_dir():
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -166,6 +241,9 @@ class Collector:
     def checkout(self, dest: Path, repo_cache: Path | None = None) -> Path:
         env = self.env()
         repo = dest / "repo"
+        if not self.recipe.get("repo"):
+            repo.mkdir(parents=True)  # 레포 없는 레시피 (예: pip 설치): 빈 작업 폴더
+            return repo
         source = self.recipe["repo"]
         if repo_cache is not None:
             cached = self.cache_path(repo_cache)
@@ -188,14 +266,12 @@ class Collector:
             if ifaces is None or set(ifaces) - {"lo"}:
                 # 네트워크를 끈 채 수집한다고 기록하려면 실제로 꺼져 있어야 한다 (fail-closed)
                 raise RecipeError(f"network is not disabled in this container (interfaces: {ifaces})")
+        self._cache_root = repo_cache
         tmp = Path(tempfile.mkdtemp(prefix="sob-corpus-"))
         try:
             repo = self.checkout(tmp, repo_cache)
             env = self.env()
-            scrub = Scrubber.for_machine(workdir=repo)
-            scrub.add_path(str(tmp), "<TMP>")
-            names, emails = git_people(self.git, repo, env)
-            scrub.add_git_people(names, emails)
+            scrub = self._scrubber(repo, tmp, env, repo_cache)
             out = []
             for spec in self.recipe["samples"]:
                 if only and spec["id"] not in only:
@@ -204,6 +280,8 @@ class Collector:
                 out.append(self._collect_one(spec, repo, env, scrub, tmp))
             return out
         finally:
+            if (tmp / "repo").is_dir():
+                self._unlink(tmp / "repo")
             shutil.rmtree(tmp, ignore_errors=True)
 
     def collect_pair(self, sample_id: str, wrap, repo_cache: Path | None = None
@@ -216,30 +294,125 @@ class Collector:
         spec = next((s for s in self.recipe["samples"] if s["id"] == sample_id), None)
         if spec is None:
             raise RecipeError(f"{sample_id} not in recipe {self.recipe['id']}")
+        self._cache_root = repo_cache
         tmp = Path(tempfile.mkdtemp(prefix="sob-fixture-"))
         try:
             repo = self.checkout(tmp, repo_cache)
             env = self.env()
-            scrub = Scrubber.for_machine(workdir=repo)
-            scrub.add_path(str(tmp), "<TMP>")
-            names, emails = git_people(self.git, repo, env)
-            scrub.add_git_people(names, emails)
+            scrub = self._scrubber(repo, tmp, env, repo_cache)
             self._reset(repo, env)
             raw = self._collect_one(spec, repo, env, scrub, tmp)
             self._reset(repo, env)
-            if spec["kind"] == "pytest":
-                self._mutate(repo, spec)
+            if spec["kind"] in ("pytest", "command"):
+                self._apply_mutations(repo, spec)
+            self._link(repo, spec)
             cmd, run_env = self._command(spec, repo, env, tmp)
             proc = self._run(list(wrap(cmd)), repo, run_env, check=False)
             return raw, self._finish_output(proc.stdout, spec["kind"], scrub), proc.returncode
         finally:
+            if (tmp / "repo").is_dir():
+                self._unlink(tmp / "repo")
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def _fix_mtimes(self, repo: Path, env: dict[str, str]) -> None:
+        """clone한 시각이 아니라 고정 커밋의 시각으로 파일 수정 시각을 맞춘다 (ls -l 출력이 수집마다 같도록)."""
+        ts = int(self._run([self.git, "show", "-s", "--format=%ct", "HEAD"], repo, env).stdout.decode().strip())
+        for root, dirs, files in os.walk(repo, topdown=False):
+            if ".git" in Path(root).relative_to(repo).parts[:1]:
+                continue
+            for n in files + dirs:
+                p = Path(root) / n
+                if ".git" in p.relative_to(repo).parts[:1]:
+                    continue
+                if p.is_symlink():
+                    # 링크 자체의 시각 (ls -l이 링크의 시각을 찍는다). 대상은 따라가지 않는다.
+                    if os.utime in os.supports_follow_symlinks:
+                        os.utime(p, (ts, ts), follow_symlinks=False)
+                    continue
+                os.utime(p, (ts, ts))
+        os.utime(repo, (ts, ts))
+
+    def _scrubber(self, repo: Path, tmp: Path, env: dict[str, str], repo_cache: Path | None) -> Scrubber:
+        scrub = Scrubber.for_machine(workdir=repo)
+        scrub.add_path(str(tmp), "<TMP>")
+        if repo_cache is not None:
+            scrub.add_path(str(Path(repo_cache).resolve().parent), "<CACHE>")
+        if self.recipe.get("repo"):
+            names, emails = git_people(self.git, repo, env)
+            scrub.add_git_people(names, emails)
+        return scrub
+
     def _reset(self, repo: Path, env: dict[str, str]) -> None:
-        self._run([self.git, "checkout", "--quiet", "--", "."], repo, env)
-        self._run([self.git, "clean", "-fdxq"], repo, env)
+        self._unlink(repo)
+        if not self.recipe.get("repo"):
+            for p in list(repo.iterdir()):
+                shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
+        else:
+            self._run([self.git, "checkout", "--quiet", "--", "."], repo, env)
+            self._run([self.git, "clean", "-fdxq"], repo, env)
+        if self.recipe.get("repo"):
+            self._fix_mtimes(repo, env)
+
+    def _unlink(self, repo: Path) -> None:
+        """레포를 되돌리거나 지우기 전에 링크 자체만 뗀다. git clean이나 rmtree가 링크를 따라가
+        캐시(node_modules 등)를 지우는 일을 막는다."""
+        for link in self.recipe.get("links", []):
+            p = repo / link["path"]
+            if p.is_symlink():
+                p.unlink()
+            elif os.name == "nt" and p.exists() and os.path.isjunction(p):
+                os.rmdir(p)  # 정션은 rmdir로 링크만 지운다 (대상 폴더는 그대로)
+
+    def _link(self, repo: Path, spec) -> None:
+        """캐시의 결과물(예: node_modules)을 레포에 연결한다. `npm ci`처럼 그 폴더를 지우는 샘플은
+        `links: false`로 끈다 (연결된 캐시가 지워지지 않도록)."""
+        if spec.get("links", True) is False:
+            return
+        for link in self.recipe.get("links", []):
+            target = self._resolve(link["target"], repo=repo)
+            if not Path(target).exists():
+                raise RecipeError(f"link target {target} missing; run `sob corpus fetch` first")
+            try:
+                os.symlink(target, repo / link["path"], target_is_directory=Path(target).is_dir())
+            except OSError:
+                # Windows는 관리자 권한 없이 심볼릭 링크를 못 만든다. 디렉터리는 정션으로 대신한다
+                # (공식 수집은 Docker/Linux 안이라 이 경로를 쓰지 않는다. 호스트 테스트용).
+                if os.name != "nt" or not Path(target).is_dir():
+                    raise
+                import _winapi
+
+                _winapi.CreateJunction(str(Path(target).resolve()), str(repo / link["path"]))
 
     # --- kind별 수집 ---------------------------------------------------------
+
+    def _resolve(self, arg: str, *, repo: Path | None = None, tmp: Path | None = None,
+                 out: Path | None = None, cache_root: Path | None = None) -> str:
+        arg = str(arg)
+        if arg == "python":
+            return sys.executable
+        cache_root = cache_root or self._cache_root
+        for key, val in (("{repo}", repo), ("{tmp}", tmp), ("{out}", out)):
+            if key in arg:
+                if val is None:
+                    raise RecipeError(f"placeholder {key} not available here")
+                arg = arg.replace(key, str(val))
+        for m in re.findall(r"\{prefetch:([\w.-]+)\}", arg):
+            if cache_root is None:
+                raise RecipeError("prefetch placeholder needs a repo cache (run fetch first)")
+            p = self.prefetch_root(cache_root) / m
+            if not (p / ".sob-prefetch").is_file():
+                raise RecipeError(f"prefetch {m!r} missing; run `sob corpus fetch` first")
+            arg = arg.replace("{prefetch:" + m + "}", str(p))
+        return arg
+
+    def _apply_mutations(self, repo: Path, spec) -> list[dict] | dict | None:
+        muts = spec.get("mutation")
+        if not muts:
+            return None
+        if isinstance(muts, dict):
+            return self._mutate(repo, spec)
+        notes = [self._mutate(repo, {"id": spec["id"], "mutation": m}) for m in muts]
+        return notes
 
     def _command(self, spec, repo: Path, env: dict[str, str], tmp: Path) -> tuple[list[str], dict[str, str]]:
         """샘플의 명령과 환경. 원본 실행과 도구 실행(픽스처 방식)이 똑같이 쓴다."""
@@ -252,6 +425,9 @@ class Collector:
                     [*(str(repo / p) for p in spec["pythonpath"]), PACKAGE_ROOT])
             return [sys.executable, "-m", "pytest", "-p", "squeeze_or_break.corpus.pytest_facts",
                     "-p", "no:cacheprovider", *args], env
+        if kind == "command":
+            env = {**env, **{k: str(v) for k, v in spec.get("env", {}).items()}}
+            return [self._resolve(a, repo=repo, tmp=tmp) for a in spec["run"]], env
         sub = {"git-log": "log", "git-show": "show", "git-diff": "diff"}[kind]
         return [self.git, sub, *args], env
 
@@ -260,16 +436,29 @@ class Collector:
         text = scrub(raw.decode("utf-8", errors="replace"))
         if kind == "pytest":
             text = scrub_pytest_duration(text)
-        return text
+        return scrub_object_addresses(scrub_tool_durations(text))
 
     def _collect_one(self, spec, repo, env, scrub: Scrubber, tmp: Path) -> Sample:
         kind = spec["kind"]
         args = [str(a) for a in spec.get("args", [])]
         facts: list[Fact]
-        mutation_note = self._mutate(repo, spec) if kind == "pytest" else None
+        mutation_note = self._apply_mutations(repo, spec) if kind in ("pytest", "command") else None
+        self._link(repo, spec)
         cmd, env = self._command(spec, repo, env, tmp)
-        proc = self._run(cmd, repo, env, check=kind != "pytest")
-        if kind == "pytest":
+        proc = self._run(cmd, repo, env, check=kind not in ("pytest", "command"))
+        if kind == "command":
+            want = spec.get("exit", "any")
+            if (want == "zero" and proc.returncode != 0) or (want == "nonzero" and proc.returncode == 0):
+                raise RecipeError(f"{spec['id']}: exit {proc.returncode}, recipe expects {want}: "
+                                  + proc.stdout.decode("utf-8", errors="replace")[-800:])
+            from .extractors import extract
+
+            facts = extract(
+                spec.get("facts", []),
+                run=lambda c: self._run(c, repo, env, check=False).stdout,
+                resolve=lambda a: self._resolve(a, repo=repo, tmp=tmp),
+                repo=repo)
+        elif kind == "pytest":
             facts = self._pytest_facts(Path(env["SOB_PYTEST_FACTS"]), repo)
         elif kind == "git-log":
             facts = self._git_log_facts(repo, env, args)
@@ -279,7 +468,9 @@ class Collector:
             facts = self._git_diff_facts(repo, env, args)
 
         output = self._finish_output(proc.stdout, kind, scrub)
-        facts = [Fact(f.id, f.kind, scrub(f.value), f.match, f.required) for f in facts]
+        # 정답에도 원문과 똑같은 치환 단계를 적용한다 (자리표시자, 시간, 메모리 주소)
+        facts = [Fact(f.id, f.kind, self._finish_output(f.value.encode("utf-8"), kind, scrub),
+                      f.match, f.required) for f in facts]
         if len(output.encode("utf-8")) > MAX_OUTPUT_BYTES:
             raise RecipeError(f"{spec['id']}: output {len(output)} bytes > {MAX_OUTPUT_BYTES}")
         if not [f for f in facts if f.required]:
@@ -296,8 +487,8 @@ class Collector:
             "kind": kind,
             "category": spec.get("category", kind),
             "recipe": self.recipe["id"],
-            "repo": self.recipe["repo"],
-            "commit": self.recipe["commit"],
+            "repo": self.recipe.get("repo"),
+            "commit": self.recipe.get("commit"),
             "license": self.recipe["license"],
             "command": [scrub(c) for c in shown_cmd],
             "mutation": mutation_note,
@@ -425,6 +616,38 @@ _PYTEST_SUMMARY = re.compile(
     r"^(=+) (?P<title>.*?\bin )\d+(?:\.\d+)?s(?: \(\d+:\d{2}:\d{2}\))?(?P<rest>.*?) (=+)$")
 
 
+_TOOL_DURATION = re.compile(
+    r"^(?P<head>(?:added|removed|changed|up to date|audited)\b.*?\bin )\d+(?:\.\d+)?(?:ms|s|m)\b", re.MULTILINE)
+
+
+_OBJECT_ADDR = re.compile(r"\b(object at |at )0x[0-9a-fA-F]{6,16}\b")
+
+
+_TRUNCATED_ADDR = re.compile(r"(\.\.\.0?)x[0-9a-fA-F]{6,16}\b")  # pytest가 잘라 찍은 repr: "<toolz.tests....x78296a12b200>"
+
+
+def scrub_object_addresses(text: str) -> str:
+    """파이썬 repr의 메모리 주소("<X object at 0x7988e6c80c30>")는 ASLR 때문에 실행마다 바뀐다 → <ADDR>.
+    pytest가 긴 repr을 가운데에서 자른 형태("....x78296a12b200")도 같이 바꾼다."""
+    text = _OBJECT_ADDR.sub(lambda m: m.group(1) + "<ADDR>", text)
+    return _TRUNCATED_ADDR.sub(lambda m: m.group(1) + "<ADDR>", text)
+
+
+_NPM_LOG_NAME = re.compile(r"(_logs/)\d{4}-\d{2}-\d{2}T\d{2}_\d{2}_\d{2}_\d+Z(-debug-\d+\.log)")
+
+
+def scrub_tool_durations(text: str) -> str:
+    """실행마다 바뀌는 값을 <TIME>으로: npm 요약 줄의 경과 시간("added 120 packages in 2s"),
+    npm 디버그 로그 파일 이름의 시각("_logs/2026-11-29T16_18_31_666Z-debug-0.log")."""
+    text = _TOOL_DURATION.sub(lambda m: m.group("head") + "<TIME>", text)
+    return _NPM_LOG_NAME.sub(lambda m: m.group(1) + "<TIME>" + m.group(2), text)
+
+
+_PYTEST_PLAIN_SUMMARY = re.compile(
+    r"^(?P<title>\d+ (?:failed|passed|errors?|skipped|xfailed|xpassed|deselected|warnings?)\b"
+    r"[^=\n]*?\bin )\d+(?:\.\d+)?s(?: \(\d+:\d{2}:\d{2}\))?(?P<rest>[^=\n]*)$")
+
+
 def scrub_pytest_duration(text: str, width: int = int(FIXED_ENV["COLUMNS"])) -> str:
     """pytest 요약 줄의 경과 시간("in 4.25s", "in 65.33s (0:01:05)")을 <TIME>으로 바꾼다.
 
@@ -433,6 +656,10 @@ def scrub_pytest_duration(text: str, width: int = int(FIXED_ENV["COLUMNS"])) -> 
     """
     out = []
     for line in text.split("\n"):
+        plain = _PYTEST_PLAIN_SUMMARY.match(line)  # -q 출력: '=' 장식 없는 한 줄 요약
+        if plain:
+            out.append(f"{plain.group('title')}<TIME>{plain.group('rest')}")
+            continue
         m = _PYTEST_SUMMARY.match(line)
         if m and ("passed" in line or "failed" in line or "error" in line or "skipped" in line):
             title = f"{m.group('title')}<TIME>{m.group('rest')}"

@@ -1,0 +1,19 @@
+{
+  "sample_id": "commander-npm-ci-lock-mismatch",
+  "facts": [
+    {
+      "id": "error-000",
+      "kind": "error",
+      "value": "can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-001",
+      "kind": "error",
+      "value": "Missing: left-pad@1.3.0 from lock file",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

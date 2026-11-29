@@ -1,0 +1,26 @@
+{
+  "sample_id": "flask-git-show-ctx-signature",
+  "facts": [
+    {
+      "id": "commit_hash-000",
+      "kind": "commit_hash",
+      "value": "bfc8f983871dcadf0492578d9ab72d951b34c19c",
+      "match": "hash",
+      "required": true
+    },
+    {
+      "id": "commit_subject-001",
+      "kind": "commit_subject",
+      "value": "add `versionchanged` for ctx signature change",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-002",
+      "kind": "changed_file",
+      "value": "src/flask/app.py",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

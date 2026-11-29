@@ -1,0 +1,803 @@
+{
+  "sample_id": "click-git-diff-release",
+  "facts": [
+    {
+      "id": "changed_file-000",
+      "kind": "changed_file",
+      "value": ".github/ISSUE_TEMPLATE/bug-report.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-001",
+      "kind": "changed_file",
+      "value": ".github/ISSUE_TEMPLATE/config.yml",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-002",
+      "kind": "changed_file",
+      "value": ".github/workflows/publish.yaml",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-003",
+      "kind": "changed_file",
+      "value": "CHANGES.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-004",
+      "kind": "changed_file",
+      "value": "docs/arguments.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-005",
+      "kind": "changed_file",
+      "value": "docs/complex.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-006",
+      "kind": "changed_file",
+      "value": "docs/contrib.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-007",
+      "kind": "changed_file",
+      "value": "docs/documentation.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-008",
+      "kind": "changed_file",
+      "value": "docs/exceptions.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-009",
+      "kind": "changed_file",
+      "value": "docs/faqs.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-010",
+      "kind": "changed_file",
+      "value": "docs/index.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-011",
+      "kind": "changed_file",
+      "value": "docs/parameter-types.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-012",
+      "kind": "changed_file",
+      "value": "docs/shell-completion.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-013",
+      "kind": "changed_file",
+      "value": "docs/standalone-apps-briefcase.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-014",
+      "kind": "changed_file",
+      "value": "docs/standalone-apps-nuitka.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-015",
+      "kind": "changed_file",
+      "value": "docs/upgrade-guides.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-016",
+      "kind": "changed_file",
+      "value": "docs/utils.md",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-017",
+      "kind": "changed_file",
+      "value": "pyproject.toml",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-018",
+      "kind": "changed_file",
+      "value": "src/click/_termui_impl.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-019",
+      "kind": "changed_file",
+      "value": "src/click/_utils.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-020",
+      "kind": "changed_file",
+      "value": "src/click/_winconsole.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-021",
+      "kind": "changed_file",
+      "value": "src/click/core.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-022",
+      "kind": "changed_file",
+      "value": "src/click/decorators.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-023",
+      "kind": "changed_file",
+      "value": "src/click/shell_completion.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-024",
+      "kind": "changed_file",
+      "value": "src/click/termui.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-025",
+      "kind": "changed_file",
+      "value": "src/click/testing.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-026",
+      "kind": "changed_file",
+      "value": "src/click/types.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-027",
+      "kind": "changed_file",
+      "value": "src/click/utils.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-028",
+      "kind": "changed_file",
+      "value": "tests/test_abort_interrupt.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-029",
+      "kind": "changed_file",
+      "value": "tests/test_arguments.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-030",
+      "kind": "changed_file",
+      "value": "tests/test_basic.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-031",
+      "kind": "changed_file",
+      "value": "tests/test_commands.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-032",
+      "kind": "changed_file",
+      "value": "tests/test_context.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-033",
+      "kind": "changed_file",
+      "value": "tests/test_defaults.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-034",
+      "kind": "changed_file",
+      "value": "tests/test_exceptions/__init__.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-035",
+      "kind": "changed_file",
+      "value": "tests/test_exceptions/test_FileError.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-036",
+      "kind": "changed_file",
+      "value": "tests/test_formatting.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-037",
+      "kind": "changed_file",
+      "value": "tests/test_info_dict.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-038",
+      "kind": "changed_file",
+      "value": "tests/test_options.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-039",
+      "kind": "changed_file",
+      "value": "tests/test_stream_lifecycle.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-040",
+      "kind": "changed_file",
+      "value": "tests/test_termui.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-041",
+      "kind": "changed_file",
+      "value": "tests/test_testing.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-042",
+      "kind": "changed_file",
+      "value": "tests/test_types.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-043",
+      "kind": "changed_file",
+      "value": "tests/test_types/__init__.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-044",
+      "kind": "changed_file",
+      "value": "tests/test_types/test_Choice.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-045",
+      "kind": "changed_file",
+      "value": "tests/test_types/test_File.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-046",
+      "kind": "changed_file",
+      "value": "tests/test_types/test_FloatRange.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-047",
+      "kind": "changed_file",
+      "value": "tests/test_types/test_FuncParamType.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-048",
+      "kind": "changed_file",
+      "value": "tests/test_types/test_IntRange.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-049",
+      "kind": "changed_file",
+      "value": "tests/test_types/test_ParamType.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-050",
+      "kind": "changed_file",
+      "value": "tests/test_types/test_Path.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-051",
+      "kind": "changed_file",
+      "value": "tests/test_types/test_convert_type.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-052",
+      "kind": "changed_file",
+      "value": "tests/test_utils/test_echo.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-053",
+      "kind": "changed_file",
+      "value": "tests/test_utils/test_echo_via_pager.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-054",
+      "kind": "changed_file",
+      "value": "tests/test_utils/test_make_default_short_help.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-055",
+      "kind": "changed_file",
+      "value": "tests/test_utils/test_prompt.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-056",
+      "kind": "changed_file",
+      "value": "tests/test_utils/test_sentinel.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-057",
+      "kind": "changed_file",
+      "value": "tests/test_utils/test_style.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-058",
+      "kind": "changed_file",
+      "value": "tests/typing/typing_path.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_file-059",
+      "kind": "changed_file",
+      "value": "uv.lock",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-060",
+      "kind": "changed_line",
+      "value": "This issue tracker is a tool to address bugs in Click itself. Please use the",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-061",
+      "kind": "changed_line",
+      "value": "- uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-062",
+      "kind": "changed_line",
+      "value": "## Version 8.5.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-063",
+      "kind": "changed_line",
+      "value": "<documenting-arguments>`. One argument with a `help` makes the section list",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-064",
+      "kind": "changed_line",
+      "value": "3. Shell completion. In order to get the subcommands of a lazy command, completing",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-065",
+      "kind": "changed_line",
+      "value": "| [shtab](https://<AUTHOR>.com/tqdm/shtab)                  | Speed up tab completion scripts and support more shells.                             | ![<AUTHOR> stars](https://img.shields.io/<AUTHOR>/stars/tqdm/shtab?label=%20&style=flat-square)            | ![Last commit](https://img.shields.io/<AUTHOR>/last-commit/tqdm/shtab?label=%20&style=flat-square)            |",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-066",
+      "kind": "changed_line",
+      "value": "The section shows up as soon as one argument of the command has a `help`. It",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-067",
+      "kind": "changed_line",
+      "value": "standard {exc}`EOFError` and {exc}`KeyboardInterrupt` exceptions.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-068",
+      "kind": "changed_line",
+      "value": "### Calling a command as a regular function",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-069",
+      "kind": "changed_line",
+      "value": "standalone-apps-briefcase",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-070",
+      "kind": "changed_line",
+      "value": "(type-inference)=",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-071",
+      "kind": "changed_line",
+      "value": "See {ref}`custom-completions-show-the-full-value` in the FAQ for why these values are displayed in full, while `Path` completions show only the last component of the path.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-072",
+      "kind": "changed_line",
+      "value": "```shell-session",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-073",
+      "kind": "changed_line",
+      "value": "# Standalone Application with Nuitka",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-074",
+      "kind": "changed_line",
+      "value": "- `CliRunner.isolated_filesystem()` is deprecated and will be removed in Click 9.0. The helper predates Python 3 and modern pytest, and it relies on `os.chdir`, which mutates process-global state and is therefore not thread-safe. Replace it with a temporary directory (`tempfile.TemporaryDirectory`, or pytest's `tmp_path` fixture) and pass absolute paths to the command instead of relying on the current working directory. To run commands in parallel, use process-based isolation (such as `pytest-xdist`) rather than threads, since `CliRunner.invoke()` also redirects the process-global standard streams and other interpreter-wide state. See the [testing guide](testing.md#running-tests-in-parallel).",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-075",
+      "kind": "changed_line",
+      "value": "format. The only characters translated are the ones produced by {kbd}`Ctrl+C` and {kbd}`Ctrl+D`, or {kbd}`Ctrl+Z` on",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-076",
+      "kind": "changed_line",
+      "value": "version = \"8.5.1\"",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-077",
+      "kind": "changed_line",
+      "value": "# Normalize to an absolute path without resolving symlinks: multi-call binaries such",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-078",
+      "kind": "changed_line",
+      "value": "def __copy__(self) -> Sentinel:",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-079",
+      "kind": "changed_line",
+      "value": "def _echo_aborted() -> None:",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-080",
+      "kind": "changed_line",
+      "value": "The parameters and message variables accepted by this option are frozen: no new",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-081",
+      "kind": "changed_line",
+      "value": "# See ZshComplete.format_completion below before changing this script.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-082",
+      "kind": "changed_line",
+      "value": ".. warning::",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-083",
+      "kind": "changed_line",
+      "value": "Added the ``capture`` parameter. The default ``sys`` mode no longer exposes the",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-084",
+      "kind": "changed_line",
+      "value": "if t.TYPE_CHECKING:",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-085",
+      "kind": "changed_line",
+      "value": "# Consider only the first paragraph and collapse newlines, tabs and spaces.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-086",
+      "kind": "changed_line",
+      "value": "\"\"\"A second Ctrl-C while ``Command.main()`` reported an abort or an error used to escape",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-087",
+      "kind": "changed_line",
+      "value": "def test_argument_help_lists_undocumented_arguments(runner):",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-088",
+      "kind": "changed_line",
+      "value": "\"\"\"User parameters never clash with the automatic help option, which stores its",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-089",
+      "kind": "changed_line",
+      "value": "\"\"\"Check help option names are deduplicated but keep stable order.\"\"\"",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-090",
+      "kind": "changed_line",
+      "value": "# Falsy containers are returned as-is too.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-091",
+      "kind": "changed_line",
+      "value": "import click",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-092",
+      "kind": "changed_line",
+      "value": "\"\"\"The error hint should only show non-shadowed help option names, picking the",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-093",
+      "kind": "changed_line",
+      "value": "PARAM_KINDS = [",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-094",
+      "kind": "changed_line",
+      "value": "@pytest.mark.parametrize(",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-095",
+      "kind": "changed_line",
+      "value": "Covers these stream management bugs:",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-096",
+      "kind": "changed_line",
+      "value": "Regression: a threshold that does not divide the length left a remainder pending, so",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-097",
+      "kind": "changed_line",
+      "value": "Each thread owns a ``tempfile.TemporaryDirectory`` and works through absolute paths,",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-098",
+      "kind": "changed_line",
+      "value": "import click",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-099",
+      "kind": "changed_line",
+      "value": "import pytest",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-100",
+      "kind": "changed_line",
+      "value": "import pytest",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-101",
+      "kind": "changed_line",
+      "value": "import pytest",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-102",
+      "kind": "changed_line",
+      "value": "import pytest",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-103",
+      "kind": "changed_line",
+      "value": "import typing as t",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-104",
+      "kind": "changed_line",
+      "value": "import os",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-105",
+      "kind": "changed_line",
+      "value": "import datetime",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-106",
+      "kind": "changed_line",
+      "value": "# The full prompt goes through redirect_stdout so nothing leaks to stdout when",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-107",
+      "kind": "changed_line",
+      "value": "The pager file content is intentionally NOT asserted: pipe-drain timing between",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-108",
+      "kind": "changed_line",
+      "value": "pytest.param(\"123 567 9. Aaaa bbb\", 10, \"123 567 9.\", id=\"sentence < max\"),",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-109",
+      "kind": "changed_line",
+      "value": "# The prompt is passed directly to getpass, not echoed separately.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-110",
+      "kind": "changed_line",
+      "value": "import copy",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-111",
+      "kind": "changed_line",
+      "value": "# Text that looks like the tail of a style code.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-112",
+      "kind": "changed_line",
+      "value": "import os",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "changed_line-113",
+      "kind": "changed_line",
+      "value": "version = \"8.5.1\"",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

@@ -173,14 +173,41 @@ def test_verify_catches_unscrubbed_people(synthetic_repo):
 def test_committed_corpus_is_clean_and_consistent():
     root = ROOT / "corpus" / "samples"
     samples = load_corpus(root)
-    assert len(samples) >= 9
-    assert {"pytest-failure", "git-log", "git-show", "git-diff"} <= {s.meta["category"] for s in samples}
+    assert len(samples) >= 53  # 첫 공개 목표
+    assert {"pytest-failure", "git-log", "git-show", "git-diff", "pip-install", "npm", "tsc", "eslint",
+            "ls", "find", "grep"} <= {s.meta["category"] for s in samples}
     assert verify_corpus(root) == {}
     for s in samples:
-        assert s.meta["license"] in {"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause"}
-        assert len(s.meta["commit"]) == 40
+        assert s.meta["license"] in {"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC"}
+        if s.meta["repo"]:  # 레포 없는 레시피(pip 설치 로그)는 커밋이 없다
+            assert len(s.meta["commit"]) == 40
         if s.meta["kind"].startswith("git"):
             assert "<AUTHOR>" in s.output or s.meta["kind"] == "git-diff"
     # 압축 없음이면 엄격 보존율 100% (정답이 원문에서 나왔으므로)
     for s in samples:
         assert preservation(s.facts, [s.output]).rate == 1.0
+
+
+def test_package_at_version_is_not_an_email():
+    from squeeze_or_break.corpus.scrub import EMAIL_RE
+
+    for not_email in ("eslint@10.0.2", "left-pad@1.3.0", "@eslint/js@10.0.1", "typescript@6.0.2",
+                      "git@1.2", "node@26.13.1", "+@click.argument(\"x\")", "-@click.command()",
+                      "    @property.setter"):
+        assert not EMAIL_RE.search(not_email), not_email
+    for email in ("jane.dev@example.org", "carol+gh@users.noreply.github.com", "a_b@sub.domain.co.kr"):
+        assert EMAIL_RE.search(email), email
+    s = Scrubber()
+    assert s("├─┬ @eslint/js@10.0.1\n│ └── eslint@10.0.2 deduped") == "├─┬ @eslint/js@10.0.1\n│ └── eslint@10.0.2 deduped"
+
+
+def test_npm_samples_keep_package_versions():
+    import re
+
+    for s in load_corpus(ROOT / "corpus" / "samples"):
+        if s.sample_id.endswith("npm-ls"):
+            # 의존성 트리 줄은 모두 이름@버전이다. 이메일 치환에 지워지면 안 된다
+            assert "<EMAIL>" not in s.output, s.sample_id
+            assert re.search(r"[a-z-]+@\d+\.\d+\.\d+", s.output), s.sample_id
+        if s.sample_id.endswith("lock-mismatch"):
+            assert "Missing: left-pad@1.3.0 from lock file" in s.output, s.sample_id

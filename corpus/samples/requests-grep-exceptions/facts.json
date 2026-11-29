@@ -1,0 +1,131 @@
+{
+  "sample_id": "requests-grep-exceptions",
+  "facts": [
+    {
+      "id": "location-000",
+      "kind": "location",
+      "value": "src/requests/models.py:513",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-001",
+      "kind": "location",
+      "value": "src/requests/models.py:516",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-002",
+      "kind": "location",
+      "value": "src/requests/models.py:522",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-003",
+      "kind": "location",
+      "value": "src/requests/models.py:532",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-004",
+      "kind": "location",
+      "value": "src/requests/models.py:534",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-005",
+      "kind": "location",
+      "value": "src/requests/models.py:945",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-006",
+      "kind": "location",
+      "value": "src/requests/adapters.py:491",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-007",
+      "kind": "location",
+      "value": "src/requests/adapters.py:666",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-008",
+      "kind": "location",
+      "value": "src/requests/adapters.py:711",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-009",
+      "kind": "location",
+      "value": "src/requests/adapters.py:727",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-010",
+      "kind": "location",
+      "value": "src/requests/adapters.py:729",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-011",
+      "kind": "location",
+      "value": "src/requests/adapters.py:732",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-012",
+      "kind": "location",
+      "value": "src/requests/adapters.py:740",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-013",
+      "kind": "location",
+      "value": "src/requests/adapters.py:744",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-014",
+      "kind": "location",
+      "value": "src/requests/sessions.py:217",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-015",
+      "kind": "location",
+      "value": "src/requests/utils.py:693",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-016",
+      "kind": "location",
+      "value": "src/requests/utils.py:1109",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-017",
+      "kind": "location",
+      "value": "src/requests/utils.py:1116",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

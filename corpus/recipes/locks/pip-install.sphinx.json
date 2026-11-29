@@ -1,0 +1,38 @@
+{
+  "recipe": "pip-install",
+  "prefetch": "sphinx",
+  "run": [
+    "python",
+    "-m",
+    "pip",
+    "download",
+    "--quiet",
+    "--only-binary=:all:",
+    "-d",
+    "{out}",
+    "sphinx==8.1.3"
+  ],
+  "files": {
+    "alabaster-1.0.0-py3-none-any.whl": "fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b",
+    "babel-2.19.0-py3-none-any.whl": "6d49734aed1d595b2c065d012174df8c83964692f26fc461702281634dd7555b",
+    "certifi-2026.11.20-py3-none-any.whl": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "656b9744bac4493561d28b56d7d646afd7a8471254ef7004d849aa8368020037",
+    "docutils-0.21.2-py3-none-any.whl": "dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2",
+    "idna-3.20-py3-none-any.whl": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+    "imagesize-2.0.1-py3-none-any.whl": "ea0c9a0384df69ed86a943a15cde37d0360b82491b3910dc2215e202e62b5b02",
+    "jinja2-3.1.6-py3-none-any.whl": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+    "markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6",
+    "packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "pygments-2.21.0-py3-none-any.whl": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "requests-2.34.2-py3-none-any.whl": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+    "snowballstemmer-3.1.1-py3-none-any.whl": "7e207fa178741da09cdee59d3ecec3827ad5f92b1fc5c9ff3755b639f71f5752",
+    "sphinx-8.1.3-py3-none-any.whl": "09719015511837b76bf6e03e42eb7595ac8c2e41eeb9c29c5b755c6b677992a2",
+    "sphinxcontrib_applehelp-2.0.0-py3-none-any.whl": "4cd3f0ec4ac5dd9c17ec65e9ab272c9b867ea77425228e68ecf08d6b28ddbdb5",
+    "sphinxcontrib_devhelp-2.0.0-py3-none-any.whl": "aefb8b83854e4b0998877524d1029fd3e6879210422ee3780459e28a1f03a8a2",
+    "sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl": "166759820b47002d22914d64a075ce08f4c46818e17cfc9470a9786b759b19f8",
+    "sphinxcontrib_jsmath-2.0.0-py3-none-any.whl": "15ca92fe0eec82f0baf91a7efcc51ffacdb605924be6327683a52ebdacb6744c",
+    "sphinxcontrib_qthelp-2.0.0-py3-none-any.whl": "b18a828cdba941ccd6ee8445dbe72ffa3ef8cbe7505d8cd1fa0d42d3f2d5f3eb",
+    "sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl": "6e2cb0eef194e10c27ec0023bfeb25badbbb5868244cf5bc5bdc04e4464bf331",
+    "urllib3-2.8.0-py3-none-any.whl": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "sample_id": "commander-tsc-missing-option-import",
+  "facts": [
+    {
+      "id": "location-000",
+      "kind": "location",
+      "value": "lib/command.js(24,16)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error_code-001",
+      "kind": "error_code",
+      "value": "TS2304",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-002",
+      "kind": "error",
+      "value": "Cannot find name 'Option'.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-003",
+      "kind": "location",
+      "value": "lib/command.js(77,17)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-004",
+      "kind": "location",
+      "value": "lib/command.js(582,15)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-005",
+      "kind": "location",
+      "value": "lib/command.js(586,16)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-006",
+      "kind": "location",
+      "value": "lib/command.js(592,15)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-007",
+      "kind": "location",
+      "value": "lib/command.js(615,14)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-008",
+      "kind": "location",
+      "value": "lib/command.js(667,14)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-009",
+      "kind": "location",
+      "value": "lib/command.js(732,55)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-010",
+      "kind": "location",
+      "value": "lib/command.js(1671,15)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-011",
+      "kind": "location",
+      "value": "lib/command.js(2008,28)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "error-012",
+      "kind": "error",
+      "value": "Cannot find name 'DualOptions'.",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-013",
+      "kind": "location",
+      "value": "lib/command.js(2053,14)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-014",
+      "kind": "location",
+      "value": "lib/command.js(2065,14)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-015",
+      "kind": "location",
+      "value": "lib/command.js(2077,14)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-016",
+      "kind": "location",
+      "value": "lib/command.js(2078,14)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-017",
+      "kind": "location",
+      "value": "lib/command.js(2402,14)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-018",
+      "kind": "location",
+      "value": "lib/command.js(2602,17)",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-019",
+      "kind": "location",
+      "value": "lib/command.js(2617,14)",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

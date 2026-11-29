@@ -1,0 +1,89 @@
+{
+  "sample_id": "flask-grep-defs",
+  "facts": [
+    {
+      "id": "location-000",
+      "kind": "location",
+      "value": "src/flask/helpers.py:151",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-001",
+      "kind": "location",
+      "value": "src/flask/helpers.py:200",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-002",
+      "kind": "location",
+      "value": "src/flask/helpers.py:254",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-003",
+      "kind": "location",
+      "value": "src/flask/helpers.py:281",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-004",
+      "kind": "location",
+      "value": "src/flask/helpers.py:417",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-005",
+      "kind": "location",
+      "value": "src/flask/sansio/scaffold.py:344",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-006",
+      "kind": "location",
+      "value": "src/flask/sansio/scaffold.py:606",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-007",
+      "kind": "location",
+      "value": "src/flask/sansio/blueprints.py:256",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-008",
+      "kind": "location",
+      "value": "src/flask/sansio/app.py:571",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-009",
+      "kind": "location",
+      "value": "src/flask/sansio/app.py:940",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-010",
+      "kind": "location",
+      "value": "src/flask/app.py:1145",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "location-011",
+      "kind": "location",
+      "value": "src/flask/app.py:1267",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

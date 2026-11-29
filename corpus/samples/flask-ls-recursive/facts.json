@@ -1,0 +1,180 @@
+{
+  "sample_id": "flask-ls-recursive",
+  "facts": [
+    {
+      "id": "entry-000",
+      "kind": "entry",
+      "value": "app.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-001",
+      "kind": "entry",
+      "value": "blueprints.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-002",
+      "kind": "entry",
+      "value": "ctx.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-003",
+      "kind": "entry",
+      "value": "helpers.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-004",
+      "kind": "entry",
+      "value": "sessions.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-005",
+      "kind": "entry",
+      "value": "test_appctx.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-006",
+      "kind": "entry",
+      "value": "test_async.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-007",
+      "kind": "entry",
+      "value": "test_basic.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-008",
+      "kind": "entry",
+      "value": "test_blueprints.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-009",
+      "kind": "entry",
+      "value": "test_cli.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-010",
+      "kind": "entry",
+      "value": "test_config.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-011",
+      "kind": "entry",
+      "value": "test_converters.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-012",
+      "kind": "entry",
+      "value": "test_helpers.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-013",
+      "kind": "entry",
+      "value": "test_instance_config.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-014",
+      "kind": "entry",
+      "value": "test_json.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-015",
+      "kind": "entry",
+      "value": "test_json_tag.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-016",
+      "kind": "entry",
+      "value": "test_logging.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-017",
+      "kind": "entry",
+      "value": "test_regression.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-018",
+      "kind": "entry",
+      "value": "test_reqctx.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-019",
+      "kind": "entry",
+      "value": "test_request.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-020",
+      "kind": "entry",
+      "value": "test_session_interface.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-021",
+      "kind": "entry",
+      "value": "test_signals.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-022",
+      "kind": "entry",
+      "value": "test_subclassing.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-023",
+      "kind": "entry",
+      "value": "test_templating.py",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "entry-024",
+      "kind": "entry",
+      "value": "test_testing.py",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

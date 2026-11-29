@@ -1,0 +1,82 @@
+# pip 설치 로그 (레포 없음). 패키지는 fetch 단계(prefetch, 네트워크)에서만 내려받고,
+# 수집 단계에서는 네트워크 없이 캐시에서 설치한다 (`--no-index --find-links`). 그래서 다운로드 줄은 없다.
+# 정답: 성공은 `pip install --report`의 JSON(설치된 이름-버전), 실패는 레시피가 적은 오류 문장(declared).
+# license: 이 레시피가 만드는 출력은 pip(MIT)의 로그다. 설치 대상 패키지 이름·버전만 나온다.
+id: pip-install
+license: MIT
+prefetch:
+  - id: sphinx
+    run: ["python", "-m", "pip", "download", "--quiet", "--only-binary=:all:", "-d", "{out}", "sphinx==8.1.3"]
+  - id: black
+    run: ["python", "-m", "pip", "download", "--quiet", "--only-binary=:all:", "-d", "{out}", "black==24.10.0"]
+  - id: flask
+    run: ["python", "-m", "pip", "download", "--quiet", "--only-binary=:all:", "-d", "{out}", "flask==3.1.0"]
+  - id: requests
+    run: ["python", "-m", "pip", "download", "--quiet", "--only-binary=:all:", "-d", "{out}", "requests==2.32.3"]
+  - id: idna-old
+    run: ["python", "-m", "pip", "download", "--quiet", "--only-binary=:all:", "--no-deps", "-d", "{out}", "idna==2.0"]
+  - id: click-old
+    run: ["python", "-m", "pip", "download", "--quiet", "--only-binary=:all:", "--no-deps", "-d", "{out}", "click==7.1.2"]
+samples:
+  - id: pip-install-sphinx
+    kind: command
+    category: pip-install
+    run: ["python", "-m", "pip", "install", "--no-index", "--find-links", "{prefetch:sphinx}",
+          "--target", "{tmp}/site", "--report", "{tmp}/report.json", "sphinx==8.1.3"]
+    exit: zero
+    facts:
+      - type: pip-report
+        path: "{tmp}/report.json"
+  - id: pip-install-black
+    kind: command
+    category: pip-install
+    run: ["python", "-m", "pip", "install", "--no-index", "--find-links", "{prefetch:black}",
+          "--target", "{tmp}/site", "--report", "{tmp}/report.json", "black==24.10.0"]
+    exit: zero
+    facts:
+      - type: pip-report
+        path: "{tmp}/report.json"
+  - id: pip-install-mixed
+    kind: command
+    category: pip-install
+    run: ["python", "-m", "pip", "install", "--no-index", "--find-links", "{prefetch:flask}",
+          "--find-links", "{prefetch:requests}", "--find-links", "{prefetch:black}",
+          "--target", "{tmp}/site", "--report", "{tmp}/report.json",
+          "flask==3.1.0", "requests==2.32.3", "black==24.10.0"]
+    exit: zero
+    facts:
+      - type: pip-report
+        path: "{tmp}/report.json"
+  - id: pip-install-conflict-idna
+    kind: command
+    category: pip-install
+    run: ["python", "-m", "pip", "install", "--no-index", "--find-links", "{prefetch:requests}",
+          "--find-links", "{prefetch:idna-old}", "--target", "{tmp}/site", "requests==2.32.3", "idna==2.0"]
+    exit: nonzero
+    facts:
+      - type: declared
+        values:
+          - {kind: error, value: "ResolutionImpossible"}
+          - {kind: conflict, value: "requests 2.32.3 depends on idna<4 and >=2.5"}
+  - id: pip-install-version-missing
+    kind: command
+    category: pip-install
+    run: ["python", "-m", "pip", "install", "--no-index", "--find-links", "{prefetch:requests}",
+          "--target", "{tmp}/site", "requests==9.9.9"]
+    exit: nonzero
+    facts:
+      - type: declared
+        values:
+          - {kind: error, value: "Could not find a version that satisfies the requirement requests==9.9.9"}
+          - {kind: error, value: "No matching distribution found for requests==9.9.9"}
+  - id: pip-install-conflict-click
+    kind: command
+    category: pip-install
+    run: ["python", "-m", "pip", "install", "--no-index", "--find-links", "{prefetch:black}",
+          "--find-links", "{prefetch:click-old}", "--target", "{tmp}/site", "black==24.10.0", "click==7.1.2"]
+    exit: nonzero
+    facts:
+      - type: declared
+        values:
+          - {kind: error, value: "ResolutionImpossible"}
+          - {kind: conflict, value: "black 24.10.0 depends on click>=8.0.0"}

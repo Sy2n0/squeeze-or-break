@@ -1,0 +1,45 @@
+# requests (Apache-2.0). git 출력과 큰 ls/find/grep 출력.
+id: requests
+repo: https://github.com/psf/requests.git
+commit: 3c7baaa05ab4aa49cc819ce3a819d260de19c157
+license: Apache-2.0
+samples:
+  - id: requests-git-log-patch
+    kind: git-log
+    category: git-log
+    args: ["-n", "3", "--no-merges", "-p"]
+  - id: requests-ls-recursive
+    kind: command
+    category: ls
+    run: ["ls", "-laR", "src", "tests", "docs"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: entry
+        run: ["ls", "-1R", "src", "tests", "docs"]
+        select: "^(adapters|api|auth|cookies|exceptions|models|sessions|utils)\\.py$|^test_.*\\.py$"
+        limit: 25
+  - id: requests-find-all
+    kind: command
+    category: find
+    run: ["find", ".", "-path", "./.git", "-prune", "-o", "-type", "f", "-print"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: path
+        sep: nul
+        run: ["find", ".", "-path", "./.git", "-prune", "-o", "-type", "f", "-print0"]
+        select: "^\\./(src/requests/[^/]+\\.py|tests/test_[^/]+\\.py)$"
+        limit: 30
+  - id: requests-grep-exceptions
+    kind: command
+    category: grep
+    run: ["grep", "-rn", "raise ", "src"]
+    exit: zero
+    facts:
+      - type: lines
+        kind: location
+        run: ["grep", "-rn", "raise ", "src"]
+        select: "raise (InvalidURL|MissingSchema|InvalidHeader|ConnectionError|SSLError|TooManyRedirects)"
+        capture: "^([^:]+:\\d+):"
+        limit: 20

@@ -1,0 +1,75 @@
+{
+  "sample_id": "commander-npm-ls",
+  "facts": [
+    {
+      "id": "package-000",
+      "kind": "package",
+      "value": "@eslint/js@10.0.1",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-001",
+      "kind": "package",
+      "value": "@types/node@22.20.5",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-002",
+      "kind": "package",
+      "value": "eslint@10.12.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-003",
+      "kind": "package",
+      "value": "eslint-config-prettier@10.1.8",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-004",
+      "kind": "package",
+      "value": "eslint-node-test@1.0.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-005",
+      "kind": "package",
+      "value": "globals@17.13.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-006",
+      "kind": "package",
+      "value": "prettier@3.9.9",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-007",
+      "kind": "package",
+      "value": "tsd@0.33.0",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-008",
+      "kind": "package",
+      "value": "typescript@6.0.3",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "package-009",
+      "kind": "package",
+      "value": "typescript-eslint@8.71.0",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}

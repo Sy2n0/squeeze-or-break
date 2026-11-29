@@ -14,6 +14,16 @@ samples:
       replace: "return parse_hex_char(src, pos, 5)"
       why: 'backslash-u escape reads 5 hex digits instead of 4; subtest failures in the toml-test data'
     args: ["-v", "tests"]
+  - id: tomli-pytest-tab-in-string
+    kind: pytest
+    category: pytest-failure
+    pythonpath: ["src"]
+    mutation:
+      file: src/tomli/_parser.py
+      find: 'ILLEGAL_BASIC_STR_CHARS: Final = ASCII_CTRL - frozenset("\t")'
+      replace: 'ILLEGAL_BASIC_STR_CHARS: Final = ASCII_CTRL'
+      why: 'tab characters inside basic strings are rejected'
+    args: ["-v", "tests"]
   - id: tomli-git-log
     kind: git-log
     category: git-log

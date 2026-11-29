@@ -5,6 +5,7 @@
 match 종류
 - substring: 정규화한 텍스트에 정규화한 값이 들어 있으면 보존
 - hash: 값(전체 커밋 해시)의 7자 이상 접두사가 단어로 나타나면 보존 (요약 도구가 짧은 해시를 쓰는 것을 허용)
+- package: "이름-버전"을 PEP 503 정규화 이름으로 비교 (pip는 Sphinx를 sphinx로, charset-normalizer를 charset_normalizer로 찍는다)
 
 정규화(판정용, 저장본은 그대로): 경로 구분자 \\ → /, 연속 공백 → 공백 하나.
 """
@@ -37,7 +38,19 @@ class Fact:
         return asdict(self)
 
 
+_PKG = re.compile(r"(?<![\w.-])([A-Za-z0-9][A-Za-z0-9._-]*?)-(\d[\w.+!-]*?)(?=[\s,;)]|$)")
+
+
+def canonical_package(name_version: str) -> str:
+    """PEP 503: 이름을 소문자로 바꾸고 -_. 를 - 하나로. 'Sphinx-8.1.3' == 'sphinx-8.1.3'."""
+    name, _, version = name_version.rpartition("-")
+    return re.sub(r"[-_.]+", "-", name).lower() + "-" + version
+
+
 def fact_found(fact: Fact, text: str, *, normalized: str | None = None) -> bool:
+    if fact.match == "package":
+        want = canonical_package(fact.value)
+        return any(canonical_package(f"{n}-{v}") == want for n, v in _PKG.findall(text))
     if fact.match == "hash":
         v = fact.value.lower()
         return any(v.startswith(w) for w in _HEX.findall(text.lower()))

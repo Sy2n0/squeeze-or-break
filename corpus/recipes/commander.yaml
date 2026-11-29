@@ -1,0 +1,150 @@
+# commander.js (MIT). npm 설치 로그, tsc, eslint 출력.
+# 의존성은 fetch 단계에서 package-lock.json대로 `npm ci`로 받아 캐시에 두고(prefetch, 네트워크),
+# 수집 단계에서는 네트워크 없이 그 node_modules를 연결하거나(`links`) npm 캐시에서 `--offline`으로 설치한다.
+id: commander
+repo: https://github.com/tj/commander.js.git
+commit: a5a7dc084d4d2b7932e85ca049c5204e50a2c721
+license: MIT
+prefetch:
+  - id: npm
+    run: ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--cache", "{out}/npm-cache"]
+    keep: ["node_modules"]
+    lock: false  # package-lock.json이 버전·무결성 해시를 이미 고정한다
+  - id: left-pad  # lockfile 불일치 샘플용: 오프라인에서도 npm이 불일치를 판정할 수 있도록 메타데이터를 캐시에 둔다
+    run: ["npm", "cache", "add", "left-pad@1.3.0", "--cache", "{prefetch:npm}/npm-cache"]
+    lock: false
+links:
+  - path: node_modules
+    target: "{prefetch:npm}/node_modules"
+samples:
+  - id: commander-npm-ls
+    kind: command
+    category: npm
+    run: ["npm", "ls", "--all"]
+    facts:
+      - type: npm-ls-json
+        run: ["npm", "ls", "--json", "--depth=0"]
+  - id: commander-npm-ci-offline
+    kind: command
+    category: npm
+    links: false  # npm ci가 node_modules를 지우므로 캐시 링크를 쓰지 않는다
+    run: ["npm", "ci", "--offline", "--ignore-scripts", "--cache", "{prefetch:npm}/npm-cache"]
+    exit: zero
+    facts:
+      - type: npm-installed  # 설치 수와 deprecated 패키지 (node_modules/.package-lock.json)
+  - id: commander-npm-ci-lock-mismatch
+    kind: command
+    category: npm
+    links: false
+    mutation:
+      file: package.json
+      find: '"devDependencies": {'
+      replace: "\"dependencies\": {\n    \"left-pad\": \"^1.3.0\"\n  },\n  \"devDependencies\": {"
+      why: "package.json gains a dependency that package-lock.json does not have"
+    run: ["npm", "ci", "--offline", "--ignore-scripts", "--cache", "{prefetch:npm}/npm-cache"]
+    exit: nonzero
+    facts:
+      - type: declared
+        values:
+          - {kind: error, value: "can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync"}
+          - {kind: error, value: "Missing: left-pad@1.3.0 from lock file"}
+  - id: commander-tsc-missing-option-import
+    kind: command
+    category: tsc
+    mutation:
+      file: lib/command.js
+      find: "import { Option, DualOptions } from './option.js';\n"
+      replace: ""
+      why: "Option and DualOptions are used without being imported"
+    run: ["npx", "tsc", "-p", "tsconfig.js.json"]
+    exit: nonzero
+    facts:
+      - type: tsc
+        run: ["npx", "tsc", "-p", "tsconfig.js.json", "--pretty", "false"]
+        limit: 45
+  - id: commander-tsc-missing-help-import
+    kind: command
+    category: tsc
+    mutation:
+      file: lib/command.js
+      find: "import { Help } from './help.js';\n"
+      replace: ""
+      why: "Help is used without being imported"
+    run: ["npx", "tsc", "-p", "tsconfig.js.json"]
+    exit: nonzero
+    facts:
+      - type: tsc
+        run: ["npx", "tsc", "-p", "tsconfig.js.json", "--pretty", "false"]
+        limit: 45
+  - id: commander-eslint-missing-error-import
+    kind: command
+    category: eslint
+    mutation:
+      file: lib/command.js
+      find: "import { CommanderError } from './error.js';\n"
+      replace: ""
+      why: "CommanderError is used without being imported (no-undef)"
+    run: ["npx", "eslint", "."]
+    exit: nonzero
+    facts:
+      - type: eslint-json
+        run: ["npx", "eslint", "--format", "json", "."]
+        limit: 45
+  - id: commander-eslint-unused-variable
+    kind: command
+    category: eslint
+    mutation:
+      file: lib/help.js
+      find: "  padWidth(cmd, helper) {\n    return Math.max("
+      replace: "  padWidth(cmd, helper) {\n    const unusedWidth = 0;\n    return Math.max("
+      why: "a variable is declared and never used"
+    run: ["npx", "eslint", "."]
+    exit: nonzero
+    facts:
+      - type: eslint-json
+        run: ["npx", "eslint", "--format", "json", "."]
+  - id: commander-eslint-cond-assign
+    kind: command
+    category: eslint
+    mutation:
+      file: lib/option.js
+      find: "  env(name) {\n    this.envVar = name;\n"
+      replace: "  env(name) {\n    this.envVar = name;\n    if (name = '') {\n    }\n"
+      why: "assignment inside a condition and an empty block"
+    run: ["npx", "eslint", "."]
+    exit: nonzero
+    facts:
+      - type: eslint-json
+        run: ["npx", "eslint", "--format", "json", "."]
+  - id: commander-eslint-unused-import
+    kind: command
+    category: eslint
+    mutation:
+      file: lib/command.js
+      find: "import fs from 'node:fs';\n"
+      replace: "import fs from 'node:fs';\nimport os from 'node:os';\n"
+      why: "an imported module is never used"
+    run: ["npx", "eslint", "."]
+    exit: nonzero
+    facts:
+      - type: eslint-json
+        run: ["npx", "eslint", "--format", "json", "."]
+  - id: commander-eslint-several-files
+    kind: command
+    category: eslint
+    mutation:
+      - file: lib/help.js
+        find: "  padWidth(cmd, helper) {\n    return Math.max("
+        replace: "  padWidth(cmd, helper) {\n    const unusedWidth = 0;\n    return Math.max("
+      - file: lib/option.js
+        find: "  env(name) {\n    this.envVar = name;\n"
+        replace: "  env(name) {\n    this.envVar = name;\n    if (name = '') {\n    }\n"
+      - file: lib/command.js
+        find: "import { CommanderError } from './error.js';\n"
+        replace: ""
+    run: ["npx", "eslint", "."]
+    exit: nonzero
+    facts:
+      - type: eslint-json
+        run: ["npx", "eslint", "--format", "json", "."]
+        limit: 60

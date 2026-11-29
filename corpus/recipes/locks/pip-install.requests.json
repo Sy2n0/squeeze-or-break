@@ -1,0 +1,22 @@
+{
+  "recipe": "pip-install",
+  "prefetch": "requests",
+  "run": [
+    "python",
+    "-m",
+    "pip",
+    "download",
+    "--quiet",
+    "--only-binary=:all:",
+    "-d",
+    "{out}",
+    "requests==2.32.3"
+  ],
+  "files": {
+    "certifi-2026.11.20-py3-none-any.whl": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "656b9744bac4493561d28b56d7d646afd7a8471254ef7004d849aa8368020037",
+    "idna-3.20-py3-none-any.whl": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+    "requests-2.32.3-py3-none-any.whl": "70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6",
+    "urllib3-2.8.0-py3-none-any.whl": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+  }
+}

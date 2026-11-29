@@ -1,0 +1,19 @@
+{
+  "sample_id": "pip-install-conflict-click",
+  "facts": [
+    {
+      "id": "error-000",
+      "kind": "error",
+      "value": "ResolutionImpossible",
+      "match": "substring",
+      "required": true
+    },
+    {
+      "id": "conflict-001",
+      "kind": "conflict",
+      "value": "black 24.10.0 depends on click>=8.0.0",
+      "match": "substring",
+      "required": true
+    }
+  ]
+}
