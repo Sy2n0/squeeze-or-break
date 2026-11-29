@@ -30,9 +30,12 @@ class RunResult:
     input_tokens: int = 0
     output_tokens: int = 0
     cache_read_tokens: int = 0
-    cost_usd: float = 0.0
+    cache_write_tokens: int = 0
+    api_requests: int = 0
+    cost_usd: float | None = 0.0  # None: 가격을 매길 수 없는 요청이 섞임 (meter 경고 참조)
     wall_time_s: float = 0.0
     error: str | None = None
+    warnings: list[str] = field(default_factory=list)
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False)
@@ -70,6 +73,7 @@ class RunMeta:
     platform: str
     argv: list[str] = field(default_factory=list)
     stopped_reason: str | None = None
+    meter: dict[str, Any] | None = None  # meter를 썼다면 업스트림, 가격표 기준일, 고정 조건
 
 
 def append_results(path: Path, results: Iterable[RunResult]) -> None:

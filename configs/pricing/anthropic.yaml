@@ -1,0 +1,84 @@
+# Anthropic Claude API 1st-party 표준 가격 (USD / 1M tokens)
+#
+# 출처: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing 표)
+# 모델 ID 출처: https://platform.claude.com/docs/en/build-with-claude/streaming (supportedModels)
+#              구형(4.5 세대) alias는 Claude API 레퍼런스의 alias ↔ dated ID 표
+#
+# 규칙
+# - 숫자는 공식 표의 달러 금액을 그대로 옮긴다. 배율로 계산하지 않는다
+#   (캐시 읽기 배율이 모델마다 0.1x / 0.05x / 0.025x로 다르기 때문).
+# - 벤치마크는 표준 모드(speed=standard)와 기본 inference_geo(global)로만 가격을 매긴다.
+#   fast 모드나 US-only inference 요청은 cost=null + 경고 플래그로 남긴다 (meter/pricing.py).
+# - 여기 없는 모델은 비용을 추측하지 않고 null로 남긴다.
+# - 제외: 은퇴 모델(Opus 4.1, Opus 4, Sonnet 4), 가격표에 없는 claude-mythos-preview.
+# - 가격이 바뀌면 as_of를 갱신하고, 이전 결과의 meta에 남은 as_of로 어떤 표를 썼는지 추적한다.
+
+as_of: "2026-11-29"
+source: "https://platform.claude.com/docs/en/about-claude/pricing"
+currency: USD
+unit: per_mtok
+
+models:
+  claude-fable-5-2:
+    { input: 8.00, cache_write_5m: 10.00, cache_write_1h: 16.00, cache_read: 0.20, output: 40.00 }
+  claude-mythos-5-2:
+    { input: 8.00, cache_write_5m: 10.00, cache_write_1h: 16.00, cache_read: 0.20, output: 40.00 }
+  claude-fable-5-1:
+    { input: 10.00, cache_write_5m: 12.50, cache_write_1h: 20.00, cache_read: 0.25, output: 50.00 }
+  claude-mythos-5-1:
+    { input: 10.00, cache_write_5m: 12.50, cache_write_1h: 20.00, cache_read: 0.25, output: 50.00 }
+  claude-fable-5:
+    { input: 10.00, cache_write_5m: 12.50, cache_write_1h: 20.00, cache_read: 1.00, output: 50.00 }
+  claude-mythos-5:
+    { input: 10.00, cache_write_5m: 12.50, cache_write_1h: 20.00, cache_read: 1.00, output: 50.00 }
+  claude-opus-5-5:
+    { input: 4.00, cache_write_5m: 5.00, cache_write_1h: 8.00, cache_read: 0.20, output: 20.00 }
+  claude-opus-5:
+    { input: 5.00, cache_write_5m: 6.25, cache_write_1h: 10.00, cache_read: 0.50, output: 25.00 }
+  claude-opus-4-8:
+    { input: 5.00, cache_write_5m: 6.25, cache_write_1h: 10.00, cache_read: 0.50, output: 25.00 }
+  claude-opus-4-7:
+    { input: 5.00, cache_write_5m: 6.25, cache_write_1h: 10.00, cache_read: 0.50, output: 25.00 }
+  claude-opus-4-6:
+    { input: 5.00, cache_write_5m: 6.25, cache_write_1h: 10.00, cache_read: 0.50, output: 25.00 }
+  claude-opus-4-5-20251101:
+    aliases: [claude-opus-4-5]
+    input: 5.00
+    cache_write_5m: 6.25
+    cache_write_1h: 10.00
+    cache_read: 0.50
+    output: 25.00
+  claude-sonnet-5-5:
+    { input: 2.00, cache_write_5m: 2.50, cache_write_1h: 4.00, cache_read: 0.10, output: 10.00 }
+  claude-sonnet-5:
+    { input: 2.00, cache_write_5m: 2.50, cache_write_1h: 4.00, cache_read: 0.20, output: 10.00 }
+  claude-sonnet-4-6:
+    { input: 3.00, cache_write_5m: 3.75, cache_write_1h: 6.00, cache_read: 0.30, output: 15.00 }
+  claude-sonnet-4-5-20250929:
+    aliases: [claude-sonnet-4-5]
+    input: 3.00
+    cache_write_5m: 3.75
+    cache_write_1h: 6.00
+    cache_read: 0.30
+    output: 15.00
+  claude-haiku-5-5:
+    # 프롬프트(= input + cache_write + cache_read 합계)가 100,000 토큰을 넘으면 요청 전체가 상위 구간 가격.
+    input: 0.10
+    cache_write_5m: 0.125
+    cache_write_1h: 0.20
+    cache_read: 0.01
+    output: 0.50
+    tiers:
+      - above_prompt_tokens: 100000
+        input: 0.50
+        cache_write_5m: 0.625
+        cache_write_1h: 1.00
+        cache_read: 0.05
+        output: 2.50
+  claude-haiku-4-5-20251001:
+    aliases: [claude-haiku-4-5]
+    input: 1.00
+    cache_write_5m: 1.25
+    cache_write_1h: 2.00
+    cache_read: 0.10
+    output: 5.00

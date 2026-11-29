@@ -9,6 +9,7 @@ import tempfile
 import time
 import traceback
 import uuid
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,6 +18,8 @@ from . import __version__
 from .adapters import Adapter, get_adapter
 from .agents import Agent, get_agent
 from .config import RunConfig
+from .meter import Meter, MeterServer, Tag, aggregate, load_price_table
+from .meter.pricing import DEFAULT_INFERENCE_GEO, STANDARD_SPEED
 from .results import RunMeta, RunResult, append_results, write_meta, write_raw_log
 from .suites import Task, load_suite
 
@@ -93,11 +96,21 @@ def run_one(
     tool_version: str,
     agent_version: str,
     raw_dir: Path,
+    meter_server: MeterServer | None = None,
 ) -> RunResult:
     timestamp = _utcnow()
     passed = False
     error: str | None = None
-    tokens = dict(input_tokens=0, output_tokens=0, cache_read_tokens=0, cost_usd=0.0)
+    tokens: dict = dict(
+        input_tokens=0,
+        output_tokens=0,
+        cache_read_tokens=0,
+        cache_write_tokens=0,
+        api_requests=0,
+        cost_usd=0.0,
+    )
+    warnings: list[str] = []
+    tag = Tag(run_id, task.id, repeat)
     log_parts: list[str] = []
     seed = cfg.seed + repeat
     wall = 0.0
@@ -106,19 +119,25 @@ def run_one(
         workdir = Path(tmp)
         try:
             task.prepare(workdir)
-            env = adapter.setup(workdir, dict(os.environ))
+            base_env = dict(os.environ)
+            if meter_server is not None:
+                # 프록시형 어댑터는 이 주소를 자기 업스트림으로 삼는다: 에이전트 → 압축 프록시 → meter
+                meter_server.set_tag(tag)
+                base_env["ANTHROPIC_BASE_URL"] = meter_server.base_url(tag)
+            env = adapter.setup(workdir, base_env)
             try:
                 t0 = time.perf_counter()
                 try:
                     ar = agent.run(task, workdir, env, cfg.model, seed)
                 finally:
                     wall = time.perf_counter() - t0
-                tokens = dict(
-                    input_tokens=ar.input_tokens,
-                    output_tokens=ar.output_tokens,
-                    cache_read_tokens=ar.cache_read_tokens,
-                    cost_usd=ar.cost_usd,
-                )
+                if meter_server is None:
+                    tokens.update(
+                        input_tokens=ar.input_tokens,
+                        output_tokens=ar.output_tokens,
+                        cache_read_tokens=ar.cache_read_tokens,
+                        cost_usd=ar.cost_usd,
+                    )
                 log_parts.append(ar.log)
                 error = ar.error
                 ok, check_out = task.check(workdir)
@@ -129,6 +148,23 @@ def run_one(
         except Exception as e:  # 한 건 실패가 전체 실행을 멈추지 않게 한다
             error = f"{type(e).__name__}: {e}"
             log_parts.append(traceback.format_exc())
+        finally:
+            if meter_server is not None:
+                # 토큰·비용은 에이전트 자체 보고가 아니라 meter 기록으로만 채운다.
+                if not meter_server.meter.wait_idle(30):
+                    warnings.append("meter_not_idle")
+                meter_server.set_tag(None)
+                totals = aggregate(meter_server.meter.records_for(tag))
+                tokens.update(
+                    input_tokens=totals.input_tokens,
+                    output_tokens=totals.output_tokens,
+                    cache_read_tokens=totals.cache_read_tokens,
+                    cache_write_tokens=totals.cache_write_tokens,
+                    api_requests=totals.api_requests,
+                    cost_usd=totals.cost_usd,
+                )
+                warnings.extend(totals.warnings)
+                log_parts.append(f"[meter] {totals}")
 
     write_raw_log(raw_dir / f"{task.id}-r{repeat}.log", "\n".join(log_parts))
     return RunResult(
@@ -145,6 +181,7 @@ def run_one(
         passed=passed,
         wall_time_s=round(wall, 4),
         error=error,
+        warnings=sorted(set(warnings)),
         **tokens,
     )
 
@@ -171,6 +208,29 @@ def execute(
     meta_path = out_dir / f"{run_id}.meta.json"
     raw_dir = out_dir / run_id / "raw"
 
+    meter_server: MeterServer | None = None
+    meter_meta: dict | None = None
+    if agent.uses_api:
+        table = load_price_table(Path(cfg.pricing_file))
+        meter_server = MeterServer(
+            Meter(
+                upstream=cfg.upstream_url,
+                price_table=table,
+                results_dir=out_dir,
+                # 본문은 공개 결과와 분리된 폴더에 둔다 (.gitignore: results/_bodies/)
+                bodies_dir=out_dir / "_bodies" if cfg.save_bodies else None,
+            )
+        )
+        meter_meta = {
+            "upstream_url": cfg.upstream_url,
+            "pricing_file": Path(cfg.pricing_file).as_posix(),
+            "pricing_as_of": table.as_of,
+            "pricing_source": table.source,
+            "priced_speed": STANDARD_SPEED,
+            "priced_inference_geo": DEFAULT_INFERENCE_GEO,
+            "save_bodies": cfg.save_bodies,
+        }
+
     meta = RunMeta(
         run_id=run_id,
         sob_version=__version__,
@@ -188,35 +248,45 @@ def execute(
         python_version=sys.version.split()[0],
         platform=platform.platform(),
         argv=list(argv or []),
+        meter=meter_meta,
     )
     write_meta(meta_path, meta)
 
     summary = RunSummary(run_id=run_id, results=[], results_path=results_path, meta_path=meta_path)
-    for repeat in range(cfg.repeats):
-        for task in plan.tasks:
-            est = agent.estimate_cost_usd(task, cfg.model)
-            if summary.spent_usd + est > cfg.budget_usd:
-                summary.stopped_reason = (
-                    f"budget cap ${cfg.budget_usd:.2f} reached "
-                    f"(spent ${summary.spent_usd:.4f}, next run est ${est:.4f})"
+    with meter_server if meter_server is not None else nullcontext():
+        for repeat in range(cfg.repeats):
+            for task in plan.tasks:
+                est = agent.estimate_cost_usd(task, cfg.model)
+                if summary.spent_usd + est > cfg.budget_usd:
+                    summary.stopped_reason = (
+                        f"budget cap ${cfg.budget_usd:.2f} reached "
+                        f"(spent ${summary.spent_usd:.4f}, next run est ${est:.4f})"
+                    )
+                    break
+                r = run_one(
+                    run_id=run_id,
+                    cfg=cfg,
+                    task=task,
+                    repeat=repeat,
+                    adapter=adapter,
+                    agent=agent,
+                    tool_version=tool_version,
+                    agent_version=agent_version,
+                    raw_dir=raw_dir,
+                    meter_server=meter_server,
                 )
+                append_results(results_path, [r])  # 중간에 죽어도 끝난 건은 남는다
+                summary.results.append(r)
+                if r.cost_usd is None:
+                    # 비용을 모르면 예산 상한을 지킬 수 없으므로 멈춘다.
+                    summary.stopped_reason = (
+                        f"cost unknown for {task.id} r{repeat} "
+                        f"(warnings: {', '.join(r.warnings) or 'none'}); cannot enforce budget"
+                    )
+                    break
+                summary.spent_usd += r.cost_usd
+            if summary.stopped_reason:
                 break
-            r = run_one(
-                run_id=run_id,
-                cfg=cfg,
-                task=task,
-                repeat=repeat,
-                adapter=adapter,
-                agent=agent,
-                tool_version=tool_version,
-                agent_version=agent_version,
-                raw_dir=raw_dir,
-            )
-            append_results(results_path, [r])  # 중간에 죽어도 끝난 건은 남는다
-            summary.results.append(r)
-            summary.spent_usd += r.cost_usd
-        if summary.stopped_reason:
-            break
 
     if summary.stopped_reason:
         done = {(r.task_id, r.repeat) for r in summary.results}

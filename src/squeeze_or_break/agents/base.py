@@ -28,6 +28,9 @@ class AgentRun:
 
 class Agent(ABC):
     name: str = ""
+    # True면 러너가 meter를 띄우고 env의 ANTHROPIC_BASE_URL을 meter 주소로 준다.
+    # 그때 토큰·비용은 에이전트 자체 보고가 아니라 meter 기록으로 채운다.
+    uses_api: bool = False
 
     def __init__(self, options: dict[str, Any] | None = None) -> None:
         self.options = dict(options or {})

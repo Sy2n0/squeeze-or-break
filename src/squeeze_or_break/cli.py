@@ -106,6 +106,39 @@ def report(
     typer.echo(summarize(load_results(results_dir)))
 
 
+meter_app = typer.Typer(help="Metering proxy (records API usage, passes bytes through).")
+app.add_typer(meter_app, name="meter")
+
+
+@meter_app.command("serve")
+def meter_serve(
+    upstream: str = typer.Option("https://api.anthropic.com", help="Upstream API base URL."),
+    port: int = typer.Option(8787, help="Local port."),
+    pricing_file: Path = typer.Option(Path("configs/pricing/anthropic.yaml"), help="Price table."),
+    output_dir: Path = typer.Option(Path("results"), help="Where meter.jsonl is written."),
+    save_bodies: bool = typer.Option(True, help="Save masked, gzipped bodies to <output>/_bodies."),
+) -> None:
+    """Run the meter in the foreground for manual debugging. Ctrl+C to stop."""
+    import time
+
+    from .meter import Meter, MeterServer, load_price_table
+
+    meter = Meter(
+        upstream=upstream,
+        price_table=load_price_table(pricing_file),
+        results_dir=output_dir,
+        bodies_dir=output_dir / "_bodies" if save_bodies else None,
+    )
+    with MeterServer(meter, port=port) as srv:
+        typer.echo(f"meter listening on {srv.base_url()} -> {upstream}")
+        typer.echo("tag requests with: <base>/_sob/<run_id>/<task_id>/<repeat>/v1/messages")
+        try:
+            while True:
+                time.sleep(1)
+        except KeyboardInterrupt:
+            typer.echo("stopping")
+
+
 @app.callback(invoke_without_command=True)
 def main(
     ctx: typer.Context,

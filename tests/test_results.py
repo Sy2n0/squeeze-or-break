@@ -14,7 +14,8 @@ from squeeze_or_break.results import (
 SCHEMA = [
     "run_id", "timestamp", "tool", "tool_version", "agent", "agent_version", "model",
     "suite", "task_id", "repeat", "passed", "input_tokens", "output_tokens",
-    "cache_read_tokens", "cost_usd", "wall_time_s", "error",
+    "cache_read_tokens", "cache_write_tokens", "api_requests", "cost_usd", "wall_time_s",
+    "error", "warnings",
 ]
 
 

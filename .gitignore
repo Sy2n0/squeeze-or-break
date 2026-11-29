@@ -7,4 +7,6 @@ build/
 *.egg-info/
 results/*
 !results/.gitkeep
+# 요청/응답 본문은 로컬 디버깅 전용. 나중에 results/를 공개하더라도 계속 제외한다.
+results/_bodies/
 .env
