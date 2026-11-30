@@ -79,6 +79,15 @@ def test_git_names_are_replaced_only_in_person_fields():
     assert lines[10] == "tests/admin/hello.txt"
 
 
+def test_scrub_paths_end_at_a_name_boundary():
+    """Regression: with the work folder at <tmp>/repo, `<tmp>/report.json` became `<WORKDIR>rt.json`."""
+    s = Scrubber()
+    s.add_path("/tmp/sob-x/repo", "<WORKDIR>")
+    s.add_path("/tmp/sob-x", "<TMP>")
+    out = s("--report /tmp/sob-x/report.json in /tmp/sob-x/repo/src and /tmp/sob-x/repo. /tmp/sob-x/repo-2")
+    assert out == "--report <TMP>/report.json in <WORKDIR>/src and <WORKDIR>. <TMP>/repo-2"
+
+
 def test_scrub_does_not_touch_substrings_of_words():
     s = Scrubber()
     s.add_word("Ann", "<AUTHOR>")

@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -75,7 +76,9 @@ def test_identity_is_zero_reduction_full_preservation(tmp_path):
     a = summarize(rows)["identity"]
     assert a["words@test"]["total"] == 0.0 and a["utf8-bytes"]["total"] == 0.0
     assert a["strict"] == 1.0 and a["recoverable"] == 1.0 and a["samples_losing_fact"] == 0
-    assert a["deterministic"] is True
+    assert a["deterministic"] is True and a["repeats_differ"] == 0
+    assert f"| 0 / {len(SAMPLES)} |" in render(rows, meta)
+    assert "not a fixed property of the tool" in render(rows, meta)
     assert meta["counters"]["headline"]["id"] == "words@test"
     assert meta["samples"] == len(SAMPLES) and len(meta["corpus_digest"]) == 64
 
@@ -92,7 +95,7 @@ def test_strict_vs_recoverable_and_reduction(tmp_path):
 def test_nondeterministic_tool_is_flagged(tmp_path):
     rows, meta = run(tmp_path, [FlakyCompressor()])
     assert summarize(rows)["flaky"]["deterministic"] is False
-    assert "**no**" in render(rows, meta)
+    assert re.search(r"\| \*\*[1-9]\d* / \d+\*\* \|", render(rows, meta))  # samples whose repeats differed
 
 
 class MlLikeCompressor(Compressor):
@@ -119,7 +122,7 @@ def test_ml_output_varying_in_one_repeat_is_flagged(tmp_path, flip_on):
     rows, meta = run(tmp_path, [MlLikeCompressor(flip_on)])
     assert summarize(rows)["ml-like"]["deterministic"] is False
     assert all(r["deterministic"] is False for r in rows if len(r["output_sha256"]) == 64)
-    assert "**no**" in render(rows, meta)
+    assert re.search(r"\| \*\*[1-9]\d* / \d+\*\* \|", render(rows, meta))  # samples whose repeats differed
 
 
 def test_report_labels_approximation_and_estimate(tmp_path):

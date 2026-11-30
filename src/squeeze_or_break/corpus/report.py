@@ -77,6 +77,7 @@ def _agg(rs: list[dict]) -> dict:
     out["samples_losing_fact"] =sum(1 for r in rs if r["strict_found"] < r["facts_required"])
     out["samples_losing_fact_recoverable"] = sum(1 for r in rs if r["recoverable_found"] < r["facts_required"])
     out["deterministic"] = all(r["deterministic"] for r in rs)
+    out["repeats_differ"] = sum(1 for r in rs if not r["deterministic"])
     out["errors"] = sum(1 for r in rs if r.get("error"))
     out["fixture"] = sum(1 for r in rs if r.get("baseline_source") == "fixture")
     out["fixture_differs"] = sum(1 for r in rs if r.get("baseline_source") == "fixture"
@@ -100,7 +101,7 @@ def render(rows: list[dict], meta: dict) -> str:
     cols += [f"{c['label']} reduction (median)" for c in secondary]
     cols += [f"Samples grown ({tag})"] + [f"Samples grown ({c['label']})" for c in secondary]
     cols += ["Strict preservation", "Recoverable preservation",
-             "Samples losing a required fact", "Deterministic"]
+             "Samples losing a required fact", "Samples whose repeats differed (this run)"]
     lines.append("| " + " | ".join(cols) + " |")
     lines.append("|" + "---|" * len(cols))
 
@@ -118,7 +119,8 @@ def render(rows: list[dict], meta: dict) -> str:
         cells += [f"{h['grown']} / {a['samples']}"] + [f"{a[c['id']]['grown']} / {a['samples']}" for c in secondary]
         cells += [_pct(a["strict"]), _pct(a["recoverable"]),
                   f"{a['samples_losing_fact']} / {a['samples']}",
-                  "yes" if a["deterministic"] else "**no**"]
+                  (f"**{a['repeats_differ']} / {a['samples']}**" if a["repeats_differ"]
+                   else f"0 / {a['samples']}")]
         lines.append("| " + " | ".join(cells) + " |")
     lines.append("")
     notes = [
@@ -162,11 +164,14 @@ def render(rows: list[dict], meta: dict) -> str:
         text = getattr(COMPRESSORS.get(d["name"]), "notes", "") or d.get("notes")
         if text and d["name"] in agg:
             notes.append(f"{d['name']}: {text}")
-    notes.append("Determinism compares the repeats' outputs with the hex ID inside each recovery pointer the tool "
-                 "printed (e.g. `rtk recall <id>`) masked. Elapsed times (`in 0.24s`, `429ms`) are replaced by "
-                 "`<TIME>` in every output, raw and compressed. Token counts and preservation use the unmasked text, "
-                 "so outputs with a recovery pointer can differ by a few tokens between measurement runs "
-                 "(see METHODOLOGY.md, Determinism).")
+    notes.append(f"\"Samples whose repeats differed\" counts samples whose {meta['repeats']} repeats in this run did "
+                 "not all give the same output, compared with the hex ID inside each recovery pointer the tool "
+                 "printed (e.g. `rtk recall <id>`) masked. It is what was observed in this measurement run, not a "
+                 "fixed property of the tool: the count has changed between runs of the same tool version "
+                 "(see METHODOLOGY.md, Determinism). Elapsed times (`in 0.24s`, `429ms`) are replaced by `<TIME>` "
+                 "in every output, raw and compressed. Token counts and preservation use the unmasked text, so the "
+                 f"token count ({tag}) of an output with a recovery pointer can differ between measurement runs even "
+                 "when its UTF-8 bytes are the same.")
     notes.append("Strict preservation counts required facts still present in the compressed output. "
                  "Recoverable preservation also counts facts the tool lets an agent get back through a "
                  "pointer in its output, verified at measurement time.")

@@ -109,9 +109,10 @@ class Scrubber:
     def __call__(self, text: str) -> str:
         text = text.replace("\r\n", "\n").replace("\r", "\n")
         text = ANSI_RE.sub("", text)
-        # replace longer ones first so /a/b/c is matched before /a/b
+        # replace longer ones first so /a/b/c is matched before /a/b. A path must end at a name boundary: /t/repo
+        # is not a prefix of /t/report.json (that file is replaced through the shorter path /t instead).
         for real, ph in sorted(self.paths, key=lambda x: -len(x[0])):
-            text = re.sub(re.escape(real), ph.replace("\\", "\\\\"), text, flags=re.IGNORECASE)
+            text = re.sub(re.escape(real) + r"(?![\w-])", ph.replace("\\", "\\\\"), text, flags=re.IGNORECASE)
         for real, ph in sorted(self.words, key=lambda x: -len(x[0])):
             text = re.sub(rf"(?<![\w.-]){re.escape(real)}(?![\w-])", ph, text, flags=re.IGNORECASE)
         # person names before emails: the `Name <email>` rule needs to see the email

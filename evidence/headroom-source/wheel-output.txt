@@ -1,0 +1,13 @@
+wheel headroom_ai-0.45.0-cp310-abi3-manylinux_2_28_x86_64.whl sha256 75c386fb9d9124ea9259a61567ffa46128759f2695691459c6e7d751f9d4c2ca (pinned in docker/tools/headroom/requirements.txt)
+
+== headroom/cli/proxy.py lines 1497-1501
+headroom/cli/proxy.py,sha256=zTPzIoFG3gfPNXQ5Ux_PQtJ1_i08YJ9D7Y7xoiHNxF4,81092
+  1497      # Resolve mode: CLI flag > env var > default. Default is CACHE (Headroom's
+  1498      # coding posture): delta-only compression at ~0 prefix-cache busts.
+  1499      effective_mode: str = normalize_proxy_mode(
+  1500          mode or os.environ.get("HEADROOM_MODE") or PROXY_MODE_CACHE
+  1501      )
+
+== headroom/proxy/proxy_mode_policy.py lines 8-8
+headroom/proxy/proxy_mode_policy.py,sha256=E_5tFTE16RF-zMvJOxiVkS9iWKkKihzLhryL71P3rV0,1418
+     8  PROXY_MODE_CACHE = "cache"
