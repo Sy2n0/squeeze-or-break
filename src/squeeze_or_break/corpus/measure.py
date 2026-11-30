@@ -128,7 +128,8 @@ def run_measure(samples: list[Sample], compressors: list[Compressor], counters: 
         ifaces = observed_interfaces()
         if ifaces is None or set(ifaces) - {"lo"}:  # fail-closed: 네트워크가 실제로 꺼져 있어야 잰다
             raise ValueError(f"network is not disabled in this container (interfaces: {ifaces})")
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    started = datetime.now(timezone.utc)
+    stamp = started.strftime("%Y%m%dT%H%M%SZ")
     run_id = f"{stamp}-corpus-{uuid.uuid4().hex[:6]}"
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -139,7 +140,12 @@ def run_measure(samples: list[Sample], compressors: list[Compressor], counters: 
     meta: dict[str, Any] = {
         "run_id": run_id,
         "sob_version": __version__,
+        "started_at": started.isoformat(timespec="seconds"),  # 실제 측정 시각 (벽시계)
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        # 레시피 명령(픽스처 방식의 원본·도구 실행)이 보는 고정 시계. 샘플 meta의 clock과 같은 규칙이다.
+        "clock": {"rule": "git and ls commands (raw and tool runs) run under a frozen libfaketime clock at the "
+                          "pinned commit time + 1 day; other commands use the real clock",
+                  "libfaketime": (image_versions() or {}).get("libfaketime")},
         "corpus_digest": corpus_digest(samples),
         "samples": len(samples),
         "repeats": repeats,

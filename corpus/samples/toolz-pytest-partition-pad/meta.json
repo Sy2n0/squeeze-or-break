@@ -30,7 +30,7 @@
   "output_bytes": 18698,
   "output_lines": 173,
   "facts_required": 3,
-  "collected_at": "2026-11-29",
+  "collected_at": "2026-11-30",
   "collector": {
     "python": "3.13.18",
     "pytest": "9.2.0",
@@ -40,17 +40,18 @@
   },
   "image": {
     "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
-    "id": "sha256:5e21916fdcd7bbc01cb4bbfe65f9df02e3014858030be1b6a1bf2b038881af59",
+    "id": "sha256:2975d0526f25cd66a16bf50bac1730cf8c31593f0c94a9f1e5541337b1b16bd0",
     "name": "sob-runtime",
     "platform": "linux/amd64",
     "published": false,
-    "recipe_hash": "211a0bb6370d63e636242552741e3e3cfda014b3c7b6ec76e00cb05e212b4ed2",
-    "ref": "sob-runtime:211a0bb6370d63e6",
+    "recipe_hash": "f83443269a6ad4d8a066ce07a03248f9613ec48ed7e94c53c12c7f12f3e48c9b",
+    "ref": "sob-runtime:f83443269a6ad4d8",
     "repo_digest": null
   },
   "tools": {
     "arch": "x86_64",
     "git": "git version 2.39.5",
+    "libfaketime": "0.9.10-2.1",
     "node": "v26.13.1",
     "npm": "11.20.0",
     "os": {
@@ -113,5 +114,6 @@
     "COLUMNS": "120",
     "TERM": "dumb"
   },
+  "clock": null,
   "recollect_pending": null
 }

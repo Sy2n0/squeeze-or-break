@@ -24,6 +24,19 @@ RUN curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/${NODE_VERSION}/node
     && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner \
     && rm /tmp/node.tar.xz
 
+# libfaketime: 레시피 명령을 고정 시계로 돌린다 (git의 상대 날짜 "4 weeks ago", ls -l의 6개월 기준 날짜 형식이
+# 측정 날짜에 따라 달라지지 않게). apt 대신 .deb 파일을 고정 URL(snapshot.debian.org)과 sha256으로 받는다.
+# sha256은 bookworm main amd64 Packages 색인의 값과 같다 (2026-11-30 확인). 라이선스 GPL-2.0:
+# 저작권 파일은 /usr/share/doc/libfaketime/copyright, 소스는 snapshot.debian.org의 faketime 0.9.10-2.1.
+ARG FAKETIME_DEB=libfaketime_0.9.10-2.1_amd64.deb
+ARG FAKETIME_SHA256=b09481e7690680966005330c3f907bba4b5eefc35e1faaea4783cc55655d1150
+RUN curl -fsSL -o /tmp/${FAKETIME_DEB} \
+        "https://snapshot.debian.org/archive/debian/20250101T000000Z/pool/main/f/faketime/${FAKETIME_DEB}" \
+    && echo "${FAKETIME_SHA256}  /tmp/${FAKETIME_DEB}" | sha256sum -c - \
+    && dpkg -i /tmp/${FAKETIME_DEB} \
+    && rm /tmp/${FAKETIME_DEB} \
+    && test -f /usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1
+
 # 실제로 들어간 도구 버전을 이미지 안에 기록한다. 수집·측정 결과의 meta가 이 파일을 그대로 옮겨 적는다.
 COPY write_versions.py /opt/sob/write_versions.py
 RUN python /opt/sob/write_versions.py

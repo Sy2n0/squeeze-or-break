@@ -41,6 +41,8 @@ def main(argv: list[str]) -> None:
             "git": run("git", "--version"),
             "node": run("node", "--version") if shutil.which("node") else None,
             "npm": run("npm", "--version") if shutil.which("npm") else None,
+            "libfaketime": (run("dpkg-query", "-W", "-f=${Version}", "libfaketime")
+                            if shutil.which("dpkg-query") else None),
             "os": os_release(),
             "arch": platform.machine(),
             "packages_sha256": hashlib.sha256(freeze.encode()).hexdigest(),

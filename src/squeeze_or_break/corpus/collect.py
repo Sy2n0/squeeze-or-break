@@ -39,6 +39,7 @@ from .scrub import Scrubber, git_people
 
 KINDS = ("pytest", "git-log", "git-show", "git-diff", "command")
 GIT_KINDS = ("git-log", "git-show", "git-diff")
+CLOCKED_PROGRAMS = ("ls", "git")  # 출력이 "지금"에 따라 달라지는 프로그램 (고정 시계를 건다)
 PACKAGE_ROOT = str(Path(__file__).resolve().parents[2])  # squeeze_or_break 패키지가 들어 있는 폴더
 MAX_OUTPUT_BYTES = 400_000  # 이보다 크면 레시피를 좁힌다 (토큰 카운팅 요청 크기·레포 크기 관리)
 
@@ -64,6 +65,11 @@ FIXED_ENV = {
 }
 OS_ENV = ("PATH", "PATHEXT", "SYSTEMROOT", "SystemRoot", "WINDIR", "COMSPEC", "TEMP", "TMP",
           "HOME", "USERPROFILE")
+
+
+FAKETIME_LIB = "/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1"
+CLOCK_OFFSET_S = 86400  # 고정 시계 = 고정 커밋 시각 + 1일
+REPOLESS_CLOCK = "2026-11-30 00:00:00"  # 레포 없는 레시피의 기본 고정 시각 (UTC)
 
 
 class RecipeError(RuntimeError):
@@ -270,7 +276,7 @@ class Collector:
         tmp = Path(tempfile.mkdtemp(prefix="sob-corpus-"))
         try:
             repo = self.checkout(tmp, repo_cache)
-            env = self.env()
+            env = self._clocked(self.env(), repo)
             scrub = self._scrubber(repo, tmp, env, repo_cache)
             out = []
             for spec in self.recipe["samples"]:
@@ -283,6 +289,43 @@ class Collector:
             if (tmp / "repo").is_dir():
                 self._unlink(tmp / "repo")
             shutil.rmtree(tmp, ignore_errors=True)
+
+    def clock(self, repo: Path) -> str:
+        """레시피 명령이 보는 고정 시각 (UTC). 레포가 있으면 고정 커밋 시각 + 1일, 없으면 recipe의 `clock` 또는 기본값.
+
+        git의 상대 날짜("4 weeks ago")와 ls -l의 날짜 형식(6개월이 지나면 시각 대신 연도)이 수집·측정 날짜에 따라
+        달라지지 않게 한다. 원본 실행과 도구 실행이 같은 시계를 본다.
+        """
+        if self.recipe.get("repo"):
+            ts = int(self._run([self.git, "show", "-s", "--format=%ct", self.recipe["commit"]], repo,
+                               self.env()).stdout.decode().strip()) + CLOCK_OFFSET_S
+            return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        return str(self.recipe.get("clock", REPOLESS_CLOCK))
+
+    def _clocked(self, env: dict[str, str], repo: Path) -> dict[str, str]:
+        """고정 시계를 준비한다 (env는 그대로 돌려준다). 실제로 거는 것은 _command가 시계가 필요한 명령에만 한다.
+
+        Docker 수집·측정에서는 libfaketime이 반드시 있어야 한다 (없으면 멈춘다). 호스트(테스트)에서는 없으면
+        시계를 고정하지 않고 meta의 clock을 null로 남긴다.
+        """
+        self.clock_value = None
+        self._clock_env: dict[str, str] = {}
+        if not Path(FAKETIME_LIB).is_file():
+            if os.environ.get("SOB_COLLECTOR_RUNTIME") == "docker":
+                raise RecipeError(f"{FAKETIME_LIB} missing in the image; rebuild sob-runtime")
+            return env
+        self.clock_value = self.clock(repo)
+        # 멈춘 시계 (단조 시계는 그대로). git·ls만 받으므로 sleep·시간 제한을 쓰는 프로그램(pytest 등)에는 걸지 않는다.
+        # 모든 명령에 걸었더니 more-itertools의 시간 테스트가 가짜로 실패하거나("멈춘 시계") 바쁜 반복에 빠졌다("흐르는 시계").
+        self._clock_env = {"LD_PRELOAD": FAKETIME_LIB, "FAKETIME": self.clock_value,
+                           "FAKETIME_DONT_FAKE_MONOTONIC": "1"}
+        return env
+
+    def needs_clock(self, spec) -> bool:
+        """출력이 '지금'에 따라 달라지는 명령: git(상대 날짜 %ar), ls(6개월 기준 날짜 형식)."""
+        if spec["kind"] in GIT_KINDS:
+            return True
+        return spec["kind"] == "command" and Path(str(spec["run"][0])).name in CLOCKED_PROGRAMS
 
     def agent_command(self, cmd: list[str]) -> list[str]:
         """에이전트가 셸에 치는 형태의 명령: 실행 파일의 절대 경로를 이름으로 바꾼다 (python, git).
@@ -314,7 +357,7 @@ class Collector:
         tmp = Path(tempfile.mkdtemp(prefix="sob-fixture-"))
         try:
             repo = self.checkout(tmp, repo_cache)
-            env = self.env()
+            env = self._clocked(self.env(), repo)
             scrub = self._scrubber(repo, tmp, env, repo_cache)
             self._reset(repo, env)
             raw = self._collect_one(spec, repo, env, scrub, tmp)
@@ -445,6 +488,8 @@ class Collector:
         """샘플의 명령과 환경. 원본 실행과 도구 실행(픽스처 방식)이 똑같이 쓴다."""
         kind = spec["kind"]
         args = [str(a) for a in spec.get("args", [])]
+        if self.needs_clock(spec):
+            env = {**env, **getattr(self, "_clock_env", {})}
         if kind == "pytest":
             env = dict(env, SOB_PYTEST_FACTS=str(tmp / f"{spec['id']}.pytest-facts.json"))
             if spec.get("pythonpath"):
@@ -543,6 +588,9 @@ class Collector:
                 "collect_interfaces": _interfaces(),
             },
             "env": {k: FIXED_ENV[k] for k in ("TZ", "LANG", "NO_COLOR", "COLUMNS", "TERM")},
+            "clock": ({"faketime": self.clock_value, "lib": "libfaketime", "rule": "pinned commit time + 1 day",
+                       "applies_to": "git and ls commands"}
+                      if getattr(self, "clock_value", None) and self.needs_clock(spec) else None),
         }
         # corpus는 Docker(Linux) 수집으로 통일한다. 그 밖의 수집본은 다시 수집할 대상으로 표시한다.
         c = meta["collector"]

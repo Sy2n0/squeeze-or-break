@@ -254,3 +254,25 @@ def test_scratch_outside_repo_is_cleared_between_samples(tmp_path):
          "facts": [{"type": "declared", "values": [{"kind": "line", "value": "fresh"}]}]} for i in range(2)]}
     out = {s.sample_id: s.output for s in Collector(recipe).collect()}
     assert out == {"s0": "fresh\n", "s1": "fresh\n"}, out
+
+
+def test_fixed_clock_applies_only_to_date_dependent_commands(tmp_path, monkeypatch):
+    """git(상대 날짜)과 ls(날짜 형식)만 고정 시계로 돈다. pytest·npm 등 시간 제한을 쓰는 프로그램에는 걸지 않는다."""
+    from squeeze_or_break.corpus import Collector
+    from squeeze_or_break.corpus import collect as C
+
+    c = Collector({"id": "x", "license": "MIT", "samples": []})
+    assert c.needs_clock({"kind": "git-log"}) and c.needs_clock({"kind": "git-diff"})
+    assert c.needs_clock({"kind": "command", "run": ["ls", "-laR", "src"]})
+    assert not c.needs_clock({"kind": "pytest"})
+    assert not c.needs_clock({"kind": "command", "run": ["npm", "ls", "--all"]})
+    assert not c.needs_clock({"kind": "command", "run": ["python", "-m", "pip", "install", "x"]})
+    # libfaketime이 있으면 git·ls 명령 환경에만 FAKETIME이 들어간다
+    fake = tmp_path / "libfaketime.so.1"
+    fake.write_bytes(b"")
+    monkeypatch.setattr(C, "FAKETIME_LIB", str(fake))
+    c._clocked({}, tmp_path)
+    _, env_ls = c._command({"kind": "command", "id": "a", "run": ["ls", "-l"]}, tmp_path, {}, tmp_path)
+    _, env_py = c._command({"kind": "pytest", "id": "b", "args": []}, tmp_path, {}, tmp_path)
+    assert env_ls.get("FAKETIME") == "2026-11-30 00:00:00" and "LD_PRELOAD" in env_ls
+    assert "FAKETIME" not in env_py and "LD_PRELOAD" not in env_py
