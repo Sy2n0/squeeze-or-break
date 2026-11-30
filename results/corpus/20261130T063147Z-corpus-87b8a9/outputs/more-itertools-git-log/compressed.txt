@@ -1,0 +1,34 @@
+# squeez [git] 1683→294 tokens (-83%) <TIME> [adaptive: Full]
+[squeez: full 183-line output stored — call squeez_retrieve with key="6e3b28a2889b1936" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=git log -n 25 --no-merges
+total_lines=183
+unique_files=0
+ids_preserved:
+  - 0672d325721eff54ccc7c5b4e3076f4fc3a259a2
+  - 1c87eea3c821edc8d3c9cbf43961a97ac0689e04
+  - 270267b3de1eb10d135b7309ea90045fe3eea1f9
+  - 45bb29bbd27daf885ab5bebfa03a79505d373737
+  - 45c65a3dc532dadf014d53bcaa0c2f38cbeacfe1
+  - 56a469cd7f3522d2f391060957b02be81809afb5
+vocab: com author commit date gmail oct bayles bbayles fri noreply
+tail_preserved=20
+
+    WIP release ntoes 11.2.0
+
+commit 98562cab0718e79404bb64bdd355541c90c6bdcb
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 14:39:22 2026 -0500
+
+    Revert PR 1194 changes to tail
+
+commit 0ab351d380cccb5b6989ca437cf92aa8fdfafe81
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 14:32:11 2026 -0500
+
+    Revert PR 1182 changes to iter_index
+
+commit 4e2c3414eff309842beaa86be17273821f4a51cc
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 14:04:43 2026 -0500
+
+    Swap 3.10 for 3.15

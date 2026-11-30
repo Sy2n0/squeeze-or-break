@@ -1,0 +1,11 @@
+Looking in links: <CACHE>/prefetch/pip-install/black
+Processing <CACHE>/prefetch/pip-install/black/black-24.10.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl
+Processing <CACHE>/prefetch/pip-install/black/click-8.5.1-py3-none-any.whl (from black==24.10.0)
+Processing <CACHE>/prefetch/pip-install/black/mypy_extensions-1.2.0-py3-none-any.whl (from black==24.10.0)
+Processing <CACHE>/prefetch/pip-install/black/packaging-26.4-py3-none-any.whl (from black==24.10.0)
+Processing <CACHE>/prefetch/pip-install/black/pathspec-1.1.1-py3-none-any.whl (from black==24.10.0)
+Processing <CACHE>/prefetch/pip-install/black/platformdirs-4.14.9-py3-none-any.whl (from black==24.10.0)
+Installing collected packages: platformdirs, pathspec, packaging, mypy-extensions, click, black
+
+
+Successfully installed black-24.10.0 click-8.5.1 mypy-extensions-1.2.0 packaging-26.4 pathspec-1.1.1 platformdirs-4.14.9

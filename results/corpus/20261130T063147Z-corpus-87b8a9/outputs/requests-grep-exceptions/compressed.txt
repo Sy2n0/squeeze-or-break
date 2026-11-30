@@ -1,0 +1,12 @@
+# squeez [grep] 1239→222 tokens (-83%) <TIME> [adaptive: Full]
+[squeez: full 65-line output stored — call squeez_retrieve with key="61c69c37bf517c02" to expand, or squeez_stash_search to find it later]
+src/requests/models.py: 22 matches [squeez: collapsed]
+src/requests/cookies.py: 7 matches [squeez: collapsed]
+src/requests/structures.py:114:            raise AttributeError(
+src/requests/adapters.py: 22 matches [squeez: collapsed]
+src/requests/auth.py:82:        raise NotImplementedError("Auth hooks must be callable.")
+src/requests/sessions.py:217:                raise TooManyRedirects(
+src/requests/sessions.py:276:            # value ensures `rewindable` will be True, allowing us to raise an
+src/requests/sessions.py:768:            raise ValueError("You can only send PreparedRequests.")
+src/requests/sessions.py:881:        raise InvalidSchema(f"No connection adapters were found for {url!r}")
+src/requests/utils.py: 8 matches [squeez: collapsed]

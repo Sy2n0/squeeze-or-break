@@ -1,0 +1,8 @@
+
+<WORKDIR>/lib/command.js
+   535:30  error  'CommanderError' is not defined  no-undef
+  1322:15  error  'CommanderError' is not defined  no-undef
+  1345:34  error  'CommanderError' is not defined  no-undef
+
+✖ 3 problems (3 errors, 0 warnings)
+

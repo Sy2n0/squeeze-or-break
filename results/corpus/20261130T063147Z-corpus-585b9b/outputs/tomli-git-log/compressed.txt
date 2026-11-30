@@ -1,0 +1,219 @@
+commit 43a86ade8b795c6ef9b4ec53372a607cd1ed426f
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 21:06:22 2026 +0300
+
+    Update benchmark results
+
+commit 5d51b8f567df7a0e93e6da889b70f507627e9892
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 18:37:41 2026 +0300
+
+    Add 2.3.2 changelog (#323)
+    
+    * Add 2.3.2 changelog
+    
+    * Clarification
+
+commit a2a578949199336ebc3884eeba4aede87da41ef2
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 15:03:44 2026 +0300
+
+    Bump version: 2.4.1 → 2.5.0
+
+commit 94a60819c4f0b244829513f19f3caf64ef16b466
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 15:02:23 2026 +0300
+
+    Add 2.5.0 changelog
+
+commit 85f8748d51e42f4bb1f4969e3911fa8e52eaa7b5
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 14:07:18 2026 +0300
+
+    Update README.md
+
+commit 70fd4609dd97ea30ade101a4c8deb37ff2d694ed
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 13:49:22 2026 +0300
+
+    Allow flit_core v4
+
+commit 00d06107cad00485e1d4eb0b51a2ec3980d52c1c
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 13:48:42 2026 +0300
+
+    Update pre-commit
+
+commit eb93c1225a5540e61a3a4054673e364fc6efe307
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 12:36:32 2026 +0200
+
+    Improve tomllib compatibility and sync docs (#299)
+
+commit 18d8d59db6d632ebbcfe63f1f7636145d652da21
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Oct 6 14:18:34 2026 +0300
+
+    Bump cibuildwheel for Python 3.15 wheels (#317)
+    
+    * Bump cibuildwheel for Python 3.15 wheels
+    
+    * Remove cibuildwheel Python 3.8 skip
+    
+    * Skip lazy import test if mypyc compiled
+
+commit 1e6e869aa9dbbddc492608944e82d9ad5397280f
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Oct 6 13:50:46 2026 +0300
+
+    Set smaller MAX_INLINE_NESTING to avoid python:3.13-alpine worker thread crash
+
+commit c3299981db699cacabbd6edd0e32934f5e3e600b
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Oct 5 20:44:01 2026 +0300
+
+    Use Trusted Publishing
+
+commit ba611c5a97da9226533e3c39d5c46c0b55b80acb
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Oct 5 20:30:19 2026 +0300
+
+    Add zizmor security scanner to pre-commit (#301)
+    
+    * Add zizmor security scanner to pre-commit
+    
+    * Hash pin <AUTHOR> Actions
+    
+    * Set minimal permissions
+    
+    * Fix credential persistence through <AUTHOR> Actions artifacts
+    
+    * Ignore use-trusted-publishing for now
+
+commit 8479ed2902bafb7be7ac5f4431d42201ea640361
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Oct 4 15:07:48 2026 +0300
+
+    Fix flake8-builtins error
+
+commit 5a77b12a7a9f052ce5a20c335d2825658f6aea52
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Apr 14 11:34:49 2026 +0200
+
+    Use frozendict on Python 3.15
+    
+    On Python 3.15, use the new built-in type frozendict, instead of
+    types.MappingProxyType, for BASIC_STR_ESCAPE_REPLACEMENTS constant.
+
+commit 50d7e476e7573b5515178957ca5284233d7fb711
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Apr 7 15:22:27 2026 +0200
+
+    Show missing lines in CI coverage report
+
+commit b7e1bcccb9b5ec8f1bd3ca8ce2b940b37531204e
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Apr 10 12:26:16 2026 +0200
+
+    Use Python 3.15 lazy import (#295)
+    
+    * Use Python 3.15 lazy import
+    
+    Use Python 3.15 lazy imports to only load regular expressions when
+    needed: to parse numbers, datetime or localtime.
+
+commit c5f44690c68c5ed29534faa8f9df18882113728c
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Mar 25 22:11:29 2026 +0200
+
+    Bump version: 2.4.0 → 2.4.1
+
+commit 2bcd2627d5fcc262f734eaa730b62c0915d1e0d3
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Mar 25 21:56:11 2026 +0200
+
+    Add change log for 2.4.1 and 2.3.1
+
+commit e1fdb94bc998377f1c2545c7cd4f70ff2a3fb4e4
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Mar 25 20:42:38 2026 +0100
+
+    Limit number of parts of a key (#286)
+    
+    * Limit number of parts of a key
+    
+    tomli has quadratic time complexity when handling parts of a key
+    (via Flags.is_ calls in key_value_rule's loop, and maybe elsewhere).
+    This isn't a problem unless a document has an excessive number (10_000-ish)
+    of parts in a key. Limiting input seems like the best fix here.
+    
+    `sys.getrecursionlimit` and `RecursionError` is already (and in the non-mypyc
+    version, implicitly) used for `MAX_INLINE_NESTING`.
+    Keys aren't parsed recursively, but that's an implementation detail;
+    `RecursionError` works nicely for names recursive structures.
+
+commit c20c49113890c226ffb27a67befe20d14fcf0c73
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Feb 23 22:22:51 2026 +0200
+
+    pre-commit autoupdate
+
+commit 920e20b1cf495b63f6d4a6aa3cd5e4ff25f5f5a7
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Jan 12 10:28:22 2026 +0200
+
+    Update performance benchmark and results
+
+commit a678e6fdeffa89bd28e4ecc148b926a4e1bbbc7b
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Jan 11 13:08:32 2026 +0200
+
+    Bump version: 2.3.0 → 2.4.0
+
+commit b8a1358cd4f3932b910333e0179270093596ce64
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Jan 11 12:52:44 2026 +0200
+
+    Tests: remove now needless "TOML compliance"->"burntsushi" format conversion
+
+commit 497937545351e0b4c8afe2299d5ddfb4a7e050cc
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Jan 11 12:35:36 2026 +0200
+
+    Update <AUTHOR> actions
+
+commit f890dd1719da0e0f4e83cac39218ba2ded61fa94
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Jan 11 12:26:20 2026 +0200
+
+    Update pre-commit hooks
+
+commit d9c65c3379b8b92dfab52c8c694605b1aea5a65d
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Jan 11 12:23:34 2026 +0200
+
+    Add 2.4.0 change log
+
+commit 0efe49d88c2d6ee38e3ad21bfcf64249968fe6c4
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Jan 11 12:18:25 2026 +0200
+
+    Update README for v2.4.0
+
+commit 9eb2125ef49071e673d42e383b5221a268665193
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sat Jan 10 21:15:34 2026 +0200
+
+    TOML 1.1: Make seconds optional in Date-Time and Time (#203)
+
+commit 12314bde5b89a8bdc32de7403a2a4cf786187bbc
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sat Jan 10 15:06:14 2026 +0200
+
+    TOML 1.1: Add \xHH Unicode escape code to basic strings (#202)
+
+commit 2a2aa62f1bc71b89b74d41dd2ab67b5dd24bc129
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sat Jan 10 14:41:08 2026 +0200
+
+    TOML 1.1: Allow newlines and trailing comma in inline tables (#200)

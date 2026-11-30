@@ -1,0 +1,72 @@
+src/requests/models.py
+195:            raise ValueError("Files must be provided.")
+197:            raise ValueError("Data must not be a string.")
+263:            raise ValueError(f'Unsupported event specified, with event name "{event}"')
+480:            raise UnicodeError
+513:            raise InvalidURL(*e.args)
+516:            raise MissingSchema(
+522:            raise InvalidURL(f"Invalid URL {url!r}: No host supplied")
+532:                raise InvalidURL("URL has an invalid label.")
+534:            raise InvalidURL("URL has an invalid label.")
+596:                raise InvalidJSONError(ve, request=self)
+623:                raise NotImplementedError(
+941:                    raise ChunkedEncodingError(e)
+943:                    raise ContentDecodingError(e)
+945:                    raise ConnectionError(e)
+947:                    raise RequestsSSLError(e)
+959:            raise StreamConsumedError()
+963:            raise TypeError(
+1041:                raise RuntimeError("The content for this response was already consumed")
+1117:                    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+1122:            # Catch JSON-related errors and raise as requests.JSONDecodeError
+1124:            raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+1171:            raise HTTPError(http_error_msg, response=self)
+src/requests/cookies.py
+91:        raise NotImplementedError(
+421:        raise KeyError(f"name={name!r}, domain={domain!r}, path={path!r}")
+444:                            raise CookieConflictError(
+452:        raise KeyError(f"name={name!r}, domain={domain!r}, path={path!r}")
+518:        raise TypeError(
+539:            raise TypeError(f"max-age: {morsel['max-age']} must be integer")
+614:        raise ValueError("You can only merge into CookieJar")
+src/requests/structures.py
+114:            raise AttributeError(
+src/requests/adapters.py
+67:        raise InvalidSchema("Missing dependencies for SOCKS support.")
+151:        raise NotImplementedError
+155:        raise NotImplementedError
+332:                raise OSError(
+356:                raise OSError(
+361:                raise OSError(
+491:            raise InvalidURL(e, request=request)
+496:                raise InvalidProxyURL(
+541:                raise InvalidProxyURL(
+666:            raise InvalidURL(e, request=request)
+686:                raise ValueError(
+711:            raise ConnectionError(err, request=request)
+717:                    raise ConnectTimeout(e, request=request)
+720:                raise RetryError(e, request=request)
+723:                raise ProxyError(e, request=request)
+727:                raise SSLError(e, request=request)
+729:            raise ConnectionError(e, request=request)
+732:            raise ConnectionError(e, request=request)
+735:            raise ProxyError(e)
+740:                raise SSLError(e, request=request)
+742:                raise ReadTimeout(e, request=request)
+744:                raise InvalidHeader(e, request=request)
+src/requests/auth.py
+82:        raise NotImplementedError("Auth hooks must be callable.")
+src/requests/sessions.py
+217:                raise TooManyRedirects(
+276:            # value ensures `rewindable` will be True, allowing us to raise an
+768:            raise ValueError("You can only send PreparedRequests.")
+881:        raise InvalidSchema(f"No connection adapters were found for {url!r}")
+src/requests/utils.py
+274:            # we'll just skip netrc auth unless explicitly asked to raise errors.
+365:        raise ValueError("cannot encode objects that are not 2-tuples")
+399:        raise ValueError("cannot encode objects that are not 2-tuples")
+693:                raise InvalidURL(f"Invalid percent-escape sequence: '{h}'")
+1109:        raise InvalidHeader(
+1116:        raise InvalidHeader(
+1151:            raise UnrewindableBodyError(
+1155:        raise UnrewindableBodyError("Unable to rewind request body for redirect.")

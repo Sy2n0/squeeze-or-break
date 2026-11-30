@@ -1,0 +1,178 @@
+commit 34e513b402804d0ab489b586ab3d7eb90a261bda
+Author: <AUTHOR> <<EMAIL>>
+Date: Sat Nov 14 14:56:51 2026 +0400
+Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values
+CHANGES.md | 2 +-
+src/click/_utils.py | 6 ------
+tests/test_utils/test_sentinel.py | 11 ++++++++---
+3 files changed, 9 insertions(+), 10 deletions(-)
+commit 884772088134d701385458a99bb6da0a5bb80d42
+Author: <AUTHOR> <<EMAIL>>
+Date: Sat Nov 14 14:56:29 2026 +0400
+Use `t.Self` and `catch_warnings()` filter arguments
+src/click/_compat.py | 2 +-
+src/click/_termui_impl.py | 2 +-
+src/click/core.py | 2 +-
+src/click/utils.py | 4 ++--
+tests/test_arguments.py | 4 +---
+tests/test_deprecations.py | 6 ++----
+tests/test_options.py | 3 +--
+7 files changed, 9 insertions(+), 14 deletions(-)
+commit a2b9b2f29580aa253fdbc210718f047a1e98b916
+Author: <AUTHOR> <<EMAIL>>
+Date: Thu Nov 12 16:19:06 2026 +0400
+Drop support Python 3.10
+.github/workflows/nightly.yaml | 1 -
+.github/workflows/tests.yaml | 1 -
+CHANGES.md | 1 +
+examples/aliases/pyproject.toml | 2 +-
+examples/colors/pyproject.toml | 2 +-
+examples/completion/pyproject.toml | 2 +-
+examples/complex/pyproject.toml | 2 +-
+examples/imagepipe/pyproject.toml | 2 +-
+examples/inout/pyproject.toml | 2 +-
+examples/naval/pyproject.toml | 2 +-
+examples/repo/pyproject.toml | 2 +-
+examples/termui/pyproject.toml | 2 +-
+examples/validation/pyproject.toml | 2 +-
+pyproject.toml | 8 +-
+src/click/core.py | 4 +-
+src/click/decorators.py | 18 ++--
+src/click/types.py | 51 +++-------
+src/click/utils.py | 6 +-
+tests/test_basic.py | 2 +-
+tests/test_options.py | 3 -
+tests/typing/typing_aliased_group.py | 2 +-
+tests/typing/typing_confirmation_option.py | 2 +-
+tests/typing/typing_edit.py | 3 +-
+tests/typing/typing_group_kw_options.py | 2 +-
+tests/typing/typing_help_option.py | 2 +-
+tests/typing/typing_options.py | 2 +-
+tests/typing/typing_password_option.py | 3 +-
+tests/typing/typing_path.py | 3 +-
+tests/typing/typing_progressbar.py | 2 +-
+tests/typing/typing_prompt.py | 2 +-
+tests/typing/typing_simple_example.py | 2 +-
+tests/typing/typing_version_option.py | 2 +-
+uv.lock | 367 +++++++++------------------------------------------------------------
+33 files changed, 92 insertions(+), 417 deletions(-)
+commit cad975587f91ca2c9dde0ccaaaa75aa33a39554c
+Author: <AUTHOR> <<EMAIL>>
+Date: Thu Nov 12 14:29:41 2026 +0400
+parameter receives an open file object, not path
+docs/handling-files.md | 3 +++
+1 file changed, 3 insertions(+)
+commit 7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce
+Author: <AUTHOR> <<EMAIL>>
+Date: Mon Nov 2 10:39:33 2026 +0400
+Help pages no longer break line within hyphenated word
+Closes #3362, reverts part of #3420.
+CHANGES.md | 2 ++
+docs/documentation.md | 14 ++++----
+src/click/_textwrap.py | 102 +++++-------------------------------------------------
+src/click/formatting.py | 11 +++++-
+tests/test_compat.py | 23 -------------
+tests/test_formatting.py | 163 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---------
+6 files changed, 174 insertions(+), 141 deletions(-)
+commit 94ad94f33ca7e0a04748cf9c084e343e7a608dfa
+Author: <AUTHOR> <<EMAIL>>
+Date: Thu Oct 29 11:59:49 2026 +0400
+Document Click UI scope and give `click-contrib` its own section
+docs/contrib.md | 33 +++++++++++++++++++++------------
+docs/faqs.md | 14 ++++++++++++++
+2 files changed, 35 insertions(+), 12 deletions(-)
+commit 90a2973f85fffc4d8a20effb2bcdff3f394c5e62
+Author: <AUTHOR> <<EMAIL>>
+Date: Mon Oct 26 12:58:01 2026 +0400
+Add `context_settings` parameter to `CliRunner.invoke`
+Closes #2110
+CHANGES.md | 3 +++
+docs/testing.md | 33 ++++++++++++++++++++++++++++++++-
+src/click/testing.py | 16 +++++++++++++++-
+tests/test_termui.py | 80 ++++++++++++++++++++++++++++++++++++++++++--------------------------------------
+tests/test_testing.py | 86 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+5 files changed, 178 insertions(+), 40 deletions(-)
+commit 40134e1a8521d655984877abfbe80b87e3e67b49
+Author: <AUTHOR> <<EMAIL>>
+Date: Fri Nov 6 10:31:03 2026 +0400
+Add Python 3.15 to test matrix
+.github/workflows/nightly.yaml | 13 +++++++------
+.github/workflows/tests.yaml | 7 ++++---
+pyproject.toml | 6 +++---
+3 files changed, 14 insertions(+), 12 deletions(-)
+commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+Author: <AUTHOR> <<EMAIL>>
+Date: Thu Nov 5 22:25:43 2026 -0800
+Release version 8.5.1
+pyproject.toml | 2 +-
+uv.lock | 2 +-
+2 files changed, 2 insertions(+), 2 deletions(-)
+commit 1ff766d6a38cf80d9b881e629ec5037e793c2bcf
+Author: <AUTHOR> <<EMAIL>>
+Date: Thu Nov 5 22:24:46 2026 -0800
+Remove documentation changelog entry.
+CHANGES.md | 3 +--
+1 file changed, 1 insertion(+), 2 deletions(-)
+commit df7fe0b97297d07748dc2f88008e2bd136e0cf43
+Author: <AUTHOR> <<EMAIL>>
+Date: Thu Nov 5 12:10:10 2026 +0400
+Remove issue and PR references outside changelog
+.github/ISSUE_TEMPLATE/bug-report.md | 4 +-
+.github/ISSUE_TEMPLATE/config.yml | 3 --
+CHANGES.md | 3 +-
+docs/upgrade-guides.md | 2 +-
+src/click/_termui_impl.py | 8 ++--
+src/click/core.py | 83 +++++++++++++++-----------------------
+src/click/decorators.py | 14 +++----
+src/click/shell_completion.py | 27 +++++--------
+src/click/testing.py | 26 ++++++------
+tests/test_abort_interrupt.py | 30 ++++++--------
+tests/test_arguments.py | 1 -
+tests/test_basic.py | 16 ++------
+tests/test_commands.py | 11 ++---
+tests/test_context.py | 2 -
+tests/test_defaults.py | 43 ++++++--------------
+tests/test_formatting.py | 17 ++++----
+tests/test_options.py | 157 ++++++++++++++++++++++++------------------------------------------------
+tests/test_stream_lifecycle.py | 51 ++++++++++++++----------
+tests/test_termui.py | 108 ++++++++++++++++++++++---------------------------
+tests/test_testing.py | 20 +++++-----
+tests/test_types/test_File.py | 7 ++--
+tests/test_types/test_convert_type.py | 16 +-------
+tests/test_utils/test_echo.py | 8 +---
+tests/test_utils/test_echo_via_pager.py | 14 +++----
+tests/test_utils/test_prompt.py | 9 ++---
+tests/test_utils/test_style.py | 5 +--
+26 files changed, 266 insertions(+), 419 deletions(-)
+commit 9048ab0c885f3a5a320f00559d0cbb8769113741
+Author: <AUTHOR> <<EMAIL>>
+Date: Thu Nov 5 15:36:50 2026 +0400
+Bump `pypa/gh-action-pypi-publish` to `v1.14.3`
+.github/workflows/publish.yaml | 2 +-
+1 file changed, 1 insertion(+), 1 deletion(-)
+commit ff0c3692a06e3bbf464ab31fe745cce02dfd16ca
+Author: <AUTHOR> <<EMAIL>>
+Date: Tue Oct 27 12:13:58 2026 +0400
+Add standalone application guide Nuitka
+Adopt same template Briefcase tutorial proposed in #3315.
+CHANGES.md | 1 +
+docs/index.md | 3 +-
+docs/{standalone-apps.md => standalone-apps-briefcase.md} | 14 ++--
+docs/standalone-apps-nuitka.md | 208 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+4 files changed, 218 insertions(+), 8 deletions(-)
+commit c4dd0cd968f61d0ee7a163af810bd695ed893ec3
+Author: <AUTHOR> <<EMAIL>>
+Date: Wed Sep 9 14:01:24 2026 +0400
+Stop passing deprecated command's help text through `gettext`
+CHANGES.md | 2 ++
+src/click/core.py | 4 ++--
+tests/test_commands.py | 20 ++++++++++++++++++++
+3 files changed, 24 insertions(+), 2 deletions(-)
+commit 5c1963ae06bf17094f67dcb8f64c089ef1e52209
+Author: <AUTHOR> <<EMAIL>>
+Date: Thu Oct 29 14:59:16 2026 +0400
+Document `less` interruption behavior
+Closes #3886
+docs/faqs.md | 9 +++++++++
+1 file changed, 9 insertions(+)
+[797 words compressed to 784 (from 226 source lines). Original content preserved. Retrieve more: hash=495bde3316a2684b18ee642b]

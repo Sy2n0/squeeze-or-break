@@ -1,0 +1,84 @@
+644  _termui_impl.py  31.9K
+644  _textwrap.py  3.2K
+644  _utils.py  1.1K
+644  _winconsole.py  8.2K
+644  core.py  152.6K
+644  decorators.py  21.2K
+644  exceptions.py  11.6K
+644  formatting.py  10.6K
+644  globals.py  1.9K
+644  parser.py  18.6K
+644  py.typed  0B
+644  shell_completion.py  25.4K
+644  termui.py  35.0K
+644  testing.py  28.8K
+644  types.py  45.6K
+644  utils.py  20.8K
+644  conftest.py  131B
+644  test_abort_interrupt.py  5.1K
+644  test_arguments.py  38.0K
+644  test_basic.py  27.7K
+644  test_chain.py  5.7K
+644  test_command_decorators.py  1.8K
+644  test_commands.py  22.3K
+644  test_compat.py  7.5K
+644  test_context.py  22.4K
+644  test_custom_classes.py  3.0K
+644  test_defaults.py  18.4K
+644  test_deprecations.py  9.2K
+644  test_formatting.py  22.7K
+644  test_imports.py  1.5K
+644  test_info_dict.py  10.1K
+644  test_normalization.py  1.8K
+644  test_options.py  130.4K
+644  test_parser.py  915B
+644  test_shell_completion.py  20.0K
+644  test_stream_lifecycle.py  16.2K
+644  test_termui.py  67.9K
+644  test_testing.py  27.9K
+644  __init__.py  0B
+644  test_FileError.py  180B
+644  __init__.py  0B
+644  test_Choice.py  224B
+644  test_File.py  994B
+644  test_FloatRange.py  1.1K
+644  test_FuncParamType.py  539B
+644  test_IntRange.py  1.2K
+644  test_ParamType.py  746B
+644  test_Path.py  5.5K
+644  test_convert_type.py  3.1K
+644  __init__.py  0B
+644  test_KeepOpenFile.py  331B
+644  test_LazyFile.py  359B
+644  test__detect_program_name.py  762B
+644  test__expand_args.py  666B
+644  test_confirm.py  1.4K
+644  test_echo.py  4.8K
+644  test_echo_via_pager.py  8.6K
+644  test_format_filename.py  383B
+644  test_make_default_short_help.py  2.3K
+644  test_open_file.py  3.3K
+644  test_prompt.py  3.0K
+644  test_sentinel.py  2.4K
+644  test_style.py  5.2K
+644  typing_aliased_group.py  1.2K
+644  typing_confirmation_option.py  316B
+644  typing_edit.py  293B
+644  typing_group_kw_options.py  145B
+644  typing_help_option.py  251B
+644  typing_options.py  380B
+644  typing_password_option.py  243B
+644  typing_path.py  1.4K
+644  typing_progressbar.py  548B
+644  typing_prompt.py  1.5K
+644  typing_simple_example.py  497B
+644  typing_version_option.py  277B
+docs:
+docs/_static:
+src:
+src/click:
+tests:
+tests/test_exceptions:
+tests/test_types:
+tests/test_utils:
+tests/typing:

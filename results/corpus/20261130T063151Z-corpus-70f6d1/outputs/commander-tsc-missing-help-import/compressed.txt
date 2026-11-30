@@ -1,0 +1,3 @@
+lib/command.js(200,15): error TS2304: Cannot find name 'Help'.
+lib/command.js(204,30): error TS2304: Cannot find name 'Help'.
+TypeScript: 2 errors in 1 files

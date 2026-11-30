@@ -1,0 +1,33 @@
+# squeez [ls] 2986→936 tokens (-69%) <TIME> [adaptive: Full]
+[squeez: full 240-line output stored — call squeez_retrieve with key="fc32acb7f9c354b2" to expand, or squeez_stash_search to find it later]
+src:
+total 12
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 9 <USER> <USER> 4096 Oct 30 15:05 ..
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 flask
+src/flask:
+total 276
+drwxr-xr-x 4 <USER> <USER>  4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER>  4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER>  2072 Oct 30 15:05 __init__.py
+-rw-r--r-- 1 <USER> <USER>    30 Oct 30 15:05 __main__.py
+-rw-r--r-- 1 <USER> <USER> 67780 Oct 30 15:05 app.py
+-rw-r--r-- 1 <USER> <USER>  4541 Oct 30 15:05 blueprints.py
+-rw-r--r-- 1 <USER> <USER> 36756 Oct 30 15:05 cli.py
+-rw-r--r-- 1 <USER> <USER> 13219 Oct 30 15:05 config.py
+-rw-r--r-- 1 <USER> <USER> 18261 Oct 30 15:05 ctx.py
+-rw-r--r-- 1 <USER> <USER>  6070 Oct 30 15:05 debughelpers.py
+-rw-r--r-- 1 <USER> <USER>  2414 Oct 30 15:05 globals.py
+-rw-r--r-- 1 <USER> <USER> 24511 Oct 30 15:05 helpers.py
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 30 15:05 json
+-rw-r--r-- 1 <USER> <USER>  2377 Oct 30 15:05 logging.py
+-rw-r--r-- 1 <USER> <USER>     0 Oct 30 15:05 py.typed
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 30 15:05 sansio
+-rw-r--r-- 1 <USER> <USER> 14955 Oct 30 15:05 sessions.py
+-rw-r--r-- 1 <USER> <USER>   750 Oct 30 15:05 signals.py
+-rw-r--r-- 1 <USER> <USER>  7336 Oct 30 15:05 templating.py
+-rw-r--r-- 1 <USER> <USER> 10134 Oct 30 15:05 testing.py
+-rw-r--r-- 1 <USER> <USER>  3114 Oct 30 15:05 typing.py
+-rw-r--r-- 1 <USER> <USER>  6971 Oct 30 15:05 views.py
+-rw-r--r-- 1 <USER> <USER>  9365 Oct 30 15:05 wrappers.py
+[... 185 lines truncated]

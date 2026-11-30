@@ -1,0 +1,289 @@
+....F.........................................................................s...... [  1%]
+...F............................................................................... [  2%]
+................................................................................................................ [  4%]
+................................................................................................................ [  6%]
+................................................................................................................ [  7%]
+................................................................................................................ [  9%]
+................................................................................................................ [ 11%]
+................................................................................................................ [ 13%]
+................................................................................................................ [ 14%]
+................................................................................................................ [ 16%]
+................................................................................................................ [ 18%]
+................................................................................................................ [ 20%]
+................................................................................................................ [ 21%]
+................................................................................................................ [ 23%]
+................................................................................................................ [ 25%]
+................................................................................................................ [ 27%]
+................................................................................................................ [ 28%]
+................................................................................................................ [ 30%]
+................................................................................................................ [ 32%]
+................................................................................................................ [ 33%]
+................................................................................................................ [ 35%]
+........................................F......................................................F................ [ 37%]
+................................................................................................................ [ 39%]
+................................................................................................................ [ 40%]
+................................................................................................................ [ 42%]
+................................................................................................................ [ 44%]
+................................................................................................................ [ 46%]
+................................................................................................................ [ 47%]
+................................................................................................................ [ 49%]
+................................................................................................................ [ 51%]
+................................................................................................................ [ 53%]
+......................................................................................F..........F.............. [ 54%]
+................................................................................................................ [ 56%]
+.........................................................................FFFFFFF.FFF............................ [ 58%]
+............F..............................................................F.................................... [ 60%]
+................................................................................................................ [ 61%]
+................................................................................................................ [ 63%]
+................................................................................................................ [ 65%]
+................................................................................................................ [ 67%]
+................................................................................................................ [ 68%]
+................................................................................................................ [ 70%]
+................................................................................................................ [ 72%]
+................................................................................................................ [ 74%]
+................................................................................................................ [ 75%]
+................................................................................................................ [ 77%]
+................................................................................................................ [ 79%]
+................................................................................................................ [ 81%]
+................................................................................................................ [ 82%]
+................................................................................................................ [ 84%]
+................................................................................................................ [ 86%]
+................................................................................................................ [ 87%]
+................................................................................................................ [ 89%]
+................................................................................................................ [ 91%]
+................................................................................................................ [ 93%]
+................................................................................................................ [ 94%]
+................................................................................................................ [ 96%]
+................................................................................................................ [ 98%]
+....................................................................................................             [100%]
+======================================================= FAILURES =======================================================
+____________________________________________ IDNATests.test_check_hyphen_ok ____________________________________________
+tests/test_idna.py:205: in test_check_hyphen_ok
+    self.assertTrue(idna.check_hyphen_ok("a--b"))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________ ErrorAttributeTests.test_every_error_code_is_raisable (code='hyphen_3_4') _______________________
+tests/test_idna_errors.py:92: in test_every_error_code_is_raisable
+    with self.assertRaises(idna.IDNAError) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: IDNAError not raised
+____________________________ ErrorAttributeTests.test_positional_attributes_default_to_none ____________________________
+tests/test_idna_errors.py:127: in test_positional_attributes_default_to_none
+    with self.assertRaises(idna.IDNAError) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: IDNAError not raised
+______________________________________________ UTS46Tests.test_uts46_307 _______________________________________________
+tests/test_idna_uts46.py:735: in test_uts46_307
+    self.assertRaises(idna.IDNAError, idna.decode, 'xn--a-ä.pt', strict=True)
+E   AssertionError: IDNAError not raised by decode
+______________________________________________ UTS46Tests.test_uts46_312 _______________________________________________
+tests/test_idna_uts46.py:755: in test_uts46_312
+    self.assertRaises(idna.IDNAError, idna.decode, 'xn--xn--a--gua.pt', strict=True)
+E   AssertionError: IDNAError not raised by decode
+______________________________________________ UTS46Tests.test_uts46_414 _______________________________________________
+tests/test_idna_uts46.py:1151: in test_uts46_414
+    self.assertRaises(idna.IDNAError, idna.decode, 'a.bc--de.f', strict=True)
+E   AssertionError: IDNAError not raised by decode
+______________________________________________ UTS46Tests.test_uts46_415 _______________________________________________
+tests/test_idna_uts46.py:1155: in test_uts46_415
+    self.assertRaises(idna.IDNAError, idna.decode, 'xn--xn---epa', strict=True)
+E   AssertionError: IDNAError not raised by decode
+______________________________________________ UTS46Tests.test_uts46_4333 ______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:16679: in test_uts46_4333
+    self.assertEqual(idna.decode('齙--𝟰.ß', uts46=True, strict=True), '齙--4.ß')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4334 ______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:16683: in test_uts46_4334
+    self.assertEqual(idna.decode('齙--4.ß', uts46=True, strict=True), '齙--4.ß')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4335 ______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:16687: in test_uts46_4335
+    self.assertEqual(idna.decode('齙--4.SS', uts46=True, strict=True), '齙--4.ss')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4336 ______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:16691: in test_uts46_4336
+    self.assertEqual(idna.decode('齙--4.ss', uts46=True, strict=True), '齙--4.ss')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4337 ______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:16695: in test_uts46_4337
+    self.assertEqual(idna.decode('齙--4.Ss', uts46=True, strict=True), '齙--4.ss')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4338 ______________________________________________
+tests/test_idna_uts46.py:16699: in test_uts46_4338
+    self.assertEqual(idna.decode('xn----4-p16k.ss', uts46=True, strict=True), '齙--4.ss')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4339 ______________________________________________
+tests/test_idna_uts46.py:16703: in test_uts46_4339
+    self.assertEqual(idna.decode('xn----4-p16k.xn--zca', uts46=True, strict=True), '齙--4.ß')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4340 ______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:16707: in test_uts46_4340
+    self.assertEqual(idna.decode('齙--𝟰.SS', uts46=True, strict=True), '齙--4.ss')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4341 ______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:16711: in test_uts46_4341
+    self.assertEqual(idna.decode('齙--𝟰.ss', uts46=True, strict=True), '齙--4.ss')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_4342 ______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:16715: in test_uts46_4342
+    self.assertEqual(idna.decode('齙--𝟰.Ss', uts46=True, strict=True), '齙--4.ss')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:479: in check_label
+    check_hyphen_ok(label)
+idna/core.py:321: in check_hyphen_ok
+    raise IDNAError("Label has disallowed hyphens in 3rd and 4th position", code="hyphen_3_4")
+E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+______________________________________________ UTS46Tests.test_uts46_438 _______________________________________________
+tests/test_idna_uts46.py:1247: in test_uts46_438
+    self.assertRaises(idna.IDNAError, idna.decode, 'ä.bc--de.f', strict=True)
+E   AssertionError: IDNAError not raised by decode
+______________________________________________ UTS46Tests.test_uts46_444 _______________________________________________
+tests/test_idna_uts46.py:1271: in test_uts46_444
+    self.assertRaises(idna.IDNAError, idna.decode, 'xn--4ca.bc--de.f', strict=True)
+E   AssertionError: IDNAError not raised by decode
+19 failed, 6409 passed, 1 skipped, 55 subtests passed in <TIME>

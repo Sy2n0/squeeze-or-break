@@ -1,0 +1,27 @@
+# squeez [npm] 5018→444 tokens (-92%) <TIME> [adaptive: Full]
+[squeez: full 311-line output stored — call squeez_retrieve with key="deabbd880a964af6" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=npm ls --all
+total_lines=311
+unique_files=0
+vocab: deduped eslint typescript utils keys path visitor glob core estree
+tail_preserved=20
+| | +-- debug@4.4.3 deduped
+| | +-- minimatch@10.2.6 deduped
+| | +-- semver@7.8.5
+| | +-- tinyglobby@0.2.17
+| | | +-- fdir@6.5.0
+| | | | `-- picomatch@4.0.7 deduped
+| | | `-- picomatch@4.0.7
+| | +-- ts-api-utils@2.5.0 deduped
+| | `-- typescript@6.0.3 deduped
+| +-- @typescript-eslint/utils@8.71.0
+| | +-- @eslint-community/eslint-utils@4.10.1 deduped
+| | +-- @typescript-eslint/scope-manager@8.71.0 deduped
+| | +-- @typescript-eslint/types@8.71.0 deduped
+| | +-- @typescript-eslint/typescript-estree@8.71.0 deduped
+| | +-- eslint@10.12.0 deduped
+| | `-- typescript@6.0.3 deduped
+| +-- eslint@10.12.0 deduped
+| `-- typescript@6.0.3 deduped
+`-- typescript@6.0.3
+

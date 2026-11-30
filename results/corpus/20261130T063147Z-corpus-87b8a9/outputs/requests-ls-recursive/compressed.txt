@@ -1,0 +1,33 @@
+# squeez [ls] 2471→343 tokens (-87%) <TIME> [adaptive: Full]
+[squeez: full 198-line output stored — call squeez_retrieve with key="0311934847dffcd7" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=ls -laR src tests docs
+total_lines=198
+unique_files=2
+top_files:
+  - ../../expired/ca/
+  - ../expired/ca
+ids_preserved:
+  - 108534
+  - 306086
+vocab: <USER> oct drwxr total rst certs docs makefile client expired
+tail_preserved=20
+drwxr-xr-x 5 <USER> <USER> 4096 Oct 26 17:14 ..
+lrwxrwxrwx 1 <USER> <USER>   13 Oct 26 17:14 ca -> ../expired/ca
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 server
+
+tests/certs/valid/server:
+total 28
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>  421 Oct 26 17:14 Makefile
+-rw-r--r-- 1 <USER> <USER>  722 Oct 26 17:14 cert.cnf
+-rw-r--r-- 1 <USER> <USER> 1175 Oct 26 17:14 server.csr
+-rw-r--r-- 1 <USER> <USER> 1704 Oct 26 17:14 server.key
+-rw-r--r-- 1 <USER> <USER> 2770 Oct 26 17:14 server.pem
+
+tests/testserver:
+total 16
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>    0 Oct 26 17:14 __init__.py
+-rw-r--r-- 1 <USER> <USER> 5147 Oct 26 17:14 server.py

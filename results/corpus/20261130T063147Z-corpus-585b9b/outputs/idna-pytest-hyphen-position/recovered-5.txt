@@ -1,0 +1,5 @@
+{
+  "hash": "d541c154cef24d0dba0ecd86",
+  "original_content": "    check_hyphen_ok(label)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nlabel = '\u9f59--4'\n\n    def check_hyphen_ok(label: str) -> bool:\n        \"\"\"Validate the hyphen restrictions for a label.\n    \n        Per :rfc:`5891` \u00a74.2.3.1 a label must not start or end with a hyphen\n        (``U+002D``), and must not have hyphens in both the third and fourth\n        positions (the prefix reserved for A-labels).\n    \n        :param label: The label to check.\n        :returns: ``True`` if the hyphen restrictions are satisfied.\n        :raises IDNAError: If any of the hyphen restrictions are violated.\n        \"\"\"\n        if label[1:3] == \"--\":\n>           raise IDNAError(\"Label has disallowed hyphens in 3rd and 4th position\", code=\"hyphen_3_4\")\nE           idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position\n",
+  "original_item_count": 0
+}

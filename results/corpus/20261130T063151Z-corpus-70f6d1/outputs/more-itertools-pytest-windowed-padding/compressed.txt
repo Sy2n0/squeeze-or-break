@@ -1,0 +1,67 @@
+Pytest: 624 passed, 8 failed in <TIME>
+
+Failures:
+1. [FAIL] WindowedTests.test_basic (n=5)
+     tests/test_more.py:937: in test_basic
+     E   AssertionError: Lists differ: [(1, 2, 3, 4, 5), (2, 3, 4, 5, None)] != [(1, 2, 3, 4, 5)]
+     E   First list contains 1 additional elements.
+     … +2 more E lines
+     E   - [(1, 2, 3, 4, 5), (2, 3, 4, 5, None)]
+     E   + [(1, 2, 3, 4, 5)]
+
+2. [FAIL] WindowedTests.test_basic (n=4)
+     tests/test_more.py:937: in test_basic
+     E   AssertionError: Lists differ: [(1, 2, 3, 4), (2, 3, 4, 5), (3, 4, 5, None)] != [(1, 2, 3, 4),...
+     E   First list contains 1 additional elements.
+     … +3 more E lines
+     E   ?                            -----------------
+     E   + [(1, 2, 3, 4), (2, 3, 4, 5)]
+
+3. [FAIL] WindowedTests.test_basic (n=3)
+     tests/test_more.py:937: in test_basic
+     E   AssertionError: Lists differ: [(1, 2, 3), (2, 3, 4), (3, 4, 5), (4, 5, None)] != [(1, 2, 3), ...
+     E   First list contains 1 additional elements.
+     … +3 more E lines
+     E   ?                                 --------------
+     E   + [(1, 2, 3), (2, 3, 4), (3, 4, 5)]
+
+4. [FAIL] WindowedTests.test_basic (n=2)
+     tests/test_more.py:937: in test_basic
+     E   AssertionError: Lists differ: [(1, 2), (2, 3), (3, 4), (4, 5), (5, None)] != [(1, 2), (2, 3),...
+     E   First list contains 1 additional elements.
+     … +3 more E lines
+     E   ?                                -----------
+     E   + [(1, 2), (2, 3), (3, 4), (4, 5)]
+
+5. [FAIL] WindowedTests.test_step (n=3, step=2)
+     tests/test_more.py:957: in test_step
+     E   AssertionError: Lists differ: [(1, 2, 3), (3, 4, 5), (5, 6, 7), (7, None, None)] != [(1, 2, 3...
+     E   First list contains 1 additional elements.
+     … +3 more E lines
+     E   ?                                 -----------------
+     E   + [(1, 2, 3), (3, 4, 5), (5, 6, 7)]
+
+6. [FAIL] ReplaceTests.test_window_size
+     tests/test_more.py:4269: in test_window_size
+     E   AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9, None] != [3, 4, 5, 6, 7, 8, 9]
+     E   First list contains 1 additional elements.
+     … +3 more E lines
+     E   ?                     ------
+     E   + [3, 4, 5, 6, 7, 8, 9]
+
+7. [FAIL] ReplaceTests.test_window_size_count
+     tests/test_more.py:4287: in test_window_size_count
+     E   AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9, None] != [3, 4, 5, 6, 7, 8, 9]
+     E   First list contains 1 additional elements.
+     … +3 more E lines
+     E   ?                     ------
+     E   + [3, 4, 5, 6, 7, 8, 9]
+
+8. [FAIL] ReplaceTests.test_window_size_end
+     tests/test_more.py:4277: in test_window_size_end
+     E   AssertionError: Lists differ: [0, 1, 2, 3, 4, 5, 6, None] != [0, 1, 2, 3, 4, 5, 6]
+     E   First list contains 1 additional elements.
+     … +3 more E lines
+     E   ?                     ------
+     E   + [0, 1, 2, 3, 4, 5, 6]
+[full output: rtk recall 98b6f07f0aab0df1]

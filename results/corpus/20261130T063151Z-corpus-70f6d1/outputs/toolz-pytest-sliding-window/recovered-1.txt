@@ -1,0 +1,20 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: <WORKDIR>
+configfile: pyproject.toml
+collected 142 items
+
+toolz/tests/test_itertoolz.py ...............................F...................                                [ 35%]
+toolz/tests/test_dicttoolz.py ...................................................                                [ 71%]
+toolz/tests/test_functoolz.py ................................s.......                                           [100%]
+
+======================================================= FAILURES =======================================================
+_________________________________________________ test_sliding_window __________________________________________________
+toolz/tests/test_itertoolz.py:329: in test_sliding_window
+    assert list(sliding_window(2, [1, 2, 3, 4])) == [(1, 2), (2, 3), (3, 4)]
+E   assert [(2, 3), (3, 4)] == [(1, 2), (2, 3), (3, 4)]
+E     
+E     At index 0 diff: (2, 3) != (1, 2)
+E     Right contains one more item: (3, 4)
+E     Use -v to get more diff
+====================================== 1 failed, 140 passed, 1 skipped in <TIME> =======================================

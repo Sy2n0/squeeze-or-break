@@ -1,0 +1,19 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: <WORKDIR>
+configfile: pyproject.toml
+collected 142 items
+
+toolz/tests/test_itertoolz.py .................................F.................                                [ 35%]
+toolz/tests/test_dicttoolz.py ...................................................                                [ 71%]
+toolz/tests/test_functoolz.py ................................s.......                                           [100%]
+
+======================================================= FAILURES =======================================================
+____________________________________________________ test_partition ____________________________________________________
+toolz/tests/test_itertoolz.py:341: in test_partition
+    assert list(partition(3, range(4), pad=-1)) == [(0, 1, 2),
+E   assert [(0, 1, 2)] == [(0, 1, 2), (3, -1, -1)]
+E     
+E     Right contains one more item: (3, -1, -1)
+E     Use -v to get more diff
+====================================== 1 failed, 140 passed, 1 skipped in <TIME> =======================================

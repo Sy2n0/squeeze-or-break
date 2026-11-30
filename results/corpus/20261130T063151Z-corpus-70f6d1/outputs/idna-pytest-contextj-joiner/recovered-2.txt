@@ -1,0 +1,375 @@
+.......F..............F.......................................................s...... [  1%]
+....F.............................................................................. [  2%]
+................................................................................................................ [  4%]
+................................................................................................................ [  6%]
+................................................................................................................ [  7%]
+................................................................................................................ [  9%]
+...........................................................................................F..........F......... [ 11%]
+.F......................................................F....................................................... [ 13%]
+................................................................................................................ [ 14%]
+................................................................................................................ [ 16%]
+................................................................................................................ [ 18%]
+................................................................................................................ [ 20%]
+................................................................................................................ [ 21%]
+................................................................................................................ [ 23%]
+................................................................................................................ [ 25%]
+................................................................................................................ [ 27%]
+................................................................................................................ [ 28%]
+...........F................................F..........F..........F..........F.................................. [ 30%]
+................................................................................................................ [ 32%]
+................................................................................................................ [ 33%]
+................................................................................................................ [ 35%]
+................................................................................................................ [ 37%]
+................................................................................................................ [ 39%]
+................................................................................................................ [ 40%]
+................................................................................................................ [ 42%]
+................................................................................................................ [ 44%]
+................................................................................................................ [ 46%]
+................................................................................................................ [ 47%]
+................................................................................................................ [ 49%]
+................................................................................................................ [ 51%]
+................................................................................................................ [ 53%]
+................................................................................................................ [ 54%]
+................................................................................................................ [ 56%]
+................................................................................................................ [ 58%]
+................................................................................................................ [ 60%]
+................................................................................................................ [ 61%]
+................................................................................................................ [ 63%]
+................................................................................................................ [ 65%]
+................................................................................................................ [ 67%]
+................................................................................................................ [ 68%]
+...................F..........F......................................................F.......................... [ 70%]
+......F..........F................................F..........F................................F..........F...... [ 72%]
+..........................F..................................................................................... [ 74%]
+................................................................................................................ [ 75%]
+................................................................................................................ [ 77%]
+................................................................................................................ [ 79%]
+................................................................................................................ [ 81%]
+................................................................................................................ [ 82%]
+................................................................................................................ [ 84%]
+................................................................................................................ [ 86%]
+................................................................................................................ [ 87%]
+................................................................................................................ [ 89%]
+................................................................................................................ [ 91%]
+................................................................................................................ [ 93%]
+................................................................................................................ [ 94%]
+................................................................................................................ [ 96%]
+................................................................................................................ [ 98%]
+....................................................................................................             [100%]
+======================================================= FAILURES =======================================================
+____________________________________ IDNATests.test_check_label_contextj_violation _____________________________________
+tests/test_idna.py:242: in test_check_label_contextj_violation
+    idna.check_label(latin + virama + zwnj + latin)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200ca'
+____________________________________________ IDNATests.test_valid_contextj _____________________________________________
+tests/test_idna.py:221: in test_valid_contextj
+    self.assertTrue(idna.valid_contextj(virama + zwnj, 1))  # Preceding Virama
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: False is not true
+___________________ ErrorAttributeTests.test_every_error_code_is_raisable (code='unknown_codepoint') ___________________
+tests/test_idna_errors.py:94: in test_every_error_code_is_raisable
+    self.assertEqual(ctx.exception.code, code)
+E   AssertionError: 'contextj' != 'unknown_codepoint'
+E   - contextj
+E   + unknown_codepoint
+____________________________ ErrorAttributeTests.test_unknown_codepoint_adjacent_to_joiner _____________________________
+tests/test_idna_errors.py:113: in test_unknown_codepoint_adjacent_to_joiner
+    self.assertNotIsInstance(err, idna.InvalidCodepointContext)
+E   AssertionError: InvalidCodepointContext("Joiner U+200C not allowed at position 2 in 'a\\u200cb'") is an instance of <class 'idna.core.InvalidCodepointContext'>
+______________________________________________ UTS46Tests.test_uts46_158 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:155: in test_uts46_158
+    self.assertEqual(idna.decode('a्\u200cb', uts46=True, strict=True), 'a्\u200cb')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+______________________________________________ UTS46Tests.test_uts46_159 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:159: in test_uts46_159
+    self.assertEqual(idna.decode('A्\u200cB', uts46=True, strict=True), 'a्\u200cb')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+______________________________________________ UTS46Tests.test_uts46_160 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:163: in test_uts46_160
+    self.assertEqual(idna.decode('A्\u200cb', uts46=True, strict=True), 'a्\u200cb')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+______________________________________________ UTS46Tests.test_uts46_165 _______________________________________________
+tests/test_idna_uts46.py:183: in test_uts46_165
+    self.assertEqual(idna.decode('xn--ab-fsf604u', uts46=True, strict=True), 'a्\u200cb')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+______________________________________________ UTS46Tests.test_uts46_263 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-6: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:563: in test_uts46_263
+    self.assertEqual(idna.decode('نامه\u200cای', uts46=True, strict=True), 'نامه\u200cای')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+______________________________________________ UTS46Tests.test_uts46_266 _______________________________________________
+tests/test_idna_uts46.py:575: in test_uts46_266
+    self.assertEqual(idna.decode('xn--mgba3gch31f060k', uts46=True, strict=True), 'نامه\u200cای')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+______________________________________________ UTS46Tests.test_uts46_267 _______________________________________________
+tests/test_idna_uts46.py:579: in test_uts46_267
+    self.assertEqual(idna.decode('xn--mgba3gch31f060k.com', uts46=True, strict=True), 'نامه\u200cای.com')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+______________________________________________ UTS46Tests.test_uts46_268 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-6: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:583: in test_uts46_268
+    self.assertEqual(idna.decode('نامه\u200cای.com', uts46=True, strict=True), 'نامه\u200cای.com')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+______________________________________________ UTS46Tests.test_uts46_269 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-6: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:587: in test_uts46_269
+    self.assertEqual(idna.decode('نامه\u200cای.COM', uts46=True, strict=True), 'نامه\u200cای.com')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+______________________________________________ UTS46Tests.test_uts46_501 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-2: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:1483: in test_uts46_501
+    self.assertEqual(idna.decode('ஹ்\u200c', uts46=True, strict=True), 'ஹ்\u200c')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'ஹ்\u200c'
+______________________________________________ UTS46Tests.test_uts46_502 _______________________________________________
+tests/test_idna_uts46.py:1487: in test_uts46_502
+    self.assertEqual(idna.decode('xn--dmc4by94h', uts46=True, strict=True), 'ஹ்\u200c')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'ஹ்\u200c'
+______________________________________________ UTS46Tests.test_uts46_507 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-4: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:1507: in test_uts46_507
+    self.assertEqual(idna.decode('لٰ\u200cۭۯ', uts46=True, strict=True), 'لٰ\u200cۭۯ')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'لٰ\u200cۭۯ'
+______________________________________________ UTS46Tests.test_uts46_510 _______________________________________________
+tests/test_idna_uts46.py:1519: in test_uts46_510
+    self.assertEqual(idna.decode('xn--ghb2gxqia7523a', uts46=True, strict=True), 'لٰ\u200cۭۯ')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'لٰ\u200cۭۯ'
+______________________________________________ UTS46Tests.test_uts46_511 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-3: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:1523: in test_uts46_511
+    self.assertEqual(idna.decode('لٰ\u200cۯ', uts46=True, strict=True), 'لٰ\u200cۯ')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'لٰ\u200cۯ'
+______________________________________________ UTS46Tests.test_uts46_514 _______________________________________________
+tests/test_idna_uts46.py:1535: in test_uts46_514
+    self.assertEqual(idna.decode('xn--ghb2g3qq34f', uts46=True, strict=True), 'لٰ\u200cۯ')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'لٰ\u200cۯ'
+______________________________________________ UTS46Tests.test_uts46_515 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-3: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:1539: in test_uts46_515
+    self.assertEqual(idna.decode('ل\u200cۭۯ', uts46=True, strict=True), 'ل\u200cۭۯ')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل\u200cۭۯ'
+______________________________________________ UTS46Tests.test_uts46_518 _______________________________________________
+tests/test_idna_uts46.py:1551: in test_uts46_518
+    self.assertEqual(idna.decode('xn--ghb25aga828w', uts46=True, strict=True), 'ل\u200cۭۯ')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل\u200cۭۯ'
+______________________________________________ UTS46Tests.test_uts46_519 _______________________________________________
+idna/core.py:578: in ulabel
+    label_bytes = label.encode("ascii")
+                  ^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-2: ordinal not in range(128)
+
+During handling of the above exception, another exception occurred:
+tests/test_idna_uts46.py:1555: in test_uts46_519
+    self.assertEqual(idna.decode('ل\u200cۯ', uts46=True, strict=True), 'ل\u200cۯ')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل\u200cۯ'
+______________________________________________ UTS46Tests.test_uts46_522 _______________________________________________
+tests/test_idna_uts46.py:1567: in test_uts46_522
+    self.assertEqual(idna.decode('xn--ghb65a953d', uts46=True, strict=True), 'ل\u200cۯ')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+idna/core.py:498: in check_label
+    raise InvalidCodepointContext(
+E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل\u200cۯ'
+23 failed, 6405 passed, 1 skipped, 55 subtests passed in <TIME>

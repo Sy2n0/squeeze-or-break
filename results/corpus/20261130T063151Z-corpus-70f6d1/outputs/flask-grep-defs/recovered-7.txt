@@ -1,0 +1,40 @@
+src/flask/sansio/blueprints.py:41:def __init__(
+src/flask/sansio/blueprints.py:87:def add_url_rule(
+src/flask/sansio/blueprints.py:174:def __init__(
+src/flask/sansio/blueprints.py:213:def _check_setup_finished(self, f_name: str) -> None:
+src/flask/sansio/blueprints.py:224:def record(self, func: DeferredSetupFunction) -> None:
+src/flask/sansio/blueprints.py:233:def record_once(self, func: DeferredSetupFunction) -> None:
+src/flask/sansio/blueprints.py:240:def wrapper(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:246:def make_setup_state(
+src/flask/sansio/blueprints.py:256:def register_blueprint(self, blueprint: Blueprint, **options: t.Any) -> None:
+src/flask/sansio/blueprints.py:273:def register(self, app: App, options: dict[str, t.Any]) -> None:
+src/flask/sansio/blueprints.py:379:def _merge_blueprint_funcs(self, app: App, name: str) -> None:
+src/flask/sansio/blueprints.py:380:def extend(
+src/flask/sansio/blueprints.py:413:def add_url_rule(
+src/flask/sansio/blueprints.py:444:def app_template_filter(self, name: T_template_filter) -> T_template_filter: ...
+src/flask/sansio/blueprints.py:446:def app_template_filter(
+src/flask/sansio/blueprints.py:450:def app_template_filter(
+src/flask/sansio/blueprints.py:469:def decorator(f: T_template_filter) -> T_template_filter:
+src/flask/sansio/blueprints.py:476:def add_app_template_filter(
+src/flask/sansio/blueprints.py:492:def register_template_filter(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:498:def app_template_test(self, name: T_template_test) -> T_template_test: ...
+src/flask/sansio/blueprints.py:500:def app_template_test(
+src/flask/sansio/blueprints.py:504:def app_template_test(
+src/flask/sansio/blueprints.py:525:def decorator(f: T_template_test) -> T_template_test:
+src/flask/sansio/blueprints.py:532:def add_app_template_test(
+src/flask/sansio/blueprints.py:550:def register_template_test(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:556:def app_template_global(self, name: T_template_global) -> T_template_global: ...
+src/flask/sansio/blueprints.py:558:def app_template_global(
+src/flask/sansio/blueprints.py:562:def app_template_global(
+src/flask/sansio/blueprints.py:583:def decorator(f: T_template_global) -> T_template_global:
+src/flask/sansio/blueprints.py:590:def add_app_template_global(
+src/flask/sansio/blueprints.py:608:def register_template_global(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:614:def before_app_request(self, f: T_before_request) -> T_before_request:
+src/flask/sansio/blueprints.py:624:def after_app_request(self, f: T_after_request) -> T_after_request:
+src/flask/sansio/blueprints.py:634:def teardown_app_request(self, f: T_teardown) -> T_teardown:
+src/flask/sansio/blueprints.py:644:def app_context_processor(
+src/flask/sansio/blueprints.py:656:def app_errorhandler(
+src/flask/sansio/blueprints.py:663:def decorator(f: T_error_handler) -> T_error_handler:
+src/flask/sansio/blueprints.py:664:def from_blueprint(state: BlueprintSetupState) -> None:
+src/flask/sansio/blueprints.py:673:def app_url_value_preprocessor(
+src/flask/sansio/blueprints.py:685:def app_url_defaults(self, f: T_url_defaults) -> T_url_defaults:

@@ -1,0 +1,311 @@
+commander@15.1.0 <WORKDIR>
+├─┬ @eslint/js@10.0.1
+│ └── eslint@10.12.0 deduped
+├─┬ @types/node@22.20.5
+│ └── undici-types@6.21.0
+├─┬ eslint-config-prettier@10.1.8
+│ └── eslint@10.12.0 deduped
+├─┬ eslint-node-test@1.0.0
+│ ├─┬ @eslint-community/eslint-utils@4.10.1
+│ │ ├── eslint-visitor-keys@3.4.3
+│ │ └── eslint@10.12.0 deduped
+│ ├── eslint@10.12.0 deduped
+│ └── quote-js-string@0.1.0
+├─┬ eslint@10.12.0
+│ ├── @eslint-community/eslint-utils@4.10.1 deduped
+│ ├── @eslint-community/regexpp@4.12.2
+│ ├─┬ @eslint/config-array@0.23.5
+│ │ ├── @eslint/object-schema@3.0.5
+│ │ ├── debug@4.4.3 deduped
+│ │ └── minimatch@10.2.6 deduped
+│ ├─┬ @eslint/config-helpers@0.7.0
+│ │ └── @eslint/core@1.2.1 deduped
+│ ├─┬ @eslint/core@1.2.1
+│ │ └── @types/json-schema@7.0.15
+│ ├─┬ @eslint/plugin-kit@0.7.3
+│ │ ├── @eslint/core@1.2.1 deduped
+│ │ └─┬ levn@0.4.1
+│ │ ├── prelude-ls@1.2.1 deduped
+│ │ └── type-check@0.4.0 deduped
+│ ├─┬ @humanfs/node@0.16.8
+│ │ ├─┬ @humanfs/core@0.19.2
+│ │ │ └── @humanfs/types@0.15.0 deduped
+│ │ ├── @humanfs/types@0.15.0
+│ │ └── @humanwhocodes/retry@0.4.3 deduped
+│ ├── @humanwhocodes/module-importer@1.0.1
+│ ├── @humanwhocodes/retry@0.4.3
+│ ├── @types/estree@1.0.9
+│ ├─┬ ajv@6.15.0
+│ │ ├── fast-deep-equal@3.1.3 deduped
+│ │ ├── fast-json-stable-stringify@2.1.0
+│ │ ├── json-schema-traverse@0.4.1
+│ │ └─┬ uri-js@4.4.1
+│ │ └── punycode@2.3.1
+│ ├─┬ cross-spawn@7.0.6
+│ │ ├── path-key@3.1.1
+│ │ ├─┬ shebang-command@2.0.0
+│ │ │ └── shebang-regex@3.0.0
+│ │ └─┬ which@2.0.2
+│ │ └── isexe@2.0.0
+│ ├─┬ debug@4.4.3
+│ │ └── ms@2.1.3
+│ ├── escape-string-regexp@4.0.0
+│ ├─┬ eslint-scope@9.1.2
+│ │ ├── @types/esrecurse@4.3.1
+│ │ ├── @types/estree@1.0.9 deduped
+│ │ ├─┬ esrecurse@4.3.0
+│ │ │ └── estraverse@5.3.0 deduped
+│ │ └── estraverse@5.3.0
+│ ├── eslint-visitor-keys@5.0.1
+│ ├─┬ espree@11.2.0
+│ │ ├─┬ acorn-jsx@5.3.2
+│ │ │ └── acorn@8.18.0 deduped
+│ │ ├── acorn@8.18.0
+│ │ └── eslint-visitor-keys@5.0.1 deduped
+│ ├─┬ esquery@1.7.0
+│ │ └── estraverse@5.3.0 deduped
+│ ├── esutils@2.0.3
+│ ├── fast-deep-equal@3.1.3
+│ ├─┬ file-entry-cache@11.1.5
+│ │ └─┬ flat-cache@6.1.23
+│ │ ├─┬ cacheable@2.5.0
+│ │ │ ├─┬ @cacheable/memory@2.2.0
+│ │ │ │ ├── @cacheable/utils@2.5.0 deduped
+│ │ │ │ ├─┬ @keyv/bigmap@1.3.1
+│ │ │ │ │ ├── hashery@1.5.1 deduped
+│ │ │ │ │ ├── hookified@1.15.1 deduped
+│ │ │ │ │ └── keyv@5.6.0 deduped
+│ │ │ │ ├── hookified@1.15.1 deduped
+│ │ │ │ └── keyv@5.6.0 deduped
+│ │ │ ├─┬ @cacheable/utils@2.5.0
+│ │ │ │ ├─┬ hashery@1.5.1
+│ │ │ │ │ └── hookified@1.15.1 deduped
+│ │ │ │ └── keyv@5.6.0 deduped
+│ │ │ ├── hookified@1.15.1 deduped
+│ │ │ ├─┬ keyv@5.6.0
+│ │ │ │ └── @keyv/serialize@1.1.1
+│ │ │ └─┬ qified@0.10.1
+│ │ │ └── hookified@2.2.0
+│ │ ├── flatted@3.4.4
+│ │ └── hookified@1.15.1
+│ ├─┬ find-up@5.0.0
+│ │ ├─┬ locate-path@6.0.0
+│ │ │ └─┬ p-locate@5.0.0
+│ │ │ └─┬ p-limit@3.1.0
+│ │ │ └── yocto-queue@0.1.0
+│ │ └── path-exists@4.0.0 deduped
+│ ├─┬ glob-parent@6.0.2
+│ │ └── is-glob@4.0.3 deduped
+│ ├── ignore@5.3.2
+│ ├── imurmurhash@0.1.4
+│ ├─┬ is-glob@4.0.3
+│ │ └── is-extglob@2.1.1
+│ ├── UNMET OPTIONAL DEPENDENCY jiti@*
+│ ├── json-stable-stringify-without-jsonify@1.0.1
+│ ├─┬ minimatch@10.2.6
+│ │ └─┬ brace-expansion@5.0.12
+│ │ └── balanced-match@4.0.4
+│ ├── natural-compare@1.4.0
+│ └─┬ optionator@0.9.4
+│ ├── deep-is@0.1.4
+│ ├── fast-levenshtein@2.0.6
+│ ├── levn@0.4.1 deduped
+│ ├── prelude-ls@1.2.1
+│ ├─┬ type-check@0.4.0
+│ │ └── prelude-ls@1.2.1 deduped
+│ └── word-wrap@1.2.5
+├── globals@17.13.0
+├── prettier@3.9.9
+├─┬ tsd@0.33.0
+│ ├── @tsd/typescript@5.9.3
+│ ├─┬ eslint-formatter-pretty@4.1.0
+│ │ ├─┬ @types/eslint@7.29.0
+│ │ │ ├── @types/estree@1.0.9 deduped
+│ │ │ └── @types/json-schema@7.0.15 deduped
+│ │ ├─┬ ansi-escapes@4.3.2
+│ │ │ └── type-fest@0.21.3
+│ │ ├─┬ chalk@4.1.2
+│ │ │ ├─┬ ansi-styles@4.3.0
+│ │ │ │ └─┬ color-convert@2.0.1
+│ │ │ │ └── color-name@1.1.4
+│ │ │ └─┬ supports-color@7.2.0
+│ │ │ └── has-flag@4.0.0 deduped
+│ │ ├── eslint-rule-docs@1.1.235
+│ │ ├─┬ log-symbols@4.1.0
+│ │ │ ├── chalk@4.1.2 deduped
+│ │ │ └── is-unicode-supported@0.1.0
+│ │ ├─┬ plur@4.0.0
+│ │ │ └── irregular-plurals@3.5.0
+│ │ ├─┬ string-width@4.2.3
+│ │ │ ├── emoji-regex@8.0.0
+│ │ │ ├── is-fullwidth-code-point@3.0.0
+│ │ │ └─┬ strip-ansi@6.0.1
+│ │ │ └── ansi-regex@5.0.1
+│ │ └─┬ supports-hyperlinks@2.3.0
+│ │ ├── has-flag@4.0.0
+│ │ └── supports-color@7.2.0 deduped
+│ ├─┬ globby@11.1.0
+│ │ ├── array-union@2.1.0
+│ │ ├─┬ dir-glob@3.0.1
+│ │ │ └── path-type@4.0.0
+│ │ ├─┬ fast-glob@3.3.3
+│ │ │ ├── @nodelib/fs.stat@2.0.5
+│ │ │ ├─┬ @nodelib/fs.walk@1.2.8
+│ │ │ │ ├─┬ @nodelib/fs.scandir@2.1.5
+│ │ │ │ │ ├── @nodelib/fs.stat@2.0.5 deduped
+│ │ │ │ │ └─┬ run-parallel@1.2.0
+│ │ │ │ │ └── queue-microtask@1.2.3
+│ │ │ │ └─┬ fastq@1.20.3
+│ │ │ │ └── reusify@1.1.0
+│ │ │ ├─┬ glob-parent@5.1.2
+│ │ │ │ └── is-glob@4.0.3 deduped
+│ │ │ ├── merge2@1.4.1 deduped
+│ │ │ └─┬ micromatch@4.0.8
+│ │ │ ├─┬ braces@3.0.3
+│ │ │ │ └─┬ fill-range@7.1.1
+│ │ │ │ └─┬ to-regex-range@5.0.1
+│ │ │ │ └── is-number@7.0.0
+│ │ │ └── picomatch@2.3.2
+│ │ ├── ignore@5.3.2 deduped
+│ │ ├── merge2@1.4.1
+│ │ └── slash@3.0.0
+│ ├─┬ jest-diff@29.7.0
+│ │ ├── chalk@4.1.2 deduped
+│ │ ├── diff-sequences@29.6.3
+│ │ ├── jest-get-type@29.6.3
+│ │ └─┬ pretty-format@29.7.0
+│ │ ├─┬ @jest/schemas@29.6.3
+│ │ │ └── @sinclair/typebox@0.27.12
+│ │ ├── ansi-styles@5.2.0
+│ │ └── react-is@18.3.1
+│ ├─┬ meow@9.0.0
+│ │ ├── @types/minimist@1.2.5
+│ │ ├─┬ camelcase-keys@6.2.2
+│ │ │ ├── camelcase@5.3.1
+│ │ │ ├── map-obj@4.3.0
+│ │ │ └── quick-lru@4.0.1
+│ │ ├─┬ decamelize-keys@1.1.1
+│ │ │ ├── decamelize@1.2.0 deduped
+│ │ │ └── map-obj@1.0.1
+│ │ ├── decamelize@1.2.0
+│ │ ├── hard-rejection@2.1.0
+│ │ ├─┬ minimist-options@4.1.0
+│ │ │ ├── arrify@1.0.1
+│ │ │ ├── is-plain-obj@1.1.0
+│ │ │ └── kind-of@6.0.3
+│ │ ├─┬ normalize-package-data@3.0.3
+│ │ │ ├─┬ hosted-git-info@4.1.0
+│ │ │ │ └─┬ lru-cache@6.0.0
+│ │ │ │ └── yallist@4.0.0
+│ │ │ ├─┬ is-core-module@2.17.0
+│ │ │ │ └─┬ hasown@2.0.4
+│ │ │ │ └── function-bind@1.1.2
+│ │ │ ├── semver@7.8.5 deduped
+│ │ │ └─┬ validate-npm-package-license@3.0.4
+│ │ │ ├─┬ spdx-correct@3.2.0
+│ │ │ │ ├── spdx-expression-parse@3.0.1 deduped
+│ │ │ │ └── spdx-license-ids@3.0.24
+│ │ │ └─┬ spdx-expression-parse@3.0.1
+│ │ │ ├── spdx-exceptions@2.5.0
+│ │ │ └── spdx-license-ids@3.0.24 deduped
+│ │ ├── read-pkg-up@7.0.1 deduped
+│ │ ├─┬ redent@3.0.0
+│ │ │ ├── indent-string@4.0.0
+│ │ │ └─┬ strip-indent@3.0.0
+│ │ │ └── min-indent@1.0.1
+│ │ ├── trim-newlines@3.0.1
+│ │ ├── type-fest@0.18.1
+│ │ └── yargs-parser@20.2.9
+│ ├── path-exists@4.0.0
+│ └─┬ read-pkg-up@7.0.1
+│ ├─┬ find-up@4.1.0
+│ │ ├─┬ locate-path@5.0.0
+│ │ │ └─┬ p-locate@4.1.0
+│ │ │ └─┬ p-limit@2.3.0
+│ │ │ └── p-try@2.2.0
+│ │ └── path-exists@4.0.0 deduped
+│ ├─┬ read-pkg@5.2.0
+│ │ ├── @types/normalize-package-data@2.4.4
+│ │ ├─┬ normalize-package-data@2.5.0
+│ │ │ ├── hosted-git-info@2.8.9
+│ │ │ ├─┬ resolve@1.22.12
+│ │ │ │ ├── es-errors@1.3.0
+│ │ │ │ ├── is-core-module@2.17.0 deduped
+│ │ │ │ ├── path-parse@1.0.7
+│ │ │ │ └── supports-preserve-symlinks-flag@1.0.0
+│ │ │ ├── semver@5.7.2
+│ │ │ └── validate-npm-package-license@3.0.4 deduped
+│ │ ├─┬ parse-json@5.2.0
+│ │ │ ├─┬ @babel/code-frame@7.29.7
+│ │ │ │ ├── @babel/helper-validator-identifier@7.29.7
+│ │ │ │ ├── js-tokens@4.0.0
+│ │ │ │ └── picocolors@1.1.1
+│ │ │ ├─┬ error-ex@1.3.4
+│ │ │ │ └── is-arrayish@0.2.1
+│ │ │ ├── json-parse-even-better-errors@2.3.1
+│ │ │ └── lines-and-columns@1.2.4
+│ │ └── type-fest@0.6.0
+│ └── type-fest@0.8.1
+├─┬ typescript-eslint@8.71.0
+│ ├─┬ @typescript-eslint/eslint-plugin@8.71.0
+│ │ ├── @eslint-community/regexpp@4.12.2 deduped
+│ │ ├── @typescript-eslint/parser@8.71.0 deduped
+│ │ ├─┬ @typescript-eslint/scope-manager@8.71.0
+│ │ │ ├── @typescript-eslint/types@8.71.0 deduped
+│ │ │ └── @typescript-eslint/visitor-keys@8.71.0 deduped
+│ │ ├─┬ @typescript-eslint/type-utils@8.71.0
+│ │ │ ├── @typescript-eslint/types@8.71.0 deduped
+│ │ │ ├── @typescript-eslint/typescript-estree@8.71.0 deduped
+│ │ │ ├── @typescript-eslint/utils@8.71.0 deduped
+│ │ │ ├── debug@4.4.3 deduped
+│ │ │ ├── eslint@10.12.0 deduped
+│ │ │ ├── ts-api-utils@2.5.0 deduped
+│ │ │ └── typescript@6.0.3 deduped
+│ │ ├── @typescript-eslint/utils@8.71.0 deduped
+│ │ ├─┬ @typescript-eslint/visitor-keys@8.71.0
+│ │ │ ├── @typescript-eslint/types@8.71.0 deduped
+│ │ │ └── eslint-visitor-keys@5.0.1 deduped
+│ │ ├── eslint@10.12.0 deduped
+│ │ ├── ignore@7.0.12
+│ │ ├── natural-compare@1.4.0 deduped
+│ │ ├─┬ ts-api-utils@2.5.0
+│ │ │ └── typescript@6.0.3 deduped
+│ │ └── typescript@6.0.3 deduped
+│ ├─┬ @typescript-eslint/parser@8.71.0
+│ │ ├── @typescript-eslint/scope-manager@8.71.0 deduped
+│ │ ├── @typescript-eslint/types@8.71.0
+│ │ ├── @typescript-eslint/typescript-estree@8.71.0 deduped
+│ │ ├── @typescript-eslint/visitor-keys@8.71.0 deduped
+│ │ ├── debug@4.4.3 deduped
+│ │ ├── eslint@10.12.0 deduped
+│ │ └── typescript@6.0.3 deduped
+│ ├─┬ @typescript-eslint/typescript-estree@8.71.0
+│ │ ├─┬ @typescript-eslint/project-service@8.71.0
+│ │ │ ├── @typescript-eslint/tsconfig-utils@8.71.0 deduped
+│ │ │ ├── @typescript-eslint/types@8.71.0 deduped
+│ │ │ ├── debug@4.4.3 deduped
+│ │ │ └── typescript@6.0.3 deduped
+│ │ ├─┬ @typescript-eslint/tsconfig-utils@8.71.0
+│ │ │ └── typescript@6.0.3 deduped
+│ │ ├── @typescript-eslint/types@8.71.0 deduped
+│ │ ├── @typescript-eslint/visitor-keys@8.71.0 deduped
+│ │ ├── debug@4.4.3 deduped
+│ │ ├── minimatch@10.2.6 deduped
+│ │ ├── semver@7.8.5
+│ │ ├─┬ tinyglobby@0.2.17
+│ │ │ ├─┬ fdir@6.5.0
+│ │ │ │ └── picomatch@4.0.7 deduped
+│ │ │ └── picomatch@4.0.7
+│ │ ├── ts-api-utils@2.5.0 deduped
+│ │ └── typescript@6.0.3 deduped
+│ ├─┬ @typescript-eslint/utils@8.71.0
+│ │ ├── @eslint-community/eslint-utils@4.10.1 deduped
+│ │ ├── @typescript-eslint/scope-manager@8.71.0 deduped
+│ │ ├── @typescript-eslint/types@8.71.0 deduped
+│ │ ├── @typescript-eslint/typescript-estree@8.71.0 deduped
+│ │ ├── eslint@10.12.0 deduped
+│ │ └── typescript@6.0.3 deduped
+│ ├── eslint@10.12.0 deduped
+│ └── typescript@6.0.3 deduped
+└── typescript@6.0.3
+[1423 words compressed to 1423 (from 312 source lines). Original content preserved. Retrieve more: hash=62cc26fb665b9373f1619a77]

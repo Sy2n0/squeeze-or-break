@@ -1,0 +1,33 @@
+# squeez [ls] 5290→1057 tokens (-81%) <TIME> [adaptive: Full]
+[squeez: full 169-line output stored — call squeez_retrieve with key="690dc5d0cfc633e7" to expand, or squeez_stash_search to find it later]
+docs:
+total 328
+drwxr-xr-x 3 <USER> <USER>  4096 Nov 16 17:03 .
+drwxr-xr-x 9 <USER> <USER>  4096 Nov 16 17:03 ..
+drwxr-xr-x 2 <USER> <USER>  4096 Nov 16 17:03 _static
+-rw-r--r-- 1 <USER> <USER> 14172 Nov 16 17:03 advanced.md
+-rw-r--r-- 1 <USER> <USER>  4323 Nov 16 17:03 api.md
+-rw-r--r-- 1 <USER> <USER>  5195 Nov 16 17:03 arguments.md
+-rw-r--r-- 1 <USER> <USER>    42 Nov 16 17:03 changes.md
+-rw-r--r-- 1 <USER> <USER>  2866 Nov 16 17:03 click-concepts.md
+-rw-r--r-- 1 <USER> <USER>  1194 Nov 16 17:03 command-line-reference.md
+-rw-r--r-- 1 <USER> <USER> 11635 Nov 16 17:03 commands-and-groups.md
+-rw-r--r-- 1 <USER> <USER> 14697 Nov 16 17:03 commands.md
+-rw-r--r-- 1 <USER> <USER> 12896 Nov 16 17:03 complex.md
+-rw-r--r-- 1 <USER> <USER>  1996 Nov 16 17:03 conf.py
+-rw-r--r-- 1 <USER> <USER>  9234 Nov 16 17:03 contrib.md
+-rw-r--r-- 1 <USER> <USER>  1195 Nov 16 17:03 contributing.md
+-rw-r--r-- 1 <USER> <USER>   906 Nov 16 17:03 design-opinions.md
+-rw-r--r-- 1 <USER> <USER> 10461 Nov 16 17:03 documentation.md
+-rw-r--r-- 1 <USER> <USER>  2214 Nov 16 17:03 entry-points.md
+-rw-r--r-- 1 <USER> <USER>  5690 Nov 16 17:03 exceptions.md
+-rw-r--r-- 1 <USER> <USER>  3752 Nov 16 17:03 extending-click.md
+-rw-r--r-- 1 <USER> <USER> 12085 Nov 16 17:03 faqs.md
+-rw-r--r-- 1 <USER> <USER>  3732 Nov 16 17:03 handling-files.md
+-rw-r--r-- 1 <USER> <USER>  2611 Nov 16 17:03 index.md
+-rw-r--r-- 1 <USER> <USER>    86 Nov 16 17:03 license.md
+-rw-r--r-- 1 <USER> <USER>  2424 Nov 16 17:03 option-decorators.md
+-rw-r--r-- 1 <USER> <USER> 25713 Nov 16 17:03 options.md
+-rw-r--r-- 1 <USER> <USER>  9408 Nov 16 17:03 parameter-types.md
+-rw-r--r-- 1 <USER> <USER>  3970 Nov 16 17:03 parameters.md
+[... 131 lines truncated]

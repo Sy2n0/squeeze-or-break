@@ -1,0 +1,47 @@
+src/click/core.py:1:from __future__ import annotations
+src/click/core.py:3:import collections.abc as cabc
+src/click/core.py:4:import enum
+src/click/core.py:5:import errno
+src/click/core.py:6:import inspect
+src/click/core.py:7:import os
+src/click/core.py:8:import sys
+src/click/core.py:9:import typing as t
+src/click/core.py:10:from abc import ABC
+src/click/core.py:11:from abc import abstractmethod
+src/click/core.py:12:from collections import abc
+src/click/core.py:13:from collections import Counter
+src/click/core.py:14:from contextlib import AbstractContextManager
+src/click/core.py:15:from contextlib import contextmanager
+src/click/core.py:16:from contextlib import ExitStack
+src/click/core.py:17:from functools import update_wrapper
+src/click/core.py:18:from gettext import gettext as _
+src/click/core.py:19:from gettext import ngettext
+src/click/core.py:20:from itertools import repeat
+src/click/core.py:21:from types import FrameType
+src/click/core.py:22:from types import TracebackType
+src/click/core.py:24:from . import types
+src/click/core.py:25:from ._utils import FLAG_NEEDS_VALUE
+src/click/core.py:26:from ._utils import UNSET
+src/click/core.py:27:from .exceptions import Abort
+src/click/core.py:28:from .exceptions import BadParameter
+src/click/core.py:29:from .exceptions import ClickException
+src/click/core.py:30:from .exceptions import Exit
+src/click/core.py:31:from .exceptions import MissingParameter
+src/click/core.py:32:from .exceptions import NoArgsIsHelpError
+src/click/core.py:33:from .exceptions import NoSuchCommand
+src/click/core.py:34:from .exceptions import UsageError
+src/click/core.py:35:from .formatting import HelpFormatter
+src/click/core.py:36:from .formatting import join_options
+src/click/core.py:37:from .globals import pop_context
+src/click/core.py:38:from .globals import push_context
+src/click/core.py:39:from .parser import _OptionParser
+src/click/core.py:40:from .parser import _split_opt
+src/click/core.py:41:from .termui import confirm
+src/click/core.py:42:from .termui import prompt
+src/click/core.py:43:from .termui import style
+src/click/core.py:44:from .utils import _detect_program_name
+src/click/core.py:45:from .utils import _expand_args
+src/click/core.py:46:from .utils import _make_default_short_help
+src/click/core.py:47:from .utils import _PacifyFlushWrapper
+src/click/core.py:48:from .utils import echo
+src/click/core.py:49:from .utils import make_str

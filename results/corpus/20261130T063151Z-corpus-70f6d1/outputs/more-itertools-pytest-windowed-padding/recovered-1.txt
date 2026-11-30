@@ -1,0 +1,117 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: <WORKDIR>
+configfile: pyproject.toml
+collected 627 items
+
+tests/test_more.py ........................................................................................ [ 14%]
+................................................................................................................ [ 31%]
+................................................................................................................ [ 49%]
+...................................FFF.......................................................................... [ 67%]
+................................................................................................................ [ 85%]
+...........................................................................................                      [100%]
+
+======================================================= FAILURES =======================================================
+____________________________________________ WindowedTests.test_basic (n=5) ____________________________________________
+tests/test_more.py:937: in test_basic
+    self.assertEqual(actual, expected)
+E   AssertionError: Lists differ: [(1, 2, 3, 4, 5), (2, 3, 4, 5, None)] != [(1, 2, 3, 4, 5)]
+E   
+E   First list contains 1 additional elements.
+E   First extra element 1:
+E   (2, 3, 4, 5, None)
+E   
+E   - [(1, 2, 3, 4, 5), (2, 3, 4, 5, None)]
+E   + [(1, 2, 3, 4, 5)]
+____________________________________________ WindowedTests.test_basic (n=4) ____________________________________________
+tests/test_more.py:937: in test_basic
+    self.assertEqual(actual, expected)
+E   AssertionError: Lists differ: [(1, 2, 3, 4), (2, 3, 4, 5), (3, 4, 5, None)] != [(1, 2, 3, 4), (2, 3, 4, 5)]
+E   
+E   First list contains 1 additional elements.
+E   First extra element 2:
+E   (3, 4, 5, None)
+E   
+E   - [(1, 2, 3, 4), (2, 3, 4, 5), (3, 4, 5, None)]
+E   ?                            -----------------
+E   
+E   + [(1, 2, 3, 4), (2, 3, 4, 5)]
+____________________________________________ WindowedTests.test_basic (n=3) ____________________________________________
+tests/test_more.py:937: in test_basic
+    self.assertEqual(actual, expected)
+E   AssertionError: Lists differ: [(1, 2, 3), (2, 3, 4), (3, 4, 5), (4, 5, None)] != [(1, 2, 3), (2, 3, 4), (3, 4, 5)]
+E   
+E   First list contains 1 additional elements.
+E   First extra element 3:
+E   (4, 5, None)
+E   
+E   - [(1, 2, 3), (2, 3, 4), (3, 4, 5), (4, 5, None)]
+E   ?                                 --------------
+E   
+E   + [(1, 2, 3), (2, 3, 4), (3, 4, 5)]
+____________________________________________ WindowedTests.test_basic (n=2) ____________________________________________
+tests/test_more.py:937: in test_basic
+    self.assertEqual(actual, expected)
+E   AssertionError: Lists differ: [(1, 2), (2, 3), (3, 4), (4, 5), (5, None)] != [(1, 2), (2, 3), (3, 4), (4, 5)]
+E   
+E   First list contains 1 additional elements.
+E   First extra element 4:
+E   (5, None)
+E   
+E   - [(1, 2), (2, 3), (3, 4), (4, 5), (5, None)]
+E   ?                                -----------
+E   
+E   + [(1, 2), (2, 3), (3, 4), (4, 5)]
+________________________________________ WindowedTests.test_step (n=3, step=2) _________________________________________
+tests/test_more.py:957: in test_step
+    self.assertEqual(actual, expected)
+E   AssertionError: Lists differ: [(1, 2, 3), (3, 4, 5), (5, 6, 7), (7, None, None)] != [(1, 2, 3), (3, 4, 5), (5, 6, 7)]
+E   
+E   First list contains 1 additional elements.
+E   First extra element 3:
+E   (7, None, None)
+E   
+E   - [(1, 2, 3), (3, 4, 5), (5, 6, 7), (7, None, None)]
+E   ?                                 -----------------
+E   
+E   + [(1, 2, 3), (3, 4, 5), (5, 6, 7)]
+____________________________________________ ReplaceTests.test_window_size _____________________________________________
+tests/test_more.py:4269: in test_window_size
+    self.assertEqual(actual, expected)
+E   AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9, None] != [3, 4, 5, 6, 7, 8, 9]
+E   
+E   First list contains 1 additional elements.
+E   First extra element 7:
+E   None
+E   
+E   - [3, 4, 5, 6, 7, 8, 9, None]
+E   ?                     ------
+E   
+E   + [3, 4, 5, 6, 7, 8, 9]
+_________________________________________ ReplaceTests.test_window_size_count __________________________________________
+tests/test_more.py:4287: in test_window_size_count
+    self.assertEqual(actual, expected)
+E   AssertionError: Lists differ: [3, 4, 5, 6, 7, 8, 9, None] != [3, 4, 5, 6, 7, 8, 9]
+E   
+E   First list contains 1 additional elements.
+E   First extra element 7:
+E   None
+E   
+E   - [3, 4, 5, 6, 7, 8, 9, None]
+E   ?                     ------
+E   
+E   + [3, 4, 5, 6, 7, 8, 9]
+__________________________________________ ReplaceTests.test_window_size_end ___________________________________________
+tests/test_more.py:4277: in test_window_size_end
+    self.assertEqual(actual, expected)
+E   AssertionError: Lists differ: [0, 1, 2, 3, 4, 5, 6, None] != [0, 1, 2, 3, 4, 5, 6]
+E   
+E   First list contains 1 additional elements.
+E   First extra element 7:
+E   None
+E   
+E   - [0, 1, 2, 3, 4, 5, 6, None]
+E   ?                     ------
+E   
+E   + [0, 1, 2, 3, 4, 5, 6]
+============================================ 8 failed, 624 passed in <TIME> ============================================

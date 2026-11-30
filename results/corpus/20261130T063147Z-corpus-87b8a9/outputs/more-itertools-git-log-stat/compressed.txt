@@ -1,0 +1,40 @@
+# squeez [git] 1822→341 tokens (-82%) <TIME> [adaptive: Full]
+[squeez: full 223-line output stored — call squeez_retrieve with key="45645689afe8e758" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=git log -n 20 --no-merges --st
+total_lines=223
+unique_files=8
+top_files:
+  - docs/testing.rst
+  - docs/api.rst
+  - more_itertools/more.py
+  - more_itertools/recipes.py
+  - more_itertools/more.pyi
+ids_preserved:
+  - 0672d325721eff54ccc7c5b4e3076f4fc3a259a2
+  - 1c87eea3c821edc8d3c9cbf43961a97ac0689e04
+  - 270267b3de1eb10d135b7309ea90045fe3eea1f9
+  - 45bb29bbd27daf885ab5bebfa03a79505d373737
+  - 5f87eb4316aa11877963fca1a755257c39a2b70a
+  - 64f580ead5dc736c00957b974bf66a9d835efc8d
+vocab: com author commit date changed insertions more_itertools deletions gmail 
+tail_preserved=20
+ docs/versions.rst | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit be6ecc015e03f48c0a50f07ce6079f636c9753a4
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 16:06:41 2026 -0500
+
+    Changelog tweaks
+
+ docs/versions.rst | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit 45c65a3dc532dadf014d53bcaa0c2f38cbeacfe1
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 16:04:41 2026 -0500
+
+    Even more WIP release notes for 11.2.0
+
+ docs/versions.rst | 33 ++++++++-------------------------
+ 1 file changed, 8 insertions(+), 25 deletions(-)

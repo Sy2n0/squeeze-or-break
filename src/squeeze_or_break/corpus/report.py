@@ -78,8 +78,9 @@ def render(rows: list[dict], meta: dict) -> str:
     title = f"Token counts: **{head['label']}**"
     lines.append(title + (" — approximation, not Claude's tokenizer" if approx and "not Claude" not in title else ""))
     lines.append("")
-    cols = ["Tool", "Method", "Samples", f"Token reduction, median per sample ({head['name']})",
-            "Token reduction, total", "Coverage (output changed)", "Median on changed samples"]
+    tag = f"{head['name']}" + (", approx." if approx else "")
+    cols = ["Tool", "Method", "Samples", f"Token reduction, median per sample ({tag})",
+            f"Token reduction, total ({tag})", "Coverage (output changed)", f"Median on changed samples ({tag})"]
     cols += [f"{c['label']} reduction (median)" for c in secondary]
     cols += ["Samples grown", "Strict preservation", "Recoverable preservation",
              "Samples losing a required fact", "Deterministic"]
@@ -117,7 +118,8 @@ def render(rows: list[dict], meta: dict) -> str:
         notes.append(
             f"Token counts use `{head['id']}`, an open tokenizer used as an **approximation; it is not "
             "Claude's tokenizer**. The Anthropic token counting API was not available for this run. "
-            "Reduction ratios are comparable across tools; absolute token counts differ from Claude's.")
+            "Results counted in tokens and in UTF-8 bytes can differ (compare the two columns), and counts with "
+            "Claude's tokenizer may differ from both.")
     elif head["kind"] == "estimate":
         notes.append(f"Token counts use `{head['id']}` (Anthropic token counting API; documented as an estimate).")
     fx = {t: a for t, a in agg.items() if a["fixture"]}
@@ -153,11 +155,13 @@ def render(rows: list[dict], meta: dict) -> str:
 
 
 def render_categories(rows: list[dict], meta: dict) -> str:
-    head = meta["counters"]["headline"]["id"]
+    h = meta["counters"]["headline"]
+    head = h["id"]
+    tag = h["name"] + (", approx." if h["kind"] == "approx" else "")
     cats: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in rows:
         cats[(r["tool"], r["category"])].append(r)
-    lines = ["| Tool | Output type | Samples | Token reduction (median / total) | Coverage | Samples grown | "
+    lines = [f"| Tool | Output type | Samples | Token reduction ({tag}; median / total) | Coverage | Samples grown | "
              "Strict | Recoverable |", "|---|---|---|---|---|---|---|---|"]
     for (tool, cat), rs in sorted(cats.items()):
         a = _agg(rs)
@@ -194,16 +198,18 @@ def render_tradeoff(rows: list[dict], meta: dict) -> str:
     """Top of the README: the chart + one line per tool on what it saved and what it lost (a trade-off, not a ranking)."""
     head = meta["counters"]["headline"]
     agg = summarize(rows)
-    lines = [f"![Token reduction vs strict preservation, one point per tool]({CHART_PATH})", "",
-             "Each tool trades tokens for information in its own way. Read the two numbers together:", ""]
+    approx = head["kind"] == "approx"
+    unit = "tokens (o200k_base approximation, not Claude's tokenizer)" if approx else "tokens"
+    lines = [f"![Token reduction vs facts kept (median, this corpus), one point per tool]({CHART_PATH})", "",
+             f"Median token reduction and strict preservation per tool on this corpus ({meta['samples']} samples), "
+             f"counted in {unit}:", ""]
     for t in sorted(x for x in agg if x != "identity"):
         a, h = agg[t], agg[t][head["id"]]
-        lines.append(f"- **{t}**: median {_pct(h['median'])} fewer tokens per sample "
+        lines.append(f"- **{t}**: median {_pct(h['median'])} fewer tokens (approx.) per sample "
                      f"({_pct(h['median_changed'])} on the {a['changed']}/{a['samples']} samples it changed); "
                      f"keeps {_pct(a['strict'])} of required facts in its output, "
                      f"{_pct(a['recoverable'])} counting what its recovery pointer brings back.")
-    approx = " are an o200k_base approximation, not Claude's tokenizer" if head["kind"] == "approx" else ""
-    lines += ["", f"Token counts{approx}. The numbers depend on this corpus's mix of output types "
-              f"({meta['samples']} samples; see [By output type](#by-output-type)). "
+    lines += ["", "The numbers depend on this corpus's mix of output types "
+              "(see [By output type](#by-output-type)). "
               "Full table: [Leaderboard](#leaderboard). Rules and change log: [METHODOLOGY.md](METHODOLOGY.md)."]
     return "\n".join(lines)

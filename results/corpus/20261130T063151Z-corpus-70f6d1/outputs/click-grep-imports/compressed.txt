@@ -1,0 +1,207 @@
+580 matches in 73 files:
+
+src/click/__init__.py:8:from __future__ import annotations
+src/click/__init__.py:10:from .core import Argument as Argument
+src/click/__init__.py:11:from .core import Command as Command
+src/click/__init__.py:12:from .core import CommandCollection as CommandCollection
+src/click/__init__.py:13:from .core import Context as Context
+src/click/__init__.py:14:from .core import Group as Group
+src/click/__init__.py:15:from .core import Option as Option
+src/click/__init__.py:16:from .core import Parameter as Parameter
+src/click/__init__.py:17:from .core import ParameterSource as ParameterSource
+src/click/__init__.py:18:from .decorators import argument as argument
+src/click/__init__.py:19:from .decorators import command as command
+src/click/__init__.py:20:from .decorators import confirmation_option as confirmation_option
+src/click/__init__.py:21:from .decorators import custom_version_option as custom_version_option
+src/click/__init__.py:22:from .decorators import group as group
+src/click/__init__.py:23:from .decorators import help_option as help_option
+src/click/__init__.py:24:from .decorators import make_pass_decorator as make_pass_decorator
+src/click/__init__.py:25:from .decorators import option as option
+src/click/__init__.py:26:from .decorators import pass_context as pass_context
+src/click/__init__.py:27:from .decorators import pass_obj as pass_obj
+src/click/__init__.py:28:from .decorators import password_option as password_option
+src/click/__init__.py:29:from .decorators import version_option as version_option
+src/click/__init__.py:30:from .exceptions import Abort as Abort
+src/click/__init__.py:31:from .exceptions import BadArgumentUsage as BadArgumentUsage
+src/click/__init__.py:32:from .exceptions import BadOptionUsage as BadOptionUsage
+src/click/__init__.py:33:from .exceptions import BadParameter as BadParameter
+  +40 more in src/click/__init__.py [+40 hidden: rtk recall 49d90de1ad53fdef]
+src/click/_compat.py:1:from __future__ import annotations
+src/click/_compat.py:3:import codecs
+src/click/_compat.py:4:import collections.abc as cabc
+src/click/_compat.py:5:import io
+src/click/_compat.py:6:import os
+src/click/_compat.py:7:import re
+src/click/_compat.py:8:import sys
+src/click/_compat.py:9:import typing as t
+src/click/_compat.py:10:from types import TracebackType
+src/click/_compat.py:11:from weakref import WeakKeyDictionary
+src/click/_termui_impl.py:3:import time of Click down, some infrequently used functionality is
+src/click/_termui_impl.py:7:from __future__ import annotations
+src/click/_termui_impl.py:9:import collections.abc as cabc
+src/click/_termui_impl.py:10:import contextlib
+src/click/_termui_impl.py:11:import math
+src/click/_termui_impl.py:12:import os
+src/click/_termui_impl.py:13:import shlex
+src/click/_termui_impl.py:14:import sys
+src/click/_termui_impl.py:15:import time
+src/click/_termui_impl.py:16:import typing as t
+src/click/_termui_impl.py:17:from gettext import gettext as _
+src/click/_termui_impl.py:18:from io import StringIO
+src/click/_termui_impl.py:19:from pathlib import Path
+src/click/_termui_impl.py:20:from types import TracebackType
+src/click/_termui_impl.py:22:from ._compat import _default_text_stdout
+src/click/_termui_impl.py:23:from ._compat import CYGWIN
+src/click/_termui_impl.py:24:from ._compat import get_best_encoding
+src/click/_termui_impl.py:25:from ._compat import isatty
+src/click/_termui_impl.py:26:from ._compat import strip_ansi
+src/click/_termui_impl.py:27:from ._compat import term_len
+src/click/_termui_impl.py:28:from ._compat import WIN
+src/click/_termui_impl.py:29:from .exceptions import ClickException
+src/click/_termui_impl.py:30:from .utils import echo
+src/click/_textwrap.py:1:from __future__ import annotations
+src/click/_textwrap.py:3:import collections.abc as cabc
+src/click/_textwrap.py:4:import textwrap
+src/click/_textwrap.py:5:from contextlib import contextmanager
+src/click/_textwrap.py:7:from ._compat import term_len
+src/click/_utils.py:1:from __future__ import annotations
+src/click/_utils.py:3:import enum
+src/click/_utils.py:4:import typing as t
+src/click/_winconsole.py:9:from __future__ import annotations
+src/click/_winconsole.py:11:import collections.abc as cabc
+src/click/_winconsole.py:12:import io
+src/click/_winconsole.py:13:import sys
+src/click/_winconsole.py:14:import time
+src/click/_winconsole.py:15:import typing as t
+src/click/_winconsole.py:16:from ctypes import Array
+src/click/_winconsole.py:17:from ctypes import byref
+src/click/_winconsole.py:18:from ctypes import c_char
+src/click/_winconsole.py:19:from ctypes import c_char_p
+src/click/_winconsole.py:20:from ctypes import c_int
+src/click/_winconsole.py:21:from ctypes import c_ssize_t
+src/click/_winconsole.py:22:from ctypes import c_ulong
+src/click/_winconsole.py:23:from ctypes import c_void_p
+src/click/_winconsole.py:24:from ctypes import POINTER
+src/click/_winconsole.py:25:from ctypes import py_object
+src/click/_winconsole.py:26:from ctypes import Structure
+src/click/_winconsole.py:27:from ctypes.wintypes import DWORD
+src/click/_winconsole.py:28:from ctypes.wintypes import HANDLE
+src/click/_winconsole.py:29:from ctypes.wintypes import LPCWSTR
+src/click/_winconsole.py:30:from ctypes.wintypes import LPWSTR
+src/click/_winconsole.py:31:from gettext import gettext as _
+src/click/_winconsole.py:33:from ._compat import _NonClosingTextIOWrapper
+src/click/_winconsole.py:36:import msvcrt  # noqa: E402
+src/click/_winconsole.py:37:from ctypes import windll  # noqa: E402
+  +1 more in src/click/_winconsole.py [+1 hidden: rtk recall 9292729c662ca6f2]
+src/click/core.py:1:from __future__ import annotations
+src/click/core.py:3:import collections.abc as cabc
+src/click/core.py:4:import enum
+src/click/core.py:5:import errno
+src/click/core.py:6:import inspect
+src/click/core.py:7:import os
+src/click/core.py:8:import sys
+src/click/core.py:9:import typing as t
+src/click/core.py:10:from abc import ABC
+src/click/core.py:11:from abc import abstractmethod
+src/click/core.py:12:from collections import abc
+src/click/core.py:13:from collections import Counter
+src/click/core.py:14:from contextlib import AbstractContextManager
+src/click/core.py:15:from contextlib import contextmanager
+src/click/core.py:16:from contextlib import ExitStack
+src/click/core.py:17:from functools import update_wrapper
+src/click/core.py:18:from gettext import gettext as _
+src/click/core.py:19:from gettext import ngettext
+src/click/core.py:20:from itertools import repeat
+src/click/core.py:21:from types import FrameType
+src/click/core.py:22:from types import TracebackType
+src/click/core.py:24:from . import types
+src/click/core.py:25:from ._utils import FLAG_NEEDS_VALUE
+src/click/core.py:26:from ._utils import UNSET
+src/click/core.py:27:from .exceptions import Abort
+  +22 more in src/click/core.py [+22 hidden: rtk recall 961bf2bec9537c2f]
+src/click/decorators.py:1:from __future__ import annotations
+src/click/decorators.py:3:import inspect
+src/click/decorators.py:4:import typing as t
+src/click/decorators.py:5:from functools import update_wrapper
+src/click/decorators.py:6:from gettext import gettext as _
+src/click/decorators.py:8:from .core import Argument
+src/click/decorators.py:9:from .core import Command
+src/click/decorators.py:10:from .core import Context
+src/click/decorators.py:11:from .core import Group
+src/click/decorators.py:12:from .core import Option
+src/click/decorators.py:13:from .core import Parameter
+src/click/decorators.py:14:from .globals import get_current_context
+src/click/decorators.py:15:from .utils import echo
+src/click/exceptions.py:1:from __future__ import annotations
+src/click/exceptions.py:3:import collections.abc as cabc
+src/click/exceptions.py:4:import typing as t
+src/click/exceptions.py:5:from gettext import gettext as _
+src/click/exceptions.py:6:from gettext import ngettext
+src/click/exceptions.py:8:from ._compat import get_text_stderr
+src/click/exceptions.py:9:from .globals import resolve_color_default
+src/click/exceptions.py:10:from .utils import echo
+src/click/exceptions.py:11:from .utils import format_filename
+src/click/formatting.py:1:from __future__ import annotations
+src/click/formatting.py:3:import collections.abc as cabc
+src/click/formatting.py:4:from contextlib import contextmanager
+src/click/formatting.py:5:from gettext import gettext as _
+src/click/formatting.py:7:from ._compat import term_len
+src/click/formatting.py:8:from .parser import _split_opt
+src/click/globals.py:1:from __future__ import annotations
+src/click/globals.py:3:import typing as t
+src/click/globals.py:4:from threading import local
+src/click/parser.py:25:from __future__ import annotations
+src/click/parser.py:27:import collections.abc as cabc
+src/click/parser.py:28:import typing as t
+src/click/parser.py:29:from collections import deque
+src/click/parser.py:30:from gettext import gettext as _
+src/click/parser.py:31:from gettext import ngettext
+src/click/parser.py:33:from ._utils import FLAG_NEEDS_VALUE
+src/click/parser.py:34:from ._utils import UNSET
+src/click/parser.py:35:from .exceptions import BadArgumentUsage
+src/click/parser.py:36:from .exceptions import BadOptionUsage
+src/click/parser.py:37:from .exceptions import NoSuchOption
+src/click/parser.py:38:from .exceptions import UsageError
+src/click/shell_completion.py:1:from __future__ import annotations
+src/click/shell_completion.py:3:import collections.abc as cabc
+src/click/shell_completion.py:4:import os
+src/click/shell_completion.py:5:import re
+src/click/shell_completion.py:6:import typing as t
+src/click/shell_completion.py:7:from gettext import gettext as _
+src/click/shell_completion.py:9:from .core import Argument
+src/click/shell_completion.py:10:from .core import Command
+src/click/shell_completion.py:11:from .core import Context
+src/click/shell_completion.py:12:from .core import Group
+src/click/shell_completion.py:13:from .core import Option
+src/click/shell_completion.py:14:from .core import Parameter
+src/click/shell_completion.py:15:from .core import ParameterSource
+src/click/shell_completion.py:16:from .utils import echo
+src/click/termui.py:1:from __future__ import annotations
+src/click/termui.py:3:import collections.abc as cabc
+src/click/termui.py:4:import inspect
+src/click/termui.py:5:import io
+src/click/termui.py:6:import itertools
+src/click/termui.py:7:import os
+src/click/termui.py:8:import re
+src/click/termui.py:9:import sys
+src/click/termui.py:10:import typing as t
+src/click/termui.py:11:from contextlib import AbstractContextManager
+src/click/termui.py:12:from contextlib import redirect_stdout
+src/click/termui.py:13:from gettext import gettext as _
+src/click/termui.py:15:from . import _compat
+src/click/termui.py:16:from ._compat import isatty
+src/click/termui.py:17:from ._compat import strip_ansi
+src/click/termui.py:18:from .exceptions import Abort
+src/click/termui.py:19:from .exceptions import UsageError
+src/click/termui.py:20:from .globals import resolve_color_default
+src/click/termui.py:21:from .types import Choice
+src/click/termui.py:22:from .types import convert_type
+src/click/termui.py:23:from .types import ParamType
+src/click/termui.py:24:from .utils import _LazyFile
+src/click/termui.py:25:from .utils import echo
+src/click/testing.py:1:from __future__ import annotations
+src/click/testing.py:3:import collections.abc as cabc
+src/click/testing.py:4:import contextlib
+src/click/testing.py:5:import io
+  +12 more in src/click/testing.py [+12 hidden: rtk recall ad7b25d67c85dddc]
++58 more files [+305 hidden: rtk recall eb32d66c0392fde6]

@@ -1,0 +1,15 @@
+# squeez [git] 4555→342 tokens (-93%) <TIME> [adaptive: Full] [anchors: 8%]
+[squeez: full 225-line output stored — call squeez_retrieve with key="6ed15e2ea6442b15" to expand, or squeez_stash_search to find it later]
+commit 34e513b402804d0ab489b586ab3d7eb90a261bda
+Author: <AUTHOR> <<EMAIL>>  [×13]
+Date:   Sat Nov 14 14:56:51 2026 +0400
+    Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values
+ CHANGES.md                        |  2 +-
+ src/click/_utils.py               |  6 ------
+ tests/test_utils/test_sentinel.py | 11 ++++++++---
+ 3 files changed, 9 insertions(+), 10 deletions(-)
+commit 884772088134d701385458a99bb6da0a5bb80d42
+Date:   Sat Nov 14 14:56:29 2026 +0400
+    Use `t.Self` and `catch_warnings()` filter arguments
+ src/click/_compat.py       | 2 +-
+[... 152 lines truncated]

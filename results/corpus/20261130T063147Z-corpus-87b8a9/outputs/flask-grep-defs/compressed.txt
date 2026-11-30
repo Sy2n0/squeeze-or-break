@@ -1,0 +1,33 @@
+# squeez [grep] 15380→934 tokens (-94%) <TIME> [adaptive: Full] [anchors: 7%]
+[squeez: full 420-line output stored — call squeez_retrieve with key="a732a2ba516e932e" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=grep -rn 'def ' src
+total_lines=420
+unique_files=100
+top_files:
+  - src/flask/debughelpers.py:28
+  - src/flask/debughelpers.py:46
+  - src/flask/debughelpers.py:57
+  - src/flask/debughelpers.py:81:def
+  - src/flask/debughelpers.py:91
+vocab: flask def self sansio app str ctx scaffold blueprints tag
+tail_preserved=20
+src/flask/app.py:1542:    def app_context(self) -> AppContext:
+src/flask/app.py:1562:    def request_context(self, environ: WSGIEnvironment) -> AppContext:
+src/flask/app.py:1578:    def test_request_context(self, *args: t.Any, **kwargs: t.Any) -> AppContext:
+src/flask/app.py:1627:    def wsgi_app(
+src/flask/app.py:1679:    def __call__(
+src/flask/wrappers.py:60:    def max_content_length(self) -> int | None:
+src/flask/wrappers.py:89:    def max_content_length(self, value: int | None) -> None:
+src/flask/wrappers.py:93:    def max_form_memory_size(self) -> int | None:
+src/flask/wrappers.py:116:    def max_form_memory_size(self, value: int | None) -> None:
+src/flask/wrappers.py:120:    def max_form_parts(self) -> int | None:
+src/flask/wrappers.py:143:    def max_form_parts(self, value: int | None) -> None:
+src/flask/wrappers.py:147:    def endpoint(self) -> str | None:
+src/flask/wrappers.py:162:    def blueprint(self) -> str | None:
+src/flask/wrappers.py:181:    def blueprints(self) -> list[str]:
+src/flask/wrappers.py:197:    def _load_form_data(self) -> None:
+src/flask/wrappers.py:212:    def on_json_loading_failed(self, e: ValueError | None) -> t.Any:
+src/flask/wrappers.py:245:    def max_cookie_size(self) -> int:  # type: ignore
+src/flask/logging.py:16:def wsgi_errors_stream() -> t.TextIO:
+src/flask/logging.py:31:def has_level_handler(logger: logging.Logger) -> bool:
+src/flask/logging.py:58:def create_logger(app: App) -> logging.Logger:

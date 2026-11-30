@@ -1,0 +1,611 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- <PYENV>/python
+rootdir: <WORKDIR>
+configfile: pyproject.toml
+collecting ... collected 18 items
+tests/test_data.py::TestData::test_invalid
+tests/test_data.py::TestData::test_invalid PASSED [ 5%]
+tests/test_data.py::TestData::test_valid
+tests/test_data.py::TestData::test_valid PASSED [ 11%]
+tests/test_error.py::TestError::test_deprecated_tomldecodeerror PASSED [ 16%]
+tests/test_error.py::TestError::test_invalid_char_quotes PASSED [ 22%]
+tests/test_error.py::TestError::test_invalid_parse_float PASSED [ 27%]
+tests/test_error.py::TestError::test_line_and_col PASSED [ 33%]
+tests/test_error.py::TestError::test_missing_value PASSED [ 38%]
+tests/test_error.py::TestError::test_tomldecodeerror PASSED [ 44%]
+tests/test_error.py::TestError::test_type_error PASSED [ 50%]
+tests/test_misc.py::TestMiscellaneous::test_deepcopy PASSED [ 55%]
+tests/test_misc.py::TestMiscellaneous::test_incorrect_load PASSED [ 61%]
+tests/test_misc.py::TestMiscellaneous::test_inline_array_recursion_limit PASSED [ 66%]
+tests/test_misc.py::TestMiscellaneous::test_inline_table_recursion_limit PASSED [ 72%]
+tests/test_misc.py::TestMiscellaneous::test_key_recursion_limit PASSED [ 77%]
+tests/test_misc.py::TestMiscellaneous::test_lazy_import SKIPPED (need pure Python 3.15+) [ 83%]
+tests/test_misc.py::TestMiscellaneous::test_load PASSED [ 88%]
+tests/test_misc.py::TestMiscellaneous::test_parse_float PASSED [ 94%]
+tests/test_misc.py::TestMiscellaneous::test_types_import PASSED [100%]
+======================================================= FAILURES =======================================================
+______________________________________ TestData.test_invalid [duplicate-keys-06] _______________________________________
+self <tests.test_data.TestData testMethod=test_invalid>
+test_invalid(self):
+invalid in INVALID_FILES:
+self.subTest(msg=invalid.stem):
+toml_bytes invalid.read_bytes()
+try:
+toml_str = toml_bytes.decode()
+except UnicodeDecodeError:
+# Some BurntSushi tests not valid UTF-8. Skip those.
+continue
+self.assertRaises(tomllib.TOMLDecodeError):
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E AssertionError: TOMLDecodeError not raised
+[148 words compressed to 140 (from 45 source lines). Original content preserved. Retrieve more: hash=eb4344cfdd1a8d0fb88968b2]
+
+tests/test_data.py:37: AssertionError
+
+____________________________________________ TestData.test_valid [hex-char] ____________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+tests/test_data.py:44: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src/tomli/_parser.py:202: in loads
+
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:431: in key_value_rule
+
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:474: in parse_key_value_pair
+
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:725: in parse_value
+
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:694: in parse_basic_str
+
+    pos, parsed_escape = parse_escapes(src, pos)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:605: in parse_basic_str_escape
+
+    return parse_hex_char(src, pos, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = 'a="\\u0061"\nb="\\u0062"\nc="\\U00000063"', pos = 5, hex_len = 5
+
+    def parse_hex_char(src: str, pos: Pos, hex_len: int) -> tuple[Pos, str]:
+        hex_str = src[pos : pos + hex_len]
+        if len(hex_str) != hex_len or not HEXDIGIT_CHARS.issuperset(hex_str):
+>           raise TOMLDecodeError("Invalid hex value", src, pos)
+E           tomli._parser.TOMLDecodeError: Invalid hex value (at line 1, column 6)
+
+
+src/tomli/_parser.py:621: TOMLDecodeError
+
+__________________________________________ TestData.test_valid [quoted-dots] ___________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+                actual = tomllib.loads(toml_str)
+                actual = burntsushi.convert(actual)  # type: ignore[no-untyped-call]
+                expected = burntsushi.normalize(expected)
+>               self.assertEqual(actual, expected)
+E               AssertionError: {'pla[213 chars]': {'plain': {'type': 'integer', 'value': '5'}[99 chars]'}}}} != {'pla[213 chars]': {'escaped.dot': {'type': 'integer', 'value'[100 chars]'}}}}
+E                 {'plain': {'type': 'integer', 'value': '1'},
+E                  'plain_table': {'plain': {'type': 'integer', 'value': '3'},
+E                                  'with.dot': {'type': 'integer', 'value': '4'}},
+E               -  'table': {'withdot': {'escaped˭ot': {'type': 'integer', 'value': '7'},
+E               ?                                ^
+E               
+E               +  'table': {'withdot': {'escaped.dot': {'type': 'integer', 'value': '7'},
+E               ?                                ^^
+E               
+E                                        'key.with.dots': {'type': 'integer', 'value': '6'},
+E                                        'plain': {'type': 'integer', 'value': '5'}}},
+E                  'with.dot': {'type': 'integer', 'value': '2'}}
+
+
+tests/test_data.py:47: AssertionError
+
+_________________________________________ TestData.test_valid [quoted-unicode] _________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+tests/test_data.py:44: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src/tomli/_parser.py:202: in loads
+
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:431: in key_value_rule
+
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:465: in parse_key_value_pair
+
+    pos, key = parse_key(src, pos)
+               ^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:479: in parse_key
+
+    pos, key_part = parse_key_part(src, pos)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:512: in parse_key_part
+
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:694: in parse_basic_str
+
+    pos, parsed_escape = parse_escapes(src, pos)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:605: in parse_basic_str_escape
+
+    return parse_hex_char(src, pos, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '\n"\\u0000" = "null"\n\'\\u0000\' = "different key"\n"\\u0008 \\u000c \\U00000041 \\u007f \\u0080 \\u00ff \\ud7ff \\u...ÿ \ud7ff \ue000 \uffff 𐀀 \U0010ffff" = "basic key"\n\'l ~ \x80 ÿ \ud7ff \ue000 \uffff 𐀀 \U0010ffff\' = "literal key"\n'
+pos = 4, hex_len = 5
+
+    def parse_hex_char(src: str, pos: Pos, hex_len: int) -> tuple[Pos, str]:
+        hex_str = src[pos : pos + hex_len]
+        if len(hex_str) != hex_len or not HEXDIGIT_CHARS.issuperset(hex_str):
+>           raise TOMLDecodeError("Invalid hex value", src, pos)
+E           tomli._parser.TOMLDecodeError: Invalid hex value (at line 2, column 4)
+
+
+src/tomli/_parser.py:621: TOMLDecodeError
+
+____________________________________________ TestData.test_valid [escapes] _____________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+tests/test_data.py:44: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src/tomli/_parser.py:202: in loads
+
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:431: in key_value_rule
+
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:465: in parse_key_value_pair
+
+    pos, key = parse_key(src, pos)
+               ^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:479: in parse_key
+
+    pos, key_part = parse_key_part(src, pos)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:512: in parse_key_part
+
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:694: in parse_basic_str
+
+    pos, parsed_escape = parse_escapes(src, pos)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:605: in parse_basic_str_escape
+
+    return parse_hex_char(src, pos, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '"\\n" = "newline"\n"\\b" = "bell"\n"\\u00c0" = "latin capital letter A with grave"\n"\\"" = "just a quote"\n\n["backsp\\b\\b"]\n\n["\\"quoted\\""]\nquote = true\n\n["a.b"."\\u00c0"]\n'
+pos = 34, hex_len = 5
+
+    def parse_hex_char(src: str, pos: Pos, hex_len: int) -> tuple[Pos, str]:
+        hex_str = src[pos : pos + hex_len]
+        if len(hex_str) != hex_len or not HEXDIGIT_CHARS.issuperset(hex_str):
+>           raise TOMLDecodeError("Invalid hex value", src, pos)
+E           tomli._parser.TOMLDecodeError: Invalid hex value (at line 3, column 4)
+
+
+src/tomli/_parser.py:621: TOMLDecodeError
+
+________________________________________ TestData.test_valid [multibyte-escape] ________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+tests/test_data.py:44: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src/tomli/_parser.py:202: in loads
+
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:431: in key_value_rule
+
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:474: in parse_key_value_pair
+
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:725: in parse_value
+
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:694: in parse_basic_str
+
+    pos, parsed_escape = parse_escapes(src, pos)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:605: in parse_basic_str_escape
+
+    return parse_hex_char(src, pos, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '# Test each multibyte length: 2, 3, and 4 bytes:\n# ɑ € 𐫱\n\nbasic-1    = "\\u0251 \\u20ac \\U00010AF1 \\u0251\\u20ac...251\\U000020ac\\U00010AF1"\nml-basic-2 = """\\U00000251 \\U000020ac \\U00010AF1 \\U00000251\\U000020ac\\U00010AF1"""\n'
+pos = 74, hex_len = 5
+
+    def parse_hex_char(src: str, pos: Pos, hex_len: int) -> tuple[Pos, str]:
+        hex_str = src[pos : pos + hex_len]
+        if len(hex_str) != hex_len or not HEXDIGIT_CHARS.issuperset(hex_str):
+>           raise TOMLDecodeError("Invalid hex value", src, pos)
+E           tomli._parser.TOMLDecodeError: Invalid hex value (at line 4, column 17)
+
+
+src/tomli/_parser.py:621: TOMLDecodeError
+
+_________________________________________ TestData.test_valid [escape-tricky] __________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+tests/test_data.py:44: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src/tomli/_parser.py:202: in loads
+
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:431: in key_value_rule
+
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:474: in parse_key_value_pair
+
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:724: in parse_value
+
+    return parse_multiline_str(src, pos, literal=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:658: in parse_multiline_str
+
+    pos, result = parse_basic_str(src, pos, multiline=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:694: in parse_basic_str
+
+    pos, parsed_escape = parse_escapes(src, pos)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:615: in parse_basic_str_escape_multiline
+
+    return parse_basic_str_escape(src, pos, multiline=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:605: in parse_basic_str_escape
+
+    return parse_hex_char(src, pos, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = 'end_esc = "String does not end here\\" but ends here\\\\"\nlit_end_esc = \'String ends here\\\'\n\nmultiline_unicode ...e\\""""\n\nlit_multiline_not_unicode = \'\'\'\n\\u007f\'\'\'\n\nlit_multiline_end = \'\'\'There is no escape\\\'\'\'\n'
+pos = 116, hex_len = 5
+
+    def parse_hex_char(src: str, pos: Pos, hex_len: int) -> tuple[Pos, str]:
+        hex_str = src[pos : pos + hex_len]
+        if len(hex_str) != hex_len or not HEXDIGIT_CHARS.issuperset(hex_str):
+>           raise TOMLDecodeError("Invalid hex value", src, pos)
+E           tomli._parser.TOMLDecodeError: Invalid hex value (at line 5, column 3)
+
+
+src/tomli/_parser.py:621: TOMLDecodeError
+
+_________________________________________ TestData.test_valid [unicode-escape] _________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+tests/test_data.py:44: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src/tomli/_parser.py:202: in loads
+
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:431: in key_value_rule
+
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:474: in parse_key_value_pair
+
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:725: in parse_value
+
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:694: in parse_basic_str
+
+    pos, parsed_escape = parse_escapes(src, pos)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:605: in parse_basic_str_escape
+
+    return parse_hex_char(src, pos, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = 'delta-1 = "\\u03B4"\ndelta-2 = "\\U000003B4"\na       = "\\u0061"\nb       = "\\u0062"\nc       = "\\U00000063"\nnull...-b       = """\\u0062"""\nml-c       = """\\U00000063"""\nml-null-1  = """\\u0000"""\nml-null-2  = """\\U00000000"""\n'
+pos = 13, hex_len = 5
+
+    def parse_hex_char(src: str, pos: Pos, hex_len: int) -> tuple[Pos, str]:
+        hex_str = src[pos : pos + hex_len]
+        if len(hex_str) != hex_len or not HEXDIGIT_CHARS.issuperset(hex_str):
+>           raise TOMLDecodeError("Invalid hex value", src, pos)
+E           tomli._parser.TOMLDecodeError: Invalid hex value (at line 1, column 14)
+
+
+src/tomli/_parser.py:621: TOMLDecodeError
+
+_________________________________________ TestData.test_valid [quoted-unicode] _________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+tests/test_data.py:44: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src/tomli/_parser.py:202: in loads
+
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:431: in key_value_rule
+
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:474: in parse_key_value_pair
+
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:725: in parse_value
+
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:694: in parse_basic_str
+
+    pos, parsed_escape = parse_escapes(src, pos)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:605: in parse_basic_str_escape
+
+    return parse_hex_char(src, pos, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '\nescaped_string = "\\u0000 \\u0008 \\u000c \\U00000041 \\u007f \\u0080 \\u00ff \\ud7ff \\ue000 \\uffff \\U00010000 \...ring = "~ \x80 ÿ \ud7ff \ue000 \uffff 𐀀 \U0010ffff"\nliteral_string = \'~ \x80 ÿ \ud7ff \ue000 \uffff 𐀀 \U0010ffff\'\n'
+pos = 21, hex_len = 5
+
+    def parse_hex_char(src: str, pos: Pos, hex_len: int) -> tuple[Pos, str]:
+        hex_str = src[pos : pos + hex_len]
+        if len(hex_str) != hex_len or not HEXDIGIT_CHARS.issuperset(hex_str):
+>           raise TOMLDecodeError("Invalid hex value", src, pos)
+E           tomli._parser.TOMLDecodeError: Invalid hex value (at line 2, column 21)
+
+
+src/tomli/_parser.py:621: TOMLDecodeError
+
+____________________________________________ TestData.test_valid [escapes] _____________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+
+tests/test_data.py:44: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src/tomli/_parser.py:202: in loads
+
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:431: in key_value_rule
+
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:474: in parse_key_value_pair
+
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:725: in parse_value
+
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:694: in parse_basic_str
+
+    pos, parsed_escape = parse_escapes(src, pos)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+src/tomli/_parser.py:605: in parse_basic_str_escape
+
+    return parse_hex_char(src, pos, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = 'backspace     = "|\\b."\ntab           = "|\\t."\nnewline       = "|\\n."\nformfeed      = "|\\f."\ncarriage      = "...unicode1   = "|\\\\u."\nnotunicode2   = "|\\u005Cu."\nnotunicode3   = "|\\\\u0075."\nnotunicode4   = "|\\\\\\u0075."\n'
+pos = 181, hex_len = 5
+
+    def parse_hex_char(src: str, pos: Pos, hex_len: int) -> tuple[Pos, str]:
+        hex_str = src[pos : pos + hex_len]
+        if len(hex_str) != hex_len or not HEXDIGIT_CHARS.issuperset(hex_str):
+>           raise TOMLDecodeError("Invalid hex value", src, pos)
+E           tomli._parser.TOMLDecodeError: Invalid hex value (at line 8, column 21)
+
+
+src/tomli/_parser.py:621: TOMLDecodeError
+
+=============================================== short test summary info ================================================
+SUBFAILED[duplicate-keys-06] tests/test_data.py::TestData::test_invalid - AssertionError: TOMLDecodeError not raised
+SUBFAILED[hex-char] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Invalid hex value (at l...
+SUBFAILED[quoted-dots] tests/test_data.py::TestData::test_valid - AssertionError: {'pla[213 chars]': {'plain': {'type...
+SUBFAILED[quoted-unicode] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Invalid hex value...
+SUBFAILED[escapes] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Invalid hex value (at li...
+SUBFAILED[multibyte-escape] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Invalid hex val...
+SUBFAILED[escape-tricky] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Invalid hex value ...
+SUBFAILED[unicode-escape] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Invalid hex value...
+SUBFAILED[quoted-unicode] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Invalid hex value...
+SUBFAILED[escapes] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Invalid hex value (at li...
+============================ 10 failed, 17 passed, 1 skipped, 734 subtests passed in <TIME> ============================

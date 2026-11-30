@@ -1,0 +1,73 @@
+644  compat.py  2.4K
+644  cookies.py  21.0K
+644  exceptions.py  4.5K
+644  help.py  4.0K
+644  hooks.py  1.1K
+644  models.py  40.5K
+644  packages.py  904B
+644  py.typed  0B
+644  sessions.py  33.3K
+644  status_codes.py  4.2K
+644  structures.py  4.0K
+644  utils.py  35.2K
+644  __init__.py  469B
+644  compat.py  480B
+644  conftest.py  1.9K
+644  test_adapters.py  314B
+644  test_help.py  839B
+644  test_hooks.py  424B
+644  test_lowlevel.py  15.0K
+644  test_packages.py  229B
+644  test_requests.py  106.0K
+644  test_structures.py  2.7K
+644  test_testserver.py  5.4K
+644  test_utils.py  30.7K
+644  utils.py  366B
+644  README.md  343B
+644  Makefile  138B
+644  README.md  228B
+644  Makefile  297B
+644  ca-private.key  1.7K
+644  ca.cnf  463B
+644  ca.crt  1.3K
+644  ca.srl  41B
+644  Makefile  382B
+644  cert.cnf  457B
+644  server.csr  1.1K
+644  server.key  1.7K
+644  server.pem  2.6K
+644  Makefile  74B
+644  README.md  180B
+644  Makefile  381B
+777  ca -> ../../expired/ca/  17B
+644  cert.cnf  696B
+644  client.csr  1.5K
+644  client.key  1.7K
+644  client.pem  2.6K
+777  ca -> ../expired/ca  13B
+644  Makefile  421B
+644  cert.cnf  722B
+644  server.csr  1.1K
+644  server.key  1.7K
+644  server.pem  2.7K
+644  __init__.py  0B
+644  server.py  5.0K
+docs:
+docs/_static:
+docs/_templates:
+docs/_themes:
+docs/community:
+docs/dev:
+docs/user:
+src:
+src/requests:
+tests:
+tests/certs:
+tests/certs/expired:
+tests/certs/expired/ca:
+tests/certs/expired/server:
+tests/certs/mtls:
+tests/certs/mtls/client:
+tests/certs/valid:
+tests/certs/valid/server:
+tests/testserver:

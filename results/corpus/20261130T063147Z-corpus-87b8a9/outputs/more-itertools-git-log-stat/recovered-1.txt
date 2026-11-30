@@ -1,0 +1,223 @@
+commit 1c87eea3c821edc8d3c9cbf43961a97ac0689e04
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Nov 23 16:47:59 2026 -0600
+
+    Keep the testing intro simple
+
+ docs/testing.rst | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+commit 45bb29bbd27daf885ab5bebfa03a79505d373737
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Nov 23 16:10:03 2026 +0800
+
+    Clarify how to run the test suite and focused tests
+
+ docs/testing.rst | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+commit d023d35324f3015320700675b47c302221970f34
+Author: <AUTHOR> <<EMAIL>>
+Date:   Thu Nov 19 19:59:47 2026 +0800
+
+    Correct the sample() API reference and weighted example
+
+ docs/api.rst           | 2 +-
+ more_itertools/more.py | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+commit 5f87eb4316aa11877963fca1a755257c39a2b70a
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Nov 18 01:27:49 2026 +0530
+
+    Fix capitalization in combinatoric exception docstrings
+
+ more_itertools/more.py    | 4 ++--
+ more_itertools/recipes.py | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 9971bedb2db953e9d682892c1964f2d42cc30c82
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Nov 10 09:26:50 2026 +0500
+
+    docs: note empty-input behavior in set_partitions docstring
+
+ more_itertools/more.py | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+commit 270267b3de1eb10d135b7309ea90045fe3eea1f9
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Nov 9 21:01:32 2026 +0530
+
+    Document that outer_product() requires a non-empty ys
+    
+    Co-Authored-By: <AUTHOR> <<EMAIL>>
+
+ more_itertools/more.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+commit 64f580ead5dc736c00957b974bf66a9d835efc8d
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Nov 6 22:28:52 2026 +0530
+
+    Annotate strictly_n and circular_shifts as returning iterators
+    
+    Both functions are generators, but their stubs declared a list return
+    type. Type checkers therefore accepted code that fails at runtime:
+    
+        shifts = circular_shifts(range(4))
+        len(shifts)   # TypeError: object of type 'generator' has no len()
+        shifts[0]     # TypeError: 'generator' object is not subscriptable
+    
+    mypy reported no issues on that snippet before this change.
+    
+    stubtest does not compare return types, so the mismatch was invisible to
+    `make check`. Auditing the other twelve stubs that declare a list return
+    confirmed they really do build and return lists; these two were the only
+    generators among them.
+
+ more_itertools/more.pyi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 0672d325721eff54ccc7c5b4e3076f4fc3a259a2
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Nov 4 09:25:34 2026 +0530
+
+    Fix the concurrent_tee and serialize stubs
+    
+    concurrent_tee returns a tuple of n iterators, but the stub said
+    tuple[Iterator[_T]], a 1-tuple. `a, b = concurrent_tee(it)` runs fine
+    and mypy rejects it with "Need more than 1 value to unpack". Use
+    tuple[Iterator[_T], ...], the same shape unzip already has.
+    
+    serialize keeps its state in the private slots _iterator and _lock,
+    so the public `iterator` and `lock` attributes in the stub don't exist
+    and raise AttributeError at runtime while type checking passes. Drop
+    them, along with the now unused Lock import.
+    
+    serialize.throw returns whatever the wrapped generator's throw returns,
+    which is its next yielded value, not None. Type it as _T_co like send.
+
+ more_itertools/more.pyi | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+commit c629214760c78c0a2235e896d335cccfb3a64466
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sat Oct 31 20:49:42 2026 +0800
+
+    Fix numeric_range equality and hashing above sys.maxsize
+
+ more_itertools/more.py |  6 +++---
+ tests/test_more.py     | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 3 deletions(-)
+
+commit fbd55137fe47b44f55190c3714c75f1b21bf834d
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Oct 26 15:11:50 2026 +0800
+
+    fix: validate the chunk size in chunked_even
+    
+    A negative or zero n reached islice: negative leaked its index error,
+    zero leaked its step error and consumed two source items first. Match
+    chunked/ichunked/sliced: reject n < 0 before touching the source and
+    yield nothing for n == 0.
+
+ more_itertools/more.py |  5 +++++
+ tests/test_more.py     | 13 +++++++++++++
+ 2 files changed, 18 insertions(+)
+
+commit bafe069b729fc6456a603bd3a87483e50c36c852
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 16 07:59:50 2026 +0100
+
+    Speed up interleave_longest()
+
+ more_itertools/more.py | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+commit d1f347fec150ca1b4c6f95082b9df89a0923b1d2
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 16 19:15:10 2026 +0800
+
+    test: bound reverse peekable slicing reads
+
+ tests/test_more.py | 28 +++++++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
+
+commit da864da6d8beaa49d693b719cbc21a5d88dfb475
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 14 11:37:29 2026 -0500
+
+    Version 11.2.1: Include additional files in sdist
+
+ docs/versions.rst          |  6 ++++++
+ more_itertools/__init__.py |  2 +-
+ pyproject.toml             | 18 ++++++++++++++++++
+ setup.cfg                  |  2 +-
+ 4 files changed, 26 insertions(+), 2 deletions(-)
+
+commit 909b70336ce229088bbc253d300190c99fb8411a
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Oct 13 09:33:27 2026 -0500
+
+    Bump version to 11.2.0
+
+ more_itertools/__init__.py | 2 +-
+ setup.cfg                  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit 6ad55cbedd2cd722a9c029e5823177622910771a
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Oct 12 11:31:42 2026 -0500
+
+    Swap 310 for 315 in tox
+
+ tox.ini | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 787bcb5c9faf800da3fdc72c1023c1aab24572dc
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Oct 12 10:45:03 2026 -0500
+
+    Drop typing_extensions for more.pyi
+
+ more_itertools/more.pyi | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+commit e6ce1b0f65a57c459fc5004ad84158447b65b0ac
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Oct 11 18:19:55 2026 +0800
+
+    Fix peekable slice with negative step and omitted stop unnecessarily caching entire iterable
+
+ docs/versions.rst      |  1 +
+ more_itertools/more.py | 16 ++++++++++++++--
+ tests/test_more.py     | 13 +++++++++++++
+ 3 files changed, 28 insertions(+), 2 deletions(-)
+
+commit 68a52e07369f3515bd9a0d5f31555429e16fcc54
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 21:30:00 2026 -0500
+
+    Update versions.rst
+
+ docs/versions.rst | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit be6ecc015e03f48c0a50f07ce6079f636c9753a4
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 16:06:41 2026 -0500
+
+    Changelog tweaks
+
+ docs/versions.rst | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit 45c65a3dc532dadf014d53bcaa0c2f38cbeacfe1
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 16:04:41 2026 -0500
+
+    Even more WIP release notes for 11.2.0
+
+ docs/versions.rst | 33 ++++++++-------------------------
+ 1 file changed, 8 insertions(+), 25 deletions(-)

@@ -1,0 +1,58 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: <WORKDIR>
+configfile: pyproject.toml
+collected 18 items
+
+tests/test_data.py ..                                                                                          [ 11%]
+tests/test_error.py .......                                                                                      [ 50%]
+tests/test_misc.py .....s...                                                                                     [100%]
+
+======================================================= FAILURES =======================================================
+_____________________________________________ TestData.test_valid [space] ______________________________________________
+tests/test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:465: in parse_key_value_pair
+    pos, key = parse_key(src, pos)
+               ^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:479: in parse_key
+    pos, key_part = parse_key_part(src, pos)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:512: in parse_key_part
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:699: in parse_basic_str
+    raise TOMLDecodeError(f"Illegal character {char!r}", src, pos)
+E   tomli._parser.TOMLDecodeError: Illegal character '\t' (at line 4, column 9)
+______________________________________________ TestData.test_valid [raw] _______________________________________________
+tests/test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:731: in parse_value
+    return parse_literal_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:634: in parse_literal_str
+    pos = skip_until(
+src/tomli/_parser.py:360: in skip_until
+    raise TOMLDecodeError(f"Found invalid character {src[pos]!r}", src, pos)
+E   tomli._parser.TOMLDecodeError: Found invalid character '\t' (at line 3, column 37)
+======================================= 2 failed, 17 passed, 1 skipped in <TIME> =======================================

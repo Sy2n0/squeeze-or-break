@@ -1,0 +1,15 @@
+# squeez [git] 1803→151 tokens (-92%) <TIME> [adaptive: Full] [anchors: 14%]
+[squeez: full 219-line output stored — call squeez_retrieve with key="5b3be7e6b104e953" to expand, or squeez_stash_search to find it later]
+commit 43a86ade8b795c6ef9b4ec53372a607cd1ed426f
+Author: <AUTHOR> <<EMAIL>>  [×23]
+Date:   Wed Oct 7 21:06:22 2026 +0300
+    Update benchmark results
+commit 5d51b8f567df7a0e93e6da889b70f507627e9892
+Date:   Wed Oct 7 18:37:41 2026 +0300
+    Add 2.3.2 changelog (#323)
+    * Add 2.3.2 changelog
+    * Clarification
+commit a2a578949199336ebc3884eeba4aede87da41ef2
+Date:   Wed Oct 7 15:03:44 2026 +0300
+    Bump version: 2.4.1 → 2.5.0
+[... 107 lines truncated]

@@ -1,0 +1,26 @@
+src/click/_winconsole.py:9:from __future__ import annotations
+src/click/_winconsole.py:11:import collections.abc as cabc
+src/click/_winconsole.py:12:import io
+src/click/_winconsole.py:13:import sys
+src/click/_winconsole.py:14:import time
+src/click/_winconsole.py:15:import typing as t
+src/click/_winconsole.py:16:from ctypes import Array
+src/click/_winconsole.py:17:from ctypes import byref
+src/click/_winconsole.py:18:from ctypes import c_char
+src/click/_winconsole.py:19:from ctypes import c_char_p
+src/click/_winconsole.py:20:from ctypes import c_int
+src/click/_winconsole.py:21:from ctypes import c_ssize_t
+src/click/_winconsole.py:22:from ctypes import c_ulong
+src/click/_winconsole.py:23:from ctypes import c_void_p
+src/click/_winconsole.py:24:from ctypes import POINTER
+src/click/_winconsole.py:25:from ctypes import py_object
+src/click/_winconsole.py:26:from ctypes import Structure
+src/click/_winconsole.py:27:from ctypes.wintypes import DWORD
+src/click/_winconsole.py:28:from ctypes.wintypes import HANDLE
+src/click/_winconsole.py:29:from ctypes.wintypes import LPCWSTR
+src/click/_winconsole.py:30:from ctypes.wintypes import LPWSTR
+src/click/_winconsole.py:31:from gettext import gettext as _
+src/click/_winconsole.py:33:from ._compat import _NonClosingTextIOWrapper
+src/click/_winconsole.py:36:import msvcrt  # noqa: E402
+src/click/_winconsole.py:37:from ctypes import windll  # noqa: E402
+src/click/_winconsole.py:38:from ctypes import WINFUNCTYPE  # noqa: E402

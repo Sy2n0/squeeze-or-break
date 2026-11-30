@@ -1,0 +1,179 @@
+commit bfc8f983871dcadf0492578d9ab72d951b34c19c
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 30 08:03:23 2026 -0700
+
+    add `versionchanged` for ctx signature change
+
+commit d04a0c15a83c78186cf31dc5d226b3110321b9e5
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 30 07:47:20 2026 -0700
+
+    fix example typo
+
+commit f2ef7a553e800989f5e7c4ed4487dfd011c6dd40
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 30 07:45:34 2026 -0700
+
+    werkzeug 3.2 compat
+
+commit d086db856be187255b8ec61ef409357393020f32
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 07:02:54 2026 -0700
+
+    fix typing
+
+commit 329c32b916938d33fec41f40eb7ed854bf0b3e2b
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 07:01:40 2026 -0700
+
+    fix dev
+
+commit 41cb747cd5a9b43da43bf809ad974722542603db
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 06:56:56 2026 -0700
+
+    fix link
+
+commit 7689f98403e2c0b0bc8d1031e60f8cff2620e86a
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 06:47:14 2026 -0700
+
+    drop support for Python 3.10
+
+commit d73fa1cdcbd8b1465c151db8924ba58b1dd14e35
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Sep 8 09:40:33 2026 -0700
+
+    fix docs ref
+
+commit d318b683471101618febed18996405ad26462110
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Aug 16 11:35:31 2026 -0700
+
+    explain seek
+
+commit 2a8a38b051fc248865730bf3511bf2e2ea325e81
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Aug 11 15:32:49 2026 -0700
+
+    support query in methodview
+
+commit 89992954ec71b594b1b911f98977cdc8ad46a057
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Aug 11 13:15:18 2026 -0700
+
+    add app.query route decorator
+
+commit 3596b1ab61cea85edb8970e83ff61daa073facf8
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Aug 11 12:56:09 2026 -0700
+
+    add entry
+
+commit 7203feabf723edae0286ae5dc64fec8ac4c91735
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Jul 14 16:42:09 2026 +0200
+
+    Fix IPv6 server name parsing
+
+commit de8429ffda8cfb54db175529e2bae72a24e1fa7e
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Jul 14 16:40:58 2026 +0200
+
+    Fix IPv6 session transactions
+
+commit 81798b406f97ffe4795d2c9fc18db7db744a96dc
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Aug 11 11:59:41 2026 -0700
+
+    fix typos
+
+commit 8b4fd5d18611e63080b826ecfefe8659dba7d2e4
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Aug 10 16:45:01 2026 -0700
+
+    use header properties
+
+commit 30d1c5d6fcbd62d9e902209d7a207f7510e9f5dc
+Author: <AUTHOR> <<EMAIL>>
+Date:   Thu Jul 30 10:27:54 2026 -0700
+
+    test Python 3.15
+
+commit ff6fa22f4d961a28567db11430208b964620f511
+Author: <AUTHOR> <<EMAIL>>
+Date:   Thu Jul 30 10:25:54 2026 -0700
+
+    update dependencies
+
+commit 5ce121dd841e2dc2594d0ed3954278f4101d3521
+Author: <AUTHOR> <<EMAIL>>
+Date:   Tue Jul 14 12:07:37 2026 +0200
+
+    Replace the use of private `monkeypatch` fixture API
+
+commit 8285adf5a4f572dbf7a0a3b8f3a96ca0b19c50a4
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Jun 10 11:03:21 2026 -0700
+
+    update dev dependencies
+
+commit 36e4a824f340fdee7ed50937ba8e7f6bc7d17f81
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun May 31 07:42:46 2026 -0700
+
+    Any for  CertParamType type
+
+commit 954f5684e4841aad84a8eec7ace7b81a0d3f6831
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon May 18 16:35:44 2026 -0700
+
+    update dev dependencies
+
+commit 1d49747264554dee31f5627d4249d09aaaeced39
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed May 13 07:37:21 2026 -0700
+
+    update flask-mongoengine link
+
+commit 7374c85ddefc3f4b177a698ab9f0cbb6a5c0b392
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sat May 2 05:59:12 2026 -0700
+
+    remove leftover setuptools
+
+commit 9368fb3f3c52d74534d14c1bef03c79c103356cd
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri May 1 20:53:36 2026 -0700
+
+    case-insensitive comparison
+
+commit 06ea505ce2b2042af26e96d35ebf159af7c0869d
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri May 1 20:17:23 2026 -0700
+
+    separate copy per call
+
+commit 689362089edd09b6d68f7cfe99075e1345e0fede
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Apr 8 21:01:29 2026 -0700
+
+    fix typo
+
+commit a31e6b73469cb2bf7eb8f70b5ff21f710fd2e23c
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Apr 5 12:31:01 2026 -0700
+
+    remove werkzeug host tests
+
+commit b21425d6df207fec0c47e9563faa10a2819984ca
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sun Apr 5 11:13:13 2026 -0700
+
+    reduce venv size
+
+commit 83dbcb222a65a87741c9d96bb183f34528149269
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Apr 3 15:59:16 2026 -0700
+
+    update dev dependencies

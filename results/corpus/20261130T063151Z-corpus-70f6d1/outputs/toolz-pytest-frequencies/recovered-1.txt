@@ -1,0 +1,23 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: <WORKDIR>
+configfile: pyproject.toml
+collected 142 items
+
+toolz/tests/test_itertoolz.py ........................F..........................                                [ 35%]
+toolz/tests/test_dicttoolz.py ...................................................                                [ 71%]
+toolz/tests/test_functoolz.py ................................s.......                                           [100%]
+
+======================================================= FAILURES =======================================================
+___________________________________________________ test_frequencies ___________________________________________________
+toolz/tests/test_itertoolz.py:263: in test_frequencies
+    assert (frequencies(["cat", "pig", "cat", "eel",
+E   AssertionError: assert {'cat': 4, 'p...: 2, 'dog': 6} == {'cat': 2, 'e...: 2, 'dog': 3}
+E     
+E     Differing items:
+E     {'cat': 4} != {'cat': 2}
+E     {'pig': 4} != {'pig': 2}
+E     {'dog': 6} != {'dog': 3}
+E     {'eel': 2} != {'eel': 1}
+E     Use -v to get more diff
+====================================== 1 failed, 140 passed, 1 skipped in <TIME> =======================================

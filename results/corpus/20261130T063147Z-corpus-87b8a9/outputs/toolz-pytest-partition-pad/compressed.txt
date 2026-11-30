@@ -1,0 +1,6 @@
+# squeez [python] 9363→145 tokens (-99%) <TIME> [adaptive: Full] [anchors: 55%]
+[squeez: full 173-line output stored — call squeez_retrieve with key="d0edf75092d46eb9" to expand, or squeez_stash_search to find it later]
+FAIL 1/142
+✗ toolz/tests/test_itertoolz.py::test_partition - AssertionError: assert [(0, 1, 2)] == [(0, 1, 2), (3, -1, -1)]
+  toolz/tests/test_itertoolz.py:341: AssertionError
+140 passed, 1 failed, 0 errors, 1 skipped

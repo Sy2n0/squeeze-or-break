@@ -1,0 +1,36 @@
+src/flask/cli.py:41:def find_best_app(module: ModuleType) -> Flask:
+src/flask/cli.py:94:def _called_with_wrong_args(f: t.Callable[..., Flask]) -> bool:
+src/flask/cli.py:120:def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
+src/flask/cli.py:200:def prepare_import(path: str) -> str:
+src/flask/cli.py:230:def locate_app(
+src/flask/cli.py:236:def locate_app(
+src/flask/cli.py:241:def locate_app(
+src/flask/cli.py:267:def get_version(ctx: click.Context, param: click.Parameter, value: t.Any) -> Non...
+src/flask/cli.py:305:def __init__(
+src/flask/cli.py:333:def load_app(self) -> Flask:
+src/flask/cli.py:380:def with_appcontext(f: F) -> F:
+src/flask/cli.py:395:def decorator(ctx: click.Context, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/cli.py:413:def command(  # type: ignore[override]
+src/flask/cli.py:422:def decorator(f: t.Callable[..., t.Any]) -> click.Command:
+src/flask/cli.py:429:def group(  # type: ignore[override]
+src/flask/cli.py:440:def _set_app(ctx: click.Context, param: click.Option, value: str | None) -> str ...
+src/flask/cli.py:468:def _set_debug(ctx: click.Context, param: click.Option, value: bool) -> bool | N...
+src/flask/cli.py:493:def _env_file_callback(
+src/flask/cli.py:563:def __init__(
+src/flask/cli.py:600:def _load_plugin_commands(self) -> None:
+src/flask/cli.py:609:def get_command(self, ctx: click.Context, name: str) -> click.Command | None:
+src/flask/cli.py:636:def list_commands(self, ctx: click.Context) -> list[str]:
+src/flask/cli.py:657:def make_context(
+src/flask/cli.py:678:def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
+src/flask/cli.py:691:def _path_is_ancestor(path: str, other: str) -> bool:
+src/flask/cli.py:698:def load_dotenv(
+src/flask/cli.py:766:def show_server_banner(debug: bool, app_import_path: str | None) -> None:
+src/flask/cli.py:788:def __init__(self) -> None:
+src/flask/cli.py:791:def convert(
+src/flask/cli.py:828:def _validate_key(ctx: click.Context, param: click.Parameter, value: t.Any) -> t...
+src/flask/cli.py:873:def convert(
+src/flask/cli.py:934:def run_command(
+src/flask/cli.py:962:def app(
+src/flask/cli.py:1000:def shell_command() -> None:
+src/flask/cli.py:1060:def routes_command(sort: str, all_methods: bool) -> None:
+src/flask/cli.py:1121:def main() -> None:

@@ -1,0 +1,48 @@
+43a86ad Update benchmark results (24 hours ago) <<AUTHOR>>
+5d51b8f Add 2.3.2 changelog (#323) (27 hours ago) <<AUTHOR>>
+  * Add 2.3.2 changelog
+  * Clarification
+a2a5789 Bump version: 2.4.1 → 2.5.0 (30 hours ago) <<AUTHOR>>
+94a6081 Add 2.5.0 changelog (30 hours ago) <<AUTHOR>>
+85f8748 Update README.md (31 hours ago) <<AUTHOR>>
+70fd460 Allow flit_core v4 (32 hours ago) <<AUTHOR>>
+00d0610 Update pre-commit (32 hours ago) <<AUTHOR>>
+eb93c12 Improve tomllib compatibility and sync docs (#299) (32 hours ago) <<AUTHOR>>
+18d8d59 Bump cibuildwheel for Python 3.15 wheels (#317) (2 days ago) <<AUTHOR>>
+  * Bump cibuildwheel for Python 3.15 wheels
+  * Remove cibuildwheel Python 3.8 skip
+  * Skip lazy import test if mypyc compiled
+1e6e869 Set smaller MAX_INLINE_NESTING to avoid python:3.13-alpine worker thread crash (2 days ago) <<AUTHOR>>
+c329998 Use Trusted Publishing (3 days ago) <<AUTHOR>>
+ba611c5 Add zizmor security scanner to pre-commit (#301) (3 days ago) <<AUTHOR>>
+  * Add zizmor security scanner to pre-commit
+  * Hash pin <AUTHOR> Actions
+  * Set minimal permissions
+  [+2 lines omitted]
+8479ed2 Fix flake8-builtins error (4 days ago) <<AUTHOR>>
+5a77b12 Use frozendict on Python 3.15 (6 months ago) <<AUTHOR>>
+  On Python 3.15, use the new built-in type frozendict, instead of
+  types.MappingProxyType, for BASIC_STR_ESCAPE_REPLACEMENTS constant.
+50d7e47 Show missing lines in CI coverage report (6 months ago) <<AUTHOR>>
+b7e1bcc Use Python 3.15 lazy import (#295) (6 months ago) <<AUTHOR>>
+  * Use Python 3.15 lazy import
+  Use Python 3.15 lazy imports to only load regular expressions when
+  needed: to parse numbers, datetime or localtime.
+c5f4469 Bump version: 2.4.0 → 2.4.1 (7 months ago) <<AUTHOR>>
+2bcd262 Add change log for 2.4.1 and 2.3.1 (7 months ago) <<AUTHOR>>
+e1fdb94 Limit number of parts of a key (#286) (7 months ago) <<AUTHOR>>
+  * Limit number of parts of a key
+  tomli has quadratic time complexity when handling parts of a key
+  (via Flags.is_ calls in key_value_rule's loop, and maybe elsewhere).
+  [+6 lines omitted]
+c20c491 pre-commit autoupdate (8 months ago) <<AUTHOR>>
+920e20b Update performance benchmark and results (9 months ago) <<AUTHOR>>
+a678e6f Bump version: 2.3.0 → 2.4.0 (9 months ago) <<AUTHOR>>
+b8a1358 Tests: remove now needless "TOML compliance"->"burntsushi" format conversion (9 months ago) <<AUTHOR>>
+4979375 Update <AUTHOR> actions (9 months ago) <<AUTHOR>>
+f890dd1 Update pre-commit hooks (9 months ago) <<AUTHOR>>
+d9c65c3 Add 2.4.0 change log (9 months ago) <<AUTHOR>>
+0efe49d Update README for v2.4.0 (9 months ago) <<AUTHOR>>
+9eb2125 TOML 1.1: Make seconds optional in Date-Time and Time (#203) (9 months ago) <<AUTHOR>>
+12314bd TOML 1.1: Add \xHH Unicode escape code to basic strings (#202) (9 months ago) <<AUTHOR>>
+2a2aa62 TOML 1.1: Allow newlines and trailing comma in inline tables (#200) (9 months ago) <<AUTHOR>>

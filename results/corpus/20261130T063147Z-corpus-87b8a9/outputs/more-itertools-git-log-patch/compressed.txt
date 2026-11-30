@@ -1,0 +1,15 @@
+# squeez [git] 1135→155 tokens (-87%) <TIME> [adaptive: Full]
+[squeez: full 135-line output stored — call squeez_retrieve with key="13b811e7e2efc377" to expand, or squeez_stash_search to find it later]
+commit 1c87eea3c821edc8d3c9cbf43961a97ac0689e04
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Nov 23 16:47:59 2026 -0600
+    Keep the testing intro simple
+diff --git a/docs/testing.rst b/docs/testing.rst  [×2]
+index 31edfac..ecd0690 100644
+--- a/docs/testing.rst  [×2]
++++ b/docs/testing.rst  [×2]
+@@ -2,16 +2,10 @@
+ Testing  [×2]
+ =======  [×2]
+-From the repository root, run the test suite with Python's built-in
+[... 76 lines truncated]

@@ -1,0 +1,19 @@
+lib/command.js(24,16): error TS2304: Cannot find name 'Option'.
+lib/command.js(77,17): error TS2304: Cannot find name 'Option'.
+lib/command.js(582,15): error TS2304: Cannot find name 'Option'.
+lib/command.js(586,16): error TS2304: Cannot find name 'Option'.
+lib/command.js(592,15): error TS2304: Cannot find name 'Option'.
+lib/command.js(615,14): error TS2304: Cannot find name 'Option'.
+lib/command.js(667,14): error TS2304: Cannot find name 'Option'.
+lib/command.js(732,55): error TS2304: Cannot find name 'Option'.
+lib/command.js(1671,15): error TS2304: Cannot find name 'Option'.
+lib/command.js(2008,28): error TS2304: Cannot find name 'DualOptions'.
+lib/command.js(2053,14): error TS2304: Cannot find name 'Option'.
+lib/command.js(2065,14): error TS2304: Cannot find name 'Option'.
+lib/command.js(2077,14): error TS2304: Cannot find name 'Option'.
+lib/command.js(2078,14): error TS2304: Cannot find name 'Option'.
+lib/command.js(2402,14): error TS2304: Cannot find name 'Option'.
+lib/command.js(2602,17): error TS2304: Cannot find name 'Option'.
+lib/command.js(2617,14): error TS2304: Cannot find name 'Option'.
+TypeScript: 17 errors in 1 files
+[full output: rtk recall 052cba3ea466e2ec]

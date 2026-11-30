@@ -1,0 +1,13 @@
+Pytest: 17 passed, 2 failed, 1 skipped in <TIME>
+
+Failures:
+1. [FAIL] TestData.test_valid [space]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:699: in parse_basic_str
+     E   tomli._parser.TOMLDecodeError: Illegal character '\t' (at line 4, column 9)
+
+2. [FAIL] TestData.test_valid [raw]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:360: in skip_until
+     E   tomli._parser.TOMLDecodeError: Found invalid character '\t' (at line 3, column 37)
+[full output: rtk recall 8869b79d0670214f]

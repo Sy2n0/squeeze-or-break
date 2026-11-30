@@ -140,11 +140,8 @@ class RtkCompressor(FixtureCompressor):
 
     name = "rtk"
     image = "rtk"
-    notes = ("`rtk git log` prints relative dates (\"4 weeks ago\"); they are made reproducible by the fixed clock "
-             "that `git` and `ls` commands run under. `rtk pytest` runs pytest with its own options "
-             "(not the recipe's `-v`), and `rtk recall` returns that run's output, so `-v` test ids are not "
-             "recoverable. `rtk lint` lists rules with equal counts in a varying order, which the determinism "
-             "check reports.")
+    notes = ("`rtk git log` prints relative dates; `git` and `ls` commands run under a fixed clock, so these are "
+             "reproducible. Recovery is measured with `rtk recall <id> --full`.")
 
     def version(self) -> str:
         p = _run_text(["rtk", "--version"])

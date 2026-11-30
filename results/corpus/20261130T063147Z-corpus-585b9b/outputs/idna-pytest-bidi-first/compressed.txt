@@ -1,0 +1,360 @@
+FF.F...................................                                                              [100%]
+======================================================= FAILURES =======================================================
+_____________________________________________ IDNATests.testIDNTLDALabels ______________________________________________
+
+self = <tests.test_idna.IDNATests testMethod=testIDNTLDALabels>
+
+    def testIDNTLDALabels(self):
+        for u, a in self.tld_strings:
+>           self.assertEqual(a, idna.alabel(u))
+                                ^^^^^^^^^^^^^^
+
+
+tests/test_idna.py:71: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+idna/core.py:551: in alabel
+
+    check_label(label)
+
+idna/core.py:523: in check_label
+
+check_bidi(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+label = 'טעסט', check_ltr False
+check_bidi(label: str, check_ltr: bool = False) bool:
+"""Validate Bidi Rule :rfc:`5893` label.
+Bidi Rule constrains bidirectional characters (Hebrew, Arabic,
+etc.) appear within label. default check only
+one right-to-left character (Unicode
+bidirectional categories ``R``, ``AL``, or ``AN``); set ``check_ltr``
+``True`` LTR-only well.
+:param label: label validate, Unicode string.
+:param check_ltr: ``True``,
+contains no RTL characters.
+:returns: ``True`` label satisfies Bidi Rule.
+:raises IDNABidiError: any Bidi Rule conditions 1-6 violated,
+or directional category codepoint cannot determined.
+len(label) _max_input_length:
+raise IDNAError("Label too long", code="input_too_long")
+# Bidi rules should only RTL characters
+bidi_label = False
+idx, cp in enumerate(label, 1):
+direction unicodedata.bidirectional(cp)
+direction == "":
+# String likely newer version Unicode
+IDNABidiError(
+f"Unknown directionality in label {label!r} position {idx}",
+code="bidi_unknown_direction",
+text=label,
+codepoint=ord(cp),
+position=idx,
+direction in _bidi_rtl_categories:
+bidi_label = True
+if not bidi_label and not check_ltr:
+return True
+# Bidi rule 1
+direction unicodedata.bidirectional(label[0])
+direction in _bidi_rtl_first:
+rtl = False
+direction == "L":
+rtl = False
+else:
+raise IDNABidiError(
+f"First codepoint in label {label!r} must directionality L, R or AL",
+code="bidi_rule_1",
+text=label,
+codepoint=ord(label[0]),
+position=1,
+)
+valid_ending = False
+ending_idx = 1
+number_type: | None = None
+idx, cp in enumerate(label, 1):
+direction = unicodedata.bidirectional(cp)
+rtl:
+# Bidi rule 2
+direction not in _bidi_rtl_allowed:
+raise IDNABidiError(
+f"Invalid direction codepoint at position {idx} in right-to-left label",
+code="bidi_rule_2",
+text=label,
+codepoint=ord(cp),
+position=idx,
+)
+# Bidi rule 3
+direction in _bidi_rtl_valid_ending:
+valid_ending = True
+ending_idx = idx
+direction != "NSM":
+valid_ending = False
+ending_idx = idx
+Bidi rule 4
+direction in _bidi_rtl_numeric:
+not number_type:
+number_type = direction
+number_type != direction:
+raise IDNABidiError(
+"Can not mix numeral types in right-to-left label",
+code="bidi_rule_4",
+text=label,
+codepoint=ord(cp),
+position=idx,
+else:
+# Bidi rule 5
+direction not in _bidi_ltr_allowed:
+raise IDNABidiError(
+f"Invalid direction codepoint at position {idx} in left-to-right label",
+code="bidi_rule_5",
+text=label,
+codepoint=ord(cp),
+position=idx,
+)
+E idna.core.IDNABidiError: Invalid direction codepoint at position 1 in left-to-right label
+[461 words compressed to 366 (from 103 source lines). Original content preserved. Retrieve more: hash=c71d0700f67e8117c76c0fe9]
+
+idna/core.py:259: IDNABidiError
+
+_____________________________________________ IDNATests.testIDNTLDULabels ______________________________________________
+
+self = <tests.test_idna.IDNATests testMethod=testIDNTLDULabels>
+
+    def testIDNTLDULabels(self):
+        for u, a in self.tld_strings:
+>           self.assertEqual(u, idna.ulabel(a))
+                                ^^^^^^^^^^^^^^
+
+
+tests/test_idna.py:75: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+idna/core.py:609: in ulabel
+
+    check_label(label)
+
+idna/core.py:523: in check_label
+
+check_bidi(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+label = 'טעסט', check_ltr False
+check_bidi(label: str, check_ltr: bool = False) bool:
+"""Validate Bidi Rule :rfc:`5893` label.
+Bidi Rule constrains bidirectional characters (Hebrew, Arabic,
+etc.) appear within label. default check only
+one right-to-left character (Unicode
+bidirectional categories ``R``, ``AL``, or ``AN``); set ``check_ltr``
+``True`` LTR-only well.
+:param label: label validate, Unicode string.
+:param check_ltr: ``True``,
+contains no RTL characters.
+:returns: ``True`` label satisfies Bidi Rule.
+:raises IDNABidiError: any Bidi Rule conditions 1-6 violated,
+or directional category codepoint cannot determined.
+len(label) _max_input_length:
+raise IDNAError("Label too long", code="input_too_long")
+# Bidi rules should only RTL characters
+bidi_label = False
+idx, cp in enumerate(label, 1):
+direction unicodedata.bidirectional(cp)
+direction == "":
+# String likely newer version Unicode
+IDNABidiError(
+f"Unknown directionality in label {label!r} position {idx}",
+code="bidi_unknown_direction",
+text=label,
+codepoint=ord(cp),
+position=idx,
+direction in _bidi_rtl_categories:
+bidi_label = True
+if not bidi_label and not check_ltr:
+return True
+# Bidi rule 1
+direction unicodedata.bidirectional(label[0])
+direction in _bidi_rtl_first:
+rtl = False
+direction == "L":
+rtl = False
+else:
+raise IDNABidiError(
+f"First codepoint in label {label!r} must directionality L, R or AL",
+code="bidi_rule_1",
+text=label,
+codepoint=ord(label[0]),
+position=1,
+)
+valid_ending = False
+ending_idx = 1
+number_type: | None = None
+idx, cp in enumerate(label, 1):
+direction = unicodedata.bidirectional(cp)
+rtl:
+# Bidi rule 2
+direction not in _bidi_rtl_allowed:
+raise IDNABidiError(
+f"Invalid direction codepoint at position {idx} in right-to-left label",
+code="bidi_rule_2",
+text=label,
+codepoint=ord(cp),
+position=idx,
+)
+# Bidi rule 3
+direction in _bidi_rtl_valid_ending:
+valid_ending = True
+ending_idx = idx
+direction != "NSM":
+valid_ending = False
+ending_idx = idx
+Bidi rule 4
+direction in _bidi_rtl_numeric:
+not number_type:
+number_type = direction
+number_type != direction:
+raise IDNABidiError(
+"Can not mix numeral types in right-to-left label",
+code="bidi_rule_4",
+text=label,
+codepoint=ord(cp),
+position=idx,
+else:
+# Bidi rule 5
+direction not in _bidi_ltr_allowed:
+raise IDNABidiError(
+f"Invalid direction codepoint at position {idx} in left-to-right label",
+code="bidi_rule_5",
+text=label,
+codepoint=ord(cp),
+position=idx,
+)
+E idna.core.IDNABidiError: Invalid direction codepoint at position 1 in left-to-right label
+[461 words compressed to 366 (from 103 source lines). Original content preserved. Retrieve more: hash=c71d0700f67e8117c76c0fe9]
+
+idna/core.py:259: IDNABidiError
+
+______________________________________________ IDNATests.test_check_bidi _______________________________________________
+
+self = <tests.test_idna.IDNATests testMethod=test_check_bidi>
+
+    def test_check_bidi(self):
+        la = "\u0061"
+        r = "\u05d0"
+        al = "\u0627"
+        an = "\u0660"
+        en = "\u0030"
+        es = "\u002d"
+        cs = "\u002c"
+        et = "\u0024"
+        on = "\u0021"
+        bn = "\u200c"
+        nsm = "\u0610"
+        ws = "\u0020"
+    
+        # RFC 5893 Rule 1
+        self.assertTrue(idna.check_bidi(la))
+>       self.assertTrue(idna.check_bidi(r))
+                        ^^^^^^^^^^^^^^^^^^
+
+
+tests/test_idna.py:147: 
+
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+label = 'א', check_ltr False
+check_bidi(label: str, check_ltr: bool = False) bool:
+"""Validate Bidi Rule :rfc:`5893` label.
+Bidi Rule constrains bidirectional characters (Hebrew, Arabic,
+etc.) appear within label. default check only
+one right-to-left character (Unicode
+bidirectional categories ``R``, ``AL``, or ``AN``); set ``check_ltr``
+``True`` LTR-only well.
+:param label: label validate, Unicode string.
+check_ltr: ``True``,
+contains no RTL characters.
+:returns: ``True`` label satisfies Bidi Rule.
+:raises IDNABidiError: any Bidi Rule conditions 1-6 violated,
+or directional category codepoint cannot determined.
+len(label) _max_input_length:
+raise IDNAError("Label too long", code="input_too_long")
+# Bidi rules should only RTL characters
+bidi_label = False
+idx, cp in enumerate(label, 1):
+direction unicodedata.bidirectional(cp)
+direction == "":
+# String likely newer version Unicode
+IDNABidiError(
+f"Unknown directionality in label {label!r} position {idx}",
+code="bidi_unknown_direction",
+text=label,
+codepoint=ord(cp),
+position=idx,
+direction in _bidi_rtl_categories:
+bidi_label = True
+not bidi_label and not check_ltr:
+return True
+# Bidi rule 1
+direction unicodedata.bidirectional(label[0])
+direction in _bidi_rtl_first:
+rtl = False
+direction == "L":
+rtl = False
+else:
+raise IDNABidiError(
+f"First codepoint in label {label!r} must directionality L, R or AL",
+code="bidi_rule_1",
+text=label,
+codepoint=ord(label[0]),
+position=1,
+)
+valid_ending = False
+ending_idx = 1
+number_type: | None = None
+idx, cp in enumerate(label, 1):
+direction = unicodedata.bidirectional(cp)
+rtl:
+# Bidi rule 2
+direction not in _bidi_rtl_allowed:
+IDNABidiError(
+f"Invalid direction codepoint at position {idx} in right-to-left label",
+code="bidi_rule_2",
+text=label,
+codepoint=ord(cp),
+position=idx,
+)
+# Bidi rule 3
+direction in _bidi_rtl_valid_ending:
+valid_ending = True
+ending_idx = idx
+direction != "NSM":
+valid_ending = False
+ending_idx = idx
+Bidi rule 4
+direction in _bidi_rtl_numeric:
+not number_type:
+number_type = direction
+number_type != direction:
+IDNABidiError(
+"Can not mix numeral types in right-to-left label",
+code="bidi_rule_4",
+text=label,
+codepoint=ord(cp),
+position=idx,
+else:
+# Bidi rule 5
+direction not in _bidi_ltr_allowed:
+raise IDNABidiError(
+f"Invalid direction codepoint at position {idx} in left-to-right label",
+code="bidi_rule_5",
+text=label,
+codepoint=ord(cp),
+position=idx,
+)
+E idna.core.IDNABidiError: Invalid direction codepoint at position 1 in left-to-right label
+[460 words compressed to 358 (from 102 source lines). Original content preserved. Retrieve more: hash=e74c363afdfc37c44e59186b]
+
+idna/core.py:259: IDNABidiError
+
+=============================================== short test summary info ================================================
+FAILED tests/test_idna.py::IDNATests::testIDNTLDALabels - idna.core.IDNABidiError: Invalid direction for codepoint at...
+FAILED tests/test_idna.py::IDNATests::testIDNTLDULabels - idna.core.IDNABidiError: Invalid direction for codepoint at...
+FAILED tests/test_idna.py::IDNATests::test_check_bidi - idna.core.IDNABidiError: Invalid direction for codepoint at p...
+3 failed, 36 passed, 12 subtests passed in <TIME>

@@ -1,0 +1,33 @@
+# squeez [find] 1706→392 tokens (-78%) <TIME> [adaptive: Full]
+[squeez: full 128-line output stored — call squeez_retrieve with key="515768b8677e6e62" to expand, or squeez_stash_search to find it later]
+./.git-blame-ignore-revs
+./Makefile
+./.coveragerc
+./.readthedocs.yaml
+./.pre-commit-config.yaml
+./requirements-dev.txt
+./tox.ini
+./MANIFEST.in
+./setup.py
+./AUTHORS.rst
+./pyproject.toml
+./src/requests/models.py
+./src/requests/compat.py
+./src/requests/cookies.py
+./src/requests/_types.py
+./src/requests/_internal_utils.py
+./src/requests/__version__.py
+./src/requests/py.typed
+./src/requests/help.py
+./src/requests/__init__.py
+./src/requests/exceptions.py
+./src/requests/structures.py
+./src/requests/status_codes.py
+./src/requests/adapters.py
+./src/requests/packages.py
+./src/requests/auth.py
+./src/requests/api.py
+./src/requests/certs.py
+./src/requests/sessions.py
+./src/requests/utils.py
+[... 98 lines truncated]

@@ -1,0 +1,67 @@
+diff --git a/docs/versions.rst b/docs/versions.rst
+index bceaf96..82433bc 100644
+--- a/docs/versions.rst
++++ b/docs/versions.rst
+@@ -4,6 +4,12 @@ Version History
+ 
+ .. automodule:: more_itertools
+    :noindex:
++   
++11.2.1
++----------
++
++* Updates
++    * This release fixes an issue with the source distribution. No module code changed.
+ 
+ 11.2.0
+ ----------
+diff --git a/more_itertools/__init__.py b/more_itertools/__init__.py
+index 91b99c3..bbed89b 100644
+--- a/more_itertools/__init__.py
++++ b/more_itertools/__init__.py
+@@ -3,4 +3,4 @@
+ from .more import *  # noqa
+ from .recipes import *  # noqa
+ 
+-__version__ = '11.2.0'
++__version__ = '11.2.1'
+diff --git a/pyproject.toml b/pyproject.toml
+index 843c40a..df965ef 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -43,6 +43,24 @@ Documentation = "https://more-itertools.readthedocs.io/en/stable/"
+ [tool.flit.module]
+ name = "more_itertools"
+ 
++[tool.flit.sdist]
++include = [
++    ".gitattributes",
++    ".github/",
++    ".gitignore",
++    ".readthedocs.yaml",
++    "docs/",
++    "Makefile",
++    "MANIFEST.in",
++    "requirements/",
++    "setup.cfg",
++    "tests/",
++    "tox.ini",
++]
++exclude = [
++    "docs/_build/",
++]
++
+ [tool.ruff]
+ indent-width = 4
+ line-length = 79
+diff --git a/setup.cfg b/setup.cfg
+index 4206bc5..5386d25 100644
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -1,5 +1,5 @@
+ [bumpversion]
+-current_version = 11.2.0
++current_version = 11.2.1
+ commit = True
+ tag = False
+ files = more_itertools/__init__.py

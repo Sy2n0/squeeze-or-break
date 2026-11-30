@@ -1,0 +1,169 @@
+docs:
+total 328
+drwxr-xr-x 3 <USER> <USER>  4096 Nov 16 17:03 .
+drwxr-xr-x 9 <USER> <USER>  4096 Nov 16 17:03 ..
+drwxr-xr-x 2 <USER> <USER>  4096 Nov 16 17:03 _static
+-rw-r--r-- 1 <USER> <USER> 14172 Nov 16 17:03 advanced.md
+-rw-r--r-- 1 <USER> <USER>  4323 Nov 16 17:03 api.md
+-rw-r--r-- 1 <USER> <USER>  5195 Nov 16 17:03 arguments.md
+-rw-r--r-- 1 <USER> <USER>    42 Nov 16 17:03 changes.md
+-rw-r--r-- 1 <USER> <USER>  2866 Nov 16 17:03 click-concepts.md
+-rw-r--r-- 1 <USER> <USER>  1194 Nov 16 17:03 command-line-reference.md
+-rw-r--r-- 1 <USER> <USER> 11635 Nov 16 17:03 commands-and-groups.md
+-rw-r--r-- 1 <USER> <USER> 14697 Nov 16 17:03 commands.md
+-rw-r--r-- 1 <USER> <USER> 12896 Nov 16 17:03 complex.md
+-rw-r--r-- 1 <USER> <USER>  1996 Nov 16 17:03 conf.py
+-rw-r--r-- 1 <USER> <USER>  9234 Nov 16 17:03 contrib.md
+-rw-r--r-- 1 <USER> <USER>  1195 Nov 16 17:03 contributing.md
+-rw-r--r-- 1 <USER> <USER>   906 Nov 16 17:03 design-opinions.md
+-rw-r--r-- 1 <USER> <USER> 10461 Nov 16 17:03 documentation.md
+-rw-r--r-- 1 <USER> <USER>  2214 Nov 16 17:03 entry-points.md
+-rw-r--r-- 1 <USER> <USER>  5690 Nov 16 17:03 exceptions.md
+-rw-r--r-- 1 <USER> <USER>  3752 Nov 16 17:03 extending-click.md
+-rw-r--r-- 1 <USER> <USER> 12085 Nov 16 17:03 faqs.md
+-rw-r--r-- 1 <USER> <USER>  3732 Nov 16 17:03 handling-files.md
+-rw-r--r-- 1 <USER> <USER>  2611 Nov 16 17:03 index.md
+-rw-r--r-- 1 <USER> <USER>    86 Nov 16 17:03 license.md
+-rw-r--r-- 1 <USER> <USER>  2424 Nov 16 17:03 option-decorators.md
+-rw-r--r-- 1 <USER> <USER> 25713 Nov 16 17:03 options.md
+-rw-r--r-- 1 <USER> <USER>  9408 Nov 16 17:03 parameter-types.md
+-rw-r--r-- 1 <USER> <USER>  3970 Nov 16 17:03 parameters.md
+-rw-r--r-- 1 <USER> <USER>  4575 Nov 16 17:03 prompts.md
+-rw-r--r-- 1 <USER> <USER>  6818 Nov 16 17:03 quickstart.md
+-rw-r--r-- 1 <USER> <USER>    78 Nov 16 17:03 setuptools.md
+-rw-r--r-- 1 <USER> <USER> 10320 Nov 16 17:03 shell-completion.md
+-rw-r--r-- 1 <USER> <USER>  3876 Nov 16 17:03 standalone-apps-briefcase.md
+-rw-r--r-- 1 <USER> <USER>  6613 Nov 16 17:03 standalone-apps-nuitka.md
+-rw-r--r-- 1 <USER> <USER>  2122 Nov 16 17:03 support-multiple-versions.md
+-rw-r--r-- 1 <USER> <USER>  9678 Nov 16 17:03 testing.md
+-rw-r--r-- 1 <USER> <USER>  4281 Nov 16 17:03 unicode-support.md
+-rw-r--r-- 1 <USER> <USER>  4577 Nov 16 17:03 upgrade-guides.md
+-rw-r--r-- 1 <USER> <USER> 11989 Nov 16 17:03 utils.md
+-rw-r--r-- 1 <USER> <USER>  1251 Nov 16 17:03 virtualenv.md
+-rw-r--r-- 1 <USER> <USER>  6948 Nov 16 17:03 why.md
+-rw-r--r-- 1 <USER> <USER>  3025 Nov 16 17:03 wincmd.md
+
+docs/_static:
+total 24
+drwxr-xr-x 2 <USER> <USER> 4096 Nov 16 17:03 .
+drwxr-xr-x 3 <USER> <USER> 4096 Nov 16 17:03 ..
+-rw-r--r-- 1 <USER> <USER> 1566 Nov 16 17:03 click-icon.svg
+-rw-r--r-- 1 <USER> <USER> 2765 Nov 16 17:03 click-logo.svg
+-rw-r--r-- 1 <USER> <USER> 4859 Nov 16 17:03 click-name.svg
+
+src:
+total 12
+drwxr-xr-x 3 <USER> <USER> 4096 Nov 16 17:03 .
+drwxr-xr-x 9 <USER> <USER> 4096 Nov 16 17:03 ..
+drwxr-xr-x 2 <USER> <USER> 4096 Nov 16 17:03 click
+
+src/click:
+total 484
+drwxr-xr-x 2 <USER> <USER>   4096 Nov 16 17:03 .
+drwxr-xr-x 3 <USER> <USER>   4096 Nov 16 17:03 ..
+-rw-r--r-- 1 <USER> <USER>   5145 Nov 16 17:03 __init__.py
+-rw-r--r-- 1 <USER> <USER>  17934 Nov 16 17:03 _compat.py
+-rw-r--r-- 1 <USER> <USER>  32689 Nov 16 17:03 _termui_impl.py
+-rw-r--r-- 1 <USER> <USER>   3234 Nov 16 17:03 _textwrap.py
+-rw-r--r-- 1 <USER> <USER>   1117 Nov 16 17:03 _utils.py
+-rw-r--r-- 1 <USER> <USER>   8413 Nov 16 17:03 _winconsole.py
+-rw-r--r-- 1 <USER> <USER> 156302 Nov 16 17:03 core.py
+-rw-r--r-- 1 <USER> <USER>  21676 Nov 16 17:03 decorators.py
+-rw-r--r-- 1 <USER> <USER>  11862 Nov 16 17:03 exceptions.py
+-rw-r--r-- 1 <USER> <USER>  10896 Nov 16 17:03 formatting.py
+-rw-r--r-- 1 <USER> <USER>   1923 Nov 16 17:03 globals.py
+-rw-r--r-- 1 <USER> <USER>  19052 Nov 16 17:03 parser.py
+-rw-r--r-- 1 <USER> <USER>      0 Nov 16 17:03 py.typed
+-rw-r--r-- 1 <USER> <USER>  26058 Nov 16 17:03 shell_completion.py
+-rw-r--r-- 1 <USER> <USER>  35883 Nov 16 17:03 termui.py
+-rw-r--r-- 1 <USER> <USER>  29457 Nov 16 17:03 testing.py
+-rw-r--r-- 1 <USER> <USER>  46667 Nov 16 17:03 types.py
+-rw-r--r-- 1 <USER> <USER>  21349 Nov 16 17:03 utils.py
+
+tests:
+total 524
+drwxr-xr-x 6 <USER> <USER>   4096 Nov 16 17:03 .
+drwxr-xr-x 9 <USER> <USER>   4096 Nov 16 17:03 ..
+-rw-r--r-- 1 <USER> <USER>    131 Nov 16 17:03 conftest.py
+-rw-r--r-- 1 <USER> <USER>   5202 Nov 16 17:03 test_abort_interrupt.py
+-rw-r--r-- 1 <USER> <USER>  38869 Nov 16 17:03 test_arguments.py
+-rw-r--r-- 1 <USER> <USER>  28338 Nov 16 17:03 test_basic.py
+-rw-r--r-- 1 <USER> <USER>   5786 Nov 16 17:03 test_chain.py
+-rw-r--r-- 1 <USER> <USER>   1880 Nov 16 17:03 test_command_decorators.py
+-rw-r--r-- 1 <USER> <USER>  22795 Nov 16 17:03 test_commands.py
+-rw-r--r-- 1 <USER> <USER>   7693 Nov 16 17:03 test_compat.py
+-rw-r--r-- 1 <USER> <USER>  22981 Nov 16 17:03 test_context.py
+-rw-r--r-- 1 <USER> <USER>   3022 Nov 16 17:03 test_custom_classes.py
+-rw-r--r-- 1 <USER> <USER>  18835 Nov 16 17:03 test_defaults.py
+-rw-r--r-- 1 <USER> <USER>   9437 Nov 16 17:03 test_deprecations.py
+drwxr-xr-x 2 <USER> <USER>   4096 Nov 16 17:03 test_exceptions
+-rw-r--r-- 1 <USER> <USER>  23233 Nov 16 17:03 test_formatting.py
+-rw-r--r-- 1 <USER> <USER>   1560 Nov 16 17:03 test_imports.py
+-rw-r--r-- 1 <USER> <USER>  10390 Nov 16 17:03 test_info_dict.py
+-rw-r--r-- 1 <USER> <USER>   1794 Nov 16 17:03 test_normalization.py
+-rw-r--r-- 1 <USER> <USER> 133566 Nov 16 17:03 test_options.py
+-rw-r--r-- 1 <USER> <USER>    915 Nov 16 17:03 test_parser.py
+-rw-r--r-- 1 <USER> <USER>  20449 Nov 16 17:03 test_shell_completion.py
+-rw-r--r-- 1 <USER> <USER>  16595 Nov 16 17:03 test_stream_lifecycle.py
+-rw-r--r-- 1 <USER> <USER>  69550 Nov 16 17:03 test_termui.py
+-rw-r--r-- 1 <USER> <USER>  28579 Nov 16 17:03 test_testing.py
+drwxr-xr-x 2 <USER> <USER>   4096 Nov 16 17:03 test_types
+drwxr-xr-x 2 <USER> <USER>   4096 Nov 16 17:03 test_utils
+drwxr-xr-x 2 <USER> <USER>   4096 Nov 16 17:03 typing
+
+tests/test_exceptions:
+total 12
+drwxr-xr-x 2 <USER> <USER> 4096 Nov 16 17:03 .
+drwxr-xr-x 6 <USER> <USER> 4096 Nov 16 17:03 ..
+-rw-r--r-- 1 <USER> <USER>    0 Nov 16 17:03 __init__.py
+-rw-r--r-- 1 <USER> <USER>  180 Nov 16 17:03 test_FileError.py
+
+tests/test_types:
+total 44
+drwxr-xr-x 2 <USER> <USER> 4096 Nov 16 17:03 .
+drwxr-xr-x 6 <USER> <USER> 4096 Nov 16 17:03 ..
+-rw-r--r-- 1 <USER> <USER>    0 Nov 16 17:03 __init__.py
+-rw-r--r-- 1 <USER> <USER>  224 Nov 16 17:03 test_Choice.py
+-rw-r--r-- 1 <USER> <USER>  994 Nov 16 17:03 test_File.py
+-rw-r--r-- 1 <USER> <USER> 1168 Nov 16 17:03 test_FloatRange.py
+-rw-r--r-- 1 <USER> <USER>  539 Nov 16 17:03 test_FuncParamType.py
+-rw-r--r-- 1 <USER> <USER> 1219 Nov 16 17:03 test_IntRange.py
+-rw-r--r-- 1 <USER> <USER>  746 Nov 16 17:03 test_ParamType.py
+-rw-r--r-- 1 <USER> <USER> 5637 Nov 16 17:03 test_Path.py
+-rw-r--r-- 1 <USER> <USER> 3151 Nov 16 17:03 test_convert_type.py
+
+tests/test_utils:
+total 76
+drwxr-xr-x 2 <USER> <USER> 4096 Nov 16 17:03 .
+drwxr-xr-x 6 <USER> <USER> 4096 Nov 16 17:03 ..
+-rw-r--r-- 1 <USER> <USER>    0 Nov 16 17:03 __init__.py
+-rw-r--r-- 1 <USER> <USER>  331 Nov 16 17:03 test_KeepOpenFile.py
+-rw-r--r-- 1 <USER> <USER>  359 Nov 16 17:03 test_LazyFile.py
+-rw-r--r-- 1 <USER> <USER>  762 Nov 16 17:03 test__detect_program_name.py
+-rw-r--r-- 1 <USER> <USER>  666 Nov 16 17:03 test__expand_args.py
+-rw-r--r-- 1 <USER> <USER> 1410 Nov 16 17:03 test_confirm.py
+-rw-r--r-- 1 <USER> <USER> 4888 Nov 16 17:03 test_echo.py
+-rw-r--r-- 1 <USER> <USER> 8756 Nov 16 17:03 test_echo_via_pager.py
+-rw-r--r-- 1 <USER> <USER>  383 Nov 16 17:03 test_format_filename.py
+-rw-r--r-- 1 <USER> <USER> 2362 Nov 16 17:03 test_make_default_short_help.py
+-rw-r--r-- 1 <USER> <USER> 3421 Nov 16 17:03 test_open_file.py
+-rw-r--r-- 1 <USER> <USER> 3031 Nov 16 17:03 test_prompt.py
+-rw-r--r-- 1 <USER> <USER> 2494 Nov 16 17:03 test_sentinel.py
+-rw-r--r-- 1 <USER> <USER> 5277 Nov 16 17:03 test_style.py
+
+tests/typing:
+total 56
+drwxr-xr-x 2 <USER> <USER> 4096 Nov 16 17:03 .
+drwxr-xr-x 6 <USER> <USER> 4096 Nov 16 17:03 ..
+-rw-r--r-- 1 <USER> <USER> 1181 Nov 16 17:03 typing_aliased_group.py
+-rw-r--r-- 1 <USER> <USER>  316 Nov 16 17:03 typing_confirmation_option.py
+-rw-r--r-- 1 <USER> <USER>  293 Nov 16 17:03 typing_edit.py
+-rw-r--r-- 1 <USER> <USER>  145 Nov 16 17:03 typing_group_kw_options.py
+-rw-r--r-- 1 <USER> <USER>  251 Nov 16 17:03 typing_help_option.py
+-rw-r--r-- 1 <USER> <USER>  380 Nov 16 17:03 typing_options.py
+-rw-r--r-- 1 <USER> <USER>  243 Nov 16 17:03 typing_password_option.py
+-rw-r--r-- 1 <USER> <USER> 1468 Nov 16 17:03 typing_path.py
+-rw-r--r-- 1 <USER> <USER>  548 Nov 16 17:03 typing_progressbar.py
+-rw-r--r-- 1 <USER> <USER> 1535 Nov 16 17:03 typing_prompt.py
+-rw-r--r-- 1 <USER> <USER>  497 Nov 16 17:03 typing_simple_example.py
+-rw-r--r-- 1 <USER> <USER>  277 Nov 16 17:03 typing_version_option.py

@@ -1,0 +1,114 @@
+src/flask/sansio/scaffold.py:42:def setupmethod(f: F) -> F:
+src/flask/sansio/scaffold.py:45:def wrapper_func(self: Scaffold, *args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/sansio/scaffold.py:75:def __init__(
+src/flask/sansio/scaffold.py:217:def __repr__(self) -> str:
+src/flask/sansio/scaffold.py:220:def _check_setup_finished(self, f_name: str) -> None:
+src/flask/sansio/scaffold.py:224:def static_folder(self) -> str | None:
+src/flask/sansio/scaffold.py:234:def static_folder(self, value: str | os.PathLike[str] | None) -> None:
+src/flask/sansio/scaffold.py:241:def has_static_folder(self) -> bool:
+src/flask/sansio/scaffold.py:249:def static_url_path(self) -> str | None:
+src/flask/sansio/scaffold.py:265:def static_url_path(self, value: str | None) -> None:
+src/flask/sansio/scaffold.py:272:def jinja_loader(self) -> BaseLoader | None:
+src/flask/sansio/scaffold.py:284:def _method_route(
+src/flask/sansio/scaffold.py:296:def get(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:304:def query(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:312:def post(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:320:def put(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:328:def delete(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:336:def patch(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:344:def route(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:
+src/flask/sansio/scaffold.py:352:def index():
+src/flask/sansio/scaffold.py:368:def decorator(f: T_route) -> T_route:
+src/flask/sansio/scaffold.py:376:def add_url_rule(
+src/flask/sansio/scaffold.py:391:def index():
+src/flask/sansio/scaffold.py:396:def index():
+src/flask/sansio/scaffold.py:422:def index():
+src/flask/sansio/scaffold.py:444:def endpoint(self, endpoint: str) -> t.Callable[[F], F]:
+src/flask/sansio/scaffold.py:454:def example():
+src/flask/sansio/scaffold.py:461:def decorator(f: F) -> F:
+src/flask/sansio/scaffold.py:468:def before_request(self, f: T_before_request) -> T_before_request:
+src/flask/sansio/scaffold.py:477:def load_user():
+src/flask/sansio/scaffold.py:495:def after_request(self, f: T_after_request) -> T_after_request:
+src/flask/sansio/scaffold.py:516:def teardown_request(self, f: T_teardown) -> T_teardown:
+src/flask/sansio/scaffold.py:550:def context_processor(
+src/flask/sansio/scaffold.py:567:def url_value_preprocessor(
+src/flask/sansio/scaffold.py:592:def url_defaults(self, f: T_url_defaults) -> T_url_defaults:
+src/flask/sansio/scaffold.py:606:def errorhandler(
+src/flask/sansio/scaffold.py:615:def page_not_found(error):
+src/flask/sansio/scaffold.py:621:def special_exception_handler(error):
+src/flask/sansio/scaffold.py:643:def decorator(f: T_error_handler) -> T_error_handler:
+src/flask/sansio/scaffold.py:650:def register_error_handler(
+src/flask/sansio/scaffold.py:665:def _get_exc_class_and_code(
+src/flask/sansio/scaffold.py:709:def _endpoint_from_view_func(view_func: ft.RouteCallable) -> str:
+src/flask/sansio/scaffold.py:717:def _find_package_path(import_name: str) -> str:
+src/flask/sansio/scaffold.py:762:def find_package(import_name: str) -> tuple[str | None, str]:
+src/flask/sessions.py:28:def permanent(self) -> bool:
+src/flask/sessions.py:33:def permanent(self, value: bool) -> None:
+src/flask/sessions.py:73:def __init__(
+src/flask/sessions.py:77:def on_update(self: te.Self) -> None:
+src/flask/sessions.py:89:def _fail(self, *args: t.Any, **kwargs: t.Any) -> t.NoReturn:
+src/flask/sessions.py:150:def make_null_session(self, app: Flask) -> NullSession:
+src/flask/sessions.py:162:def is_null_session(self, obj: object) -> bool:
+src/flask/sessions.py:171:def get_cookie_name(self, app: Flask) -> str:
+src/flask/sessions.py:175:def get_cookie_domain(self, app: Flask) -> str | None:
+src/flask/sessions.py:187:def get_cookie_path(self, app: Flask) -> str:
+src/flask/sessions.py:195:def get_cookie_httponly(self, app: Flask) -> bool:
+src/flask/sessions.py:202:def get_cookie_secure(self, app: Flask) -> bool:
+src/flask/sessions.py:208:def get_cookie_samesite(self, app: Flask) -> str | None:
+src/flask/sessions.py:215:def get_cookie_partitioned(self, app: Flask) -> bool:
+src/flask/sessions.py:223:def get_expiration_time(self, app: Flask, session: SessionMixin) -> datetime | N...
+src/flask/sessions.py:233:def should_set_cookie(self, app: Flask, session: SessionMixin) -> bool:
+src/flask/sessions.py:249:def open_session(self, app: Flask, request: Request) -> SessionMixin | None:
+src/flask/sessions.py:263:def save_session(
+src/flask/sessions.py:276:def _lazy_sha1(string: bytes = b"") -> t.Any:
+src/flask/sessions.py:303:def get_signing_serializer(self, app: Flask) -> URLSafeTimedSerializer | None:
+src/flask/sessions.py:323:def open_session(self, app: Flask, request: Request) -> SecureCookieSession | No...
+src/flask/sessions.py:337:def save_session(
+src/flask/templating.py:21:def _default_template_ctx_processor() -> dict[str, t.Any]:
+src/flask/templating.py:42:def __init__(self, app: App, **options: t.Any) -> None:
+src/flask/templating.py:54:def __init__(self, app: App) -> None:
+src/flask/templating.py:57:def get_source(
+src/flask/templating.py:64:def _get_source_explained(
+src/flask/templating.py:88:def _get_source_fast(
+src/flask/templating.py:98:def _iter_loaders(self, template: str) -> t.Iterator[tuple[Scaffold, BaseLoader]...
+src/flask/templating.py:108:def list_templates(self) -> list[str]:
+src/flask/templating.py:123:def _render(ctx: AppContext, template: Template, context: dict[str, t.Any]) -> s...
+src/flask/templating.py:136:def render_template(
+src/flask/templating.py:151:def render_template_string(source: str, **context: t.Any) -> str:
+src/flask/templating.py:163:def _stream(
+src/flask/templating.py:172:def generate() -> t.Iterator[str]:
+src/flask/templating.py:181:def stream_template(
+src/flask/templating.py:200:def stream_template_string(source: str, **context: t.Any) -> t.Iterator[str]:
+src/flask/testing.py:49:def __init__(
+src/flask/testing.py:88:def json_dumps(self, obj: t.Any, **kwargs: t.Any) -> str:
+src/flask/testing.py:100:def _get_werkzeug_version() -> str:
+src/flask/testing.py:125:def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:
+src/flask/testing.py:136:def session_transaction(
+src/flask/testing.py:185:def _copy_environ(self, other: WSGIEnvironment) -> WSGIEnvironment:
+src/flask/testing.py:193:def _request_from_builder_args(
+src/flask/testing.py:204:def open(
+src/flask/testing.py:249:def __enter__(self) -> FlaskClient:
+src/flask/testing.py:255:def __exit__(
+src/flask/testing.py:271:def __init__(self, app: Flask, **kwargs: t.Any) -> None:
+src/flask/testing.py:275:def invoke(  # type: ignore
+src/flask/views.py:30:def dispatch_request(self, name):
+src/flask/views.py:78:def dispatch_request(self) -> ft.ResponseReturnValue:
+src/flask/views.py:86:def as_view(
+src/flask/views.py:106:def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+src/flask/views.py:115:def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+src/flask/views.py:153:def get(self):
+src/flask/views.py:156:def post(self):
+src/flask/views.py:165:def __init_subclass__(cls, **kwargs: t.Any) -> None:
+src/flask/views.py:182:def dispatch_request(self, **kwargs: t.Any) -> ft.ResponseReturnValue:
+src/flask/wrappers.py:60:def max_content_length(self) -> int | None:
+src/flask/wrappers.py:89:def max_content_length(self, value: int | None) -> None:
+src/flask/wrappers.py:93:def max_form_memory_size(self) -> int | None:
+src/flask/wrappers.py:116:def max_form_memory_size(self, value: int | None) -> None:
+src/flask/wrappers.py:120:def max_form_parts(self) -> int | None:
+src/flask/wrappers.py:143:def max_form_parts(self, value: int | None) -> None:
+src/flask/wrappers.py:147:def endpoint(self) -> str | None:
+src/flask/wrappers.py:162:def blueprint(self) -> str | None:
+src/flask/wrappers.py:181:def blueprints(self) -> list[str]:
+src/flask/wrappers.py:197:def _load_form_data(self) -> None:
+src/flask/wrappers.py:212:def on_json_loading_failed(self, e: ValueError | None) -> t.Any:
+src/flask/wrappers.py:245:def max_cookie_size(self) -> int:  # type: ignore

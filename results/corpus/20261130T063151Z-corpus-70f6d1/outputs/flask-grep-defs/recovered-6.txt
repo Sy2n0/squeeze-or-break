@@ -1,0 +1,44 @@
+src/flask/sansio/app.py:53:def _make_timedelta(value: timedelta | int | None) -> timedelta | None:
+src/flask/sansio/app.py:280:def __init__(
+src/flask/sansio/app.py:395:#:        def to_python(self, value):
+src/flask/sansio/app.py:397:#:        def to_url(self, values):
+src/flask/sansio/app.py:411:def _check_setup_finished(self, f_name: str) -> None:
+src/flask/sansio/app.py:424:def name(self) -> str:
+src/flask/sansio/app.py:441:def logger(self) -> logging.Logger:
+src/flask/sansio/app.py:468:def jinja_env(self) -> Environment:
+src/flask/sansio/app.py:477:def create_jinja_environment(self) -> Environment:
+src/flask/sansio/app.py:480:def make_config(self, instance_relative: bool = False) -> Config:
+src/flask/sansio/app.py:496:def make_aborter(self) -> Aborter:
+src/flask/sansio/app.py:508:def auto_find_instance_path(self) -> str:
+src/flask/sansio/app.py:521:def create_global_jinja_loader(self) -> DispatchingJinjaLoader:
+src/flask/sansio/app.py:534:def select_jinja_autoescape(self, filename: str | None) -> bool:
+src/flask/sansio/app.py:551:def debug(self) -> bool:
+src/flask/sansio/app.py:564:def debug(self, value: bool) -> None:
+src/flask/sansio/app.py:571:def register_blueprint(self, blueprint: Blueprint, **options: t.Any) -> None:
+src/flask/sansio/app.py:598:def iter_blueprints(self) -> t.ValuesView[Blueprint]:
+src/flask/sansio/app.py:606:def add_url_rule(
+src/flask/sansio/app.py:665:def template_filter(self, name: T_template_filter) -> T_template_filter: ...
+src/flask/sansio/app.py:667:def template_filter(
+src/flask/sansio/app.py:671:def template_filter(
+src/flask/sansio/app.py:680:def reverse_filter(s):
+src/flask/sansio/app.py:693:def decorator(f: T_template_filter) -> T_template_filter:
+src/flask/sansio/app.py:700:def add_template_filter(
+src/flask/sansio/app.py:715:def template_test(self, name: T_template_test) -> T_template_test: ...
+src/flask/sansio/app.py:717:def template_test(
+src/flask/sansio/app.py:721:def template_test(
+src/flask/sansio/app.py:730:def is_prime_test(n):
+src/flask/sansio/app.py:750:def decorator(f: T_template_test) -> T_template_test:
+src/flask/sansio/app.py:757:def add_template_test(
+src/flask/sansio/app.py:774:def template_global(self, name: T_template_global) -> T_template_global: ...
+src/flask/sansio/app.py:776:def template_global(
+src/flask/sansio/app.py:780:def template_global(
+src/flask/sansio/app.py:789:def double(n):
+src/flask/sansio/app.py:804:def decorator(f: T_template_global) -> T_template_global:
+src/flask/sansio/app.py:811:def add_template_global(
+src/flask/sansio/app.py:828:def teardown_appcontext(self, f: T_teardown) -> T_teardown:
+src/flask/sansio/app.py:859:def shell_context_processor(
+src/flask/sansio/app.py:869:def _find_error_handler(
+src/flask/sansio/app.py:894:def trap_http_exception(self, e: Exception) -> bool:
+src/flask/sansio/app.py:940:def redirect(self, location: str, code: int = 303) -> BaseResponse:
+src/flask/sansio/app.py:961:def inject_url_defaults(self, endpoint: str, values: dict[str, t.Any]) -> None:
+src/flask/sansio/app.py:982:def handle_url_build_error(

@@ -1,0 +1,58 @@
+Pytest: 6405 passed, 23 failed, 1 skipped in <TIME>
+
+Failures:
+1. [FAIL] IDNATests.test_check_label_contextj_violation
+     tests/test_idna.py:242: in test_check_label_contextj_violation
+     idna/core.py:498: in check_label
+     E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200ca'
+
+2. [FAIL] IDNATests.test_valid_contextj
+     tests/test_idna.py:221: in test_valid_contextj
+     self.assertTrue(idna.valid_contextj(virama + zwnj, 1))  # Preceding Virama
+     E   AssertionError: False is not true
+
+3. [FAIL] ErrorAttributeTests.test_every_error_code_is_raisable (code='unknown_codepoint')
+     tests/test_idna_errors.py:94: in test_every_error_code_is_raisable
+     E   AssertionError: 'contextj' != 'unknown_codepoint'
+     E   - contextj
+     E   + unknown_codepoint
+
+4. [FAIL] ErrorAttributeTests.test_unknown_codepoint_adjacent_to_joiner
+     tests/test_idna_errors.py:113: in test_unknown_codepoint_adjacent_to_joiner
+     self.assertNotIsInstance(err, idna.InvalidCodepointContext)
+     E   AssertionError: InvalidCodepointContext("Joiner U+200C not allowed at position 2 in 'a\\u200c...
+
+5. [FAIL] UTS46Tests.test_uts46_158
+     E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in ran...
+     idna/core.py:498: in check_label
+     E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+
+6. [FAIL] UTS46Tests.test_uts46_159
+     E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in ran...
+     idna/core.py:498: in check_label
+     E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+
+7. [FAIL] UTS46Tests.test_uts46_160
+     E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in ran...
+     idna/core.py:498: in check_label
+     E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+
+8. [FAIL] UTS46Tests.test_uts46_165
+     tests/test_idna_uts46.py:183: in test_uts46_165
+     idna/core.py:498: in check_label
+     E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+
+9. [FAIL] UTS46Tests.test_uts46_263
+     E   UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-6: ordinal not in ran...
+     idna/core.py:498: in check_label
+     E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+
+10. [FAIL] UTS46Tests.test_uts46_266
+     tests/test_idna_uts46.py:575: in test_uts46_266
+     idna/core.py:498: in check_label
+     E   idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+
+
+… +13 more failures
+  [full output: rtk recall baca5a1bcbc81463]
+[full output: rtk recall 0ed0b60599bda168]

@@ -1,0 +1,37 @@
+src/flask/json/tag.py:32:def check(self, value):
+src/flask/json/tag.py:35:def to_json(self, value):
+src/flask/json/tag.py:38:def to_python(self, value):
+src/flask/json/tag.py:69:def __init__(self, serializer: TaggedJSONSerializer) -> None:
+src/flask/json/tag.py:73:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:77:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:82:def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:87:def tag(self, value: t.Any) -> dict[str, t.Any]:
+src/flask/json/tag.py:103:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:110:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:114:def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:122:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:125:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:137:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:140:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:143:def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:150:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:153:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:163:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:166:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:169:def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:181:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:184:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:187:def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:195:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:198:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:201:def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:209:def check(self, value: t.Any) -> bool:
+src/flask/json/tag.py:212:def to_json(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:215:def to_python(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:249:def __init__(self) -> None:
+src/flask/json/tag.py:256:def register(
+src/flask/json/tag.py:289:def tag(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:297:def untag(self, value: dict[str, t.Any]) -> t.Any:
+src/flask/json/tag.py:309:def _untag_scan(self, value: t.Any) -> t.Any:
+src/flask/json/tag.py:321:def dumps(self, value: t.Any) -> str:
+src/flask/json/tag.py:325:def loads(self, value: str) -> t.Any:

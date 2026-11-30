@@ -1,0 +1,198 @@
+docs:
+total 80
+drwxr-xr-x 8 <USER> <USER>  4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER>  4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>     1 Oct 26 17:14 .nojekyll
+-rw-r--r-- 1 <USER> <USER>  7669 Oct 26 17:14 Makefile
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 _static
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 _templates
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 _themes
+-rw-r--r-- 1 <USER> <USER>  7333 Oct 26 17:14 api.rst
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 community
+-rw-r--r-- 1 <USER> <USER> 12148 Oct 26 17:14 conf.py
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 dev
+-rw-r--r-- 1 <USER> <USER>  3635 Oct 26 17:14 index.rst
+-rw-r--r-- 1 <USER> <USER>  7258 Oct 26 17:14 make.bat
+-rw-r--r-- 1 <USER> <USER>    87 Oct 26 17:14 requirements.txt
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 user
+
+docs/_static:
+total 312
+drwxr-xr-x 2 <USER> <USER>   4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER>   4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>    287 Oct 26 17:14 custom.css
+-rw-r--r-- 1 <USER> <USER> 306086 Oct 26 17:14 requests-sidebar.png
+
+docs/_templates:
+total 12
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER> 1361 Oct 26 17:14 sidebar.html
+
+docs/_themes:
+total 24
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>   22 Oct 26 17:14 .gitignore
+-rw-r--r-- 1 <USER> <USER> 1861 Oct 26 17:14 LICENSE
+-rw-r--r-- 1 <USER> <USER> 4875 Oct 26 17:14 flask_theme_support.py
+
+docs/community:
+total 36
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER> 3745 Oct 26 17:14 faq.rst
+-rw-r--r-- 1 <USER> <USER>  621 Oct 26 17:14 out-there.rst
+-rw-r--r-- 1 <USER> <USER> 2174 Oct 26 17:14 recommended.rst
+-rw-r--r-- 1 <USER> <USER> 2066 Oct 26 17:14 release-process.rst
+-rw-r--r-- 1 <USER> <USER>  846 Oct 26 17:14 support.rst
+-rw-r--r-- 1 <USER> <USER>  322 Oct 26 17:14 updates.rst
+-rw-r--r-- 1 <USER> <USER>  213 Oct 26 17:14 vulnerabilities.rst
+
+docs/dev:
+total 20
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>   48 Oct 26 17:14 authors.rst
+-rw-r--r-- 1 <USER> <USER> 6584 Oct 26 17:14 contributing.rst
+
+docs/user:
+total 84
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER>  4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER> 41903 Oct 26 17:14 advanced.rst
+-rw-r--r-- 1 <USER> <USER>  5854 Oct 26 17:14 authentication.rst
+-rw-r--r-- 1 <USER> <USER>  1038 Oct 26 17:14 install.rst
+-rw-r--r-- 1 <USER> <USER> 19213 Oct 26 17:14 quickstart.rst
+
+src:
+total 12
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER> 4096 Oct 26 17:14 ..
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 requests
+
+src/requests:
+total 264
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 .
+drwxr-xr-x 3 <USER> <USER>  4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>  5637 Oct 26 17:14 __init__.py
+-rw-r--r-- 1 <USER> <USER>   435 Oct 26 17:14 __version__.py
+-rw-r--r-- 1 <USER> <USER>  1542 Oct 26 17:14 _internal_utils.py
+-rw-r--r-- 1 <USER> <USER>  6041 Oct 26 17:14 _types.py
+-rw-r--r-- 1 <USER> <USER> 27992 Oct 26 17:14 adapters.py
+-rw-r--r-- 1 <USER> <USER>  7152 Oct 26 17:14 api.py
+-rw-r--r-- 1 <USER> <USER> 12107 Oct 26 17:14 auth.py
+-rw-r--r-- 1 <USER> <USER>   430 Oct 26 17:14 certs.py
+-rw-r--r-- 1 <USER> <USER>  2494 Oct 26 17:14 compat.py
+-rw-r--r-- 1 <USER> <USER> 21504 Oct 26 17:14 cookies.py
+-rw-r--r-- 1 <USER> <USER>  4564 Oct 26 17:14 exceptions.py
+-rw-r--r-- 1 <USER> <USER>  4068 Oct 26 17:14 help.py
+-rw-r--r-- 1 <USER> <USER>  1138 Oct 26 17:14 hooks.py
+-rw-r--r-- 1 <USER> <USER> 41462 Oct 26 17:14 models.py
+-rw-r--r-- 1 <USER> <USER>   904 Oct 26 17:14 packages.py
+-rw-r--r-- 1 <USER> <USER>     0 Oct 26 17:14 py.typed
+-rw-r--r-- 1 <USER> <USER> 34072 Oct 26 17:14 sessions.py
+-rw-r--r-- 1 <USER> <USER>  4351 Oct 26 17:14 status_codes.py
+-rw-r--r-- 1 <USER> <USER>  4134 Oct 26 17:14 structures.py
+-rw-r--r-- 1 <USER> <USER> 36061 Oct 26 17:14 utils.py
+
+tests:
+total 216
+drwxr-xr-x 4 <USER> <USER>   4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER>   4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>    469 Oct 26 17:14 __init__.py
+drwxr-xr-x 5 <USER> <USER>   4096 Oct 26 17:14 certs
+-rw-r--r-- 1 <USER> <USER>    480 Oct 26 17:14 compat.py
+-rw-r--r-- 1 <USER> <USER>   1934 Oct 26 17:14 conftest.py
+-rw-r--r-- 1 <USER> <USER>    314 Oct 26 17:14 test_adapters.py
+-rw-r--r-- 1 <USER> <USER>    839 Oct 26 17:14 test_help.py
+-rw-r--r-- 1 <USER> <USER>    424 Oct 26 17:14 test_hooks.py
+-rw-r--r-- 1 <USER> <USER>  15343 Oct 26 17:14 test_lowlevel.py
+-rw-r--r-- 1 <USER> <USER>    229 Oct 26 17:14 test_packages.py
+-rw-r--r-- 1 <USER> <USER> 108534 Oct 26 17:14 test_requests.py
+-rw-r--r-- 1 <USER> <USER>   2757 Oct 26 17:14 test_structures.py
+-rw-r--r-- 1 <USER> <USER>   5547 Oct 26 17:14 test_testserver.py
+-rw-r--r-- 1 <USER> <USER>  31454 Oct 26 17:14 test_utils.py
+drwxr-xr-x 2 <USER> <USER>   4096 Oct 26 17:14 testserver
+-rw-r--r-- 1 <USER> <USER>    366 Oct 26 17:14 utils.py
+
+tests/certs:
+total 24
+drwxr-xr-x 5 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>  343 Oct 26 17:14 README.md
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 26 17:14 expired
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 26 17:14 mtls
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 26 17:14 valid
+
+tests/certs/expired:
+total 24
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 5 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>  138 Oct 26 17:14 Makefile
+-rw-r--r-- 1 <USER> <USER>  228 Oct 26 17:14 README.md
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 ca
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 server
+
+tests/certs/expired/ca:
+total 28
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>  297 Oct 26 17:14 Makefile
+-rw-r--r-- 1 <USER> <USER> 1700 Oct 26 17:14 ca-private.key
+-rw-r--r-- 1 <USER> <USER>  463 Oct 26 17:14 ca.cnf
+-rw-r--r-- 1 <USER> <USER> 1322 Oct 26 17:14 ca.crt
+-rw-r--r-- 1 <USER> <USER>   41 Oct 26 17:14 ca.srl
+
+tests/certs/expired/server:
+total 28
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>  382 Oct 26 17:14 Makefile
+-rw-r--r-- 1 <USER> <USER>  457 Oct 26 17:14 cert.cnf
+-rw-r--r-- 1 <USER> <USER> 1159 Oct 26 17:14 server.csr
+-rw-r--r-- 1 <USER> <USER> 1704 Oct 26 17:14 server.key
+-rw-r--r-- 1 <USER> <USER> 2628 Oct 26 17:14 server.pem
+
+tests/certs/mtls:
+total 20
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 5 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>   74 Oct 26 17:14 Makefile
+-rw-r--r-- 1 <USER> <USER>  180 Oct 26 17:14 README.md
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 client
+
+tests/certs/mtls/client:
+total 28
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>  381 Oct 26 17:14 Makefile
+lrwxrwxrwx 1 <USER> <USER>   17 Oct 26 17:14 ca -> ../../expired/ca/
+-rw-r--r-- 1 <USER> <USER>  696 Oct 26 17:14 cert.cnf
+-rw-r--r-- 1 <USER> <USER> 1500 Oct 26 17:14 client.csr
+-rw-r--r-- 1 <USER> <USER> 1704 Oct 26 17:14 client.key
+-rw-r--r-- 1 <USER> <USER> 2628 Oct 26 17:14 client.pem
+
+tests/certs/valid:
+total 12
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 5 <USER> <USER> 4096 Oct 26 17:14 ..
+lrwxrwxrwx 1 <USER> <USER>   13 Oct 26 17:14 ca -> ../expired/ca
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 server
+
+tests/certs/valid/server:
+total 28
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>  421 Oct 26 17:14 Makefile
+-rw-r--r-- 1 <USER> <USER>  722 Oct 26 17:14 cert.cnf
+-rw-r--r-- 1 <USER> <USER> 1175 Oct 26 17:14 server.csr
+-rw-r--r-- 1 <USER> <USER> 1704 Oct 26 17:14 server.key
+-rw-r--r-- 1 <USER> <USER> 2770 Oct 26 17:14 server.pem
+
+tests/testserver:
+total 16
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>    0 Oct 26 17:14 __init__.py
+-rw-r--r-- 1 <USER> <USER> 5147 Oct 26 17:14 server.py

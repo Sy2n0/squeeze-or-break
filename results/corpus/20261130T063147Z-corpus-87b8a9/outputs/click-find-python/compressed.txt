@@ -1,0 +1,33 @@
+# squeez [find] 1439→486 tokens (-67%) <TIME> [adaptive: Full]
+[squeez: full 91-line output stored — call squeez_retrieve with key="b13fae55ebc7ee4f" to expand, or squeez_stash_search to find it later]
+./examples/aliases/aliases.py
+./examples/completion/completion.py
+./examples/imagepipe/imagepipe.py
+./examples/complex/complex/cli.py
+./examples/complex/complex/__init__.py
+./examples/complex/complex/commands/cmd_status.py
+./examples/complex/complex/commands/__init__.py
+./examples/complex/complex/commands/cmd_init.py
+./examples/naval/naval.py
+./examples/colors/colors.py
+./examples/inout/inout.py
+./examples/termui/termui.py
+./examples/repo/repo.py
+./examples/validation/validation.py
+./src/click/shell_completion.py
+./src/click/_compat.py
+./src/click/_termui_impl.py
+./src/click/formatting.py
+./src/click/testing.py
+./src/click/globals.py
+./src/click/__init__.py
+./src/click/exceptions.py
+./src/click/core.py
+./src/click/decorators.py
+./src/click/termui.py
+./src/click/parser.py
+./src/click/_textwrap.py
+./src/click/types.py
+./src/click/_winconsole.py
+./src/click/utils.py
+[... 61 lines truncated]

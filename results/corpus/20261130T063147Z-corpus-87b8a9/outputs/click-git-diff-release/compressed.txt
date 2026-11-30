@@ -1,0 +1,35 @@
+# squeez [git] 99394→493 tokens (-100%) <TIME> [adaptive: Full] [anchors: 4%]
+[squeez: full 4802-line output stored — call squeez_retrieve with key="bfb2af52619cc862" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=git diff 8b19813f2bfca99f1018a
+total_lines=4802
+unique_files=100
+top_files:
+  - a/.github/ISSUE_TEMPLATE/bug-report.md
+  - b/.github/ISSUE_TEMPLATE/bug-report.md
+  - a/.github/ISSUE_TEMPLATE/config.yml
+  - b/.github/ISSUE_TEMPLATE/config.yml
+  - a/.github/workflows/publish.yaml
+ids_preserved:
+  - UTF-8
+vocab: click def default x1b pytest self help command path assert
+tail_preserved=20
++
++general: click.ParamType[str | bytes | os.PathLike[str]] = click.Path()
++specific: click.ParamType[pathlib.Path] = click.Path(path_type=pathlib.Path)
++
++assert_type(
++    click.Path(path_type=pathlib.Path)(pathlib.PurePosixPath("a/b.txt")), pathlib.Path
++)
+diff --git a/uv.lock b/uv.lock
+index 5f3a69c..571f761 100644
+--- a/uv.lock
++++ b/uv.lock
+@@ -173,7 +173,7 @@ wheels = [
+ 
+ [[package]]
+ name = "click"
+-version = "8.5.0"
++version = "8.5.1"
+ source = { editable = "." }
+ 
+ [package.dev-dependencies]

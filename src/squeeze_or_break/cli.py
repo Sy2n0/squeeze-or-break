@@ -117,6 +117,14 @@ def report(
     typer.echo(summarize(results))
 
 
+@app.command("verify-all")
+def verify_all_cmd() -> None:
+    """Recompute every published number from committed inputs and compare (exit 0 ok, 1 mismatch, 2 cannot verify)."""
+    from .verify_all import main as verify_all_main
+
+    raise typer.Exit(verify_all_main([]))
+
+
 @app.command("install")
 def install_cmd(
     agent: str = typer.Argument(..., help="Agent to install (claude-code)."),

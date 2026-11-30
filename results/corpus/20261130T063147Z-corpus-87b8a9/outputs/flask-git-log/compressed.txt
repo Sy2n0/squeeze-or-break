@@ -1,0 +1,15 @@
+# squeez [git] 1259→175 tokens (-87%) <TIME> [adaptive: Full]
+[squeez: full 179-line output stored — call squeez_retrieve with key="3f0a6e20aeade6b4" to expand, or squeez_stash_search to find it later]
+commit bfc8f983871dcadf0492578d9ab72d951b34c19c
+Author: <AUTHOR> <<EMAIL>>  [×27]
+Date:   Fri Oct 30 08:03:23 2026 -0700
+    add `versionchanged` for ctx signature change
+commit d04a0c15a83c78186cf31dc5d226b3110321b9e5
+Date:   Fri Oct 30 07:47:20 2026 -0700
+    fix example typo
+commit f2ef7a553e800989f5e7c4ed4487dfd011c6dd40
+Date:   Fri Oct 30 07:45:34 2026 -0700
+    werkzeug 3.2 compat
+commit d086db856be187255b8ec61ef409357393020f32
+Date:   Wed Oct 7 07:02:54 2026 -0700
+[... 79 lines truncated]

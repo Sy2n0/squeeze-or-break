@@ -1,0 +1,16 @@
+src/click/testing.py:1:from __future__ import annotations
+src/click/testing.py:3:import collections.abc as cabc
+src/click/testing.py:4:import contextlib
+src/click/testing.py:5:import io
+src/click/testing.py:6:import os
+src/click/testing.py:7:import pdb
+src/click/testing.py:8:import shlex
+src/click/testing.py:9:import sys
+src/click/testing.py:10:import tempfile
+src/click/testing.py:11:import typing as t
+src/click/testing.py:12:from types import TracebackType
+src/click/testing.py:14:from . import _compat
+src/click/testing.py:15:from . import formatting
+src/click/testing.py:16:from . import termui
+src/click/testing.py:17:from . import utils
+src/click/testing.py:18:from ._compat import _find_binary_reader

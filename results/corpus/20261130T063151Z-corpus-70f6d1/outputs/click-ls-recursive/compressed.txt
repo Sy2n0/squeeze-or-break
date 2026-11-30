@@ -1,0 +1,52 @@
+755  _static/
+755  click/
+755  test_exceptions/
+755  test_types/
+755  test_utils/
+755  typing/
+644  advanced.md  13.8K
+644  api.md  4.2K
+644  arguments.md  5.1K
+644  changes.md  42B
+644  click-concepts.md  2.8K
+644  command-line-reference.md  1.2K
+644  commands-and-groups.md  11.4K
+644  commands.md  14.4K
+644  complex.md  12.6K
+644  conf.py  1.9K
+644  contrib.md  9.0K
+644  contributing.md  1.2K
+644  design-opinions.md  906B
+644  documentation.md  10.2K
+644  entry-points.md  2.2K
+644  exceptions.md  5.6K
+644  extending-click.md  3.7K
+644  faqs.md  11.8K
+644  handling-files.md  3.6K
+644  index.md  2.5K
+644  license.md  86B
+644  option-decorators.md  2.4K
+644  options.md  25.1K
+644  parameter-types.md  9.2K
+644  parameters.md  3.9K
+644  prompts.md  4.5K
+644  quickstart.md  6.7K
+644  setuptools.md  78B
+644  shell-completion.md  10.1K
+644  standalone-apps-briefcase.md  3.8K
+644  standalone-apps-nuitka.md  6.5K
+644  support-multiple-versions.md  2.1K
+644  testing.md  9.5K
+644  unicode-support.md  4.2K
+644  upgrade-guides.md  4.5K
+644  utils.md  11.7K
+644  virtualenv.md  1.2K
+644  why.md  6.8K
+644  wincmd.md  3.0K
+644  click-icon.svg  1.5K
+644  click-logo.svg  2.7K
+644  click-name.svg  4.7K
+644  __init__.py  5.0K
+644  _compat.py  17.5K
+... (75 more, 9 filtered)
+[+84 hidden: rtk recall c7d770f8849b31fb]

@@ -1,0 +1,30 @@
+bfc8f983 add `versionchanged` for ctx signature change (24 hours ago) <<AUTHOR>>
+d04a0c15 fix example typo (24 hours ago) <<AUTHOR>>
+f2ef7a55 werkzeug 3.2 compat (24 hours ago) <<AUTHOR>>
+d086db85 fix typing (3 weeks ago) <<AUTHOR>>
+329c32b9 fix dev (3 weeks ago) <<AUTHOR>>
+41cb747c fix link (3 weeks ago) <<AUTHOR>>
+7689f984 drop support for Python 3.10 (3 weeks ago) <<AUTHOR>>
+d73fa1cd fix docs ref (8 weeks ago) <<AUTHOR>>
+d318b683 explain seek (3 months ago) <<AUTHOR>>
+2a8a38b0 support query in methodview (3 months ago) <<AUTHOR>>
+89992954 add app.query route decorator (3 months ago) <<AUTHOR>>
+3596b1ab add entry (3 months ago) <<AUTHOR>>
+7203feab Fix IPv6 server name parsing (4 months ago) <<AUTHOR>>
+de8429ff Fix IPv6 session transactions (4 months ago) <<AUTHOR>>
+81798b40 fix typos (3 months ago) <<AUTHOR>>
+8b4fd5d1 use header properties (3 months ago) <<AUTHOR>>
+30d1c5d6 test Python 3.15 (3 months ago) <<AUTHOR>>
+ff6fa22f update dependencies (3 months ago) <<AUTHOR>>
+5ce121dd Replace the use of private `monkeypatch` fixture API (4 months ago) <<AUTHOR>>
+8285adf5 update dev dependencies (5 months ago) <<AUTHOR>>
+36e4a824 Any for  CertParamType type (5 months ago) <<AUTHOR>>
+954f5684 update dev dependencies (6 months ago) <<AUTHOR>>
+1d497472 update flask-mongoengine link (6 months ago) <<AUTHOR>>
+7374c85d remove leftover setuptools (6 months ago) <<AUTHOR>>
+9368fb3f case-insensitive comparison (6 months ago) <<AUTHOR>>
+06ea505c separate copy per call (6 months ago) <<AUTHOR>>
+68936208 fix typo (7 months ago) <<AUTHOR>>
+a31e6b73 remove werkzeug host tests (7 months ago) <<AUTHOR>>
+b21425d6 reduce venv size (7 months ago) <<AUTHOR>>
+83dbcb22 update dev dependencies (7 months ago) <<AUTHOR>>

@@ -1,0 +1,28 @@
+# squeez [git] 1345→621 tokens (-54%) <TIME> [adaptive: Full]
+[squeez: full 69-line output stored — call squeez_retrieve with key="62637d3cced69f7f" to expand, or squeez_stash_search to find it later]
+./  34 modified  [squeez grouped]
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sat Oct 31 20:49:42 2026 +0800
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2376,8 +2376,8 @@ class numeric_range(Sequence):
+         if self is other:
+-        if len_self != len(other):
++        if len_self != other._len:
+         if not len_self:  [×2]
+@@ -2411,7 +2411,7 @@ class numeric_range(Sequence):
+         # https://<AUTHOR>.com/python/cpython/blob/f5c4880151b609e0a0a0b05c292d36b18038c061/Objects/rangeobject.c#L570
+         if len_self == 1:
+diff --git a/tests/test_more.py b/tests/test_more.py
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -3014,6 +3014,34 @@ class NumericRangeTests(TestCase):
++    def test_eq_above_maxsize(self):
++        for args1, args2, expected in cases:
++            with self.subTest(args1=args1, args2=args2):
++    def test_hash_above_maxsize(self):
++        for args in [(0, stop, 1), (0, stop, 2), (stop, 0, -2)]:
++            with self.subTest(args=args):
++                    {r: 'value'}[mi.numeric_range(*args)], 'value'
+     def test_get_item_by_index(self):

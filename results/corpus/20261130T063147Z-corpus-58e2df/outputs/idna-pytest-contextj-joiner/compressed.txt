@@ -1,0 +1,2158 @@
+.......F..............F.......................................................s...... [  1%]
+....F.............................................................................. [  2%]
+................................................................................................................ [  4%]
+................................................................................................................ [  6%]
+................................................................................................................ [  7%]
+................................................................................................................ [  9%]
+...........................................................................................F..........F......... [ 11%]
+.F......................................................F....................................................... [ 13%]
+................................................................................................................ [ 14%]
+................................................................................................................ [ 16%]
+................................................................................................................ [ 18%]
+................................................................................................................ [ 20%]
+................................................................................................................ [ 21%]
+................................................................................................................ [ 23%]
+................................................................................................................ [ 25%]
+................................................................................................................ [ 27%]
+................................................................................................................ [ 28%]
+...........F................................F..........F..........F..........F.................................. [ 30%]
+................................................................................................................ [ 32%]
+................................................................................................................ [ 33%]
+................................................................................................................ [ 35%]
+................................................................................................................ [ 37%]
+................................................................................................................ [ 39%]
+................................................................................................................ [ 40%]
+................................................................................................................ [ 42%]
+................................................................................................................ [ 44%]
+................................................................................................................ [ 46%]
+................................................................................................................ [ 47%]
+................................................................................................................ [ 49%]
+................................................................................................................ [ 51%]
+................................................................................................................ [ 53%]
+................................................................................................................ [ 54%]
+................................................................................................................ [ 56%]
+................................................................................................................ [ 58%]
+................................................................................................................ [ 60%]
+................................................................................................................ [ 61%]
+................................................................................................................ [ 63%]
+................................................................................................................ [ 65%]
+................................................................................................................ [ 67%]
+................................................................................................................ [ 68%]
+...................F..........F......................................................F.......................... [ 70%]
+......F..........F................................F..........F................................F..........F...... [ 72%]
+..........................F..................................................................................... [ 74%]
+................................................................................................................ [ 75%]
+................................................................................................................ [ 77%]
+................................................................................................................ [ 79%]
+................................................................................................................ [ 81%]
+................................................................................................................ [ 82%]
+................................................................................................................ [ 84%]
+................................................................................................................ [ 86%]
+................................................................................................................ [ 87%]
+................................................................................................................ [ 89%]
+................................................................................................................ [ 91%]
+................................................................................................................ [ 93%]
+................................................................................................................ [ 94%]
+................................................................................................................ [ 96%]
+................................................................................................................ [ 98%]
+....................................................................................................             [100%]
+======================================================= FAILURES =======================================================
+____________________________________ IDNATests.test_check_label_contextj_violation _____________________________________
+
+self = <tests.test_idna.IDNATests testMethod=test_check_label_contextj_violation>
+
+    def test_check_label_contextj_violation(self):
+        zwnj = "\u200c"
+        zwj = "\u200d"
+        virama = "\u094d"
+        latin = "\u0061"
+    
+        for joiner in (zwnj, zwj):
+            with self.assertRaises(idna.InvalidCodepointContext) as context:
+                idna.check_label(latin + joiner + latin)
+            self.assertIn("not allowed at position 2", str(context.exception))
+            self.assertRaises(idna.InvalidCodepointContext, idna.encode, latin + joiner + latin)
+    
+        # Valid joiner contexts are still accepted
+        idna.check_label(latin + virama + zwj + latin)
+>       idna.check_label(latin + virama + zwnj + latin)
+
+tests/test_idna.py:242: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'a्\u200ca'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200ca'
+
+idna/core.py:498: InvalidCodepointContext
+____________________________________________ IDNATests.test_valid_contextj _____________________________________________
+
+self = <tests.test_idna.IDNATests testMethod=test_valid_contextj>
+
+    def test_valid_contextj(self):
+        zwnj = "\u200c"
+        zwj = "\u200d"
+        virama = "\u094d"
+        latin = "\u0061"
+    
+        # RFC 5892 Appendix A.1 (Zero Width Non-Joiner)
+        self.assertFalse(idna.valid_contextj(zwnj, 0))
+        self.assertFalse(idna.valid_contextj(latin + zwnj, 1))  # No preceding Virama
+>       self.assertTrue(idna.valid_contextj(virama + zwnj, 1))  # Preceding Virama
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: False is not true
+
+tests/test_idna.py:221: AssertionError
+___________________ ErrorAttributeTests.test_every_error_code_is_raisable (code='unknown_codepoint') ___________________
+
+self = <tests.test_idna_errors.ErrorAttributeTests testMethod=test_every_error_code_is_raisable>
+
+    def test_every_error_code_is_raisable(self):
+        """Each code has an input that produces it, and vice versa."""
+        r = "\u05d0"
+        an = "\u0660"
+        triggers = {
+            "input_too_long": lambda: idna.encode("a" * 1025),
+            "label_too_long": lambda: idna.alabel("a" * 64),
+            "domain_too_long": lambda: idna.encode(".".join(["a" * 63] * 4)),
+            "empty_label": lambda: idna.encode("a..b"),
+            "empty_domain": lambda: idna.encode(""),
+            "not_nfc": lambda: idna.alabel("e\u0301xample"),
+            "hyphen_3_4": lambda: idna.alabel("ab--cd"),
+            "hyphen_start_end": lambda: idna.alabel("-abc"),
+            "leading_combiner": lambda: idna.alabel("\u0301abc"),
+            "disallowed_codepoint": lambda: idna.alabel("abc\u0141"),
+            "contextj": lambda: idna.alabel("a\u200cb"),
+            "contexto": lambda: idna.alabel("a\xb7b"),
+            "unknown_codepoint": self._unknown_codepoint,
+            "bidi_rule_1": lambda: idna.check_bidi(an + r),
+            "bidi_rule_2": lambda: idna.check_bidi(r + "a"),
+            "bidi_rule_3": lambda: idna.check_bidi(r + "-"),
+            "bidi_rule_4": lambda: idna.check_bidi(r + an + "0"),
+            "bidi_rule_5": lambda: idna.alabel("a" + r),
+            "bidi_rule_6": lambda: idna.check_bidi("a-", check_ltr=True),
+            "bidi_unknown_direction": lambda: self._unknown_direction("ab"),
+            "invalid_alabel": lambda: idna.ulabel("xn--"),
+            "non_canonical_alabel": lambda: idna.ulabel("xn---bbk"),
+            "invalid_ascii": lambda: idna.encode(b"\xff"),
+            "invalid_utf8": lambda: idna.check_label(b"\xff"),
+            "uts46_disallowed": lambda: idna.uts46_remap("a\x80"),
+            "uts46_std3": lambda: idna.uts46_remap("a_b"),
+            "unsupported_errors": lambda: codecs.encode("a", "idna2008", errors="ignore"),
+        }
+        codes = set(get_args(idna.core._ErrorCode))
+        self.assertEqual(set(triggers), codes)
+        for code, trigger in triggers.items():
+            with self.subTest(code=code):
+                with self.assertRaises(idna.IDNAError) as ctx:
+                    trigger()
+>               self.assertEqual(ctx.exception.code, code)
+E               AssertionError: 'contextj' != 'unknown_codepoint'
+E               - contextj
+E               + unknown_codepoint
+
+tests/test_idna_errors.py:94: AssertionError
+____________________________ ErrorAttributeTests.test_unknown_codepoint_adjacent_to_joiner _____________________________
+
+self = <tests.test_idna_errors.ErrorAttributeTests testMethod=test_unknown_codepoint_adjacent_to_joiner>
+
+    def test_unknown_codepoint_adjacent_to_joiner(self):
+        unknown = mock.patch("idna.core._combining_class", side_effect=ValueError)
+        with unknown, self.assertRaises(idna.IDNAError) as ctx:
+            idna.check_label("a\u200cb")
+        err = ctx.exception
+>       self.assertNotIsInstance(err, idna.InvalidCodepointContext)
+E       AssertionError: InvalidCodepointContext("Joiner U+200C not allowed at position 2 in 'a\\u200cb'") is an instance of <class 'idna.core.InvalidCodepointContext'>
+
+tests/test_idna_errors.py:113: AssertionError
+______________________________________________ UTS46Tests.test_uts46_158 _______________________________________________
+
+label = 'a्\u200cb'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_158>
+
+    def test_uts46_158(self):
+>       self.assertEqual(idna.decode('a्\u200cb', uts46=True, strict=True), 'a्\u200cb')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'a्\u200cb'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_159 _______________________________________________
+
+label = 'a्\u200cb'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_159>
+
+    def test_uts46_159(self):
+>       self.assertEqual(idna.decode('A्\u200cB', uts46=True, strict=True), 'a्\u200cb')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'a्\u200cb'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_160 _______________________________________________
+
+label = 'a्\u200cb'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-2: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_160>
+
+    def test_uts46_160(self):
+>       self.assertEqual(idna.decode('A्\u200cb', uts46=True, strict=True), 'a्\u200cb')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:163: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'a्\u200cb'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_165 _______________________________________________
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_165>
+
+    def test_uts46_165(self):
+>       self.assertEqual(idna.decode('xn--ab-fsf604u', uts46=True, strict=True), 'a्\u200cb')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'a्\u200cb'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'a्\u200cb'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_263 _______________________________________________
+
+label = 'نامه\u200cای'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-6: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_263>
+
+    def test_uts46_263(self):
+>       self.assertEqual(idna.decode('نامه\u200cای', uts46=True, strict=True), 'نامه\u200cای')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:563: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'نامه\u200cای'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_266 _______________________________________________
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_266>
+
+    def test_uts46_266(self):
+>       self.assertEqual(idna.decode('xn--mgba3gch31f060k', uts46=True, strict=True), 'نامه\u200cای')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:575: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'نامه\u200cای'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_267 _______________________________________________
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_267>
+
+    def test_uts46_267(self):
+>       self.assertEqual(idna.decode('xn--mgba3gch31f060k.com', uts46=True, strict=True), 'نامه\u200cای.com')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:579: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'نامه\u200cای'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_268 _______________________________________________
+
+label = 'نامه\u200cای'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-6: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_268>
+
+    def test_uts46_268(self):
+>       self.assertEqual(idna.decode('نامه\u200cای.com', uts46=True, strict=True), 'نامه\u200cای.com')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:583: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'نامه\u200cای'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_269 _______________________________________________
+
+label = 'نامه\u200cای'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-6: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_269>
+
+    def test_uts46_269(self):
+>       self.assertEqual(idna.decode('نامه\u200cای.COM', uts46=True, strict=True), 'نامه\u200cای.com')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:587: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'نامه\u200cای'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 5 in 'نامه\u200cای'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_501 _______________________________________________
+
+label = 'ஹ்\u200c'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-2: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_501>
+
+    def test_uts46_501(self):
+>       self.assertEqual(idna.decode('ஹ்\u200c', uts46=True, strict=True), 'ஹ்\u200c')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1483: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'ஹ்\u200c'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'ஹ்\u200c'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_502 _______________________________________________
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_502>
+
+    def test_uts46_502(self):
+>       self.assertEqual(idna.decode('xn--dmc4by94h', uts46=True, strict=True), 'ஹ்\u200c')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1487: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'ஹ்\u200c'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'ஹ்\u200c'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_507 _______________________________________________
+
+label = 'لٰ\u200cۭۯ'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-4: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_507>
+
+    def test_uts46_507(self):
+>       self.assertEqual(idna.decode('لٰ\u200cۭۯ', uts46=True, strict=True), 'لٰ\u200cۭۯ')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1507: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'لٰ\u200cۭۯ'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'لٰ\u200cۭۯ'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_510 _______________________________________________
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_510>
+
+    def test_uts46_510(self):
+>       self.assertEqual(idna.decode('xn--ghb2gxqia7523a', uts46=True, strict=True), 'لٰ\u200cۭۯ')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1519: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'لٰ\u200cۭۯ'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'لٰ\u200cۭۯ'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_511 _______________________________________________
+
+label = 'لٰ\u200cۯ'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-3: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_511>
+
+    def test_uts46_511(self):
+>       self.assertEqual(idna.decode('لٰ\u200cۯ', uts46=True, strict=True), 'لٰ\u200cۯ')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'لٰ\u200cۯ'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'لٰ\u200cۯ'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_514 _______________________________________________
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_514>
+
+    def test_uts46_514(self):
+>       self.assertEqual(idna.decode('xn--ghb2g3qq34f', uts46=True, strict=True), 'لٰ\u200cۯ')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1535: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'لٰ\u200cۯ'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 3 in 'لٰ\u200cۯ'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_515 _______________________________________________
+
+label = 'ل\u200cۭۯ'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-3: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_515>
+
+    def test_uts46_515(self):
+>       self.assertEqual(idna.decode('ل\u200cۭۯ', uts46=True, strict=True), 'ل\u200cۭۯ')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'ل\u200cۭۯ'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل\u200cۭۯ'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_518 _______________________________________________
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_518>
+
+    def test_uts46_518(self):
+>       self.assertEqual(idna.decode('xn--ghb25aga828w', uts46=True, strict=True), 'ل\u200cۭۯ')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1551: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'ل\u200cۭۯ'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل\u200cۭۯ'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_519 _______________________________________________
+
+label = 'ل\u200cۯ'
+
+    def ulabel(label: str | bytes | bytearray) -> str:
+        """Convert a single A-label into its U-label form.
+    
+        Performs the inverse of :func:`alabel`: an ``xn--``-prefixed label is
+        Punycode-decoded and validated, and is rejected unless it is the
+        canonical A-label for the decoded U-label (:rfc:`5891` §5.3). Labels
+        that are already Unicode (or plain ASCII without the ACE prefix) are
+        validated and returned as a Unicode string.
+    
+        :param label: The label to convert. ``bytes`` or ``bytearray`` input
+            is treated as ASCII.
+        :returns: The U-label as a Unicode string.
+        :raises IDNAError: If the label is malformed or fails validation.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if not isinstance(label, (bytes, bytearray)):
+            try:
+>               label_bytes = label.encode("ascii")
+                              ^^^^^^^^^^^^^^^^^^^^^
+E               UnicodeEncodeError: 'ascii' codec can't encode characters in position 0-2: ordinal not in range(128)
+
+idna/core.py:578: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_519>
+
+    def test_uts46_519(self):
+>       self.assertEqual(idna.decode('ل\u200cۯ', uts46=True, strict=True), 'ل\u200cۯ')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1555: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:580: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'ل\u200cۯ'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل\u200cۯ'
+
+idna/core.py:498: InvalidCodepointContext
+______________________________________________ UTS46Tests.test_uts46_522 _______________________________________________
+
+self = <tests.test_idna_uts46.UTS46Tests testMethod=test_uts46_522>
+
+    def test_uts46_522(self):
+>       self.assertEqual(idna.decode('xn--ghb65a953d', uts46=True, strict=True), 'ل\u200cۯ')
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_idna_uts46.py:1567: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+idna/core.py:857: in decode
+    u = ulabel(label)
+        ^^^^^^^^^^^^^
+idna/core.py:609: in ulabel
+    check_label(label)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+label = 'ل\u200cۯ'
+
+    def check_label(label: str | bytes | bytearray) -> None:
+        """Run the full set of IDNA 2008 validity checks on a single label.
+    
+        Applies, in order: NFC normalisation (:func:`check_nfc`), hyphen
+        restrictions (:func:`check_hyphen_ok`), the no-leading-combiner rule
+        (:func:`check_initial_combiner`), per-codepoint validity (PVALID,
+        CONTEXTJ, CONTEXTO classes from :rfc:`5892`), and the Bidi Rule
+        (:func:`check_bidi`).
+    
+        :param label: The label to validate. ``bytes`` or ``bytearray`` input
+            is decoded as UTF-8 first.
+        :raises IDNAError: If the label is empty or fails a structural rule.
+        :raises InvalidCodepoint: If the label contains a DISALLOWED or
+            UNASSIGNED codepoint.
+        :raises InvalidCodepointContext: If a CONTEXTJ or CONTEXTO codepoint
+            is not valid in its context.
+        :raises IDNABidiError: If the Bidi Rule is violated.
+        """
+        if len(label) > _max_input_length:
+            raise IDNAError("Label too long", code="input_too_long")
+        if isinstance(label, (bytes, bytearray)):
+            try:
+                label = label.decode("utf-8")
+            except UnicodeDecodeError as err:
+                raise IDNAError("Invalid UTF-8 in label", code="invalid_utf8") from err
+        if len(label) == 0:
+            raise IDNAError("Empty Label", code="empty_label")
+        if _ldh_label_re.match(label):
+            return
+    
+        # Check against the domain length rather than the label length to
+        # support some UTS #46 use cases, while still bounding the work done
+        # by the label contextual rules below.
+        if not valid_string_length(label, trailing_dot=True):
+            raise IDNAError("Label too long", code="label_too_long")
+    
+        check_nfc(label)
+        check_hyphen_ok(label)
+        check_initial_combiner(label)
+    
+        for pos, cp in enumerate(label):
+            cp_value = ord(cp)
+            if intranges_contain(cp_value, idnadata.codepoint_classes["PVALID"]):
+                continue
+            if intranges_contain(cp_value, idnadata.codepoint_classes["CONTEXTJ"]):
+                try:
+                    contextj_ok = valid_contextj(label, pos)
+                except ValueError as err:
+                    raise IDNAError(
+                        f"Unknown codepoint adjacent to joiner {_unot(cp_value)} at position {pos + 1} in {label!r}",
+                        code="unknown_codepoint",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+                    ) from err
+                if not contextj_ok:
+>                   raise InvalidCodepointContext(
+                        f"Joiner {_unot(cp_value)} not allowed at position {pos + 1} in {label!r}",
+                        code="contextj",
+                        text=label,
+                        codepoint=cp_value,
+                        position=pos + 1,
+E                       idna.core.InvalidCodepointContext: Joiner U+200C not allowed at position 2 in 'ل\u200cۯ'
+
+idna/core.py:498: InvalidCodepointContext
+=============================================== short test summary info ================================================
+FAILED tests/test_idna.py::IDNATests::test_check_label_contextj_violation - idna.core.InvalidCodepointContext: Joiner...
+FAILED tests/test_idna.py::IDNATests::test_valid_contextj - AssertionError: False is not true
+SUBFAILED(code='unknown_codepoint') tests/test_idna_errors.py::ErrorAttributeTests::test_every_error_code_is_raisable
+FAILED tests/test_idna_errors.py::ErrorAttributeTests::test_unknown_codepoint_adjacent_to_joiner - AssertionError: In...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_158 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_159 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_160 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_165 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_263 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_266 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_267 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_268 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_269 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_501 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_502 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_507 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_510 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_511 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_514 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_515 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_518 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_519 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+FAILED tests/test_idna_uts46.py::UTS46Tests::test_uts46_522 - idna.core.InvalidCodepointContext: Joiner U+200C not al...
+23 failed, 6405 passed, 1 skipped, 55 subtests passed in <TIME>

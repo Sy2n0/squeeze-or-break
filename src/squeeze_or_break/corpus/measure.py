@@ -54,6 +54,10 @@ class MeasureRow:
     baseline_sha256: str = ""
     baseline_matches_snapshot: bool = True
     tool_command: str | None = None  # the command a fixture tool actually ran ("(passthrough) ..." means the tool left it unchanged)
+    # sha256 of each repeat's output with recovery IDs masked (the determinism check recomputes from these)
+    repeat_sha256_masked: list[str] = field(default_factory=list)
+    recovered_sha256: list[str] = field(default_factory=list)  # sha256 of each recovered text, in order
+    repeat_baseline_sha256: list[str] = field(default_factory=list)  # sha256 of each repeat's baseline (raw) output
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, sort_keys=True)
@@ -83,16 +87,17 @@ def mask_recovery_ids(text: str, pointers: list[str]) -> str:
 
 
 def measure_one(sample: Sample, comp: Compressor, counters: CounterSet, run_id: str,
-                repeats: int = 3) -> MeasureRow:
+                repeats: int = 3) -> tuple[MeasureRow, dict]:
+    """Measure one sample with one tool. Returns the row and the texts needed to recompute it (see save_outputs)."""
     outs = [comp.compress(sample) for _ in range(repeats)]
     first = outs[0]
     # With the fixture method, compare with the raw output and facts of the fixture the tool ran in (not the stored snapshot)
     base = first.baseline or sample
-    shas = {(sha256_text(mask_recovery_ids(o.text, o.pointers)), sha256_text((o.baseline or sample).output))
-            for o in outs}
+    masked = [mask_recovery_ids(o.text, o.pointers) for o in outs]
+    shas = {(sha256_text(m), sha256_text((o.baseline or sample).output)) for m, o in zip(masked, outs)}
     strict = preservation(base.facts, [first.text])
     recov = preservation(base.facts, [first.text, *first.recovered])
-    return MeasureRow(
+    row = MeasureRow(
         run_id=run_id,
         sample_id=sample.sample_id,
         category=sample.meta.get("category", sample.meta.get("kind", "?")),
@@ -115,7 +120,41 @@ def measure_one(sample: Sample, comp: Compressor, counters: CounterSet, run_id: 
         baseline_sha256=sha256_text(base.output),
         baseline_matches_snapshot=base.output == sample.output,
         tool_command=first.command,
+        repeat_sha256_masked=[sha256_text(m) for m in masked],
+        recovered_sha256=[sha256_text(r) for r in first.recovered],
+        repeat_baseline_sha256=[sha256_text((o.baseline or sample).output) for o in outs],
     )
+    artifacts = {
+        "compressed": first.text,
+        "recovered": list(first.recovered),
+        # other repeats are kept only when they differ from the first (after masking recovery IDs)
+        "repeats": {k + 1: o.text for k, (m, o) in enumerate(zip(masked, outs)) if k and m != masked[0]},
+        # a fixture baseline is kept only when it differs from the committed snapshot
+        "baseline": None if base.output == sample.output else (base.output, [f.to_dict() for f in base.facts]),
+    }
+    return row, artifacts
+
+
+def outputs_dir(out_dir: Path, run_id: str) -> Path:
+    return Path(out_dir) / run_id / "outputs"
+
+
+def save_outputs(out_dir: Path, run_id: str, sample_id: str, artifacts: dict) -> None:
+    """results/corpus/<run_id>/outputs/<sample_id>/: compressed.txt, recovered-<n>.txt, repeat-<k>.txt (only if
+    different), baseline.txt + baseline-facts.json (only if the fixture baseline differs from the snapshot).
+    Written as exact bytes (UTF-8, no newline translation), so token counts and preservation can be recomputed."""
+    d = outputs_dir(out_dir, run_id) / sample_id
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "compressed.txt").write_bytes(artifacts["compressed"].encode("utf-8"))
+    for n, text in enumerate(artifacts["recovered"], 1):
+        (d / f"recovered-{n}.txt").write_bytes(text.encode("utf-8"))
+    for k, text in artifacts["repeats"].items():
+        (d / f"repeat-{k}.txt").write_bytes(text.encode("utf-8"))
+    if artifacts["baseline"] is not None:
+        text, facts = artifacts["baseline"]
+        (d / "baseline.txt").write_bytes(text.encode("utf-8"))
+        (d / "baseline-facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=2) + "\n",
+                                               encoding="utf-8", newline="\n")
 
 
 def run_measure(samples: list[Sample], compressors: list[Compressor], counters: CounterSet,
@@ -133,7 +172,12 @@ def run_measure(samples: list[Sample], compressors: list[Compressor], counters: 
     run_id = f"{stamp}-corpus-{uuid.uuid4().hex[:6]}"
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    rows = [measure_one(s, c, counters, run_id, repeats) for c in compressors for s in samples]
+    rows = []
+    for c in compressors:
+        for s in samples:
+            row, artifacts = measure_one(s, c, counters, run_id, repeats)
+            save_outputs(out_dir, run_id, s.sample_id, artifacts)
+            rows.append(row)
     counters.save()
     path = out_dir / f"{run_id}.jsonl"
     path.write_text("".join(r.to_json() + "\n" for r in rows), encoding="utf-8", newline="\n")

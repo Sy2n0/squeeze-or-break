@@ -1,0 +1,73 @@
+"""`sob verify-all`: every published number recomputes from committed files; tampering is caught (fail-closed)."""
+
+import shutil
+from pathlib import Path
+
+import pytest
+
+from squeeze_or_break.verify_all import main as verify_all
+
+ROOT = Path(__file__).resolve().parents[1]
+VOCAB = ROOT / ".sob" / "cache" / "tiktoken"
+needs_vocab = pytest.mark.skipif(not VOCAB.is_dir(), reason="tiktoken vocab not fetched (sob tokens fetch)")
+
+
+def _copy(tmp_path: Path) -> Path:
+    """The inputs verify-all reads, copied so they can be tampered with."""
+    dst = tmp_path / "repo"
+    for d in ("corpus/samples", "results/corpus", "configs", "docs"):
+        shutil.copytree(ROOT / d, dst / d)
+    shutil.copy(ROOT / "README.md", dst / "README.md")
+    shutil.copytree(VOCAB, dst / ".sob" / "cache" / "tiktoken")
+    return dst
+
+
+def _first_output(repo: Path, name: str) -> Path:
+    files = sorted((repo / "results" / "corpus").glob(f"*/outputs/*/{name}"))
+    assert files, name
+    return files[0]
+
+
+@needs_vocab
+def test_committed_results_verify(capsys):
+    assert verify_all([str(ROOT)]) == 0, capsys.readouterr().err
+
+
+@needs_vocab
+def test_edited_compressed_output_is_caught(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    f = _first_output(repo, "compressed.txt")
+    f.write_bytes(f.read_bytes() + b"\nextra line")
+    assert verify_all([str(repo)]) == 1
+    err = capsys.readouterr().err
+    assert "compressed.txt sha256 differs" in err and "counts_after" in err
+
+
+@needs_vocab
+def test_missing_recovered_text_cannot_be_verified(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    _first_output(repo, "recovered-1.txt").unlink()
+    assert verify_all([str(repo)]) == 2
+    assert "cannot verify" in capsys.readouterr().err
+
+
+@needs_vocab
+def test_stale_readme_and_unused_run_are_caught(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    readme = repo / "README.md"
+    readme.write_text(readme.read_text(encoding="utf-8").replace("| squeez |", "| squeez* |", 1), encoding="utf-8")
+    stale = sorted((repo / "results" / "corpus").glob("*.jsonl"))[0]
+    shutil.copy(stale, stale.with_name("20200101T000000Z-corpus-000000.jsonl"))
+    shutil.copy(stale.with_suffix("").with_suffix(".meta.json"),
+                stale.with_name("20200101T000000Z-corpus-000000.meta.json"))
+    assert verify_all([str(repo)]) == 1
+    err = capsys.readouterr().err
+    assert "README leaderboard differs" in err and "not used by the report" in err
+
+
+def test_missing_vocab_is_an_error_not_a_pass(tmp_path, capsys):
+    repo = tmp_path / "repo"
+    for d in ("corpus/samples", "results/corpus", "configs", "docs"):
+        shutil.copytree(ROOT / d, repo / d)
+    shutil.copy(ROOT / "README.md", repo / "README.md")
+    assert verify_all([str(repo)]) == 2

@@ -1,0 +1,42 @@
+# squeez [git] 4281→629 tokens (-86%) <TIME> [adaptive: Full]
+[squeez: full 201-line output stored — call squeez_retrieve with key="f58e6ba098db004e" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=git show bfc8f983871dcadf04925
+total_lines=201
+unique_files=2
+top_files:
+  - a/src/flask/app.py
+  - b/src/flask/app.py
+ids_preserved:
+  - bfc8f983871dcadf0492578d9ab72d951b34c19c
+  - 100644
+  - 1.0.3
+  - 1.1.0
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  - 0.9
+  - 3.2
+  - 4.0
+vocab: flask versionchanged app ctx response class context first signature appco
+tail_preserved=20
+             Added the ``exc`` argument.
+         """
+@@ -1464,12 +1515,17 @@ class Flask(App):
+         This calls all functions decorated with :meth:`teardown_appcontext`.
+         Then the :data:`appcontext_tearing_down` signal is sent.
+ 
++        :param ctx: The current app context.
+         :param exc: An unhandled exception raised while the context was active.
+             Passed to each teardown function.
+ 
+         .. versionchanged:: 3.2
+             All callbacks are called rather than stopping on the first error.
+ 
++        .. versionchanged:: 3.2
++            Takes ``ctx: AppContext`` as the first parameter. The old signature
++            is deprecated and will not be supported in Flask 4.0.
++
+         .. versionadded:: 0.9
+         """
+         collect_errors = _CollectErrors()

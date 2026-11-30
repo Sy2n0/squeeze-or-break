@@ -1,6 +1,6 @@
 """Schema and matching of facts ("information that must survive").
 
-Matching uses only deterministic, simple string rules (no LLM judge). Same input -> same result on any machine.
+Matching uses only deterministic, simple string rules (no LLM judge), so the same input always gives the same result.
 
 Match types
 - substring: kept if the normalized value appears in the normalized text

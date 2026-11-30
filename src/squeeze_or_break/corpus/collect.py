@@ -13,7 +13,7 @@ Sample (corpus/samples/<sample_id>/)
     meta.json   # source, license, command, versions, sha256
 
 Collection itself can vary with the network and the machine. So the collected output is committed as a snapshot,
-and measurement always uses that snapshot (same input -> same result on any machine).
+and measurement always uses that snapshot (the goal: same input -> same result on any machine; verified so far by collecting twice on one machine).
 """
 
 from __future__ import annotations

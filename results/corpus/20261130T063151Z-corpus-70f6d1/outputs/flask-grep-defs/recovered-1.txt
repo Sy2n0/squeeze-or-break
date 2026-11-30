@@ -1,0 +1,41 @@
+src/flask/app.py:72:def _make_timedelta(value: timedelta | int | None) -> timedelta | None:
+src/flask/app.py:84:def remove_ctx(f: F) -> F:
+src/flask/app.py:85:def wrapper(self: Flask, *args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/app.py:96:def add_ctx(f: F) -> F:
+src/flask/app.py:97:def wrapper(self: Flask, *args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/app.py:251:def __init_subclass__(cls, **kwargs: t.Any) -> None:
+src/flask/app.py:308:def __init__(
+src/flask/app.py:363:def get_send_file_max_age(self, filename: str | None) -> int | None:
+src/flask/app.py:390:def send_static_file(self, filename: str) -> Response:
+src/flask/app.py:412:def open_resource(
+src/flask/app.py:445:def open_instance_resource(
+src/flask/app.py:467:def create_jinja_environment(self) -> Environment:
+src/flask/app.py:507:def create_url_adapter(self, request: Request | None) -> MapAdapter | None:
+src/flask/app.py:566:def raise_routing_exception(self, request: Request) -> t.NoReturn:
+src/flask/app.py:594:def update_template_context(
+src/flask/app.py:629:def make_shell_context(self) -> dict[str, t.Any]:
+src/flask/app.py:641:def run(
+src/flask/app.py:766:def test_client(self, use_cookies: bool = True, **kwargs: t.Any) -> FlaskClient:
+src/flask/app.py:796:def __init__(self, *args, **kwargs):
+src/flask/app.py:824:def test_cli_runner(self, **kwargs: t.Any) -> FlaskCliRunner:
+src/flask/app.py:841:def handle_http_exception(
+src/flask/app.py:880:def handle_user_exception(
+src/flask/app.py:916:def handle_exception(self, ctx: AppContext, e: Exception) -> Response:
+src/flask/app.py:973:def log_exception(
+src/flask/app.py:993:def dispatch_request(self, ctx: AppContext) -> ft.ResponseReturnValue:
+src/flask/app.py:1023:def full_dispatch_request(self, ctx: AppContext) -> Response:
+src/flask/app.py:1056:def finalize_request(
+src/flask/app.py:1092:def make_default_options_response(self, ctx: AppContext) -> Response:
+src/flask/app.py:1108:def ensure_sync(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
+src/flask/app.py:1122:def async_to_sync(
+src/flask/app.py:1145:def url_for(
+src/flask/app.py:1267:def make_response(self, rv: ft.ResponseReturnValue) -> Response:
+src/flask/app.py:1409:def preprocess_request(self, ctx: AppContext) -> ft.ResponseReturnValue | None:
+src/flask/app.py:1441:def process_response(self, ctx: AppContext, response: Response) -> Response:
+src/flask/app.py:1471:def do_teardown_request(
+src/flask/app.py:1509:def do_teardown_appcontext(
+src/flask/app.py:1542:def app_context(self) -> AppContext:
+src/flask/app.py:1562:def request_context(self, environ: WSGIEnvironment) -> AppContext:
+src/flask/app.py:1578:def test_request_context(self, *args: t.Any, **kwargs: t.Any) -> AppContext:
+src/flask/app.py:1627:def wsgi_app(
+src/flask/app.py:1679:def __call__(

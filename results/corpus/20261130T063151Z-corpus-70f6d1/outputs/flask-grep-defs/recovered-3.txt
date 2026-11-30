@@ -1,0 +1,32 @@
+src/flask/ctx.py:53:def __getattr__(self, name: str) -> t.Any:
+src/flask/ctx.py:59:def __setattr__(self, name: str, value: t.Any) -> None:
+src/flask/ctx.py:62:def __delattr__(self, name: str) -> None:
+src/flask/ctx.py:68:def get(self, name: str, default: t.Any | None = None) -> t.Any:
+src/flask/ctx.py:79:def pop(self, name: str, default: t.Any = _sentinel) -> t.Any:
+src/flask/ctx.py:93:def setdefault(self, name: str, default: t.Any = None) -> t.Any:
+src/flask/ctx.py:105:def __contains__(self, item: str) -> bool:
+src/flask/ctx.py:108:def __iter__(self) -> t.Iterator[str]:
+src/flask/ctx.py:111:def __repr__(self) -> str:
+src/flask/ctx.py:118:def after_this_request(
+src/flask/ctx.py:129:def index():
+src/flask/ctx.py:131:def add_header(response):
+src/flask/ctx.py:154:def copy_current_request_context(f: F) -> F:
+src/flask/ctx.py:181:def index():
+src/flask/ctx.py:183:def do_some_work():
+src/flask/ctx.py:201:def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:
+src/flask/ctx.py:209:def has_request_context() -> bool:
+src/flask/ctx.py:235:def has_app_context() -> bool:
+src/flask/ctx.py:300:def __init__(
+src/flask/ctx.py:340:def from_environ(cls, app: Flask, environ: WSGIEnvironment, /) -> te.Self:
+src/flask/ctx.py:351:def has_request(self) -> bool:
+src/flask/ctx.py:355:def copy(self) -> te.Self:
+src/flask/ctx.py:371:def request(self) -> Request:
+src/flask/ctx.py:381:def _get_session(self) -> SessionMixin:
+src/flask/ctx.py:396:def session(self) -> SessionMixin:
+src/flask/ctx.py:405:def match_request(self) -> None:
+src/flask/ctx.py:416:def push(self) -> None:
+src/flask/ctx.py:446:def pop(self, exc: BaseException | None = None) -> None:
+src/flask/ctx.py:506:def __enter__(self) -> te.Self:
+src/flask/ctx.py:510:def __exit__(
+src/flask/ctx.py:518:def __repr__(self) -> str:
+src/flask/ctx.py:528:def __getattr__(name: str) -> t.Any:

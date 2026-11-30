@@ -1,6 +1,8 @@
 #!/bin/sh
-# squeeze-or-break privacy check (fail-closed).
-# Blocks the commit if the checker cannot be found, the check fails, or it cannot run (exit code 1/2).
+# squeeze-or-break pre-commit checks (fail-closed).
+# 1. privacy check on staged files
+# 2. sob verify-all: recompute every published number (corpus facts, result rows, README tables, chart) from committed inputs
+# Blocks the commit if a checker cannot be found, a check fails, or it cannot run (exit code 1/2).
 # Install: uv run sob privacy install-hook   (git config core.hooksPath .githooks)
 ROOT=$(git rev-parse --show-toplevel) || { echo "sob privacy: not a git repo (commit blocked)" >&2; exit 1; }
 PY="${SOB_PYTHON:-}"
@@ -18,5 +20,20 @@ status=$?
 if [ "$status" -ne 0 ]; then
   echo "sob privacy: commit blocked (exit $status)" >&2
   exit 1
+fi
+# verify-all checks this project's published results. The hook is also copied into throwaway repos by the
+# privacy tests; those have no src/squeeze_or_break, so there is nothing of this project to verify there.
+if [ -d "$ROOT/src/squeeze_or_break" ]; then
+  # the staged tree is what gets committed: verify it, not unstaged edits in the working tree
+  TMP=$(mktemp -d) || { echo "sob verify-all: cannot create a temp dir (commit blocked)" >&2; exit 1; }
+  trap 'rm -rf "$TMP"' EXIT
+  git checkout-index --all --prefix="$TMP/" || { echo "sob verify-all: cannot export the staged tree (commit blocked)" >&2; exit 1; }
+  mkdir -p "$TMP/.sob/cache" && [ -d "$ROOT/.sob/cache/tiktoken" ] && cp -r "$ROOT/.sob/cache/tiktoken" "$TMP/.sob/cache/"
+  "$PY" -m squeeze_or_break.verify_all "$TMP"
+  status=$?
+  if [ "$status" -ne 0 ]; then
+    echo "sob verify-all: commit blocked (exit $status)" >&2
+    exit 1
+  fi
 fi
 exit 0

@@ -1,7 +1,7 @@
 """Scatter plot (SVG) at the top of the README: x = median token reduction, y = strict preservation, one labeled point per tool.
 
 Drawn only from result data (the combined measurement runs). Never edited by hand (`sob corpus report --readme` writes docs/tradeoff.svg).
-It shows a trade-off, not a ranking: further up and to the right means fewer tokens and more kept.
+Two measurements per tool on this corpus, not a ranking.
 
 Color: tools get fixed-order categorical colors (slots 1-3 by name; a scatter plot validates all pairs only up to 3),
 identity (no compression) is a gray reference point. Text always uses text colors, and each point is labeled directly.
@@ -59,10 +59,10 @@ def render_svg(rows: list[dict], meta: dict) -> str:
            + "".join(css) + "</style>"]
     approx = "o200k_base approximation, not Claude's tokenizer" if head["kind"] == "approx" else head["label"]
     desc = "; ".join(f"{t}: {x:.1f}% median token reduction, {y:.1f}% strict preservation" for t, x, y in pts)
-    out += [f"<title id=\"title\">Token reduction vs strict preservation</title><desc id=\"desc\">{escape(desc)}</desc>",
+    out += [f"<title id=\"title\">Token reduction vs facts kept (median, this corpus)</title><desc id=\"desc\">{escape(desc)}</desc>",
             f'<rect class="s" width="{W}" height="{H}" rx="8"/>',
             f'<text class="t1" x="{x0}" y="28" font-size="16" font-weight="600">'
-            "Fewer tokens vs facts kept — every tool trades one for the other</text>",
+            "Token reduction vs facts kept (median, this corpus)</text>",
             f'<text class="t2" x="{x0}" y="46" font-size="12">{meta["samples"]} samples · strict preservation = '
             "required facts still in the compressed output</text>",
             f'<text class="t2" x="{x0}" y="61" font-size="12">Token counts: {escape(approx)}</text>']
@@ -78,11 +78,11 @@ def render_svg(rows: list[dict], meta: dict) -> str:
     out += [f'<line class="ax" x1="{x0}" x2="{x1}" y1="{y0}" y2="{y0}"/>',
             f'<line class="ax" x1="{X(0):.1f}" x2="{X(0):.1f}" y1="{y0}" y2="{y1}"/>',
             f'<text class="t1" x="{(x0 + x1) / 2:.0f}" y="{H - 18}" font-size="12" text-anchor="middle">'
-            "Token reduction, median per sample →</text>",
+            f"Token reduction, median per sample ({'o200k_base approx.' if head['kind'] == 'approx' else head['name']}) →</text>",
             f'<text class="t1" transform="translate(18 {(y0 + y1) / 2:.0f}) rotate(-90)" font-size="12" '
             'text-anchor="middle">Strict preservation →</text>',
             f'<text class="t2" x="{x1 - 6}" y="{y1 + 16}" font-size="11" text-anchor="end">'
-            "↗ fewer tokens, more facts kept</text>"]
+            "up and right: fewer tokens, more facts kept</text>"]
     # points and labels (labels that would overlap are pushed down)
     placed: list[float] = []
     for t, x, y in sorted(pts, key=lambda p: -p[2]):

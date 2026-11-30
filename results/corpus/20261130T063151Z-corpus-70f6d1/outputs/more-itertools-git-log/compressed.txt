@@ -1,0 +1,38 @@
+1c87eea Keep the testing intro simple (24 hours ago) <<AUTHOR>>
+45bb29b Clarify how to run the test suite and focused tests (2 days ago) <<AUTHOR>>
+d023d35 Correct the sample() API reference and weighted example (5 days ago) <<AUTHOR>>
+5f87eb4 Fix capitalization in combinatoric exception docstrings (7 days ago) <<AUTHOR>>
+9971bed docs: note empty-input behavior in set_partitions docstring (2 weeks ago) <<AUTHOR>>
+270267b Document that outer_product() requires a non-empty ys (2 weeks ago) <<AUTHOR>>
+  Co-Authored-By: <AUTHOR> <<EMAIL>>
+64f580e Annotate strictly_n and circular_shifts as returning iterators (3 weeks ago) <<AUTHOR>>
+  Both functions are generators, but their stubs declared a list return
+  type. Type checkers therefore accepted code that fails at runtime:
+  shifts = circular_shifts(range(4))
+  [+7 lines omitted]
+0672d32 Fix the concurrent_tee and serialize stubs (3 weeks ago) <<AUTHOR>>
+  concurrent_tee returns a tuple of n iterators, but the stub said
+  tuple[Iterator[_T]], a 1-tuple. `a, b = concurrent_tee(it)` runs fine
+  and mypy rejects it with "Need more than 1 value to unpack". Use
+  [+7 lines omitted]
+c629214 Fix numeric_range equality and hashing above sys.maxsize (3 weeks ago) <<AUTHOR>>
+fbd5513 fix: validate the chunk size in chunked_even (4 weeks ago) <<AUTHOR>>
+  A negative or zero n reached islice: negative leaked its index error,
+  zero leaked its step error and consumed two source items first. Match
+  chunked/ichunked/sliced: reject n < 0 before touching the source and
+  [+1 lines omitted]
+bafe069 Speed up interleave_longest() (6 weeks ago) <<AUTHOR>>
+d1f347f test: bound reverse peekable slicing reads (6 weeks ago) <<AUTHOR>>
+da864da Version 11.2.1: Include additional files in sdist (6 weeks ago) <<AUTHOR>>
+909b703 Bump version to 11.2.0 (6 weeks ago) <<AUTHOR>>
+6ad55cb Swap 310 for 315 in tox (6 weeks ago) <<AUTHOR>>
+787bcb5 Drop typing_extensions for more.pyi (6 weeks ago) <<AUTHOR>>
+e6ce1b0 Fix peekable slice with negative step and omitted stop unnecessarily caching entire iterable (6 weeks ago) <<AUTHOR>>
+68a52e0 Update versions.rst (7 weeks ago) <<AUTHOR>>
+be6ecc0 Changelog tweaks (7 weeks ago) <<AUTHOR>>
+45c65a3 Even more WIP release notes for 11.2.0 (7 weeks ago) <<AUTHOR>>
+56a469c More WIP release ntoes 11.2.0 (7 weeks ago) <<AUTHOR>>
+a30f8ba WIP release ntoes 11.2.0 (7 weeks ago) <<AUTHOR>>
+98562ca Revert PR 1194 changes to tail (7 weeks ago) <<AUTHOR>>
+0ab351d Revert PR 1182 changes to iter_index (7 weeks ago) <<AUTHOR>>
+4e2c341 Swap 3.10 for 3.15 (7 weeks ago) <<AUTHOR>>

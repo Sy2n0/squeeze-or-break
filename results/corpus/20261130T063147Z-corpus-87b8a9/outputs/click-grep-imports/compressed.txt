@@ -1,0 +1,33 @@
+# squeez [grep] 8702→439 tokens (-95%) <TIME> [adaptive: Full] [anchors: 0%]
+[squeez: full 580-line output stored — call squeez_retrieve with key="1ce59bdb8f744947" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=grep -rn '^from \|^import ' sr
+total_lines=580
+unique_files=100
+top_files:
+  - src/click/shell_completion.py:1:from
+  - src/click/shell_completion.py:3:import
+  - src/click/shell_completion.py:4:import
+  - src/click/shell_completion.py:5:import
+  - src/click/shell_completion.py:6:import
+vocab: click core __init__ typing test_utils _compat utils termui exceptions pyt
+tail_preserved=20
+tests/test_basic.py:3:import enum
+tests/test_basic.py:4:import os
+tests/test_basic.py:6:import pytest
+tests/test_basic.py:8:import click
+tests/test_basic.py:9:from click._utils import UNSET
+tests/conftest.py:1:import pytest
+tests/conftest.py:3:from click.testing import CliRunner
+tests/test_stream_lifecycle.py:44:from __future__ import annotations
+tests/test_stream_lifecycle.py:46:import gc
+tests/test_stream_lifecycle.py:47:import io
+tests/test_stream_lifecycle.py:48:import logging
+tests/test_stream_lifecycle.py:49:import sys
+tests/test_stream_lifecycle.py:50:import threading
+tests/test_stream_lifecycle.py:51:from concurrent.futures import ThreadPoolExecutor
+tests/test_stream_lifecycle.py:53:import pytest
+tests/test_stream_lifecycle.py:55:import click
+tests/test_stream_lifecycle.py:56:from click.testing import _NamedTextIOWrapper
+tests/test_stream_lifecycle.py:57:from click.testing import BytesIOCopy
+tests/test_stream_lifecycle.py:58:from click.testing import CliRunner
+tests/test_stream_lifecycle.py:59:from click.testing import StreamMixer

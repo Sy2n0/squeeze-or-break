@@ -33,12 +33,12 @@
   },
   "image": {
     "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
-    "id": "sha256:2975d0526f25cd66a16bf50bac1730cf8c31593f0c94a9f1e5541337b1b16bd0",
+    "id": "sha256:fe631b23dc0f4462500b182c02f849a59561795523af26857469e08c82fb1558",
     "name": "sob-runtime",
     "platform": "linux/amd64",
     "published": false,
-    "recipe_hash": "f83443269a6ad4d8a066ce07a03248f9613ec48ed7e94c53c12c7f12f3e48c9b",
-    "ref": "sob-runtime:f83443269a6ad4d8",
+    "recipe_hash": "0fe0c6eaf9b4d7a169a6017946f5e70b56a959471f0c8f77850cde9ddc32eecd",
+    "ref": "sob-runtime:0fe0c6eaf9b4d7a1",
     "repo_digest": null
   },
   "tools": {
