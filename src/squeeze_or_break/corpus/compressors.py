@@ -191,8 +191,8 @@ class SqueezCompressor(FixtureCompressor):
     name = "squeez"
     image = "squeez"
     session = "sob-measure"
-    notes = ("measured one command at a time with a fresh state directory, so squeez's cross-call memory "
-             "(deduplicating repeated output across a session) is not exercised.")
+    notes = ("measured one command at a time with a fresh state directory, so features that depend on earlier "
+             "calls in a session are not exercised.")
 
     def version(self) -> str:
         p = _run_text(["squeez", "--version"])

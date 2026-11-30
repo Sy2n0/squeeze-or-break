@@ -141,10 +141,11 @@ def render(rows: list[dict], meta: dict) -> str:
         text = getattr(COMPRESSORS.get(d["name"]), "notes", "") or d.get("notes")
         if text and d["name"] in agg:
             notes.append(f"{d['name']}: {text}")
-    notes.append("Determinism compares the repeats' outputs with recovery IDs masked: the hex ID inside a pointer "
-                 "the tool printed (e.g. `rtk recall <id>`) is usually a hash of the raw output, which contains "
-                 "per-run temp paths. Elapsed times (`in 0.24s`, `429ms`) are replaced by `<TIME>` in every output, "
-                 "raw and compressed. Token counts and preservation use the unmasked text.")
+    notes.append("Determinism compares the repeats' outputs with the hex ID inside each recovery pointer the tool "
+                 "printed (e.g. `rtk recall <id>`) masked. Elapsed times (`in 0.24s`, `429ms`) are replaced by "
+                 "`<TIME>` in every output, raw and compressed. Token counts and preservation use the unmasked text, "
+                 "so outputs with a recovery pointer can differ by a few tokens between measurement runs "
+                 "(see METHODOLOGY.md, Determinism).")
     notes.append("Strict preservation counts required facts still present in the compressed output. "
                  "Recoverable preservation also counts facts the tool lets an agent get back through a "
                  "pointer in its output, verified at measurement time.")
