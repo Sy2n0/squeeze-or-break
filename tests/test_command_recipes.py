@@ -239,3 +239,18 @@ def test_symlink_mtime_is_fixed_too(tmp_path):
          "facts": [{"type": "declared", "values": ["1767323045"]}]}]})
     [s] = Collector(load_recipe(path)).collect()
     assert s.output.strip() == "1767323045"
+
+
+def test_scratch_outside_repo_is_cleared_between_samples(tmp_path):
+    """{tmp}에 남은 앞 샘플의 결과가 다음 샘플 출력에 섞이지 않는다 (예: pip --target {tmp}/site)."""
+    import sys as _sys
+
+    from squeeze_or_break.corpus import Collector
+
+    script = ("import os,sys; p=sys.argv[1]; print('exists' if os.path.exists(p) else 'fresh'); "
+              "os.makedirs(p, exist_ok=True)")
+    recipe = {"id": "scratch", "license": "MIT", "samples": [
+        {"id": f"s{i}", "kind": "command", "category": "x", "run": ["python", "-c", script, "{tmp}/site"],
+         "facts": [{"type": "declared", "values": [{"kind": "line", "value": "fresh"}]}]} for i in range(2)]}
+    out = {s.sample_id: s.output for s in Collector(recipe).collect()}
+    assert out == {"s0": "fresh\n", "s1": "fresh\n"}, out

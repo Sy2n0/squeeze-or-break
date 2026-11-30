@@ -70,8 +70,14 @@ class KeepFailedTool(FixtureCompressor):
     def version(self):
         return "test"
 
-    def wrap(self, cmd):
-        return [sys.executable, str(WRAPPER), "--keep", "FAILED", "--", *cmd]
+    def wrap(self, cmd, env):
+        return [sys.executable, str(WRAPPER), "--keep", "FAILED", "--", *_on_path(cmd, env)]
+
+
+def _on_path(cmd, env):
+    # 도구는 에이전트가 친 형태(python, git)를 받는다. 이 가짜 도구는 PATH로 실제 파일을 찾아 실행한다
+    # (Windows의 venv 실행기는 하위 프로세스의 짧은 이름을 venv 밖에서 찾을 수 있어서).
+    return [shutil.which(cmd[0], path=env["PATH"]) or cmd[0], *cmd[1:]]
 
 
 def _synthetic(tmp_path):
@@ -107,7 +113,8 @@ def test_collect_pair_runs_raw_and_wrapped_on_the_same_fixture(tmp_path):
     rdir, cache, samples = _synthetic(tmp_path)
     recipe = yaml.safe_load((rdir / "syn.yaml").read_text(encoding="utf-8"))
     raw, wrapped, code = Collector(recipe).collect_pair(
-        "syn-pytest", lambda cmd: [sys.executable, str(WRAPPER), "--keep", "FAILED", "--", *cmd], cache)
+        "syn-pytest", lambda cmd, env: [sys.executable, str(WRAPPER), "--keep", "FAILED", "--", *_on_path(cmd, env)],
+        cache)
     assert code != 0  # 도구가 명령의 종료 코드를 그대로 넘긴다
     assert raw.output == samples[0].output  # 원본 실행은 스냅샷 수집과 같은 결과
     assert wrapped.strip() and all("FAILED" in l for l in wrapped.strip().splitlines())
@@ -153,7 +160,7 @@ def test_readme_table_includes_output_type_medians():
 
     rows, meta = load_run(latest_run(ROOT / "results/corpus"))
     full = render_full(rows, meta)
-    assert "**By output type**" in full and "total / median" in full
+    assert "**By output type**" in full and "median / total" in full
 
 
 # --- Docker: 다시 수집해도 같은 해시 ------------------------------------------------------
@@ -177,3 +184,21 @@ def test_pytest_sample_recollection_is_byte_identical():
         assert s.output == o.output and s.meta["output_sha256"] == o.meta["output_sha256"]
     finally:
         shutil.rmtree(out, ignore_errors=True)
+
+
+def test_rewritten_pytest_summary_duration_is_scrubbed():
+    # 도구가 다시 쓴 요약 줄도 원본과 같은 규칙으로 고정한다 (실행마다 바뀌는 값)
+    for line in ("Pytest: 17 passed, 10 failed, 1 skipped in 0.24s",
+                 "FAILED 3 failed, 2 passed in 65.33s (0:01:05)"):
+        out = scrub_pytest_duration(line)
+        assert "<TIME>" in out and "0.24s" not in out and "65.33s" not in out
+    # 요약이 아닌 줄의 시간 표현은 건드리지 않는다
+    assert scrub_pytest_duration("assert retry finished in 2.5s") == "assert retry finished in 2.5s"
+
+
+def test_elapsed_milliseconds_are_scrubbed_everywhere():
+    from squeeze_or_break.corpus.collect import scrub_tool_durations
+
+    assert scrub_tool_durations("# tool [npm] 5018→444 tokens (-92%) 429ms [adaptive]") == \
+        "# tool [npm] 5018→444 tokens (-92%) <TIME> [adaptive]"
+    assert scrub_tool_durations("params=500msg id=12ms3") == "params=500msg id=12ms3"  # 단어 일부는 그대로

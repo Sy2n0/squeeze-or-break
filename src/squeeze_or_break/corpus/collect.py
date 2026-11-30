@@ -284,13 +284,29 @@ class Collector:
                 self._unlink(tmp / "repo")
             shutil.rmtree(tmp, ignore_errors=True)
 
-    def collect_pair(self, sample_id: str, wrap, repo_cache: Path | None = None
-                     ) -> tuple[Sample, str, int]:
+    def agent_command(self, cmd: list[str]) -> list[str]:
+        """에이전트가 셸에 치는 형태의 명령: 실행 파일의 절대 경로를 이름으로 바꾼다 (python, git).
+
+        hook형 도구는 에이전트가 친 명령 문자열을 보고 바꾼다. 절대 경로로 넘기면 어떤 도구도 알아보지 못하므로
+        레시피에 적힌 그대로의 이름을 넘긴다. 실행 결과는 같다 (env의 PATH 맨 앞이 이 파이썬의 폴더다).
+        """
+        if not cmd:
+            return cmd
+        head = {sys.executable: "python", self.git: "git"}.get(cmd[0], cmd[0])
+        return [head, *cmd[1:]]
+
+    def collect_pair(self, sample_id: str, wrap, repo_cache: Path | None = None,
+                     tool_env: dict[str, str] | None = None, recover=None) -> tuple[Sample, str, int]:
         """픽스처 방식: 같은 픽스처에서 원본 명령과 도구로 감싼 명령을 각각 실행한다.
 
         돌려주는 것: (원본 실행으로 만든 샘플(정답 포함), 도구 출력(같은 치환 적용), 도구 종료 코드).
-        두 실행 모두 레포를 처음 상태로 되돌리고 같은 변이·명령·환경을 쓴다. 도구는 wrap(cmd)로만 끼어든다.
+        두 실행 모두 레포를 처음 상태로 되돌리고 같은 변이·명령·환경을 쓴다. 도구는 wrap(agent_command(cmd))로만
+        끼어든다. tool_env는 도구 실행에만 더하는 환경변수다 (예: 텔레메트리 끄기, 도구 상태 폴더).
+
+        recover(out, env)를 주면 픽스처가 남아 있는 동안 도구의 복구 수단을 실행한다. 되찾은 텍스트에도 같은
+        치환을 적용해 `self.recovered = (포인터 목록, 텍스트 목록)`에 둔다.
         """
+        self.recovered: tuple[list[str], list[str]] = ([], [])
         spec = next((s for s in self.recipe["samples"] if s["id"] == sample_id), None)
         if spec is None:
             raise RecipeError(f"{sample_id} not in recipe {self.recipe['id']}")
@@ -307,8 +323,14 @@ class Collector:
                 self._apply_mutations(repo, spec)
             self._link(repo, spec)
             cmd, run_env = self._command(spec, repo, env, tmp)
-            proc = self._run(list(wrap(cmd)), repo, run_env, check=False)
-            return raw, self._finish_output(proc.stdout, spec["kind"], scrub), proc.returncode
+            run_env = {**run_env, **(tool_env or {})}
+            proc = self._run(list(wrap(self.agent_command(cmd), run_env)), repo, run_env, check=False)
+            out = self._finish_output(proc.stdout, spec["kind"], scrub)
+            if recover is not None:
+                pointers, texts = recover(proc.stdout.decode("utf-8", errors="replace"), run_env, repo)
+                self.recovered = (pointers, [self._finish_output(x.encode("utf-8"), spec["kind"], scrub)
+                                             for x in texts])
+            return raw, out, proc.returncode
         finally:
             if (tmp / "repo").is_dir():
                 self._unlink(tmp / "repo")
@@ -344,6 +366,11 @@ class Collector:
 
     def _reset(self, repo: Path, env: dict[str, str]) -> None:
         self._unlink(repo)
+        # 레포 밖의 작업 공간({tmp}: 예 pip --target {tmp}/site, --report {tmp}/report.json)도 비운다.
+        # 비우지 않으면 앞 샘플의 결과가 남아 출력이 실행 순서에 따라 달라진다 ("Target directory ... already exists").
+        for p in list(repo.parent.iterdir()):
+            if p.name != "repo":
+                shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
         if not self.recipe.get("repo"):
             for p in list(repo.iterdir()):
                 shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
@@ -640,12 +667,21 @@ def scrub_tool_durations(text: str) -> str:
     """실행마다 바뀌는 값을 <TIME>으로: npm 요약 줄의 경과 시간("added 120 packages in 2s"),
     npm 디버그 로그 파일 이름의 시각("_logs/2026-11-29T16_18_31_666Z-debug-0.log")."""
     text = _TOOL_DURATION.sub(lambda m: m.group("head") + "<TIME>", text)
+    # 밀리초 경과 시간("429ms")도 실행마다 바뀐다. 원본·도구 출력 모두에 같은 규칙 (커밋된 원본 샘플에는 없다)
+    text = _MILLIS.sub("<TIME>", text)
     return _NPM_LOG_NAME.sub(lambda m: m.group(1) + "<TIME>" + m.group(2), text)
+
+
+_MILLIS = re.compile(r"(?<![\w.])\d+(?:\.\d+)?ms\b")
 
 
 _PYTEST_PLAIN_SUMMARY = re.compile(
     r"^(?P<title>\d+ (?:failed|passed|errors?|skipped|xfailed|xpassed|deselected|warnings?)\b"
     r"[^=\n]*?\bin )\d+(?:\.\d+)?s(?: \(\d+:\d{2}:\d{2}\))?(?P<rest>[^=\n]*)$")
+
+
+_SUMMARY_WORDS = re.compile(r"\b\d+ (?:passed|failed|errors?|skipped|xfailed|xpassed|warnings?)\b")
+_ANY_DURATION = re.compile(r"\bin \d+(?:\.\d+)?s(?: \(\d+:\d{2}:\d{2}\))?(?![\w.])")
 
 
 def scrub_pytest_duration(text: str, width: int = int(FIXED_ENV["COLUMNS"])) -> str:
@@ -668,6 +704,10 @@ def scrub_pytest_duration(text: str, width: int = int(FIXED_ENV["COLUMNS"])) -> 
             line = f"{fill} {title} {fill}"
             if len(line) + 1 <= width:
                 line += "="
+        elif _SUMMARY_WORDS.search(line):
+            # 다른 형식의 요약 줄(예: 도구가 다시 쓴 "Pytest: 3 passed, 1 failed in 0.24s")도 같은 규칙으로.
+            # 원본과 도구 출력에 똑같이 적용한다 (커밋된 원본 샘플에는 해당 줄이 없다).
+            line = _ANY_DURATION.sub("in <TIME>", line)
         out.append(line)
     return "\n".join(out)
 
