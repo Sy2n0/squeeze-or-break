@@ -1,5 +1,8 @@
 # squeeze-or-break
 
+> [!WARNING]
+> **Preview — pending maintainer review until 2026-12-07. Results may change.**
+
 **Your token compressor saves 60%. But did it keep the one line your agent needed?**
 
 `squeeze-or-break` is a neutral benchmark for token compression tools used with coding agents.
@@ -22,8 +25,6 @@ Each tool trades tokens for information in its own way. Read the two numbers tog
 Token counts are an o200k_base approximation, not Claude's tokenizer. The numbers depend on this corpus's mix of output types (53 samples; see [By output type](#by-output-type)). Full table: [Leaderboard](#leaderboard). Rules and change log: [METHODOLOGY.md](METHODOLOGY.md).
 
 <!-- sob:chart:end -->
-
-> 🚧 **Pre-release.** These are first results; tool maintainers are being asked to review their setup before the first public leaderboard.
 
 ## Why
 
