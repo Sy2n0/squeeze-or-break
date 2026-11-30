@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from typing import Optional
@@ -241,13 +242,8 @@ def corpus_measure(
     docker: bool = typer.Option(False, "--docker", help="Measure inside sob-runtime with --network none."),
 ) -> None:
     """Compress every sample with each tool; record token reduction and fact preservation."""
-    import subprocess
-    import sys
-
     tools = tool or ["identity"]
     if docker:
-        from . import containers as C
-
         from .corpus.compressors import COMPRESSORS
 
         groups: dict[str | None, list[str]] = {}
@@ -258,24 +254,52 @@ def corpus_measure(
             groups.setdefault(COMPRESSORS[t].image, []).append(t)
         # Each tool is measured in its own image (sob-tool-<name>). Different images give separate runs (run_id),
         # and `sob corpus report` combines the latest run per tool. Measurement containers always use --network none.
-        for image, names in groups.items():
-            try:
-                d = C.docker_bin()
-                spec = C.RUNTIME if image is None else C.TOOLS[image]
-                ref, info = C.ensure_image(d, spec, Path(".").resolve())
-            except (C.ContainerError, KeyError) as e:
-                typer.secho(f"error: {e}", fg="red", err=True)
-                raise typer.Exit(2)
-            cmd = ["python", "-m", "squeeze_or_break.cli", "corpus", "measure", "--repeats", str(repeats),
-                   "--root", root.as_posix(), "--out", out.as_posix()]
-            for t in names:
-                cmd += ["--tool", t]
-            args = C.run_args(d, ref, Path(".").resolve(), cmd, image_info=info, network="none",
-                              env={"SOB_COLLECTOR_RUNTIME": "docker", "SOB_REQUIRE_NO_NETWORK": "1"})
-            code = subprocess.run(args).returncode
-            if code != 0:
-                raise typer.Exit(code)
+        # One measurement at a time: a parallel run slowed fixture commands enough to hit a tool's own command
+        # timeout (METHODOLOGY.md, change log 2026-11-30), so a second `measure --docker` is refused.
+        lock = Path(".sob/measure.lock")
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            typer.secho(f"error: another measurement is running ({lock} exists; delete it if that run is gone)",
+                        fg="red", err=True)
+            raise typer.Exit(2)
+        os.write(fd, str(os.getpid()).encode())
+        os.close(fd)
+        try:
+            _measure_groups(groups, repeats, root, out)
+        finally:
+            lock.unlink(missing_ok=True)
         raise typer.Exit(0)
+    _measure_local(tools, repeats, root, out)
+
+
+def _measure_groups(groups: dict, repeats: int, root: Path, out: Path) -> None:
+    import subprocess
+
+    from . import containers as C
+
+    for image, names in groups.items():
+        try:
+            d = C.docker_bin()
+            spec = C.RUNTIME if image is None else C.TOOLS[image]
+            ref, info = C.ensure_image(d, spec, Path(".").resolve())
+        except (C.ContainerError, KeyError) as e:
+            typer.secho(f"error: {e}", fg="red", err=True)
+            raise typer.Exit(2)
+        cmd = ["python", "-m", "squeeze_or_break.cli", "corpus", "measure", "--repeats", str(repeats),
+               "--root", root.as_posix(), "--out", out.as_posix()]
+        for t in names:
+            cmd += ["--tool", t]
+        args = C.run_args(d, ref, Path(".").resolve(), cmd, image_info=info, network="none",
+                          env={"SOB_COLLECTOR_RUNTIME": "docker", "SOB_REQUIRE_NO_NETWORK": "1"})
+        code = subprocess.run(args).returncode
+        if code != 0:
+            raise typer.Exit(code)
+
+
+def _measure_local(tools: list[str], repeats: int, root: Path, out: Path) -> None:
+    import sys
 
     from .corpus import load_corpus
     from .corpus.compressors import get_compressor

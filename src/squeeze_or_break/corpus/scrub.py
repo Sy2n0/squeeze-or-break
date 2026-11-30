@@ -2,7 +2,10 @@
 
 - paths: working folder -> <WORKDIR>, Python environment -> <PYENV>, temp folder -> <TMP>, home -> <HOME>
 - user name -> <USER>, host name -> <HOST>
-- names of git authors, committers and trailers (Co-authored-by etc.) -> <AUTHOR>, every email -> <EMAIL>
+- names of git authors, committers and trailers (Co-authored-by etc.) -> <AUTHOR>, **only in person fields**
+  (see PERSON_FIELD_RULES): the same word elsewhere (a URL such as `https://github.com/github/...`, a directory
+  called `admin`, a commit message) is left unchanged
+- every email -> <EMAIL>
 - line endings become LF; ANSI color codes are removed
 
 The **same function** is applied to the output and to the facts, so the two never diverge.
@@ -38,10 +41,29 @@ def _path_variants(p: str) -> set[str]:
     return {v.rstrip("\\/") for v in out if len(v.rstrip("\\/")) > 3}
 
 
+TRAILER_KEYS = ("Co-authored-by", "Signed-off-by", "Reviewed-by", "Acked-by", "Tested-by", "Reported-by",
+                "Suggested-by", "Helped-by")
+_FIELD_KEYS = "|".join(re.escape(k) for k in ("Author", "Commit", *TRAILER_KEYS))
+
+# Where a git person name is replaced. Each rule is a regex with the groups (prefix)(name)(suffix); {name} is the
+# alternation of known names. Nothing else is touched, so a name that is also an ordinary word survives elsewhere.
+PERSON_FIELD_RULES = (
+    # `Author: Name <email>`, `Commit: Name <email>` (git log/show --format=fuller) and trailer lines
+    # (`Co-authored-by: Name <email>`), with or without the email
+    r"(?im)^(\s*(?:" + _FIELD_KEYS + r")\s*:\s*)({name})(\s*<|\s*$)",
+    # git's ident form anywhere: `Name <email>` (also after the email is already <EMAIL>)
+    r"(?im)(^|(?<=[\s(\[,;:]))({name})(\s+<(?:[^<>\s]+@[^<>\s]+|<EMAIL>)>)",
+    # the author as a bracketed field, `<Name>`, as `rtk git log` prints it at the end of a commit line
+    r"(?i)(<)({name})(>)",
+)
+
+
 @dataclass
 class Scrubber:
     paths: list[tuple[str, str]] = field(default_factory=list)  # (real path, placeholder)
-    words: list[tuple[str, str]] = field(default_factory=list)  # (user name or person name, placeholder)
+    words: list[tuple[str, str]] = field(default_factory=list)  # (user or host name, placeholder): replaced as words
+    people: list[str] = field(default_factory=list)  # git person names: replaced only in person fields (-> <AUTHOR>)
+    emails: list[str] = field(default_factory=list)  # git emails: replaced everywhere (-> <EMAIL>)
 
     @classmethod
     def for_machine(cls, workdir: Path | None = None) -> "Scrubber":
@@ -68,9 +90,21 @@ class Scrubber:
 
     def add_git_people(self, names: set[str], emails: set[str]) -> None:
         for n in names:
-            self.add_word(n, "<AUTHOR>")
+            n = n.strip()
+            if len(n) >= 2 and n not in PLACEHOLDERS and n not in self.people:
+                self.people.append(n)
         for e in emails:
-            self.add_word(e, "<EMAIL>")
+            e = e.strip()
+            if len(e) >= 2 and e not in self.emails:
+                self.emails.append(e)
+
+    def scrub_people(self, text: str) -> str:
+        if not self.people:
+            return text
+        names = "|".join(re.escape(n) for n in sorted(self.people, key=lambda n: (-len(n), n)))
+        for rule in PERSON_FIELD_RULES:
+            text = re.sub(rule.replace("{name}", names), lambda m: m.group(1) + "<AUTHOR>" + m.group(3), text)
+        return text
 
     def __call__(self, text: str) -> str:
         text = text.replace("\r\n", "\n").replace("\r", "\n")
@@ -79,10 +113,11 @@ class Scrubber:
         for real, ph in sorted(self.paths, key=lambda x: -len(x[0])):
             text = re.sub(re.escape(real), ph.replace("\\", "\\\\"), text, flags=re.IGNORECASE)
         for real, ph in sorted(self.words, key=lambda x: -len(x[0])):
-            if ph == "<EMAIL>":
-                text = text.replace(real, ph)
-            else:
-                text = re.sub(rf"(?<![\w.-]){re.escape(real)}(?![\w-])", ph, text, flags=re.IGNORECASE)
+            text = re.sub(rf"(?<![\w.-]){re.escape(real)}(?![\w-])", ph, text, flags=re.IGNORECASE)
+        # person names before emails: the `Name <email>` rule needs to see the email
+        text = self.scrub_people(text)
+        for e in sorted(self.emails, key=lambda e: -len(e)):
+            text = text.replace(e, "<EMAIL>")
         return EMAIL_RE.sub("<EMAIL>", text)
 
 
@@ -94,7 +129,7 @@ def _safe(fn) -> str:
 
 
 TRAILER_RE = re.compile(
-    r"^\s*(?:Co-authored-by|Signed-off-by|Reviewed-by|Acked-by|Tested-by|Reported-by|Suggested-by|Helped-by)"
+    r"^\s*(?:" + "|".join(re.escape(k) for k in TRAILER_KEYS) + r")"
     r":\s*(.+?)\s*<([^>]+)>\s*$",
     re.IGNORECASE | re.MULTILINE,
 )
@@ -120,5 +155,4 @@ def git_people(git: str, repo: Path, env: dict[str, str]) -> tuple[set[str], set
         for m in TRAILER_RE.finditer(body):
             names.add(m.group(1))
             emails.add(m.group(2))
-    # the shared committer name of GitHub web commits is not a person, but removing it does no harm
     return {n for n in names if n.strip()}, {e for e in emails if e.strip()}

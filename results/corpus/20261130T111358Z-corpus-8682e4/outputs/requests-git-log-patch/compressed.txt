@@ -1,0 +1,15 @@
+# squeez [git] 2570→355 tokens (-87%) <TIME> [adaptive: Full]
+[squeez: full 206-line output stored — call squeez_retrieve with key="f29eaf5ceba986a7" to expand, or squeez_stash_search to find it later]
+commit 3c7baaa05ab4aa49cc819ce3a819d260de19c157
+Author: <AUTHOR> <<EMAIL>>  [×3]
+Date:   Mon Oct 26 11:14:41 2026 -0600
+    Bump the actions group with 4 updates (#7636)
+    Bumps the actions group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [zizmorcore/zizmor-action](https://github.com/zizmorcore/zizmor-action).
+    Updates `github/codeql-action/init` from 4.38.0 to 4.39.0
+    - [Release notes](https://github.com/github/codeql-action/releases)  [×6]
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)  [×6]
+    - [Commits](https://github.com/github/codeql-action/compare/b96794f015dfd88f77b49b1c93e0fa7110f94c63...6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee)  [×3]
+    Updates `github/codeql-action/autobuild` from 4.38.0 to 4.39.0
+    Updates `github/codeql-action/analyze` from 4.38.0 to 4.39.0
+    Updates `zizmorcore/zizmor-action` from 0.6.0 to 0.7.1
+[... 89 lines truncated]

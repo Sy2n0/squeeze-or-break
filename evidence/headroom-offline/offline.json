@@ -1,0 +1,238 @@
+{
+  "image": {
+    "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
+    "id": "sha256:49b511452f845a94bec8f7b230c55ac46359404ca9014611cd058221bb96cc76",
+    "name": "sob-tool-headroom",
+    "platform": "linux/amd64",
+    "published": false,
+    "recipe_hash": "3c8a7810ff96cf4bfa8b556a7408e098acdde30a9c7f7a73723296769315489b",
+    "ref": "sob-tool-headroom:3c8a7810ff96cf4b",
+    "repo_digest": null
+  },
+  "interfaces": [
+    "lo"
+  ],
+  "mode": "offline",
+  "network": "none",
+  "online_flag": null,
+  "proxy_offline_env": {
+    "HEADROOM_OFFLINE": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "samples": {
+    "click-find-python": {
+      "bytes": 2877,
+      "sha256": "920ea99e335fa46ecb2e918b3fd3b495123ccf34cd710a3f170988a9371fcaad"
+    },
+    "click-git-diff-release": {
+      "bytes": 196716,
+      "sha256": "584b6f650f67e08bb2b0165930163d56da454e714cb3b827122bba49611aa75b"
+    },
+    "click-git-log-stat": {
+      "bytes": 7404,
+      "sha256": "f8d7cecdc967a7a7d42725a275c204ed5ece65788baf5190bbe36dd5bbcf7f16"
+    },
+    "click-grep-imports": {
+      "bytes": 19092,
+      "sha256": "7ecd9ccc9b59ad9eba0efc2b66a823fd99163d7eb07c4c8e15217e94a1490b5a"
+    },
+    "click-ls-recursive": {
+      "bytes": 8864,
+      "sha256": "e20f296fa141bc618038ea87b85292961e50b0e2af39aa8fa4ef4589a13393e8"
+    },
+    "commander-eslint-cond-assign": {
+      "bytes": 469,
+      "sha256": "99edb0a34d8faeb7867e70c556984ac9b49c49f6613578c987e575e8632690fb"
+    },
+    "commander-eslint-missing-error-import": {
+      "bytes": 246,
+      "sha256": "4249286c8e83c9b64e7146404abdd1ad826225bd6aa7a3652ae8600bd0521120"
+    },
+    "commander-eslint-several-files": {
+      "bytes": 799,
+      "sha256": "3b23ecc089061756eea5fbab6b40a463c69b94ba294bcc9fccccbd0485158597"
+    },
+    "commander-eslint-unused-import": {
+      "bytes": 144,
+      "sha256": "7e5e9b7476166cb06b969443a8e7aa24d7605bf6b7e9746c7ef2a69b5f1f2e7d"
+    },
+    "commander-eslint-unused-variable": {
+      "bytes": 162,
+      "sha256": "02223eaa129a929493285941d97493dddadd77aebd479065828c727d803cb095"
+    },
+    "commander-npm-ci-lock-mismatch": {
+      "bytes": 4111,
+      "sha256": "b0c6f5a26a5864860da632217c1174765e7a74985a27b22a2cf42e785dba1599"
+    },
+    "commander-npm-ci-offline": {
+      "bytes": 147,
+      "sha256": "56248f2e3785f72b3b33ac6e2459d266720856ca1309f693d7b1fad74cda2026"
+    },
+    "commander-npm-ls": {
+      "bytes": 13215,
+      "sha256": "676ff5df26ae902ff1a3512b5a3c693352aee313da1d91f4a9b7c829a3e2bc89"
+    },
+    "commander-tsc-missing-help-import": {
+      "bytes": 126,
+      "sha256": "b67e595fed9f53650ca24786e8183854cfecb2abedd0ffdf268f9d0a38b5207e"
+    },
+    "commander-tsc-missing-option-import": {
+      "bytes": 1117,
+      "sha256": "6629c728179662e34f43fc0758b5b1dbe88125dbbef81f1741d21989749877eb"
+    },
+    "flask-find-files": {
+      "bytes": 7376,
+      "sha256": "7983e66b543c075daa4f1293e9a19229edefd99f3182f769164589c5c6c2734a"
+    },
+    "flask-git-log": {
+      "bytes": 4134,
+      "sha256": "fc911860c4d467c184b35489aac0ed84c4eeedc405a33b83ab2cca22a5e87449"
+    },
+    "flask-git-show-ctx-signature": {
+      "bytes": 8517,
+      "sha256": "e5ae0dcbfde94ebd8b19b29df66898438a18154bda626e3849942b58a063c0b9"
+    },
+    "flask-grep-defs": {
+      "bytes": 21717,
+      "sha256": "0e3c966b68082307748ae375d69aea2de3975a11092f5e25ed3dc8f8a1f77e7b"
+    },
+    "flask-ls-recursive": {
+      "bytes": 9979,
+      "sha256": "5154bb42533b2d1b41486c6d097f6d9e04b461069ba017adb2f6f183ad9b719c"
+    },
+    "idna-pytest-bidi-first": {
+      "bytes": 11014,
+      "sha256": "f91ad077781eaaa1cf744cf4fdf4db4131a03f2f6df4ae17fddf68326503d6cc"
+    },
+    "idna-pytest-contextj-joiner": {
+      "bytes": 87470,
+      "sha256": "a8a11d667ac50971073d45c08e449680382ec7ae6df3594928afcec3cd3ef946"
+    },
+    "idna-pytest-hyphen-position": {
+      "bytes": 40193,
+      "sha256": "324237d2729b0ee438fe952a3fcf81512409624df59a175f5b3e8222c9be8fbe"
+    },
+    "more-itertools-git-diff-release": {
+      "bytes": 1475,
+      "sha256": "8c0de31ff96799599c96b359f777c1e189bde7d97d24bc6f16f709662aaa80e3"
+    },
+    "more-itertools-git-log": {
+      "bytes": 5712,
+      "sha256": "f8d2e0e3fa343b25346fc371bb7d7f3a6e043f720b020479d499a90c2624b345"
+    },
+    "more-itertools-git-log-patch": {
+      "bytes": 4373,
+      "sha256": "7d41f114d20c5329354ea2cd1df4d6ea11c34313cbdb3e49f981034229e2b9c3"
+    },
+    "more-itertools-git-log-stat": {
+      "bytes": 7052,
+      "sha256": "b87da14120da65dd56512d8e875f042dc890a5abf3cab118a7b30b470ad5361a"
+    },
+    "more-itertools-git-show-numeric-range": {
+      "bytes": 2620,
+      "sha256": "277a885f61fe950af193070af228132952012f121a1be5f6ffbf3d67a384626a"
+    },
+    "more-itertools-pytest-chunked-strict": {
+      "bytes": 47991,
+      "sha256": "0eca46a920d28e1e89c0b03915dec4e562ed0f6041447434b77c6ddcc90316d1"
+    },
+    "more-itertools-pytest-windowed-padding": {
+      "bytes": 56950,
+      "sha256": "e06477fe049807abfcc6a9d2849237b1dd47cde0921c511b3015ba5eb5114c3a"
+    },
+    "pip-install-black": {
+      "bytes": 921,
+      "sha256": "486eb7f7e5f528bf8766fd007072ff668e58e01c9743f5a741b82f1bf073ffb5"
+    },
+    "pip-install-conflict-click": {
+      "bytes": 1113,
+      "sha256": "6f83df688e03e633e0a7ae0e18f358035fbfae23e965df8b11f594e0676bee04"
+    },
+    "pip-install-conflict-idna": {
+      "bytes": 1231,
+      "sha256": "f0409c69d26a12d2be011a7de71b6581bded8815e5bd7db05cccd39b4a307a1c"
+    },
+    "pip-install-mixed": {
+      "bytes": 2499,
+      "sha256": "0c47ecf7f3068d7a56fcdf088190fe897c9b20ff703f0f3c851ed27ee5668dff"
+    },
+    "pip-install-sphinx": {
+      "bytes": 3223,
+      "sha256": "456366669502cdf562dff6869b364a592f03e27e59ecab463faa50c621742002"
+    },
+    "pip-install-version-missing": {
+      "bytes": 217,
+      "sha256": "63e1db1986f63add81b971690d5a74f0ba3d48fb11de683715a8946302e9614d"
+    },
+    "requests-find-all": {
+      "bytes": 3412,
+      "sha256": "ae4c73c92b6bdfc4b290c60cf4cd9a0422885222289470e68bd9c5c9f94275e4"
+    },
+    "requests-git-log-patch": {
+      "bytes": 9569,
+      "sha256": "48bd5d1e3a68939fa2346a8831a4ee0eaec68a1441020fa09bd5eaef51f85363"
+    },
+    "requests-grep-exceptions": {
+      "bytes": 3919,
+      "sha256": "12e3c60edc584dd6c820996573a3d300bf92148ba40f57784ded889a04b8d054"
+    },
+    "requests-ls-recursive": {
+      "bytes": 8247,
+      "sha256": "958230f76c9fe79dbad088233eb5e41e39d09cdb85bae1811d21b8c8587d7903"
+    },
+    "tomli-git-log": {
+      "bytes": 6062,
+      "sha256": "fd29facc637323e397de89afd4d10a0edacb8204e2e7f426afbc0a95756453b6"
+    },
+    "tomli-git-show-tomllib-compat": {
+      "bytes": 1242,
+      "sha256": "e447dd937aa7ba3e3d19bc89d75ddc77d0fd76f607bca3fded9f1f0c679ab5b8"
+    },
+    "tomli-pytest-tab-in-string": {
+      "bytes": 8491,
+      "sha256": "def7dd93d3f37645b04d1f91c3b9092cc867b8202600f5161b6363cffa525c6f"
+    },
+    "tomli-pytest-unicode-escape": {
+      "bytes": 25875,
+      "sha256": "23dcb713f4498ef9e779f0909c086491145624ab29e498af0758a9e8eb44df3c"
+    },
+    "toolz-pytest-frequencies": {
+      "bytes": 11342,
+      "sha256": "d504aec5822430566aab27f304dd66dda469368efa10f1ef38a7399269f0edd8"
+    },
+    "toolz-pytest-partition-pad": {
+      "bytes": 18698,
+      "sha256": "bf46d8533c4a9f9573dbca210bd4f71fe900dc5bef01af120e0e738e6c859fa5"
+    },
+    "toolz-pytest-sliding-window": {
+      "bytes": 18534,
+      "sha256": "038bde2ac5ebe195af99a519fb3d7aa4e191050b1aa40da540281c79d240a036"
+    },
+    "uuid-npm-ci-lock-mismatch": {
+      "bytes": 4106,
+      "sha256": "718ab87a3cd73e6949527a9b26353b739b9d618ef043603b4bf199504253baf0"
+    },
+    "uuid-npm-ci-offline": {
+      "bytes": 1865,
+      "sha256": "a6e0739164a92d13e4ae853d78b6b53b67580f1803476d19d21a67816cc1f84c"
+    },
+    "uuid-npm-ls": {
+      "bytes": 98310,
+      "sha256": "5e8dab639b7d22ff2aba795b59414ba7599c4a0f8ea010a444050eda6ba50a21"
+    },
+    "uuid-tsc-byte-table": {
+      "bytes": 114,
+      "sha256": "61ad4a62211737541c5fee897ecda04f63c90c4bca2c076934f3975389a0cd58"
+    },
+    "uuid-tsc-v4-overload": {
+      "bytes": 120,
+      "sha256": "333cf6b8037c89e680ade90f45e064ac8e9f49a5776a79aaa13ee45928bab7d7"
+    },
+    "uuid-tsc-validate-param": {
+      "bytes": 566,
+      "sha256": "9552de3b5e10b33de5177cb6634c541be5b55935b87eb24ce819633220a8434d"
+    }
+  },
+  "version": "headroom-ai 0.45.0"
+}

@@ -1,0 +1,8 @@
+ESLint: 1 errors, 0 warnings in 1 files
+Top rules:
+  @typescript-eslint/no-unused-vars (1x)
+
+Top files:
+  lib/help.js (1 issues)
+    @typescript-eslint/no-unused-vars (1)
+[full output: rtk recall 6ae403e5e6b4a009]

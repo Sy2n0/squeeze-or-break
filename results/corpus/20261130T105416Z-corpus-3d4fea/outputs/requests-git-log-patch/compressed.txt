@@ -1,0 +1,202 @@
+commit 3c7baaa05ab4aa49cc819ce3a819d260de19c157
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Oct 26 11:14:41 2026 -0600
+
+    Bump the actions group with 4 updates (#7636)
+    
+    Bumps the actions group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [zizmorcore/zizmor-action](https://github.com/zizmorcore/zizmor-action).
+    
+    
+    Updates `github/codeql-action/init` from 4.38.0 to 4.39.0
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/b96794f015dfd88f77b49b1c93e0fa7110f94c63...6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee)
+    
+    Updates `github/codeql-action/autobuild` from 4.38.0 to 4.39.0
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/b96794f015dfd88f77b49b1c93e0fa7110f94c63...6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee)
+    
+    Updates `github/codeql-action/analyze` from 4.38.0 to 4.39.0
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/b96794f015dfd88f77b49b1c93e0fa7110f94c63...6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee)
+    
+    Updates `zizmorcore/zizmor-action` from 0.6.0 to 0.7.1
+    - [Release notes](https://github.com/zizmorcore/zizmor-action/releases)
+    - [Commits](https://github.com/zizmorcore/zizmor-action/compare/6599ee8b7a49aef6a770f63d261d214911a7ce02...85b2b9fb8e3325e7a23d7d0a9d7ba5ae0f999e3e)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action/init
+      dependency-version: 4.39.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: actions
+    - dependency-name: github/codeql-action/autobuild
+      dependency-version: 4.39.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: actions
+    - dependency-name: github/codeql-action/analyze
+      dependency-version: 4.39.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: actions
+    - dependency-name: zizmorcore/zizmor-action
+      dependency-version: 0.7.1
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: actions
+    ...
+    
+    Signed-off-by: <AUTHOR> <<EMAIL>>
+    Co-authored-by: <AUTHOR> <<EMAIL>>
+
+diff --git a/.github/workflows/codeql-analysis.yml b/.github/workflows/codeql-analysis.yml
+--- a/.github/workflows/codeql-analysis.yml
++++ b/.github/workflows/codeql-analysis.yml
+@@ -46,7 +46,7 @@ jobs:
+ 
+     # Initializes the CodeQL tools for scanning.
+     - name: Initialize CodeQL
+-      uses: github/codeql-action/init@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
++      uses: github/codeql-action/init@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
+       with:
+         languages: "python"
+         # If you wish to specify custom queries, you can do so here or in a config file.
+@@ -57,7 +57,7 @@ jobs:
+     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
+     # If this step fails, then you should remove it and run the build manually (see below)
+     - name: Autobuild
+-      uses: github/codeql-action/autobuild@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
++      uses: github/codeql-action/autobuild@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
+ 
+     # ℹ️ Command-line programs to run using the OS shell.
+     # 📚 https://git.io/JvXDl
+@@ -71,4 +71,4 @@ jobs:
+     #   make release
+ 
+     - name: Perform CodeQL Analysis
+-      uses: github/codeql-action/analyze@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
++      uses: github/codeql-action/analyze@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
+diff --git a/.github/workflows/zizmor.yml b/.github/workflows/zizmor.yml
+--- a/.github/workflows/zizmor.yml
++++ b/.github/workflows/zizmor.yml
+@@ -21,4 +21,4 @@ jobs:
+           persist-credentials: false
+ 
+       - name: Run zizmor 🌈
+-        uses: zizmorcore/zizmor-action@6599ee8b7a49aef6a770f63d261d214911a7ce02 # v0.6.0
++        uses: zizmorcore/zizmor-action@85b2b9fb8e3325e7a23d7d0a9d7ba5ae0f999e3e # v0.7.1
+
+commit 611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Sep 21 13:22:33 2026 -0700
+
+    Bump the actions group with 3 updates (#7628)
+    
+    Bumps the actions group with 3 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action) and [github/codeql-action/analyze](https://github.com/github/codeql-action).
+    
+    
+    Updates `github/codeql-action/init` from 4.37.0 to 4.38.0
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/99df26d4f13ea111d4ec1a7dddef6063f76b97e9...b96794f015dfd88f77b49b1c93e0fa7110f94c63)
+    
+    Updates `github/codeql-action/autobuild` from 4.37.0 to 4.38.0
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/99df26d4f13ea111d4ec1a7dddef6063f76b97e9...b96794f015dfd88f77b49b1c93e0fa7110f94c63)
+    
+    Updates `github/codeql-action/analyze` from 4.37.0 to 4.38.0
+    - [Release notes](https://github.com/github/codeql-action/releases)
+    - [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+    - [Commits](https://github.com/github/codeql-action/compare/99df26d4f13ea111d4ec1a7dddef6063f76b97e9...b96794f015dfd88f77b49b1c93e0fa7110f94c63)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: github/codeql-action/init
+      dependency-version: 4.38.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: actions
+    - dependency-name: github/codeql-action/autobuild
+      dependency-version: 4.38.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: actions
+    - dependency-name: github/codeql-action/analyze
+      dependency-version: 4.38.0
+      dependency-type: direct:production
+      update-type: version-update:semver-minor
+      dependency-group: actions
+    ...
+    
+    Signed-off-by: <AUTHOR> <<EMAIL>>
+    Co-authored-by: <AUTHOR> <<EMAIL>>
+
+diff --git a/.github/workflows/codeql-analysis.yml b/.github/workflows/codeql-analysis.yml
+--- a/.github/workflows/codeql-analysis.yml
++++ b/.github/workflows/codeql-analysis.yml
+@@ -46,7 +46,7 @@ jobs:
+ 
+     # Initializes the CodeQL tools for scanning.
+     - name: Initialize CodeQL
+-      uses: github/codeql-action/init@99df26d4f13ea111d4ec1a7dddef6063f76b97e9 # v4.37.0
++      uses: github/codeql-action/init@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
+       with:
+         languages: "python"
+         # If you wish to specify custom queries, you can do so here or in a config file.
+@@ -57,7 +57,7 @@ jobs:
+     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
+     # If this step fails, then you should remove it and run the build manually (see below)
+     - name: Autobuild
+-      uses: github/codeql-action/autobuild@99df26d4f13ea111d4ec1a7dddef6063f76b97e9 # v4.37.0
++      uses: github/codeql-action/autobuild@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
+ 
+     # ℹ️ Command-line programs to run using the OS shell.
+     # 📚 https://git.io/JvXDl
+@@ -71,4 +71,4 @@ jobs:
+     #   make release
+ 
+     - name: Perform CodeQL Analysis
+-      uses: github/codeql-action/analyze@99df26d4f13ea111d4ec1a7dddef6063f76b97e9 # v4.37.0
++      uses: github/codeql-action/analyze@b96794f015dfd88f77b49b1c93e0fa7110f94c63 # v4.38.0
+
+commit dae7ef63b4df6eded86637f251fc4e3a06c3b479
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Sep 2 12:15:52 2026 -0600
+
+    Bump https://github.com/astral-sh/ruff-pre-commit (#7616)
+    
+    Bumps the pre-commit group with 1 update: [https://github.com/astral-sh/ruff-pre-commit](https://github.com/astral-sh/ruff-pre-commit).
+    
+    
+    Updates `https://github.com/astral-sh/ruff-pre-commit` from v0.16.3 to 0.16.4
+    - [Release notes](https://github.com/astral-sh/ruff-pre-commit/releases)
+    - [Commits](https://github.com/astral-sh/ruff-pre-commit/compare/v0.16.3...v0.16.4)
+    
+    ---
+    updated-dependencies:
+    - dependency-name: https://github.com/astral-sh/ruff-pre-commit
+      dependency-version: 0.16.4
+      dependency-type: direct:production
+      dependency-group: pre-commit
+    ...
+    
+    Signed-off-by: <AUTHOR> <<EMAIL>>
+    Co-authored-by: <AUTHOR> <<EMAIL>>
+
+diff --git a/.pre-commit-config.yaml b/.pre-commit-config.yaml
+--- a/.pre-commit-config.yaml
++++ b/.pre-commit-config.yaml
+@@ -13,7 +13,7 @@ repos:
+     args: [--fix=auto]
+   - id: trailing-whitespace
+ - repo: https://github.com/astral-sh/ruff-pre-commit
+-  rev: v0.16.3
++  rev: v0.16.4
+   hooks:
+     - id: ruff-check
+       args: [--fix]

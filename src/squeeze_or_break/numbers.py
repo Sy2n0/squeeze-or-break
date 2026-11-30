@@ -6,8 +6,9 @@ hand-written prose; this module finds numbers in the prose that look like measur
 - percentages (`12%`, `0.5 %`),
 - token or byte counts (`31 tokens`, `87,470 bytes`, `42 approximate tokens`),
 - before/after pairs (`31 → 42`),
-- fractions and "N of M" counts (`23/53`, `2 of 4`),
-- sample, fact, row and repeat counts (`53 samples`, `3 facts`).
+- fractions and "N of M" counts (`23/53`, `2 of 4`, `two of four`),
+- counts of samples, facts, rows, repeats and tools, in digits or words, with up to two
+  words in between (`53 samples`, `2 pip samples`, `one pytest sample`, `three tools`).
 
 Dates, versions, hashes, exit codes and other numbers do not match these patterns. A hit outside the generated blocks
 fails unless it is covered by an entry of the allow list, which lives in METHODOLOGY.md between ALLOW_START and
@@ -26,13 +27,20 @@ ALLOW_START = "<!-- sob:number-allowlist:start -->"
 ALLOW_END = "<!-- sob:number-allowlist:end -->"
 
 _NUM = r"(?<![\w.\-/])-?\d[\d,]*(?:\.\d+)?"
+# Counts are also written as words ("three tools", "one pytest sample").
+_WORD_NUM = (r"(?i:\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+             r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|"
+             r"dozen|both|single)\b)")
+# Counted things. Up to two words may stand between the number and the noun ("2 pip samples", "53 corpus samples").
+_COUNTED = r"(?:\s+[A-Za-z][\w`'-]*){0,2}\s+(?:samples?|facts?|rows?|repeats?|tools?)\b"
 PATTERNS: dict[str, re.Pattern] = {
     "percent": re.compile(_NUM + r"\s?%"),
     "tokens/bytes": re.compile(_NUM + r"\s+(?:approximate\s+|approx\.\s+)?(?:tokens?|bytes?)\b"),
     "before/after": re.compile(_NUM + r"\s*(?:→|->)\s*-?\d[\d,]*(?:\.\d+)?"),
     "fraction": re.compile(r"(?<![\w.\-/])\d+\s?/\s?\d+(?![\w.\-/])"),
-    "n of m": re.compile(_NUM + r"\s+of\s+(?:the\s+)?\d+\b"),
-    "count": re.compile(_NUM + r"\s+(?:samples?|facts?|rows?|repeats?)\b"),
+    "n of m": re.compile(r"(?:" + _NUM + "|" + _WORD_NUM + r")\s+of\s+(?:the\s+)?(?:\d+|" + _WORD_NUM + r")\b"),
+    "count": re.compile(_NUM + _COUNTED),
+    "count (words)": re.compile(_WORD_NUM + _COUNTED),
 }
 
 # Generated blocks per file: their numbers come from `sob` commands and are verified by regeneration.

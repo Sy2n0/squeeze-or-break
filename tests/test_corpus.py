@@ -44,6 +44,41 @@ def test_scrub_paths_users_emails_ansi():
         assert leaked not in out
 
 
+def test_git_names_are_replaced_only_in_person_fields():
+    """Regression: the committer name of GitHub web commits is "GitHub", and some author names are ordinary words
+    ("admin"). They were replaced everywhere, including URLs, commit messages and directory names."""
+    s = Scrubber()
+    s.add_git_people({"GitHub", "admin", "Jane Q. Developer"}, {"noreply@github.com", "jane@example.org"})
+    raw = "\n".join([
+        "commit 0123456789abcdef",
+        "Author: Jane Q. Developer <jane@example.org>",
+        "Commit: GitHub <noreply@github.com>",
+        "",
+        "    Bump github/codeql-action, see https://github.com/GitHub/codeql-action/releases",
+        "    Credential persistence through GitHub Actions artifacts",
+        "",
+        "    Signed-off-by: admin <jane@example.org>",
+        "    Co-authored-by: GitHub",
+        "drwxr-xr-x 2 u u 4096 Oct 30 15:05 admin",
+        "tests/admin/hello.txt",
+        "a1b2c3d Fix parser (24 hours ago) <Jane Q. Developer>",
+        "merged by GitHub <noreply@github.com>",
+        "",
+    ])
+    lines = s(raw).split("\n")
+    assert lines[1] == "Author: <AUTHOR> <<EMAIL>>"
+    assert lines[2] == "Commit: <AUTHOR> <<EMAIL>>"
+    assert lines[7] == "    Signed-off-by: <AUTHOR> <<EMAIL>>"
+    assert lines[8] == "    Co-authored-by: <AUTHOR>"
+    assert lines[11] == "a1b2c3d Fix parser (24 hours ago) <<AUTHOR>>"
+    assert lines[12] == "merged by <AUTHOR> <<EMAIL>>"
+    # the same words outside person fields are unchanged
+    assert lines[4] == "    Bump github/codeql-action, see https://github.com/GitHub/codeql-action/releases"
+    assert lines[5] == "    Credential persistence through GitHub Actions artifacts"
+    assert lines[9] == "drwxr-xr-x 2 u u 4096 Oct 30 15:05 admin"
+    assert lines[10] == "tests/admin/hello.txt"
+
+
 def test_scrub_does_not_touch_substrings_of_words():
     s = Scrubber()
     s.add_word("Ann", "<AUTHOR>")
@@ -129,8 +164,10 @@ def synthetic_repo(tmp_path):
 def test_collect_scrubs_git_authors_and_emails(synthetic_repo, tmp_path):
     samples = {s.sample_id: s for s in Collector(synthetic_repo).collect()}
     assert set(samples) == {"syn-log", "syn-show", "syn-diff", "syn-pytest"}
+    # the commit message names the author on purpose: names are replaced only in person fields, not in messages
+    msg = f"reported by {PEOPLE['author'][0]}"
     for s in samples.values():
-        blob = s.output + json.dumps([f.value for f in s.facts]) + json.dumps(s.meta)
+        blob = (s.output + json.dumps([f.value for f in s.facts]) + json.dumps(s.meta)).replace(msg, "")
         for name, email in PEOPLE.values():
             for part in [name, email, *name.split()]:
                 if len(part) > 2:
@@ -140,9 +177,9 @@ def test_collect_scrubs_git_authors_and_emails(synthetic_repo, tmp_path):
     log = samples["syn-log"].output
     assert log.count("Author: <AUTHOR> <<EMAIL>>") == 2
     assert "Co-authored-by: <AUTHOR> <<EMAIL>>" in log
-    assert "reported by <AUTHOR>" in log
+    assert msg in log and "reported by <AUTHOR>" not in log
     subj = [f.value for f in samples["syn-log"].facts if f.kind == "commit_subject"]
-    assert "Simplify double, reported by <AUTHOR>" in subj  # facts get the same substitution
+    assert f"Simplify double, {msg}" in subj  # facts get the same substitution
 
     py = samples["syn-pytest"]
     kinds = {f.kind for f in py.facts}

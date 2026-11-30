@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-labelledby="title desc">
 <style>svg{--surface:#ffffff;--text1:#191919;--text2:#666666;--grid:#ececec;--axis:#b3b3b3;--ref:#8c8c8c;--c0:#257de0;--c1:#f47230;--c2:#00b894}@media (prefers-color-scheme: dark){svg{--surface:#191919;--text1:#efefef;--text2:#9c9c9c;--grid:#2e2e2e;--axis:#5c5c5c;--ref:#8c8c8c;--c0:#338ced;--c1:#e76624;--c2:#00a888}}.s{fill:var(--surface)}.t1{fill:var(--text1)}.t2{fill:var(--text2)}.g{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--axis);stroke-width:1}.ring{stroke:var(--surface);stroke-width:2}.ref{fill:var(--ref)}.c0{fill:var(--c0)}.c1{fill:var(--c1)}.c2{fill:var(--c2)}</style>
-<title id="title">Token reduction vs facts kept (median, this corpus)</title><desc id="desc">identity: 0% median token reduction, 100.0% strict preservation; headroom: 0% median token reduction, 98.0% strict preservation; rtk: 0% median token reduction, 74.6% strict preservation; squeez: 77% median token reduction, 36.8% strict preservation</desc>
+<title id="title">Token reduction (median per sample) vs facts kept (all facts pooled)</title><desc id="desc">identity: 0% median token reduction, 100.0% strict preservation (all facts pooled); headroom: 0% median token reduction, 98.0% strict preservation (all facts pooled); rtk: 0% median token reduction, 74.6% strict preservation (all facts pooled); squeez: 77% median token reduction, 36.8% strict preservation (all facts pooled)</desc>
 <rect class="s" width="720" height="440" rx="8"/>
-<text class="t1" x="64" y="28" font-size="16" font-weight="600">Token reduction vs facts kept (median, this corpus)</text>
-<text class="t2" x="64" y="46" font-size="12">53 samples · strict preservation = required facts still in the compressed output</text>
+<text class="t1" x="64" y="28" font-size="16" font-weight="600">Token reduction (median per sample) vs facts kept (all facts pooled)</text>
+<text class="t2" x="64" y="46" font-size="12">53 samples · strict preservation = required facts still in the compressed output, summed over all samples</text>
 <text class="t2" x="64" y="61" font-size="12">Token counts: o200k_base approximation, not Claude&#x27;s tokenizer</text>
 <line class="g" x1="64" x2="692" y1="376.0" y2="376.0"/>
 <text class="t2" x="56" y="380.0" font-size="11" text-anchor="end">0%</text>
@@ -30,7 +30,7 @@
 <line class="ax" x1="64" x2="692" y1="376" y2="376"/>
 <line class="ax" x1="121.1" x2="121.1" y1="376" y2="80"/>
 <text class="t1" x="378" y="422" font-size="12" text-anchor="middle">Token reduction, median per sample (o200k_base approx.) →</text>
-<text class="t1" transform="translate(18 228) rotate(-90)" font-size="12" text-anchor="middle">Strict preservation →</text>
+<text class="t1" transform="translate(18 228) rotate(-90)" font-size="12" text-anchor="middle">Strict preservation, all facts pooled →</text>
 <text class="t2" x="686" y="96" font-size="11" text-anchor="end">up and right: fewer tokens, more facts kept</text>
 <circle class="ref ring" cx="121.1" cy="80.0" r="6"/>
 <text class="t1" x="133.1" y="84.0" font-size="12" text-anchor="start">identity (no compression) <tspan class="t2">0% · 100.0%</tspan></text>
@@ -39,6 +39,6 @@
 <text class="t1" x="133.1" y="105.0" font-size="12" text-anchor="start">headroom <tspan class="t2">0% · 98.0%</tspan></text>
 <circle class="c1 ring" cx="121.1" cy="155.2" r="6"/>
 <text class="t1" x="133.1" y="159.2" font-size="12" text-anchor="start">rtk <tspan class="t2">0% · 74.6%</tspan></text>
-<circle class="c2 ring" cx="558.8" cy="266.9" r="6"/>
-<text class="t1" x="546.8" y="270.9" font-size="12" text-anchor="end">squeez <tspan class="t2">77% · 36.8%</tspan></text>
+<circle class="c2 ring" cx="558.3" cy="266.9" r="6"/>
+<text class="t1" x="546.3" y="270.9" font-size="12" text-anchor="end">squeez <tspan class="t2">77% · 36.8%</tspan></text>
 </svg>

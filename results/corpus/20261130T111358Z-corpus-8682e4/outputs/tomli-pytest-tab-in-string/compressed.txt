@@ -1,0 +1,18 @@
+# squeez [python] 4462→570 tokens (-88%) <TIME> [adaptive: Full]
+[squeez: full 155-line output stored — call squeez_retrieve with key="0b1161c26f22a274" to expand, or squeez_stash_search to find it later]
+FAIL 2/745
+✗ TestData.test_valid [space]
+  tests/test_data.py:44:
+✗ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  src/tomli/_parser.py:518: in parse_one_line_basic_str
+✗ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  tomli._parser.TOMLDecodeError: Illegal character '\t' (at line 4, column 9)
+  src/tomli/_parser.py:699: TOMLDecodeError
+✗ TestData.test_valid [raw]
+  tests/test_data.py:44:
+✗ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  src/tomli/_parser.py:634: in parse_literal_str
+✗ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  tomli._parser.TOMLDecodeError: Found invalid character '\t' (at line 3, column 37)
+  SUBFAILED[raw] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Found invalid character '\t'...
+742 passed, 2 failed, 0 errors, 1 skipped

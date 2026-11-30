@@ -1,0 +1,55 @@
+headroom-ai 0.45.0
+
+== headroom/onnx_runtime.py lines 70-80
+headroom/onnx_runtime.py,sha256=YtJUDjodFVFrQtw4pTXSEXjMqW8F1CLc6DZRxqr2o0M,13621
+    70  # Repos not listed here fall back to the floating default ref. Set
+    71  # HEADROOM_HF_PIN=off to bypass pinning (e.g. when intentionally evaluating a
+    72  # newer model revision). To upgrade a model, bump its SHA here deliberately.
+    73  _PINNED_REVISIONS: dict[str, str] = {
+    74      # chopratejas/kompress-v2-base @ 2026-06-10
+    75      "chopratejas/kompress-v2-base": "b1563631b35bfdcee37587ad530147497d820d4c",
+    76      # Kompress tokenizer + torch-path encoder base. The ONNX artifacts were
+    77      # exported against this snapshot; a silently updated tokenizer would shift
+    78      # token ids under the shipped weights.
+    79      "answerdotai/ModernBERT-base": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+    80      "chopratejas/technique-router-onnx": "27b0b4bfa510a1cff66d888072c0b807082721a8",
+
+== headroom/settings_store.py lines 64-76
+headroom/settings_store.py,sha256=4kNUVXwPypzucMMemfOKl4xRRmz8ieHqSRGIHAHWfCw,39044
+    64  SETTINGS: tuple[SettingField, ...] = (
+    65      # --- Compression ---
+    66      SettingField(
+    67          "HEADROOM_MODE",
+    68          "mode",
+    69          "Proxy mode",
+    70          "Compression",
+    71          "enum",
+    72          default="cache",
+    73          choices=("token", "cache"),
+    74          help=(
+    75              "Optimization posture: token rewrites history for maximum compression; "
+    76              "cache preserves prior turns for prefix-cache stability."
+
+== headroom/cli/proxy.py lines 1588-1588
+headroom/cli/proxy.py,sha256=zTPzIoFG3gfPNXQ5Ux_PQtJ1_i08YJ9D7Y7xoiHNxF4,81092
+  1588          savings_profile=os.environ.get("HEADROOM_SAVINGS_PROFILE") or "coding",
+
+== headroom/cli/proxy.py lines 1593-1597
+headroom/cli/proxy.py,sha256=zTPzIoFG3gfPNXQ5Ux_PQtJ1_i08YJ9D7Y7xoiHNxF4,81092
+  1593          accuracy_guard=os.environ.get("HEADROOM_ACCURACY_GUARD") or None,
+  1594          # CCR opt-out: --no-ccr disables every half at once — markers in
+  1595          # content, the injected retrieve tool, AND server-side response
+  1596          # handling. Markers without a tool, or a tool without markers, are
+  1597          # useless, so it is a single switch. Default keeps CCR fully on.
+
+== headroom/transforms/content_router.py lines 5405-5413
+headroom/transforms/content_router.py,sha256=7v_cCP1aQ8B82-tTfr4x9rPuuiRZVsLbrgUxBG-lClE,435318
+  5405                      # in its retry backoff, compression is degraded: warn and
+  5406                      # name the usual causes (_background_download has already
+  5407                      # logged the actual error).
+  5408                      if self._kompress_load_in_progress(compressor):
+  5409                          if not getattr(self, "_kompress_loading_noted", False):
+  5410                              logger.info(
+  5411                                  "Kompress model still loading in the background; "
+  5412                                  "requests pass through uncompressed until it is ready."
+  5413                              )

@@ -1,0 +1,5 @@
+# squeez [python] 39751→78 tokens (-100%) <TIME> [adaptive: Full] [anchors: 38%]
+[squeez: full 705-line output stored — call squeez_retrieve with key="db65f503d451f87e" to expand, or squeez_stash_search to find it later]
+FAIL 1/11328
+✗ tests/test_more.py::ChunkedTests::test_strict_being_true - AssertionError: ValueError not raised by f
+11327 passed, 1 failed, 0 errors, 0 skipped

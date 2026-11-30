@@ -1,0 +1,216 @@
+src:
+total 12
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 9 <USER> <USER> 4096 Oct 30 15:05 ..
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 flask
+src/flask:
+total 276
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 2072 Oct 30 15:05 __init__.py
+-rw-r--r-- 1 <USER> <USER> 30 Oct 30 15:05 __main__.py
+-rw-r--r-- 1 <USER> <USER> 67780 Oct 30 15:05 app.py
+-rw-r--r-- 1 <USER> <USER> 4541 Oct 30 15:05 blueprints.py
+-rw-r--r-- 1 <USER> <USER> 36756 Oct 30 15:05 cli.py
+-rw-r--r-- 1 <USER> <USER> 13219 Oct 30 15:05 config.py
+-rw-r--r-- 1 <USER> <USER> 18261 Oct 30 15:05 ctx.py
+-rw-r--r-- 1 <USER> <USER> 6070 Oct 30 15:05 debughelpers.py
+-rw-r--r-- 1 <USER> <USER> 2414 Oct 30 15:05 globals.py
+-rw-r--r-- 1 <USER> <USER> 24511 Oct 30 15:05 helpers.py
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 json
+-rw-r--r-- 1 <USER> <USER> 2377 Oct 30 15:05 logging.py
+-rw-r--r-- 1 <USER> <USER> 0 Oct 30 15:05 py.typed
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 sansio
+-rw-r--r-- 1 <USER> <USER> 14955 Oct 30 15:05 sessions.py
+-rw-r--r-- 1 <USER> <USER> 750 Oct 30 15:05 signals.py
+-rw-r--r-- 1 <USER> <USER> 7336 Oct 30 15:05 templating.py
+-rw-r--r-- 1 <USER> <USER> 10134 Oct 30 15:05 testing.py
+-rw-r--r-- 1 <USER> <USER> 3114 Oct 30 15:05 typing.py
+-rw-r--r-- 1 <USER> <USER> 6971 Oct 30 15:05 views.py
+-rw-r--r-- 1 <USER> <USER> 9365 Oct 30 15:05 wrappers.py
+src/flask/json:
+total 36
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 5583 Oct 30 15:05 __init__.py
+-rw-r--r-- 1 <USER> <USER> 7644 Oct 30 15:05 provider.py
+-rw-r--r-- 1 <USER> <USER> 9281 Oct 30 15:05 tag.py
+src/flask/sansio:
+total 112
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 229 Oct 30 15:05 README.md
+-rw-r--r-- 1 <USER> <USER> 39534 Oct 30 15:05 app.py
+-rw-r--r-- 1 <USER> <USER> 27017 Oct 30 15:05 blueprints.py
+-rw-r--r-- 1 <USER> <USER> 30633 Oct 30 15:05 scaffold.py
+tests:
+total 276
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 9 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 2546 Oct 30 15:05 conftest.py
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 static
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 templates
+-rw-r--r-- 1 <USER> <USER> 6622 Oct 30 15:05 test_appctx.py
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 test_apps
+-rw-r--r-- 1 <USER> <USER> 3335 Oct 30 15:05 test_async.py
+-rw-r--r-- 1 <USER> <USER> 54281 Oct 30 15:05 test_basic.py
+-rw-r--r-- 1 <USER> <USER> 31287 Oct 30 15:05 test_blueprints.py
+-rw-r--r-- 1 <USER> <USER> 20303 Oct 30 15:05 test_cli.py
+-rw-r--r-- 1 <USER> <USER> 7686 Oct 30 15:05 test_config.py
+-rw-r--r-- 1 <USER> <USER> 1093 Oct 30 15:05 test_converters.py
+-rw-r--r-- 1 <USER> <USER> 11218 Oct 30 15:05 test_helpers.py
+-rw-r--r-- 1 <USER> <USER> 3317 Oct 30 15:05 test_instance_config.py
+-rw-r--r-- 1 <USER> <USER> 8741 Oct 30 15:05 test_json.py
+-rw-r--r-- 1 <USER> <USER> 1984 Oct 30 15:05 test_json_tag.py
+-rw-r--r-- 1 <USER> <USER> 2529 Oct 30 15:05 test_logging.py
+-rw-r--r-- 1 <USER> <USER> 712 Oct 30 15:05 test_regression.py
+-rw-r--r-- 1 <USER> <USER> 6696 Oct 30 15:05 test_reqctx.py
+-rw-r--r-- 1 <USER> <USER> 1902 Oct 30 15:05 test_request.py
+-rw-r--r-- 1 <USER> <USER> 784 Oct 30 15:05 test_session_interface.py
+-rw-r--r-- 1 <USER> <USER> 4864 Oct 30 15:05 test_signals.py
+-rw-r--r-- 1 <USER> <USER> 480 Oct 30 15:05 test_subclassing.py
+-rw-r--r-- 1 <USER> <USER> 15403 Oct 30 15:05 test_templating.py
+-rw-r--r-- 1 <USER> <USER> 10559 Oct 30 15:05 test_testing.py
+-rw-r--r-- 1 <USER> <USER> 8436 Oct 30 15:05 test_user_error_handler.py
+-rw-r--r-- 1 <USER> <USER> 7058 Oct 30 15:05 test_views.py
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 type_check
+tests/static:
+total 20
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 54 Oct 30 15:05 config.json
+-rw-r--r-- 1 <USER> <USER> 35 Oct 30 15:05 config.toml
+-rw-r--r-- 1 <USER> <USER> 22 Oct 30 15:05 index.html
+tests/templates:
+total 44
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 55 Oct 30 15:05 _macro.html
+-rw-r--r-- 1 <USER> <USER> 36 Oct 30 15:05 context_template.html
+-rw-r--r-- 1 <USER> <USER> 147 Oct 30 15:05 escaping_template.html
+-rw-r--r-- 1 <USER> <USER> 14 Oct 30 15:05 mail.txt
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 nested
+-rw-r--r-- 1 <USER> <USER> 169 Oct 30 15:05 non_escaping_template.txt
+-rw-r--r-- 1 <USER> <USER> 23 Oct 30 15:05 simple_template.html
+-rw-r--r-- 1 <USER> <USER> 26 Oct 30 15:05 template_filter.html
+-rw-r--r-- 1 <USER> <USER> 51 Oct 30 15:05 template_test.html
+tests/templates/nested:
+total 12
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 11 Oct 30 15:05 nested.txt
+tests/test_apps:
+total 32
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 33 Oct 30 15:05 .env
+-rw-r--r-- 1 <USER> <USER> 28 Oct 30 15:05 .flaskenv
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 blueprintapp
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 cliapp
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 helloworld
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 subdomaintestmodule
+tests/test_apps/blueprintapp:
+total 16
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 256 Oct 30 15:05 __init__.py
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 apps
+tests/test_apps/blueprintapp/apps:
+total 16
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 0 Oct 30 15:05 __init__.py
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 admin
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 frontend
+tests/test_apps/blueprintapp/apps/admin:
+total 20
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 366 Oct 30 15:05 __init__.py
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 static
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 templates
+tests/test_apps/blueprintapp/apps/admin/static:
+total 16
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 ..
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 css
+-rw-r--r-- 1 <USER> <USER> 11 Oct 30 15:05 test.txt
+tests/test_apps/blueprintapp/apps/admin/static/css:
+total 12
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 18 Oct 30 15:05 test.css
+tests/test_apps/blueprintapp/apps/admin/templates:
+total 12
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 ..
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 admin
+tests/test_apps/blueprintapp/apps/admin/templates/admin:
+total 12
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 21 Oct 30 15:05 index.html
+tests/test_apps/blueprintapp/apps/frontend:
+total 16
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 327 Oct 30 15:05 __init__.py
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 templates
+tests/test_apps/blueprintapp/apps/frontend/templates:
+total 12
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 frontend
+tests/test_apps/blueprintapp/apps/frontend/templates/frontend:
+total 12
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 24 Oct 30 15:05 index.html
+tests/test_apps/cliapp:
+total 32
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 0 Oct 30 15:05 __init__.py
+-rw-r--r-- 1 <USER> <USER> 52 Oct 30 15:05 app.py
+-rw-r--r-- 1 <USER> <USER> 169 Oct 30 15:05 factory.py
+-rw-r--r-- 1 <USER> <USER> 73 Oct 30 15:05 importerrorapp.py
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 inner1
+-rw-r--r-- 1 <USER> <USER> 38 Oct 30 15:05 message.txt
+-rw-r--r-- 1 <USER> <USER> 67 Oct 30 15:05 multiapp.py
+tests/test_apps/cliapp/inner1:
+total 16
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 55 Oct 30 15:05 __init__.py
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 inner2
+tests/test_apps/cliapp/inner1/inner2:
+total 12
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 0 Oct 30 15:05 __init__.py
+-rw-r--r-- 1 <USER> <USER> 47 Oct 30 15:05 flask.py
+tests/test_apps/helloworld:
+total 16
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 104 Oct 30 15:05 hello.py
+-rw-r--r-- 1 <USER> <USER> 36 Oct 30 15:05 wsgi.py
+tests/test_apps/subdomaintestmodule:
+total 16
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 73 Oct 30 15:05 __init__.py
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 static
+tests/test_apps/subdomaintestmodule/static:
+total 12
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 16 Oct 30 15:05 hello.txt
+tests/type_check:
+total 20
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER> 589 Oct 30 15:05 typing_app_decorators.py
+-rw-r--r-- 1 <USER> <USER> 647 Oct 30 15:05 typing_error_handler.py
+-rw-r--r-- 1 <USER> <USER> 2532 Oct 30 15:05 typing_route.py
+[1545 words compressed to 1545 (from 241 source lines). Original content preserved. Retrieve more: hash=ee75a544de45f36e7aa2b489]

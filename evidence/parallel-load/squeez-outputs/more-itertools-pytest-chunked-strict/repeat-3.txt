@@ -1,0 +1,36 @@
+squeez: command timed out after 120s — raise it with `wrap_timeout_secs` in ~/.claude/squeez/config.ini or SQUEEZ_WRAP_TIMEOUT_SECS
+# squeez [python] 38075→1344 tokens (-97%) <TIME> [adaptive: Full] [anchors: 0%]
+[squeez: full 661-line output stored — call squeez_retrieve with key="3e4917c33fbe3b0c" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=python -m pytest -p squeeze_or
+total_lines=661
+unique_files=100
+top_files:
+  - tests/test_more.py::ChunkedTests::test_even
+  - tests/test_more.py::ChunkedTests::test_negative
+  - tests/test_more.py::ChunkedTests::test_none
+  - tests/test_more.py::ChunkedTests::test_odd
+  - tests/test_more.py::ChunkedTests::test_strict_being_true
+ids_preserved:
+  - 3.13.18
+vocab: test_more passed test_basic numericrangetests peekabletests test_empty se
+tail_preserved=20
+tests/test_more.py::DoubleStarMapTests::test_mismatch_function_smaller PASSED                                    [ 95%]
+tests/test_more.py::DoubleStarMapTests::test_no_mapping PASSED                                                   [ 95%]
+tests/test_more.py::ArgMinArgMaxTests::test_basic 
+tests/test_more.py::ArgMinArgMaxTests::test_basic PASSED                                                         [ 95%]
+tests/test_more.py::ArgMinArgMaxTests::test_key 
+tests/test_more.py::ArgMinArgMaxTests::test_key PASSED                                                           [ 95%]
+tests/test_more.py::ExtractTests::test_all_orderings 
+tests/test_more.py::ExtractTests::test_all_orderings PASSED                                                      [ 95%]
+tests/test_more.py::ExtractTests::test_basics PASSED                                                             [ 95%]
+tests/test_more.py::ExtractTests::test_early_free PASSED                                                         [ 96%]
+tests/test_more.py::ExtractTests::test_lazy_consumption PASSED                                                   [ 96%]
+tests/test_more.py::ExtractTests::test_monotonic PASSED                                                          [ 96%]
+tests/test_more.py::ExtractTests::test_negative_one_bug PASSED                                                   [ 96%]
+tests/test_more.py::ExtractTests::test_none_value_bug PASSED                                                     [ 96%]
+tests/test_more.py::TestSerialize::test_concurrent_calls PASSED                                                  [ 96%]
+tests/test_more.py::TestSerialize::test_serialize_generator_methods PASSED                                       [ 96%]
+tests/test_more.py::TestSerialize::test_serialize_generator_methods_locking PASSED                               [ 97%]
+tests/test_more.py::TestSerialize::test_serialize_methods_attribute_error PASSED                                 [ 97%]
+tests/test_more.py::TestSynchronized::test_concurrent_calls PASSED                                               [ 97%]
+tests/test_more.py::TestConcurrentTee::test_concurrent_consumers 

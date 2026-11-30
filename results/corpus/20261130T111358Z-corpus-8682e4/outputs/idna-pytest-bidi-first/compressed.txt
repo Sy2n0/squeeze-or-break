@@ -1,0 +1,38 @@
+# squeez [python] 8050→1020 tokens (-88%) <TIME> [adaptive: Full]
+[squeez: full 370-line output stored — call squeez_retrieve with key="a03e9d0e50be1bd7" to expand, or squeez_stash_search to find it later]
+squeez:summary cmd=python -m pytest -p squeeze_or
+total_lines=370
+unique_files=10
+top_errors:
+  - FAILED tests/test_idna.py::IDNATests::testIDNTLDALabels - idna.core.IDNABidiError: Invalid direction for codepoint at...
+  - FAILED tests/test_idna.py::IDNATests::testIDNTLDULabels - idna.core.IDNABidiError: Invalid direction for codepoint at...
+  - FAILED tests/test_idna.py::IDNATests::test_check_bidi - idna.core.IDNABidiError: Invalid direction for codepoint at p...
+top_files:
+  - tests/test_idna.py:71
+  - idna/core.py:551
+  - idna/core.py:523
+  - idna/core.py:259
+  - tests/test_idna.py:75
+test_summary=FAILED tests/test_idna.py::IDNATests::testIDNTLDALabels - idna.core.IDNABidiErro
+vocab: label direction idx bidi codepoint rule position idnabidierror code raise
+tail_preserved=20
+                            position=idx,
+                        )
+            else:
+                # Bidi rule 5
+                if direction not in _bidi_ltr_allowed:
+>                   raise IDNABidiError(
+                        f"Invalid direction for codepoint at position {idx} in a left-to-right label",
+                        code="bidi_rule_5",
+                        text=label,
+                        codepoint=ord(cp),
+                        position=idx,
+                    )
+E                   idna.core.IDNABidiError: Invalid direction for codepoint at position 1 in a left-to-right label
+
+idna/core.py:259: IDNABidiError
+=============================================== short test summary info ================================================
+FAILED tests/test_idna.py::IDNATests::testIDNTLDALabels - idna.core.IDNABidiError: Invalid direction for codepoint at...
+FAILED tests/test_idna.py::IDNATests::testIDNTLDULabels - idna.core.IDNABidiError: Invalid direction for codepoint at...
+FAILED tests/test_idna.py::IDNATests::test_check_bidi - idna.core.IDNABidiError: Invalid direction for codepoint at p...
+3 failed, 36 passed, 12 subtests passed in <TIME>

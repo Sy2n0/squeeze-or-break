@@ -1,0 +1,56 @@
+{
+  "image": {
+    "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
+    "id": "sha256:fe631b23dc0f4462500b182c02f849a59561795523af26857469e08c82fb1558",
+    "name": "sob-runtime",
+    "platform": "linux/amd64",
+    "published": false,
+    "recipe_hash": "0fe0c6eaf9b4d7a169a6017946f5e70b56a959471f0c8f77850cde9ddc32eecd",
+    "ref": "sob-runtime:0fe0c6eaf9b4d7a1",
+    "repo_digest": null
+  },
+  "samples": [
+    "more-itertools-pytest-windowed-padding",
+    "more-itertools-pytest-chunked-strict"
+  ],
+  "timeout_s": 300,
+  "variants": {
+    "frozen": {
+      "exit_status": 124,
+      "samples": null,
+      "stderr_tail": [],
+      "timed_out": true
+    },
+    "off": {
+      "exit_status": 0,
+      "samples": {
+        "more-itertools-pytest-chunked-strict": {
+          "clock_env": null,
+          "exit_code": 1,
+          "failed_tests": [
+            "tests/test_more.py::ChunkedTests::test_strict_being_true"
+          ]
+        },
+        "more-itertools-pytest-windowed-padding": {
+          "clock_env": null,
+          "exit_code": 1,
+          "failed_tests": [
+            "tests/test_more.py::ReplaceTests::test_window_size",
+            "tests/test_more.py::ReplaceTests::test_window_size_count",
+            "tests/test_more.py::ReplaceTests::test_window_size_end",
+            "tests/test_more.py::WindowedTests::test_basic",
+            "tests/test_more.py::WindowedTests::test_step"
+          ]
+        }
+      },
+      "stderr_tail": [],
+      "timed_out": false
+    },
+    "running": {
+      "exit_status": 124,
+      "samples": null,
+      "stderr_tail": [],
+      "timed_out": true
+    }
+  }
+}

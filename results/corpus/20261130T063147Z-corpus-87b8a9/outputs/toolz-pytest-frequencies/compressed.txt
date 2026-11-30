@@ -1,6 +1,0 @@
-# squeez [python] 9324→146 tokens (-99%) <TIME> [adaptive: Full] [anchors: 55%]
-[squeez: full 172-line output stored — call squeez_retrieve with key="05923416870dec18" to expand, or squeez_stash_search to find it later]
-FAIL 1/142
-✗ toolz/tests/test_itertoolz.py::test_frequencies - AssertionError: assert {'cat': 4, 'p...: 2, 'dog': 6} == {'c...
-  toolz/tests/test_itertoolz.py:263: AssertionError
-140 passed, 1 failed, 0 errors, 1 skipped

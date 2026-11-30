@@ -19,6 +19,8 @@ M = {"l": 64, "r": 28, "t": 80, "b": 64}
 # Categorical colors (slots 1-3 of the default palette). With 4 or more the scatter all-pairs validation limit is exceeded, so it stops.
 LIGHT = ["#257de0", "#f47230", "#00b894"]
 DARK = ["#338ced", "#e76624", "#00a888"]
+# x is a median over samples; y is not a median: facts kept / required facts, summed over all samples
+TITLE = "Token reduction (median per sample) vs facts kept (all facts pooled)"
 
 
 def _scale(v: float, lo: float, hi: float, a: float, b: float) -> float:
@@ -63,13 +65,13 @@ def render_svg(rows: list[dict], meta: dict) -> str:
            "<style>svg{" + ";".join(light) + "}@media (prefers-color-scheme: dark){svg{" + ";".join(dark) + "}}"
            + "".join(css) + "</style>"]
     approx = "o200k_base approximation, not Claude's tokenizer" if head["kind"] == "approx" else head["label"]
-    desc = "; ".join(f"{t}: {xlab[t]} median token reduction, {ylab[t]} strict preservation" for t, x, y in pts)
-    out += [f"<title id=\"title\">Token reduction vs facts kept (median, this corpus)</title><desc id=\"desc\">{escape(desc)}</desc>",
+    desc = "; ".join(f"{t}: {xlab[t]} median token reduction, {ylab[t]} strict preservation (all facts pooled)"
+                     for t, x, y in pts)
+    out += [f"<title id=\"title\">{TITLE}</title><desc id=\"desc\">{escape(desc)}</desc>",
             f'<rect class="s" width="{W}" height="{H}" rx="8"/>',
-            f'<text class="t1" x="{x0}" y="28" font-size="16" font-weight="600">'
-            "Token reduction vs facts kept (median, this corpus)</text>",
+            f'<text class="t1" x="{x0}" y="28" font-size="16" font-weight="600">{TITLE}</text>',
             f'<text class="t2" x="{x0}" y="46" font-size="12">{meta["samples"]} samples · strict preservation = '
-            "required facts still in the compressed output</text>",
+            "required facts still in the compressed output, summed over all samples</text>",
             f'<text class="t2" x="{x0}" y="61" font-size="12">Token counts: {escape(approx)}</text>']
     for v in range(0, 101, 25):  # y grid
         out.append(f'<line class="g" x1="{x0}" x2="{x1}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>')
@@ -85,7 +87,7 @@ def render_svg(rows: list[dict], meta: dict) -> str:
             f'<text class="t1" x="{(x0 + x1) / 2:.0f}" y="{H - 18}" font-size="12" text-anchor="middle">'
             f"Token reduction, median per sample ({'o200k_base approx.' if head['kind'] == 'approx' else head['name']}) →</text>",
             f'<text class="t1" transform="translate(18 {(y0 + y1) / 2:.0f}) rotate(-90)" font-size="12" '
-            'text-anchor="middle">Strict preservation →</text>',
+            'text-anchor="middle">Strict preservation, all facts pooled →</text>',
             f'<text class="t2" x="{x1 - 6}" y="{y1 + 16}" font-size="11" text-anchor="end">'
             "up and right: fewer tokens, more facts kept</text>"]
     # points and labels (labels that would overlap are pushed down)

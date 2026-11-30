@@ -140,8 +140,7 @@ class RtkCompressor(FixtureCompressor):
 
     name = "rtk"
     image = "rtk"
-    notes = ("`rtk git log` prints relative dates; `git` and `ls` commands run under a fixed clock, so these are "
-             "reproducible. Recovery is measured with `rtk recall <id> --full`.")
+    notes = "recovery is measured with `rtk recall <id> --full` for each pointer in the output."
 
     def version(self) -> str:
         p = _run_text(["rtk", "--version"])
@@ -191,8 +190,8 @@ class SqueezCompressor(FixtureCompressor):
     name = "squeez"
     image = "squeez"
     session = "sob-measure"
-    notes = ("measured one command at a time with a fresh state directory, so features that depend on earlier "
-             "calls in a session are not exercised.")
+    notes = ("measured one command at a time, each in a new session with a fresh state directory; recovery with "
+             "`squeez_retrieve` through `squeez mcp`.")
 
     def version(self) -> str:
         p = _run_text(["squeez", "--version"])

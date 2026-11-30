@@ -316,7 +316,8 @@ class Collector:
             return env
         self.clock_value = self.clock(repo)
         # Frozen clock (the monotonic clock is untouched). Only git and ls get it, never programs that use sleeps or time limits (pytest etc.).
-        # Applying it to every command made more-itertools time tests fail spuriously (frozen clock) or spin (running clock).
+        # With it applied to pytest too, the more-itertools pytest samples did not finish (frozen and running clock):
+        # evidence/clock-scope/result.json.
         self._clock_env = {"LD_PRELOAD": FAKETIME_LIB, "FAKETIME": self.clock_value,
                            "FAKETIME_DONT_FAKE_MONOTONIC": "1"}
         return env

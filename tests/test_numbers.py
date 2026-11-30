@@ -10,13 +10,18 @@ from squeeze_or_break.outreach import Context, TemplateError, render_template, t
 
 
 @pytest.mark.parametrize("text", ["saves 12%", "0.5 % fewer", "31 tokens", "87,470 bytes", "42 approximate tokens",
-                                  "31 → 42", "23/53", "2 of 4", "53 samples", "3 facts", "-27.5%"])
+                                  "31 → 42", "23/53", "2 of 4", "53 samples", "3 facts", "-27.5%",
+                                  # audit 2: counts with words in between, and counts written as words
+                                  "2 pip samples", "one pytest sample", "three tools", "two of four",
+                                  "53 corpus samples", "Two samples", "3 repeats"])
 def test_measured_looking_numbers_are_found(text):
     assert [h.text for h in scan("x.md", f"before {text} after")], text
 
 
 @pytest.mark.parametrize("text", ["2026-11-30", "v1.2.1", "Python 3.13", "sha256 75f64525711b", "exit 0 or 3",
-                                  "UTF-8 bytes", "x86_64/linux", "HTTP 400", "commit 74f06a0", "each sample 3 times"])
+                                  "UTF-8 bytes", "x86_64/linux", "HTTP 400", "commit 74f06a0", "each sample 3 times",
+                                  "the one line your agent needed", "one request whose newest turn",
+                                  "exit 0 or 3 runs the rewritten command", "one output type", "someone"])
 def test_other_numbers_are_not_flagged(text):
     assert scan("x.md", f"before {text} after") == [], text
 

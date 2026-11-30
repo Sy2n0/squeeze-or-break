@@ -1,9 +1,0 @@
-Pytest: 140 passed, 1 failed, 1 skipped in <TIME>
-
-Failures:
-1. [FAIL] test_partition
-     toolz/tests/test_itertoolz.py:341: in test_partition
-     E   assert [(0, 1, 2)] == [(0, 1, 2), (3, -1, -1)]
-     E     Right contains one more item: (3, -1, -1)
-     E     Use -v to get more diff
-[full output: rtk recall a598e46f9b4ff967]

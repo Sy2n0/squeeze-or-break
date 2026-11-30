@@ -82,11 +82,11 @@ Date:   Mon Oct 5 20:30:19 2026 +0300
     
     * Add zizmor security scanner to pre-commit
     
-    * Hash pin <AUTHOR> Actions
+    * Hash pin GitHub Actions
     
     * Set minimal permissions
     
-    * Fix credential persistence through <AUTHOR> Actions artifacts
+    * Fix credential persistence through GitHub Actions artifacts
     
     * Ignore use-trusted-publishing for now
 
@@ -180,7 +180,7 @@ commit 497937545351e0b4c8afe2299d5ddfb4a7e050cc
 Author: <AUTHOR> <<EMAIL>>
 Date:   Sun Jan 11 12:35:36 2026 +0200
 
-    Update <AUTHOR> actions
+    Update GitHub actions
 
 commit f890dd1719da0e0f4e83cac39218ba2ded61fa94
 Author: <AUTHOR> <<EMAIL>>

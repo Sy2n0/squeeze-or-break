@@ -1,0 +1,22 @@
+{
+  "differ": [],
+  "errors": [],
+  "image": {
+    "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
+    "id": "sha256:49b511452f845a94bec8f7b230c55ac46359404ca9014611cd058221bb96cc76",
+    "name": "sob-tool-headroom",
+    "platform": "linux/amd64",
+    "published": false,
+    "recipe_hash": "3c8a7810ff96cf4bfa8b556a7408e098acdde30a9c7f7a73723296769315489b",
+    "ref": "sob-tool-headroom:3c8a7810ff96cf4b",
+    "repo_digest": null
+  },
+  "offline_interfaces": [
+    "lo"
+  ],
+  "online_interfaces": [
+    "eth0",
+    "lo"
+  ],
+  "samples": 53
+}

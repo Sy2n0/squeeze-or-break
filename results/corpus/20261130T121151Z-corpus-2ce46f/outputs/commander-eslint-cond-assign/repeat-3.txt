@@ -1,0 +1,13 @@
+ESLint: 4 errors, 0 warnings in 1 files
+Top rules:
+  no-cond-assign (1x)
+  no-empty (1x)
+  no-useless-assignment (1x)
+  no-constant-condition (1x)
+
+Top files:
+  lib/option.js (4 issues)
+    no-cond-assign (1)
+    no-empty (1)
+    no-constant-condition (1)
+[full output: rtk recall b699f0c0f628fca7]

@@ -1,8 +1,0 @@
-ESLint: 3 errors, 0 warnings in 1 files
-Top rules:
-  no-undef (3x)
-
-Top files:
-  lib/command.js (3 issues)
-    no-undef (3)
-[full output: rtk recall 3e268f01cd3f6c71]

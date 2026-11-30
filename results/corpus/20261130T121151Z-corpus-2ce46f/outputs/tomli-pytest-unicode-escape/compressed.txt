@@ -1,0 +1,56 @@
+Pytest: 17 passed, 10 failed, 1 skipped in <TIME>
+
+Failures:
+1. [FAIL] TestData.test_invalid [duplicate-keys-06]
+     tests/test_data.py:37: in test_invalid
+     with self.assertRaises(tomllib.TOMLDecodeError):
+     E   AssertionError: TOMLDecodeError not raised
+
+2. [FAIL] TestData.test_valid [hex-char]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:621: in parse_hex_char
+     E   tomli._parser.TOMLDecodeError: Invalid hex value (at line 1, column 6)
+
+3. [FAIL] TestData.test_valid [quoted-dots]
+     tests/test_data.py:47: in test_valid
+     E   AssertionError: {'pla[213 chars]': {'plain': {'type': 'integer', 'value': '5'}[99 chars]'}}}}...
+     E     {'plain': {'type': 'integer', 'value': '1'},
+     … +7 more E lines
+     E                            'plain': {'type': 'integer', 'value': '5'}}},
+     E      'with.dot': {'type': 'integer', 'value': '2'}}
+
+4. [FAIL] TestData.test_valid [quoted-unicode]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:621: in parse_hex_char
+     E   tomli._parser.TOMLDecodeError: Invalid hex value (at line 2, column 4)
+
+5. [FAIL] TestData.test_valid [escapes]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:621: in parse_hex_char
+     E   tomli._parser.TOMLDecodeError: Invalid hex value (at line 3, column 4)
+
+6. [FAIL] TestData.test_valid [multibyte-escape]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:621: in parse_hex_char
+     E   tomli._parser.TOMLDecodeError: Invalid hex value (at line 4, column 17)
+
+7. [FAIL] TestData.test_valid [escape-tricky]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:621: in parse_hex_char
+     E   tomli._parser.TOMLDecodeError: Invalid hex value (at line 5, column 3)
+
+8. [FAIL] TestData.test_valid [unicode-escape]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:621: in parse_hex_char
+     E   tomli._parser.TOMLDecodeError: Invalid hex value (at line 1, column 14)
+
+9. [FAIL] TestData.test_valid [quoted-unicode]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:621: in parse_hex_char
+     E   tomli._parser.TOMLDecodeError: Invalid hex value (at line 2, column 21)
+
+10. [FAIL] TestData.test_valid [escapes]
+     tests/test_data.py:44: in test_valid
+     src/tomli/_parser.py:621: in parse_hex_char
+     E   tomli._parser.TOMLDecodeError: Invalid hex value (at line 8, column 21)
+[full output: rtk recall d5fe175c7234de1c]

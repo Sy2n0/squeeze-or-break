@@ -333,7 +333,7 @@
     {
       "id": "commit_subject-047",
       "kind": "commit_subject",
-      "value": "Update <AUTHOR> actions",
+      "value": "Update GitHub actions",
       "match": "substring",
       "required": true
     },

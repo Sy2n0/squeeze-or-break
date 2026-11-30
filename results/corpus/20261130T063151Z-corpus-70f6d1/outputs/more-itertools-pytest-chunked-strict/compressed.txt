@@ -1,8 +1,0 @@
-Pytest: 626 passed, 1 failed in <TIME>
-
-Failures:
-1. [FAIL] ChunkedTests.test_strict_being_true
-     tests/test_more.py:102: in test_strict_being_true
-     self.assertRaisesRegex(ValueError, "iterable is not divisible by n", f)
-     E   AssertionError: ValueError not raised by f
-[full output: rtk recall 1328366122faf607]

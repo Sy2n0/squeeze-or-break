@@ -154,10 +154,9 @@ class HeadroomCompressor(Compressor):
     name = "headroom"
     method = "snapshot"
     image = "headroom"
-    notes = ("measured as a proxy on one request whose newest turn is the command output (default `coding` "
-             "profile, `cache` mode); a fresh proxy and state directory per sample, so cross-turn features are not "
-             "exercised. Only the text that replaces the tool output is counted; tool definitions the proxy adds "
-             "to the request (e.g. `headroom_retrieve`) are not.")
+    notes = ("measured as a proxy with default settings on one request whose newest turn is the command output; "
+             "a fresh proxy and state directory per sample. Only the text of that tool output in the forwarded "
+             "request is counted, not other parts of the request such as tool definitions.")
     startup_timeout = float(os.environ.get("SOB_HEADROOM_STARTUP_S", "180"))
 
     def version(self) -> str:

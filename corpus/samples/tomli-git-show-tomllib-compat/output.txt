@@ -21,7 +21,7 @@ diff --git a/tomllib.md b/tomllib.md
 index d8808d6..7305fc8 100644
 --- a/tomllib.md
 +++ b/tomllib.md
-@@ -52,3 +52,14 @@ matches Tomli commit https://<AUTHOR>.com/hukkin/tomli/commit/7e563eed5286b5d46b82
+@@ -52,3 +52,14 @@ matches Tomli commit https://github.com/hukkin/tomli/commit/7e563eed5286b5d46b82
    Also change `import tomli as tomllib` to `import tomllib`.
  
  - In `cpython:Lib/tomllib/_parser.py` replace `__fp` with `fp` and `__s` with `s`. Add the `/` to `load` and `loads` function signatures.

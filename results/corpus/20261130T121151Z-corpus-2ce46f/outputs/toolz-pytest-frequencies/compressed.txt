@@ -1,0 +1,11 @@
+Pytest: 140 passed, 1 failed, 1 skipped in <TIME>
+
+Failures:
+1. [FAIL] test_frequencies
+     toolz/tests/test_itertoolz.py:263: in test_frequencies
+     E   AssertionError: assert {'cat': 4, 'p...: 2, 'dog': 6} == {'cat': 2, 'e...: 2, 'dog': 3}
+     E     Differing items:
+     … +3 more E lines
+     E     {'eel': 2} != {'eel': 1}
+     E     Use -v to get more diff
+[full output: rtk recall aee51b1f5af070c9]

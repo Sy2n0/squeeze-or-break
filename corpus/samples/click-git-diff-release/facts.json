@@ -459,7 +459,7 @@
     {
       "id": "changed_line-065",
       "kind": "changed_line",
-      "value": "| [shtab](https://<AUTHOR>.com/tqdm/shtab)                  | Speed up tab completion scripts and support more shells.                             | ![<AUTHOR> stars](https://img.shields.io/<AUTHOR>/stars/tqdm/shtab?label=%20&style=flat-square)            | ![Last commit](https://img.shields.io/<AUTHOR>/last-commit/tqdm/shtab?label=%20&style=flat-square)            |",
+      "value": "| [shtab](https://github.com/tqdm/shtab)                  | Speed up tab completion scripts and support more shells.                             | ![GitHub stars](https://img.shields.io/github/stars/tqdm/shtab?label=%20&style=flat-square)            | ![Last commit](https://img.shields.io/github/last-commit/tqdm/shtab?label=%20&style=flat-square)            |",
       "match": "substring",
       "required": true
     },

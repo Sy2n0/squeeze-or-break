@@ -52,7 +52,7 @@ total 276
 drwxr-xr-x 6 <USER> <USER>  4096 Oct 30 15:05 .
 drwxr-xr-x 9 <USER> <USER>  4096 Oct 30 15:05 ..
 -rw-r--r-- 1 <USER> <USER>  2546 Oct 30 15:05 conftest.py
-drwxr-xr-x 2 <USER> <USER>  4096 Oct 30 15:05 <AUTHOR>
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 30 15:05 static
 drwxr-xr-x 3 <USER> <USER>  4096 Oct 30 15:05 templates
 -rw-r--r-- 1 <USER> <USER>  6622 Oct 30 15:05 test_appctx.py
 drwxr-xr-x 6 <USER> <USER>  4096 Oct 30 15:05 test_apps
@@ -79,7 +79,7 @@ drwxr-xr-x 6 <USER> <USER>  4096 Oct 30 15:05 test_apps
 -rw-r--r-- 1 <USER> <USER>  7058 Oct 30 15:05 test_views.py
 drwxr-xr-x 2 <USER> <USER>  4096 Oct 30 15:05 type_check
 
-tests/<AUTHOR>:
+tests/static:
 total 20
 drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
 drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
@@ -138,17 +138,17 @@ total 20
 drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 .
 drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 ..
 -rw-r--r-- 1 <USER> <USER>  366 Oct 30 15:05 __init__.py
-drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 <AUTHOR>
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 static
 drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 templates
 
-tests/test_apps/blueprintapp/apps/admin/<AUTHOR>:
+tests/test_apps/blueprintapp/apps/admin/static:
 total 16
 drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
 drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 ..
 drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 css
 -rw-r--r-- 1 <USER> <USER>   11 Oct 30 15:05 test.txt
 
-tests/test_apps/blueprintapp/apps/admin/<AUTHOR>/css:
+tests/test_apps/blueprintapp/apps/admin/static/css:
 total 12
 drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
 drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..
@@ -223,9 +223,9 @@ total 16
 drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
 drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
 -rw-r--r-- 1 <USER> <USER>   73 Oct 30 15:05 __init__.py
-drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 <AUTHOR>
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 static
 
-tests/test_apps/subdomaintestmodule/<AUTHOR>:
+tests/test_apps/subdomaintestmodule/static:
 total 12
 drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
 drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 ..

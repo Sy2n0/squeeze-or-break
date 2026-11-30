@@ -1,0 +1,4 @@
+# Hook scripts read on 2026-11-30 (downloaded with curl from raw.githubusercontent.com at the release tags)
+# sha256  url
+d4cd1e04cbdacd52d24eefb1e1500ed76008b9710ed4e9a1de0bf36b1893267d  https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/hooks/claude/rtk-rewrite.sh
+12688c375acec9c58fc657e0df4f4e38af2694712b82d20b1eeeb752b262f6d0  https://raw.githubusercontent.com/claudioemmanuel/squeez/v1.50.0/hooks/pretooluse.sh

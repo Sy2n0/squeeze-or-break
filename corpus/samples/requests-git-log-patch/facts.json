@@ -39,7 +39,7 @@
     {
       "id": "commit_subject-005",
       "kind": "commit_subject",
-      "value": "Bump https://<AUTHOR>.com/astral-sh/ruff-pre-commit (#7616)",
+      "value": "Bump https://github.com/astral-sh/ruff-pre-commit (#7616)",
       "match": "substring",
       "required": true
     }

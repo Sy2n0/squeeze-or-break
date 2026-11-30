@@ -98,7 +98,8 @@ def render(rows: list[dict], meta: dict) -> str:
     cols = ["Tool", "Method", "Samples", f"Token reduction, median per sample ({tag})",
             f"Token reduction, total ({tag})", "Coverage (output changed)", f"Median on changed samples ({tag})"]
     cols += [f"{c['label']} reduction (median)" for c in secondary]
-    cols += ["Samples grown", "Strict preservation", "Recoverable preservation",
+    cols += [f"Samples grown ({tag})"] + [f"Samples grown ({c['label']})" for c in secondary]
+    cols += ["Strict preservation", "Recoverable preservation",
              "Samples losing a required fact", "Deterministic"]
     lines.append("| " + " | ".join(cols) + " |")
     lines.append("|" + "---|" * len(cols))
@@ -114,7 +115,8 @@ def render(rows: list[dict], meta: dict) -> str:
                  f"**{_pct0(h['median'])}**", _pct0(h["total"]),
                  f"{_pct0(a['changed'] / a['samples'])} ({a['changed']}/{a['samples']})", _pct0(h["median_changed"])]
         cells += [_pct0(a[c["id"]]["median"]) for c in secondary]
-        cells += [f"{h['grown']} / {a['samples']}", _pct(a["strict"]), _pct(a["recoverable"]),
+        cells += [f"{h['grown']} / {a['samples']}"] + [f"{a[c['id']]['grown']} / {a['samples']}" for c in secondary]
+        cells += [_pct(a["strict"]), _pct(a["recoverable"]),
                   f"{a['samples_losing_fact']} / {a['samples']}",
                   "yes" if a["deterministic"] else "**no**"]
         lines.append("| " + " | ".join(cells) + " |")
@@ -122,7 +124,8 @@ def render(rows: list[dict], meta: dict) -> str:
     notes = [
         "Ranked by the median per-sample token reduction, so a few very large samples do not decide the order. "
         "\"Total\" weights samples by size (1 - Σafter / Σbefore). \"Samples grown\" counts samples whose output "
-        "had more tokens after compression than before. \"Coverage\" is the share of samples whose output the "
+        "was larger after compression than before, in the unit named in the column; it can differ between tokens "
+        "and bytes, and with Claude's tokenizer it may differ again. \"Coverage\" is the share of samples whose output the "
         "tool actually changed; \"Median on changed samples\" is the median over those samples only. Reduction "
         "and coverage figures in this table are rounded to whole percent, preservation keeps one decimal, and the "
         "per-output-type table keeps one decimal throughout (see METHODOLOGY.md, Precision).",
@@ -135,7 +138,7 @@ def render(rows: list[dict], meta: dict) -> str:
     if approx:
         notes.append(
             f"Token counts use `{head['id']}`, an open tokenizer used as an **approximation; it is not "
-            "Claude's tokenizer**. The Anthropic token counting API was not available for this run. "
+            "Claude's tokenizer**. The Anthropic token counting API was not used for this run. "
             "Results counted in tokens and in UTF-8 bytes can differ (compare the two columns), and counts with "
             "Claude's tokenizer may differ from both.")
     elif head["kind"] == "estimate":
@@ -180,7 +183,8 @@ def render_categories(rows: list[dict], meta: dict) -> str:
     cats: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in rows:
         cats[(r["tool"], r["category"])].append(r)
-    lines = [f"| Tool | Output type | Samples | Token reduction ({tag}; median / total) | Coverage | Samples grown | "
+    lines = [f"| Tool | Output type | Samples | Token reduction ({tag}; median / total) | Coverage | "
+             f"Samples grown ({tag}) | "
              "Strict | Recoverable |", "|---|---|---|---|---|---|---|---|"]
     for (tool, cat), rs in sorted(cats.items()):
         a = _agg(rs)
@@ -219,9 +223,10 @@ def render_tradeoff(rows: list[dict], meta: dict) -> str:
     agg = summarize(rows)
     approx = head["kind"] == "approx"
     unit = "tokens (o200k_base approximation, not Claude's tokenizer)" if approx else "tokens"
-    lines = [f"![Token reduction vs facts kept (median, this corpus), one point per tool]({CHART_PATH})", "",
-             f"Median token reduction and strict preservation per tool on this corpus ({meta['samples']} samples), "
-             f"counted in {unit}:", ""]
+    lines = [f"![Token reduction (median per sample) vs facts kept (all facts pooled), one point per tool]"
+             f"({CHART_PATH})", "",
+             f"Median token reduction per sample and strict preservation over all required facts, per tool on this "
+             f"corpus ({meta['samples']} samples), counted in {unit}:", ""]
     for t in sorted(x for x in agg if x != "identity"):
         a, h = agg[t], agg[t][head["id"]]
         lines.append(f"- **{t}**: median {_pct0(h['median'])} fewer tokens (approx.) per sample "

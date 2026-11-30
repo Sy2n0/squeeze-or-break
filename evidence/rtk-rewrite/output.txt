@@ -1,0 +1,25 @@
+rtk 1.2.1
+command: python -m pip install black==24.10.0
+exit: 1
+stdout: 
+
+command: pip install black==24.10.0
+exit: 3
+stdout: rtk pip install black==24.10.0
+
+command: npm ls --all
+exit: 1
+stdout: 
+
+command: npm ci
+exit: 1
+stdout: 
+
+command: python -m pytest -v tests
+exit: 3
+stdout: rtk pytest -v tests
+
+command: git log -n 30 --no-merges
+exit: 3
+stdout: rtk git log -n 30 --no-merges
+

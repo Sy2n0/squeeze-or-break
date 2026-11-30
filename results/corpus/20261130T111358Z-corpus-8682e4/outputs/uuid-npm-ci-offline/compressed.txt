@@ -1,0 +1,3 @@
+# squeez [npm] 542→81 tokens (-86%) <TIME> [adaptive: Full] [anchors: 0%]
+[squeez: full 17-line output stored — call squeez_retrieve with key="9163f816a193c2fd" to expand, or squeez_stash_search to find it later]
+ok npm ci --offline --ignore-scripts --cache <CACHE>/prefetch/uuid/npm/npm-cache

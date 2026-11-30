@@ -1,0 +1,57 @@
+Pytest: 6409 passed, 19 failed, 1 skipped in <TIME>
+
+Failures:
+1. [FAIL] IDNATests.test_check_hyphen_ok
+     tests/test_idna.py:205: in test_check_hyphen_ok
+     idna/core.py:321: in check_hyphen_ok
+     E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+
+2. [FAIL] ErrorAttributeTests.test_every_error_code_is_raisable (code='hyphen_3_4')
+     tests/test_idna_errors.py:92: in test_every_error_code_is_raisable
+     with self.assertRaises(idna.IDNAError) as ctx:
+     E   AssertionError: IDNAError not raised
+
+3. [FAIL] ErrorAttributeTests.test_positional_attributes_default_to_none
+     tests/test_idna_errors.py:127: in test_positional_attributes_default_to_none
+     with self.assertRaises(idna.IDNAError) as ctx:
+     E   AssertionError: IDNAError not raised
+
+4. [FAIL] UTS46Tests.test_uts46_307
+     tests/test_idna_uts46.py:735: in test_uts46_307
+     self.assertRaises(idna.IDNAError, idna.decode, 'xn--a-ä.pt', strict=True)
+     E   AssertionError: IDNAError not raised by decode
+
+5. [FAIL] UTS46Tests.test_uts46_312
+     tests/test_idna_uts46.py:755: in test_uts46_312
+     self.assertRaises(idna.IDNAError, idna.decode, 'xn--xn--a--gua.pt', strict=True)
+     E   AssertionError: IDNAError not raised by decode
+
+6. [FAIL] UTS46Tests.test_uts46_414
+     tests/test_idna_uts46.py:1151: in test_uts46_414
+     self.assertRaises(idna.IDNAError, idna.decode, 'a.bc--de.f', strict=True)
+     E   AssertionError: IDNAError not raised by decode
+
+7. [FAIL] UTS46Tests.test_uts46_415
+     tests/test_idna_uts46.py:1155: in test_uts46_415
+     self.assertRaises(idna.IDNAError, idna.decode, 'xn--xn---epa', strict=True)
+     E   AssertionError: IDNAError not raised by decode
+
+8. [FAIL] UTS46Tests.test_uts46_4333
+     E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not ...
+     idna/core.py:321: in check_hyphen_ok
+     E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+
+9. [FAIL] UTS46Tests.test_uts46_4334
+     E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not ...
+     idna/core.py:321: in check_hyphen_ok
+     E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+
+10. [FAIL] UTS46Tests.test_uts46_4335
+     E   UnicodeEncodeError: 'ascii' codec can't encode character '\u9f59' in position 0: ordinal not ...
+     idna/core.py:321: in check_hyphen_ok
+     E   idna.core.IDNAError: Label has disallowed hyphens in 3rd and 4th position
+
+
+… +9 more failures
+  [full output: rtk recall 95f9aaccaa107499]
+[full output: rtk recall b62a59362ef38653]

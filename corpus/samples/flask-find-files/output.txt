@@ -25,7 +25,7 @@
 ./examples/tutorial/flaskr/__init__.py
 ./examples/tutorial/flaskr/blog.py
 ./examples/tutorial/flaskr/auth.py
-./examples/tutorial/flaskr/<AUTHOR>/style.css
+./examples/tutorial/flaskr/static/style.css
 ./examples/tutorial/flaskr/templates/blog/update.html
 ./examples/tutorial/flaskr/templates/blog/create.html
 ./examples/tutorial/flaskr/templates/blog/index.html
@@ -104,11 +104,11 @@
 ./tests/test_appctx.py
 ./tests/test_templating.py
 ./tests/test_apps/subdomaintestmodule/__init__.py
-./tests/test_apps/subdomaintestmodule/<AUTHOR>/hello.txt
+./tests/test_apps/subdomaintestmodule/static/hello.txt
 ./tests/test_apps/blueprintapp/__init__.py
 ./tests/test_apps/blueprintapp/apps/admin/__init__.py
-./tests/test_apps/blueprintapp/apps/admin/<AUTHOR>/css/test.css
-./tests/test_apps/blueprintapp/apps/admin/<AUTHOR>/test.txt
+./tests/test_apps/blueprintapp/apps/admin/static/css/test.css
+./tests/test_apps/blueprintapp/apps/admin/static/test.txt
 ./tests/test_apps/blueprintapp/apps/admin/templates/admin/index.html
 ./tests/test_apps/blueprintapp/apps/__init__.py
 ./tests/test_apps/blueprintapp/apps/frontend/__init__.py
@@ -128,9 +128,9 @@
 ./tests/test_apps/cliapp/app.py
 ./tests/test_signals.py
 ./tests/test_blueprints.py
-./tests/<AUTHOR>/config.toml
-./tests/<AUTHOR>/config.json
-./tests/<AUTHOR>/index.html
+./tests/static/config.toml
+./tests/static/config.json
+./tests/static/index.html
 ./tests/test_regression.py
 ./tests/test_subclassing.py
 ./tests/templates/_macro.html
@@ -170,7 +170,7 @@
 ./docs/tutorial/flaskr_edit.png
 ./docs/tutorial/database.rst
 ./docs/tutorial/index.rst
-./docs/tutorial/<AUTHOR>.rst
+./docs/tutorial/static.rst
 ./docs/tutorial/views.rst
 ./docs/tutorial/blog.rst
 ./docs/tutorial/deploy.rst

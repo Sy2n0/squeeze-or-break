@@ -1,0 +1,18 @@
+Pytest: 36 passed, 3 failed in <TIME>
+
+Failures:
+1. [FAIL] IDNATests.testIDNTLDALabels
+     tests/test_idna.py:71: in testIDNTLDALabels
+     idna/core.py:259: in check_bidi
+     E   idna.core.IDNABidiError: Invalid direction for codepoint at position 1 in a left-to-right label
+
+2. [FAIL] IDNATests.testIDNTLDULabels
+     tests/test_idna.py:75: in testIDNTLDULabels
+     idna/core.py:259: in check_bidi
+     E   idna.core.IDNABidiError: Invalid direction for codepoint at position 1 in a left-to-right label
+
+3. [FAIL] IDNATests.test_check_bidi
+     tests/test_idna.py:147: in test_check_bidi
+     idna/core.py:259: in check_bidi
+     E   idna.core.IDNABidiError: Invalid direction for codepoint at position 1 in a left-to-right label
+[full output: rtk recall 5697ea2a43fa4f78]

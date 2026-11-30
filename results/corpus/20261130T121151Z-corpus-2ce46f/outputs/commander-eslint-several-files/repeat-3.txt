@@ -1,0 +1,19 @@
+ESLint: 8 errors, 0 warnings in 3 files
+Top rules:
+  no-undef (3x)
+  no-useless-assignment (1x)
+  no-empty (1x)
+  no-constant-condition (1x)
+  no-cond-assign (1x)
+  @typescript-eslint/no-unused-vars (1x)
+
+Top files:
+  lib/option.js (4 issues)
+    no-useless-assignment (1)
+    no-constant-condition (1)
+    no-cond-assign (1)
+  lib/command.js (3 issues)
+    no-undef (3)
+  lib/help.js (1 issues)
+    @typescript-eslint/no-unused-vars (1)
+[full output: rtk recall 738ddf5f72dcd0c5]
