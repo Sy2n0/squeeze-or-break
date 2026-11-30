@@ -186,7 +186,7 @@ def test_measure_in_docker_matches_host_counts():
 
 def _run_file(d, run_id, tool, digest="d", head="tiktoken", repeats=3):
     row = {"run_id": run_id, "sample_id": "s1", "category": "c", "tool": tool, "tool_version": "1",
-           "method": "fixture", "repeats": repeats, "deterministic": True, "output_sha256": "x",
+           "method": "fixture", "repeats": repeats, "deterministic": True, "output_sha256": "x", "baseline_sha256": "y",
            "counts_before": {head: 100}, "counts_after": {head: 120 if tool == "grower" else 40},
            "facts_required": 2, "strict_found": 2, "recoverable_found": 2}
     meta = {"run_id": run_id, "corpus_digest": digest, "repeats": repeats, "samples": 1,
@@ -251,3 +251,29 @@ def test_changing_recovery_id_alone_is_not_nondeterminism(tmp_path):
 
     assert mask_recovery_ids("a [x 00ab12cd]", ["x 00ab12cd"]) == mask_recovery_ids("a [x 99ff0011]", ["x 99ff0011"])
     assert mask_recovery_ids("a [x 00ab12cd]", ["x 00ab12cd"]) != mask_recovery_ids("b [x 99ff0011]", ["x 99ff0011"])
+
+
+def test_readme_chart_and_svg_are_generated_from_committed_runs():
+    from squeeze_or_break.corpus.chart import render_svg
+    from squeeze_or_break.corpus.measure import latest_runs_per_tool, merge_runs
+    from squeeze_or_break.corpus.report import CHART_END, CHART_PATH, CHART_START, render_tradeoff
+
+    keep = latest_runs_per_tool(ROOT / "results/corpus")
+    rows, meta = merge_runs(list(keep), keep)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert readme.index(CHART_START) < readme.index("## Why")  # 맨 위
+    block = readme.split(CHART_START, 1)[1].split(CHART_END, 1)[0]
+    assert render_tradeoff(rows, meta) in block
+    assert (ROOT / CHART_PATH).read_text(encoding="utf-8") == render_svg(rows, meta)
+
+
+def test_coverage_counts_only_samples_the_tool_changed(tmp_path):
+    from squeeze_or_break.corpus.report import summarize
+
+    rows, meta = run(tmp_path, [HeadCompressor(), IdentityCompressor()])
+    a = summarize(rows)
+    assert a["identity"]["changed"] == 0 and a["identity"]["words@test"]["median_changed"] is None
+    assert a["head5"]["changed"] == len(SAMPLES)
+    text = render(rows, meta)
+    assert "Coverage (output changed)" in text and "Median on changed samples" in text
+    assert "depend on the corpus mix" in text

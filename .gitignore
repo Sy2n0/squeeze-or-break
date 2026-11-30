@@ -15,3 +15,6 @@ results/_bodies/
 .sob/
 # corpus 측정 결과는 공개 결과로 커밋한다 (수치·샘플 id뿐, 비밀값 없음)
 !results/corpus/
+
+# 메인테이너 이슈 초안 (사용자가 직접 게시, 저장소에 넣지 않는다)
+outreach/

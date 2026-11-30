@@ -274,8 +274,15 @@ def corpus_report(
         typer.echo("\n" + render_categories(rows, meta))
     table = render_full(rows, meta)  # README에는 출력 종류별 표까지 넣는다
     if readme:
+        from .corpus.chart import render_svg
+        from .corpus.report import CHART_PATH, render_tradeoff
+
+        svg = Path(CHART_PATH)
+        svg.parent.mkdir(parents=True, exist_ok=True)
+        svg.write_text(render_svg(rows, meta), encoding="utf-8", newline="\n")
         p = Path("README.md")
-        p.write_text(update_readme(p.read_text(encoding="utf-8"), table), encoding="utf-8", newline="\n")
+        p.write_text(update_readme(p.read_text(encoding="utf-8"), table, render_tradeoff(rows, meta)),
+                     encoding="utf-8", newline="\n")
         typer.echo(f"\nREADME.md leaderboard updated from {meta['run_id']}")
 
 

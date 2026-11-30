@@ -140,8 +140,8 @@ class RtkCompressor(FixtureCompressor):
 
     name = "rtk"
     image = "rtk"
-    notes = ("`rtk git log` prints relative dates (\"4 weeks ago\"), so its output depends on the day it runs; "
-             "repeats on the same day agree, a later rerun may not. `rtk pytest` runs pytest with its own options "
+    notes = ("`rtk git log` prints relative dates (\"4 weeks ago\"); they are made reproducible by the fixed clock "
+             "that `git` and `ls` commands run under. `rtk pytest` runs pytest with its own options "
              "(not the recipe's `-v`), and `rtk recall` returns that run's output, so `-v` test ids are not "
              "recoverable. `rtk lint` lists rules with equal counts in a varying order, which the determinism "
              "check reports.")

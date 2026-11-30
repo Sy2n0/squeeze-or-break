@@ -160,7 +160,7 @@ def test_readme_table_includes_output_type_medians():
 
     rows, meta = load_run(latest_run(ROOT / "results/corpus"))
     full = render_full(rows, meta)
-    assert "**By output type**" in full and "median / total" in full
+    assert "### By output type" in full and "median / total" in full
 
 
 # --- Docker: 다시 수집해도 같은 해시 ------------------------------------------------------
