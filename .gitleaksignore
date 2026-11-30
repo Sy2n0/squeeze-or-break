@@ -2,8 +2,8 @@
 # These are sha256 hashes of pinned public model files in docker/tools/headroom/models.lock.json; the keys
 # contain "token" (tokenizer.json, *.tiktoken), which triggers generic-api-key. Reviewed 2026-11-30.
 # A new finding in the same file (another commit or line) has a different fingerprint and is still reported.
-b4666273fd6391e8f2a7fa53f66e2c16a78985d8:docker/tools/headroom/models.lock.json:generic-api-key:18
-b4666273fd6391e8f2a7fa53f66e2c16a78985d8:docker/tools/headroom/models.lock.json:generic-api-key:19
-b4666273fd6391e8f2a7fa53f66e2c16a78985d8:docker/tools/headroom/models.lock.json:generic-api-key:20
-b4666273fd6391e8f2a7fa53f66e2c16a78985d8:docker/tools/headroom/models.lock.json:generic-api-key:27
-b4666273fd6391e8f2a7fa53f66e2c16a78985d8:docker/tools/headroom/models.lock.json:generic-api-key:28
+428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:18
+428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:19
+428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:20
+428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:27
+428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:28
