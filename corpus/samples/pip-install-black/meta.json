@@ -17,7 +17,7 @@
     "--target",
     "<TMP>/site",
     "--report",
-    "<WORKDIR>rt.json",
+    "<TMP>/report.json",
     "black==24.10.0"
   ],
   "mutation": null,

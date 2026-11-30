@@ -21,7 +21,7 @@
     "--target",
     "<TMP>/site",
     "--report",
-    "<WORKDIR>rt.json",
+    "<TMP>/report.json",
     "flask==3.1.0",
     "requests==2.32.3",
     "black==24.10.0"

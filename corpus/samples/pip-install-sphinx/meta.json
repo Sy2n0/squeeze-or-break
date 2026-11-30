@@ -17,7 +17,7 @@
     "--target",
     "<TMP>/site",
     "--report",
-    "<WORKDIR>rt.json",
+    "<TMP>/report.json",
     "sphinx==8.1.3"
   ],
   "mutation": null,
