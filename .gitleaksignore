@@ -7,3 +7,5 @@
 428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:20
 428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:27
 428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:28
+# squeez recovery key printed by squeez itself (16-hex FNV-1a content hash per squeez src/context/retrieve.rs), not a secret. Reviewed 2026-11-30.
+120c3c4ee0b0d63cd9f25c99f5aa3a0b04247b3f:results/corpus/20261130T063147Z-corpus-87b8a9/outputs/toolz-pytest-frequencies/compressed.txt:generic-api-key:2
