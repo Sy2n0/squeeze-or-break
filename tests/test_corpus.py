@@ -211,3 +211,18 @@ def test_npm_samples_keep_package_versions():
             assert re.search(r"[a-z-]+@\d+\.\d+\.\d+", s.output), s.sample_id
         if s.sample_id.endswith("lock-mismatch"):
             assert "Missing: left-pad@1.3.0 from lock file" in s.output, s.sample_id
+
+
+def test_location_fact_accepts_grouped_by_file_form():
+    loc = Fact("l", "location", "src/requests/models.py:513")
+    grouped = "src/requests/models.py\n195:  raise ValueError\n513:  raise InvalidURL(*e.args)\nsrc/requests/cookies.py\n91: x\n"
+    assert fact_found(loc, grouped)
+    assert fact_found(loc, "src/requests/models.py (3 matches):\n  513: raise InvalidURL\n")
+    # 다른 파일 제목 아래의 같은 줄번호는 인정하지 않는다
+    assert not fact_found(loc, "src/requests/models.py\n195: a\nsrc/requests/cookies.py\n513: b\n")
+    # 줄번호의 앞부분만 같은 경우도 아니다
+    assert not fact_found(loc, "src/requests/models.py\n5130: a\n")
+    # 경로가 제목이 아니라 문장 속에 있으면 묶음으로 보지 않는다
+    assert not fact_found(loc, "see src/requests/models.py for details\n513: a\n")
+    # pytest 위치 정답도 같은 규칙 (기존 substring은 그대로)
+    assert fact_found(Fact("p", "location", "tests/test_data.py:37"), "tests/test_data.py:37: AssertionError")

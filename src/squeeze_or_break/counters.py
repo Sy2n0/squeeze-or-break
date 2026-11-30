@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import urllib.request
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -131,10 +132,18 @@ class TiktokenCounter(Counter):
             return real_loader(str(p), expected_hash=expected_hash)
 
         openai_public.load_tiktoken_bpe = local_loader
+        # 로컬 파일을 읽으므로 tiktoken 자체 캐시는 쓰지 않는다 (빈 값이면 캐시를 끈다). 환경의 TIKTOKEN_CACHE_DIR
+        # (예: 도구 이미지가 도구용으로 둔 읽기 전용 폴더)에 쓰려다 실패하지 않게.
+        old_cache = os.environ.get("TIKTOKEN_CACHE_DIR")
+        os.environ["TIKTOKEN_CACHE_DIR"] = ""
         try:
             self._enc = tiktoken.Encoding(**ctor())
         finally:
             openai_public.load_tiktoken_bpe = real_loader
+            if old_cache is None:
+                os.environ.pop("TIKTOKEN_CACHE_DIR", None)
+            else:
+                os.environ["TIKTOKEN_CACHE_DIR"] = old_cache
         return self._enc
 
     def count(self, text: str) -> int:
@@ -197,8 +206,19 @@ class TokenCache:
         if not self.dirty:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        lines = [json.dumps({"sha256": k, "count": v}) for k, v in sorted(self.data.items())]
-        self.path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        # 다른 측정(다른 도구 이미지)이 같은 캐시를 동시에 쓸 수 있다. 디스크의 최신 내용과 합친 뒤 통째로 바꾼다.
+        merged = dict(self.data)
+        if self.path.is_file():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    rec = json.loads(line)
+                    if merged.setdefault(rec["sha256"], rec["count"]) != rec["count"]:
+                        raise ValueError(f"token cache conflict for {rec['sha256']} in {self.path}")
+        self.data = merged
+        lines = [json.dumps({"sha256": k, "count": v}) for k, v in sorted(merged.items())]
+        tmp = self.path.with_name(f"{self.path.name}.{os.getpid()}.tmp")
+        tmp.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        os.replace(tmp, self.path)
         self.dirty = False
 
 

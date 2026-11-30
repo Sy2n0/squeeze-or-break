@@ -95,6 +95,33 @@ def test_nondeterministic_tool_is_flagged(tmp_path):
     assert "**no**" in render(rows, meta)
 
 
+class MlLikeCompressor(Compressor):
+    """ML 압축기처럼 가끔 한 단어만 다르게 고르는 도구: 길이·토큰 수는 같고 내용만 다르다."""
+
+    name, method = "ml-like", "snapshot"
+
+    def __init__(self, flip_on: int):
+        self.n, self.flip_on = 0, flip_on
+
+    def version(self):
+        return "test"
+
+    def compress(self, sample):
+        self.n += 1
+        words = sample.output.split()[:20]
+        if self.n % 3 == self.flip_on % 3 and len(words) > 3:  # 3번 중 한 번만 다른 단어를 남긴다
+            words[2], words[3] = words[3], words[2]
+        return Compressed(" ".join(words))
+
+
+@pytest.mark.parametrize("flip_on", [1, 2, 3])  # 첫 번째, 가운데, 마지막 반복에서만 달라도
+def test_ml_output_varying_in_one_repeat_is_flagged(tmp_path, flip_on):
+    rows, meta = run(tmp_path, [MlLikeCompressor(flip_on)])
+    assert summarize(rows)["ml-like"]["deterministic"] is False
+    assert all(r["deterministic"] is False for r in rows if len(r["output_sha256"]) == 64)
+    assert "**no**" in render(rows, meta)
+
+
 def test_report_labels_approximation_and_estimate(tmp_path):
     rows, meta = run(tmp_path, [IdentityCompressor(), HeadCompressor()])
     text = render(rows, meta)
@@ -116,13 +143,15 @@ def test_readme_update_only_between_markers():
 
 
 def test_readme_leaderboard_is_generated_from_committed_run():
-    from squeeze_or_break.corpus.measure import latest_run
+    from squeeze_or_break.corpus.measure import latest_runs_per_tool, merge_runs
 
-    rows, meta = load_run(latest_run(ROOT / "results/corpus"))
+    keep = latest_runs_per_tool(ROOT / "results/corpus")
+    rows, meta = merge_runs(list(keep), keep)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     block = readme.split(README_START, 1)[1].split(README_END, 1)[0]
     assert render(rows, meta) in block
-    assert meta["runtime"]["network"] == "none" and meta["runtime"]["interfaces"] == ["lo"]
+    for run in meta["runs"]:  # 모든 측정 컨테이너가 네트워크 없이 돌았다
+        assert run["runtime"]["network"] == "none" and run["runtime"]["interfaces"] == ["lo"], run["run_id"]
 
 
 needs_docker = pytest.mark.skipif(not (os.environ.get("SOB_DOCKER") or shutil.which("docker")),
@@ -153,3 +182,72 @@ def test_measure_in_docker_matches_host_counts():
             assert row["counts_before"][cs.headline.id] == host  # 컨테이너(Linux)와 호스트 값이 같다
     finally:
         shutil.rmtree(ROOT / out, ignore_errors=True)
+
+
+def _run_file(d, run_id, tool, digest="d", head="tiktoken", repeats=3):
+    row = {"run_id": run_id, "sample_id": "s1", "category": "c", "tool": tool, "tool_version": "1",
+           "method": "fixture", "repeats": repeats, "deterministic": True, "output_sha256": "x",
+           "counts_before": {head: 100}, "counts_after": {head: 120 if tool == "grower" else 40},
+           "facts_required": 2, "strict_found": 2, "recoverable_found": 2}
+    meta = {"run_id": run_id, "corpus_digest": digest, "repeats": repeats, "samples": 1,
+            "counters": {"headline": {"id": head, "name": head, "label": head, "kind": "approx"}, "secondary": []},
+            "tools": [{"name": tool, "method": "fixture", "version": "1"}], "runtime": {"network": "none"}}
+    (d / f"{run_id}.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+    (d / f"{run_id}.meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    return d / f"{run_id}.jsonl"
+
+
+def test_report_merges_latest_run_per_tool_and_counts_grown(tmp_path):
+    from squeeze_or_break.corpus.measure import latest_runs_per_tool, merge_runs
+
+    _run_file(tmp_path, "20260101T000000Z-corpus-aaaaaa", "shrinker")
+    _run_file(tmp_path, "20260102T000000Z-corpus-bbbbbb", "grower")
+    newest = _run_file(tmp_path, "20260103T000000Z-corpus-cccccc", "shrinker")
+    keep = latest_runs_per_tool(tmp_path)
+    assert set(keep) == {tmp_path / "20260102T000000Z-corpus-bbbbbb.jsonl", newest}
+    rows, meta = merge_runs(list(keep), keep)
+    assert {r["tool"] for r in rows} == {"shrinker", "grower"} and len(rows) == 2
+    text = render(rows, meta)
+    grower = next(l for l in text.splitlines() if l.startswith("| grower"))
+    assert "-20.0%" in grower and "| 1 / 1 |" in grower  # 토큰이 늘어난 샘플 1개
+    assert text.index("| shrinker") < text.index("| grower")  # 중앙값 순
+
+
+def test_report_refuses_to_merge_different_corpus_or_counter(tmp_path):
+    from squeeze_or_break.corpus.measure import merge_runs
+
+    a = _run_file(tmp_path, "20260101T000000Z-corpus-aaaaaa", "x")
+    b = _run_file(tmp_path, "20260102T000000Z-corpus-bbbbbb", "y", digest="other")
+    c = _run_file(tmp_path, "20260103T000000Z-corpus-cccccc", "z", head="bytes")
+    with pytest.raises(ValueError, match="corpus_digest"):
+        merge_runs([a, b])
+    with pytest.raises(ValueError, match="counters"):
+        merge_runs([a, c])
+
+
+class PointerIdCompressor(Compressor):
+    """내용은 같고 복구 ID만 실행마다 바뀌는 도구 (원본의 임시 경로가 해시에 들어가는 경우)."""
+
+    name, method = "pointer-id", "snapshot"
+
+    def __init__(self):
+        self.n = 0
+
+    def version(self):
+        return "test"
+
+    def compress(self, sample):
+        self.n += 1
+        pid = f"{self.n:016x}"
+        return Compressed(sample.output[:50] + f"\n[full output: tool recall {pid}]",
+                          pointers=[f"tool recall {pid}"], recovered=[sample.output])
+
+
+def test_changing_recovery_id_alone_is_not_nondeterminism(tmp_path):
+    rows, _ = run(tmp_path, [PointerIdCompressor()])
+    assert all(r["deterministic"] for r in rows)
+    # 가리는 것은 선언한 포인터의 ID뿐이다: 내용이 바뀌면 여전히 비결정으로 잡는다
+    from squeeze_or_break.corpus.measure import mask_recovery_ids
+
+    assert mask_recovery_ids("a [x 00ab12cd]", ["x 00ab12cd"]) == mask_recovery_ids("a [x 99ff0011]", ["x 99ff0011"])
+    assert mask_recovery_ids("a [x 00ab12cd]", ["x 00ab12cd"]) != mask_recovery_ids("b [x 99ff0011]", ["x 99ff0011"])

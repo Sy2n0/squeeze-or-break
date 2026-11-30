@@ -7,6 +7,9 @@ match 종류
 - hash: 값(전체 커밋 해시)의 7자 이상 접두사가 단어로 나타나면 보존 (요약 도구가 짧은 해시를 쓰는 것을 허용)
 - package: "이름-버전"을 PEP 503 정규화 이름으로 비교 (pip는 Sphinx를 sphinx로, charset-normalizer를 charset_normalizer로 찍는다)
 
+- 위치("경로:줄", 예 src/a.py:513): substring에 더해, 파일별로 묶은 형태(경로 제목 줄 아래 "513: ...")도 보존으로 본다.
+  grep 결과를 파일별로 다시 묶는 도구가 정보를 그대로 남겼는데 형식 때문에 0점이 되지 않게 (중립성).
+
 정규화(판정용, 저장본은 그대로): 경로 구분자 \\ → /, 연속 공백 → 공백 하나.
 """
 
@@ -55,7 +58,35 @@ def fact_found(fact: Fact, text: str, *, normalized: str | None = None) -> bool:
         v = fact.value.lower()
         return any(v.startswith(w) for w in _HEX.findall(text.lower()))
     norm = normalized if normalized is not None else normalize(text)
-    return normalize(fact.value) in norm
+    if normalize(fact.value) in norm:
+        return True
+    m = _LOCATION.match(fact.value)
+    return bool(m) and _grouped_location(m.group("path"), m.group("line"), text)
+
+
+# "경로:줄" 정답. 도구가 파일별로 묶어 쓰면 (경로를 제목 줄로 한 번, 그 아래에 "513: ..." 줄) 같은 정보다.
+_LOCATION = re.compile(r"^(?P<path>[^\s:]+\.[A-Za-z0-9]+):(?P<line>\d+)$")
+
+
+def _grouped_location(path: str, line: str, text: str) -> bool:
+    """제목 줄(경로만, 뒤에 ':'나 '(…)' 허용)이 있고, 그 아래 다음 제목 전까지 줄번호로 시작하는 줄이 있으면 보존.
+
+    어떤 도구든 같은 규칙이다. 줄번호 줄은 "513:", "513-", "513 " 처럼 숫자 다음에 구분자가 온다.
+    """
+    path = path.replace("\\", "/")
+    header = re.compile(rf"^\s*{re.escape(path)}\s*(?:\([^)]*\))?\s*:?\s*$")
+    numbered = re.compile(rf"^\s*(?:L)?{line}(?:[:\-\s]|$)")
+    in_block = False
+    for raw in text.replace("\\", "/").splitlines():
+        if header.match(raw):
+            in_block = True
+            continue
+        if in_block:
+            if numbered.match(raw):
+                return True
+            if raw.strip() and not re.match(r"^\s*(?:L)?\d", raw):  # 다음 제목 (줄번호로 시작하지 않는 줄)
+                in_block = header.match(raw) is not None
+    return False
 
 
 @dataclass

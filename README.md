@@ -25,30 +25,73 @@ If compression drops the one line of a stack trace the agent needed, you saved t
 
 Token counts: **o200k_base (not Claude's tokenizer, approximate)**
 
-| Tool | Method | Samples | Token reduction (tiktoken-o200k_base, total / median) | UTF-8 bytes reduction | Strict preservation | Recoverable preservation | Samples losing a required fact | Deterministic |
-|---|---|---|---|---|---|---|---|---|
-| *identity (no compression)* | identity | 53 | 0.0% / 0.0% | 0.0% | 100.0% | 100.0% | 0 / 53 | yes |
+| Tool | Method | Samples | Token reduction, median per sample (tiktoken-o200k_base) | Token reduction, total | UTF-8 bytes reduction (median) | Samples grown | Strict preservation | Recoverable preservation | Samples losing a required fact | Deterministic |
+|---|---|---|---|---|---|---|---|---|---|---|
+| *identity (no compression)* | identity | 53 | **0.0%** | 0.0% | 0.0% | 0 / 53 | 100.0% | 100.0% | 0 / 53 | yes |
+| squeez | fixture | 53 | **76.7%** | 91.3% | 80.6% | 0 / 53 | 36.8% | 99.8% | 33 / 53 | yes |
+| headroom | snapshot | 53 | **0.0%** | 5.4% | 0.0% | 0 / 53 | 98.0% | 99.7% | 7 / 53 | yes |
+| rtk | fixture | 53 | **0.0%** | 63.6% | 0.0% | 7 / 53 | 74.6% | 83.9% | 20 / 53 | **no** |
 
-- Corpus: 53 samples (digest `205d6e87675d`), run `20261129T174331Z-corpus-944828`, each tool run 3× for the determinism check.
+- Ranked by the median per-sample token reduction, so a few very large samples do not decide the order. "Total" weights samples by size (1 - Σafter / Σbefore). "Samples grown" counts samples whose output had more tokens after compression than before.
+- Corpus: 53 samples (digest `8a684e166856`), runs `20261130T020029Z-corpus-e65708, 20261130T022321Z-corpus-078485, 20261130T022321Z-corpus-f5a73d, 20261130T030556Z-corpus-e09d64`, each tool run 3× for the determinism check.
 - Token counts use `tiktoken-o200k_base@0.14.0`, an open tokenizer used as an **approximation; it is not Claude's tokenizer**. The Anthropic token counting API was not available for this run. Reduction ratios are comparable across tools; absolute token counts differ from Claude's.
+- Fixture tools (rtk, squeez) are compared with the raw command output of the same fixture run, not with the stored snapshot. Runs whose raw output differed from the snapshot: rtk 0/53, squeez 0/53.
+- Hook tools are given each command as the recipe writes it (e.g. `python -m pip install`, `npm ls --all`); when the tool's own rewrite rule leaves a command unchanged, its output is the raw output. Passthrough samples: rtk 12/53.
+- headroom: measured as a proxy on one request whose newest turn is the command output (default `coding` profile, `cache` mode); a fresh proxy and state directory per sample, so cross-turn features are not exercised. Only the text that replaces the tool output is counted; tool definitions the proxy adds to the request (e.g. `headroom_retrieve`) are not.
+- rtk: `rtk git log` prints relative dates ("4 weeks ago"), so its output depends on the day it runs; repeats on the same day agree, a later rerun may not. `rtk pytest` runs pytest with its own options (not the recipe's `-v`), and `rtk recall` returns that run's output, so `-v` test ids are not recoverable. `rtk lint` lists rules with equal counts in a varying order, which the determinism check reports.
+- squeez: measured one command at a time with a fresh state directory, so squeez's cross-call memory (deduplicating repeated output across a session) is not exercised.
+- Determinism compares the repeats' outputs with recovery IDs masked: the hex ID inside a pointer the tool printed (e.g. `rtk recall <id>`) is usually a hash of the raw output, which contains per-run temp paths. Elapsed times (`in 0.24s`, `429ms`) are replaced by `<TIME>` in every output, raw and compressed. Token counts and preservation use the unmasked text.
 - Strict preservation counts required facts still present in the compressed output. Recoverable preservation also counts facts the tool lets an agent get back through a pointer in its output, verified at measurement time.
 - Any "subscription usage saved" figure is an **estimate based on tokens**; Anthropic does not publish how subscription limits are calculated.
 
 **By output type**
 
-| Tool | Output type | Samples | Token reduction (total / median) | Strict | Recoverable |
-|---|---|---|---|---|---|
-| identity | eslint | 5 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | find | 3 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | git-diff | 2 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | git-log | 7 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | git-show | 3 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | grep | 3 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | ls | 3 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | npm | 6 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | pip-install | 6 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | pytest-failure | 10 | 0.0% / 0.0% | 100.0% | 100.0% |
-| identity | tsc | 5 | 0.0% / 0.0% | 100.0% | 100.0% |
+| Tool | Output type | Samples | Token reduction (median / total) | Samples grown | Strict | Recoverable |
+|---|---|---|---|---|---|---|
+| headroom | eslint | 5 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| headroom | find | 3 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| headroom | git-diff | 2 | 0.8% / 1.6% | 0 | 99.2% | 100.0% |
+| headroom | git-log | 7 | 0.0% / 6.0% | 0 | 95.7% | 100.0% |
+| headroom | git-show | 3 | 0.8% / 1.4% | 0 | 100.0% | 100.0% |
+| headroom | grep | 3 | 33.5% / 36.7% | 0 | 100.0% | 100.0% |
+| headroom | ls | 3 | 0.9% / 0.6% | 0 | 100.0% | 100.0% |
+| headroom | npm | 6 | 2.4% / 0.4% | 0 | 100.0% | 100.0% |
+| headroom | pip-install | 6 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| headroom | pytest-failure | 10 | 3.0% / 4.8% | 0 | 95.4% | 97.7% |
+| headroom | tsc | 5 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | eslint | 5 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | find | 3 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | git-diff | 2 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | git-log | 7 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | git-show | 3 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | grep | 3 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | ls | 3 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | npm | 6 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | pip-install | 6 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | pytest-failure | 10 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| identity | tsc | 5 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| rtk | eslint | 5 | 2.8% / 7.6% | 2 | 60.6% | 100.0% |
+| rtk | find | 3 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| rtk | git-diff | 2 | 56.7% / 86.2% | 0 | 32.0% | 32.0% |
+| rtk | git-log | 7 | 0.0% / 25.2% | 0 | 100.0% | 100.0% |
+| rtk | git-show | 3 | 14.6% / 9.4% | 0 | 100.0% | 100.0% |
+| rtk | grep | 3 | 54.6% / 54.0% | 0 | 88.0% | 100.0% |
+| rtk | ls | 3 | 88.0% / 88.4% | 0 | 13.4% | 100.0% |
+| rtk | npm | 6 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| rtk | pip-install | 6 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| rtk | pytest-failure | 10 | 94.6% / 95.0% | 0 | 50.8% | 54.6% |
+| rtk | tsc | 5 | -27.5% / -15.3% | 5 | 100.0% | 100.0% |
+| squeez | eslint | 5 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| squeez | find | 3 | 72.8% / 74.9% | 0 | 38.6% | 100.0% |
+| squeez | git-diff | 2 | 49.7% / 98.3% | 0 | 11.5% | 100.0% |
+| squeez | git-log | 7 | 83.8% / 83.6% | 0 | 17.3% | 100.0% |
+| squeez | git-show | 3 | 46.1% / 66.1% | 0 | 54.5% | 81.8% |
+| squeez | grep | 3 | 93.3% / 93.0% | 0 | 2.0% | 100.0% |
+| squeez | ls | 3 | 83.1% / 82.9% | 0 | 7.5% | 100.0% |
+| squeez | npm | 6 | 56.1% / 94.7% | 0 | 10.0% | 100.0% |
+| squeez | pip-install | 6 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
+| squeez | pytest-failure | 10 | 95.8% / 93.6% | 0 | 74.6% | 100.0% |
+| squeez | tsc | 5 | 0.0% / 0.0% | 0 | 100.0% | 100.0% |
 
 <!-- sob:leaderboard:end -->
 

@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import sys
 import uuid
 from dataclasses import asdict, dataclass, field
@@ -52,6 +53,7 @@ class MeasureRow:
     baseline_source: str = "snapshot"
     baseline_sha256: str = ""
     baseline_matches_snapshot: bool = True
+    tool_command: str | None = None  # 픽스처 도구가 실제로 실행한 명령 ("(passthrough) ..."면 도구가 손대지 않음)
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, sort_keys=True)
@@ -65,13 +67,29 @@ def corpus_digest(samples: list[Sample]) -> str:
     return h.hexdigest()
 
 
+_POINTER_ID = re.compile(r"[0-9a-f]{6,64}")
+
+
+def mask_recovery_ids(text: str, pointers: list[str]) -> str:
+    """결정성 비교용: 도구가 선언한 복구 포인터 안의 ID(16진 해시)를 <ID>로 가린다. 모든 도구에 같은 규칙.
+
+    복구 ID는 보통 원본의 해시라, 원본에 실행마다 다른 값(임시 폴더 경로, 경과 시간)이 있으면 ID도 바뀐다.
+    도구 출력의 내용이 같은데 ID만 다른 것을 비결정으로 세지 않는다. 토큰 수·보존율은 가리지 않은 원래 텍스트로 잰다.
+    """
+    for p in pointers:
+        for pid in _POINTER_ID.findall(p):
+            text = text.replace(pid, "<ID>")
+    return text
+
+
 def measure_one(sample: Sample, comp: Compressor, counters: CounterSet, run_id: str,
                 repeats: int = 3) -> MeasureRow:
     outs = [comp.compress(sample) for _ in range(repeats)]
     first = outs[0]
     # 픽스처 방식이면 도구가 실행한 그 픽스처의 원본 출력·정답과 비교한다 (저장된 스냅샷이 아니라)
     base = first.baseline or sample
-    shas = {(sha256_text(o.text), sha256_text((o.baseline or sample).output)) for o in outs}
+    shas = {(sha256_text(mask_recovery_ids(o.text, o.pointers)), sha256_text((o.baseline or sample).output))
+            for o in outs}
     strict = preservation(base.facts, [first.text])
     recov = preservation(base.facts, [first.text, *first.recovered])
     return MeasureRow(
@@ -96,6 +114,7 @@ def measure_one(sample: Sample, comp: Compressor, counters: CounterSet, run_id: 
         baseline_source="fixture" if first.baseline is not None else "snapshot",
         baseline_sha256=sha256_text(base.output),
         baseline_matches_snapshot=base.output == sample.output,
+        tool_command=first.command,
     )
 
 
@@ -105,6 +124,10 @@ def run_measure(samples: list[Sample], compressors: list[Compressor], counters: 
 
     if not samples:
         raise ValueError("no samples to measure")
+    if os.environ.get("SOB_REQUIRE_NO_NETWORK") == "1":
+        ifaces = observed_interfaces()
+        if ifaces is None or set(ifaces) - {"lo"}:  # fail-closed: 네트워크가 실제로 꺼져 있어야 잰다
+            raise ValueError(f"network is not disabled in this container (interfaces: {ifaces})")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = f"{stamp}-corpus-{uuid.uuid4().hex[:6]}"
     out_dir = Path(out_dir)
@@ -142,6 +165,58 @@ def load_run(path: Path) -> tuple[list[dict], dict]:
     rows = [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
     meta = json.loads(Path(str(path)[: -len(".jsonl")] + ".meta.json").read_text(encoding="utf-8"))
     return rows, meta
+
+
+def merge_runs(paths: list[Path], keep: dict[Path, set[str]] | None = None) -> tuple[list[dict], dict]:
+    """도구마다 다른 이미지에서 잰 실행들을 한 표로 합친다. 같은 corpus·같은 카운터·같은 반복 수여야 한다.
+    keep[path]가 있으면 그 실행에서 그 도구들만 쓴다."""
+    loaded = []
+    for p in paths:
+        rows, m = load_run(p)
+        if keep is not None and p in keep:
+            rows = [r for r in rows if r["tool"] in keep[p]]
+            m = dict(m, tools=[d for d in m["tools"] if d["name"] in keep[p]])
+        loaded.append((rows, m))
+    if not loaded:
+        raise ValueError("no runs to merge")
+    base = loaded[0][1]
+    for _, m in loaded[1:]:
+        for key in ("corpus_digest", "repeats"):
+            if m[key] != base[key]:
+                raise ValueError(f"cannot merge runs with different {key}: {base['run_id']} vs {m['run_id']}")
+        if m["counters"]["headline"]["id"] != base["counters"]["headline"]["id"]:
+            raise ValueError(f"cannot merge runs counted with different counters: {base['run_id']} vs {m['run_id']}")
+    seen: set[str] = set()
+    for rows, m in loaded:
+        tools = {r["tool"] for r in rows}
+        if tools & seen:
+            raise ValueError(f"tool measured in more than one run: {sorted(tools & seen)}")
+        seen |= tools
+    meta = dict(base)
+    meta["run_id"] = ", ".join(m["run_id"] for _, m in loaded)
+    meta["tools"] = [d for _, m in loaded for d in m["tools"]]
+    meta["runs"] = [{"run_id": m["run_id"], "tools": [d["name"] for d in m["tools"]], "runtime": m["runtime"]}
+                    for _, m in loaded]
+    return [r for rows, _ in loaded for r in rows], meta
+
+
+def latest_runs_per_tool(out_dir: Path) -> dict[Path, set[str]]:
+    """도구마다 가장 최근 실행 (가장 최근 실행과 같은 corpus digest만). {실행: 그 실행에서 쓸 도구}"""
+    runs = sorted(Path(out_dir).glob("*-corpus-*.jsonl"))
+    if not runs:
+        raise FileNotFoundError(f"no corpus runs in {out_dir}")
+    digest = load_run(runs[-1])[1]["corpus_digest"]
+    pick: dict[str, Path] = {}
+    for p in runs:
+        _, m = load_run(p)
+        if m["corpus_digest"] != digest:
+            continue
+        for d in m["tools"]:
+            pick[d["name"]] = p
+    out: dict[Path, set[str]] = {}
+    for tool, p in pick.items():
+        out.setdefault(p, set()).add(tool)
+    return dict(sorted(out.items()))
 
 
 def latest_run(out_dir: Path) -> Path:

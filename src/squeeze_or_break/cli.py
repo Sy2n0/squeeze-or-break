@@ -204,19 +204,34 @@ def corpus_measure(
     if docker:
         from . import containers as C
 
-        try:
-            d = C.docker_bin()
-            ref, info = C.ensure_image(d, C.RUNTIME, Path(".").resolve())
-        except C.ContainerError as e:
-            typer.secho(f"error: {e}", fg="red", err=True)
-            raise typer.Exit(2)
-        cmd = ["python", "-m", "squeeze_or_break.cli", "corpus", "measure", "--repeats", str(repeats),
-               "--root", root.as_posix(), "--out", out.as_posix()]
+        from .corpus.compressors import COMPRESSORS
+
+        groups: dict[str | None, list[str]] = {}
         for t in tools:
-            cmd += ["--tool", t]
-        args = C.run_args(d, ref, Path(".").resolve(), cmd, image_info=info, network="none",
-                          env={"SOB_COLLECTOR_RUNTIME": "docker"})
-        raise typer.Exit(subprocess.run(args).returncode)
+            if t not in COMPRESSORS:
+                typer.secho(f"error: unknown compressor {t!r} (available: {sorted(COMPRESSORS)})", fg="red", err=True)
+                raise typer.Exit(2)
+            groups.setdefault(COMPRESSORS[t].image, []).append(t)
+        # 도구마다 자기 이미지(sob-tool-<name>)에서 잰다. 이미지가 다르면 실행(run_id)도 따로 생기고,
+        # `sob corpus report`가 도구별 최신 실행을 합친다. 측정 컨테이너는 항상 --network none.
+        for image, names in groups.items():
+            try:
+                d = C.docker_bin()
+                spec = C.RUNTIME if image is None else C.TOOLS[image]
+                ref, info = C.ensure_image(d, spec, Path(".").resolve())
+            except (C.ContainerError, KeyError) as e:
+                typer.secho(f"error: {e}", fg="red", err=True)
+                raise typer.Exit(2)
+            cmd = ["python", "-m", "squeeze_or_break.cli", "corpus", "measure", "--repeats", str(repeats),
+                   "--root", root.as_posix(), "--out", out.as_posix()]
+            for t in names:
+                cmd += ["--tool", t]
+            args = C.run_args(d, ref, Path(".").resolve(), cmd, image_info=info, network="none",
+                              env={"SOB_COLLECTOR_RUNTIME": "docker", "SOB_REQUIRE_NO_NETWORK": "1"})
+            code = subprocess.run(args).returncode
+            if code != 0:
+                raise typer.Exit(code)
+        raise typer.Exit(0)
 
     from .corpus import load_corpus
     from .corpus.compressors import get_compressor
@@ -235,17 +250,25 @@ def corpus_measure(
 
 @corpus_app.command("report")
 def corpus_report(
-    run: Optional[Path] = typer.Argument(None, help="Run JSONL (default: latest in results/corpus)."),
+    run: Optional[list[Path]] = typer.Argument(
+        None, help="Run JSONL files to combine (default: the latest run of each tool in results/corpus)."),
     out: Path = typer.Option(Path("results/corpus"), help="Results directory."),
     categories: bool = typer.Option(False, help="Also show the per-category table."),
     readme: bool = typer.Option(False, help="Write the table into README.md between the markers."),
 ) -> None:
-    """Render the leaderboard from a corpus run (never write numbers by hand)."""
-    from .corpus.measure import latest_run, load_run
+    """Render the leaderboard from corpus runs (never write numbers by hand)."""
+    from .corpus.measure import latest_runs_per_tool, merge_runs
     from .corpus.report import render, render_categories, render_full, update_readme
 
-    path = run or latest_run(out)
-    rows, meta = load_run(path)
+    try:
+        if run:
+            rows, meta = merge_runs(list(run))
+        else:
+            keep = latest_runs_per_tool(out)
+            rows, meta = merge_runs(list(keep), keep)
+    except (ValueError, FileNotFoundError) as e:
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
     typer.echo(render(rows, meta))
     if categories:
         typer.echo("\n" + render_categories(rows, meta))
@@ -253,7 +276,7 @@ def corpus_report(
     if readme:
         p = Path("README.md")
         p.write_text(update_readme(p.read_text(encoding="utf-8"), table), encoding="utf-8", newline="\n")
-        typer.echo(f"\nREADME.md leaderboard updated from {path.as_posix()}")
+        typer.echo(f"\nREADME.md leaderboard updated from {meta['run_id']}")
 
 
 @corpus_app.command("list")
