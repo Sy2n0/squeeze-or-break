@@ -1,4 +1,4 @@
-"""교체 가능한 토큰 카운터와 카운터별 캐시."""
+"""Swappable token counters and per-counter caches."""
 
 import json
 from pathlib import Path
@@ -55,10 +55,10 @@ def test_cache_is_separate_per_counter_and_avoids_recount(tmp_path):
     cs = CounterSet(a, [b], tmp_path)
     assert cs.counts("one two three") == {"tok-a@1": 3, "tok-b@2": 3}
     cs.counts("one two three")
-    assert (a.calls, b.calls) == (1, 1)  # 두 번째는 캐시
+    assert (a.calls, b.calls) == (1, 1)  # the second time comes from the cache
     cs.save()
     assert sorted(p.name for p in tmp_path.iterdir()) == ["tok-a@1.jsonl", "tok-b@2.jsonl"]
-    # 다시 읽어도 같은 값, 다른 카운터의 값은 섞이지 않는다
+    # reading again gives the same values, and values of different counters never mix
     cache = TokenCache(tmp_path, "tok-a@1")
     assert list(cache.data.values()) == [3]
     a2 = CallCounter("tok-a@1")
@@ -95,8 +95,8 @@ def test_tiktoken_counter_id_label_and_values():
     assert c.id == f"tiktoken-o200k_base@{tiktoken.__version__}"
     assert "not Claude's tokenizer" in c.label and c.kind == "approx"
     assert c.count("hello world") == 2
-    assert c.count("<|endoftext|>") > 1  # 특수 토큰 문자열도 평범한 텍스트로 센다
-    assert c.count("같은 입력") == c.count("같은 입력")
+    assert c.count("<|endoftext|>") > 1  # special-token strings are counted as plain text
+    assert c.count("même entrée ☃") == c.count("même entrée ☃")
 
 
 @needs_vocab
@@ -122,7 +122,7 @@ def test_anthropic_counter_subtracts_message_overhead(monkeypatch):
         c = AnthropicCounter("anthropic-claude-sonnet-5-5", "claude-sonnet-5-5", base_url=up.url)
         assert c.count("abcd") == 4  # (7+4) - ((7+1) - 1)
         assert c.id == "anthropic-count-tokens@claude-sonnet-5-5" and c.kind == "estimate"
-        assert len(up.received) == 2  # 차감값은 한 번만 잰다
+        assert len(up.received) == 2  # the overhead is measured only once
         c.count("xyz")
         assert len(up.received) == 3
 

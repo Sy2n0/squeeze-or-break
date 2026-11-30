@@ -1,16 +1,16 @@
-"""커밋 전 개인정보 검사 (fail-closed).
+"""Pre-commit privacy check (fail-closed).
 
-원칙: 검사할 수 없으면 통과가 아니라 오류다.
-- 사용자명·호스트명·홈 경로를 못 얻거나 너무 짧으면(→ 빈 패턴) 오류(종료 코드 2)로 멈춘다.
-- 패턴을 만든 뒤, 각 패턴이 자기 식별자를 넣은 카나리 문장을 실제로 잡는지 먼저 확인한다.
-  못 잡으면 검사기가 고장 난 것이므로 오류로 멈춘다.
-- 찾은 값은 출력하지 않는다 (파일·줄 번호와 종류만).
+Principle: if it cannot check, that is an error, not a pass.
+- If the user name, host name or home path cannot be obtained or is too short (-> empty pattern), stop with an error (exit 2).
+- After building the patterns, first check that each one catches a canary sentence containing its own identifier.
+  If not, the checker is broken, so stop with an error.
+- Matched values are never printed (only file, line number and kind).
 
-검사 범위
-- 스테이징된 모든 텍스트 파일: 이 PC의 사용자명, 호스트명, 홈 경로
-- corpus/ 아래 파일: 위 + 이메일 형태 문자열 + corpus 불변 조건(verify)
+Scope
+- every staged text file: this machine's user name, host name, home path
+- files under corpus/: the above + email-like strings + corpus invariants (verify)
 
-종료 코드: 0 깨끗함, 1 발견, 2 검사 불가(오류). git pre-commit hook(.githooks/pre-commit)은 0이 아니면 커밋을 막는다.
+Exit codes: 0 clean, 1 findings, 2 cannot check (error). The git pre-commit hook (.githooks/pre-commit) blocks the commit unless 0.
 """
 
 from __future__ import annotations
@@ -28,19 +28,19 @@ from pathlib import Path
 from .corpus.scrub import EMAIL_RE, _path_variants
 
 MIN_IDENTIFIER_LEN = 3
-EXTRA_ENV = "SOB_PRIVACY_EXTRA"  # 쉼표로 구분한 추가 식별자 (더하기만 가능, 빼기 불가)
+EXTRA_ENV = "SOB_PRIVACY_EXTRA"  # extra comma-separated identifiers (can only add, never remove)
 CORPUS_PREFIX = "corpus/"
 
 
 class PrivacyCheckError(RuntimeError):
-    """검사를 할 수 없는 상태. 통과로 취급하지 않는다."""
+    """The check cannot run. Never treated as a pass."""
 
 
 @dataclass(frozen=True)
 class Pattern:
-    label: str  # 출력용 종류 이름 (값은 출력하지 않는다)
+    label: str  # kind name for output (the value itself is never printed)
     regex: re.Pattern
-    canary: str  # 이 패턴이 반드시 잡아야 하는 문장
+    canary: str  # a sentence this pattern must catch
 
 
 @dataclass(frozen=True)
@@ -71,7 +71,7 @@ def machine_patterns(
     home: str | None = None,
     extra: list[str] | None = None,
 ) -> list[Pattern]:
-    """이 PC를 식별하는 값으로 패턴을 만든다. 어느 하나라도 못 얻으면 PrivacyCheckError."""
+    """Build patterns from values that identify this machine. PrivacyCheckError if any of them cannot be obtained."""
     user = _require(user if user is not None else _safe(getpass.getuser), "user name")
     host = _require(host if host is not None else _safe(socket.gethostname), "host name")
     home = _require(home if home is not None else _safe(lambda: str(Path.home())), "home directory")
@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     except PrivacyCheckError as e:
         print(f"sob privacy: ERROR: {e}", file=sys.stderr)
         return 2
-    except Exception as e:  # 예상 못 한 실패도 통과가 아니다
+    except Exception as e:  # an unexpected failure is not a pass either
         print(f"sob privacy: ERROR: unexpected {type(e).__name__}: {e}", file=sys.stderr)
         return 2
     for f in findings:

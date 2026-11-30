@@ -20,7 +20,7 @@ def parse_all(chunks):
     return out
 
 
-# --- SSE 파서 ----------------------------------------------------------------
+# --- SSE parser ----------------------------------------------------------------
 
 
 def test_sse_basic_and_multiline_data_and_comments():
@@ -42,11 +42,11 @@ def test_sse_any_split_gives_same_events():
     raw = streaming_events().replace(b"\n", b"\r\n")
     whole = parse_all([raw])
     assert parse_all(split_awkwardly(raw)) == whole
-    assert parse_all([bytes([b]) for b in raw]) == whole  # 한 바이트씩
-    assert any("안녕" in e.data for e in whole)  # UTF-8 문자 중간에서 잘려도 깨지지 않는다
+    assert parse_all([bytes([b]) for b in raw]) == whole  # one byte at a time
+    assert any("☃ 🌍" in e.data for e in whole)  # cutting mid UTF-8 character does not corrupt it
 
 
-# --- usage 병합 --------------------------------------------------------------
+# --- usage merging --------------------------------------------------------------
 
 
 def test_merge_delta_overwrites_non_null_and_keeps_missing():
@@ -66,13 +66,13 @@ def test_multiple_message_deltas_are_cumulative_not_summed():
     acc = feed(streaming_events(deltas=[{"output_tokens": 10}, {"output_tokens": 30}]))
     u = acc.usage()
     assert acc.complete
-    assert u.output_tokens == 30  # 합산했다면 41(1+10+30)
+    assert u.output_tokens == 30  # would be 41 (1+10+30) if added up
     assert u.input_tokens == 25 and u.cache_read_tokens == 5000 and u.cache_write_tokens == 1000
     assert (u.cache_write_5m_tokens, u.cache_write_1h_tokens) == (1000, 0)
 
 
 def test_delta_can_update_input_and_cache_fields():
-    # 서버 도구 사용 시 문서 예시처럼 delta에서 input_tokens가 바뀐다
+    # with server tool use, input_tokens changes in the delta, as in the docs' example
     acc = feed(streaming_events(deltas=[{"input_tokens": 10682, "cache_read_input_tokens": 0,
                                          "cache_creation_input_tokens": 0, "output_tokens": 510,
                                          "server_tool_use": {"web_search_requests": 1}}]))
@@ -105,7 +105,7 @@ def test_parse_json_response():
                        "usage": {"input_tokens": 3, "output_tokens": 4}}).encode()
     p = parse_json_response(body)
     assert p.complete and p.usage == Usage(input_tokens=3, output_tokens=4)
-    assert p.usage.cache_write_5m_tokens is None  # 분해값이 없으면 None
+    assert p.usage.cache_write_5m_tokens is None  # None without the breakdown
     err = parse_json_response(b'{"type":"error","error":{"type":"overloaded_error"}}')
     assert err.error == "api_error:overloaded_error" and err.usage is None
     assert parse_json_response(b"not json").error == "bad_json_response"

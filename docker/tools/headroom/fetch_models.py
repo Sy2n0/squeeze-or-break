@@ -1,10 +1,10 @@
-"""models.lock.json에 적힌 HF 모델 파일을 고정 커밋으로 받고 sha256을 검증한다 (이미지 빌드 때만, 네트워크 허용).
+"""Fetch the HF model files listed in models.lock.json at their pinned commits and verify sha256 (image build only, network allowed).
 
     python fetch_models.py models.lock.json
 
-lock 형식: {"models": [{"repo": "...", "revision": "<40자 커밋 SHA>", "license": "...",
-                        "files": {"<저장소 안 경로>": "<sha256>"}}]}
-해시가 다르거나 revision이 40자 SHA가 아니면 실패한다. 캐시 위치는 HF_HOME (Headroom의 cache-only 읽기와 같은 배치).
+lock format: {"models": [{"repo": "...", "revision": "<40-char commit SHA>", "license": "...",
+                          "files": {"<path in repo>": "<sha256>"}}]}
+Fails if a hash differs or a revision is not a 40-char SHA. Cache location is HF_HOME (the layout Headroom's cache-only reader expects).
 """
 
 import hashlib
@@ -42,7 +42,7 @@ def main(lock_path: str) -> int:
             if got != want:
                 print(f"{url}: sha256 {got} != {want}", file=sys.stderr)
                 return 1
-            (cache / hashlib.sha1(url.encode()).hexdigest()).write_bytes(data)  # tiktoken의 캐시 파일 이름 규칙
+            (cache / hashlib.sha1(url.encode()).hexdigest()).write_bytes(data)  # tiktoken's cache file naming rule
             print(f"ok {url}")
     return 0
 

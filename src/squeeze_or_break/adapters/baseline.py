@@ -1,4 +1,4 @@
-"""압축 없음. 모든 도구의 비교 기준."""
+"""No compression. The baseline for every tool."""
 
 from __future__ import annotations
 

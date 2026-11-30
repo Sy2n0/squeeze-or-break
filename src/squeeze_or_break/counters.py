@@ -1,15 +1,15 @@
-"""교체 가능한 토큰 카운터와 카운터별 캐시.
+"""Swappable token counters with a cache per counter.
 
-카운터 종류 (kind)
-- exact:    바이트 수처럼 정의상 정확한 값
-- approx:   Claude 토크나이저가 아닌 근사치 (tiktoken o200k_base)
-- estimate: Anthropic 토큰 카운팅 API 값 (문서상 "estimate")
+Counter kinds (kind)
+- exact:    exact by definition, like byte counts
+- approx:   an approximation that is not Claude's tokenizer (tiktoken o200k_base)
+- estimate: the Anthropic token counting API (documented as an "estimate")
 
-카운터 id에는 버전·모델이 들어간다 (예: tiktoken-o200k_base@0.14.0). 캐시 파일은 id마다 따로라서
-토크나이저나 모델이 바뀌어도 이전 값과 섞이지 않는다.
+Counter ids include the version and model (e.g. tiktoken-o200k_base@0.14.0). Each id has its own cache file, so
+values never mix when the tokenizer or model changes.
 
-오프라인 원칙: tiktoken 어휘 파일은 `sob tokens fetch`로만 받는다. 셀 때 파일이 없거나 해시가 다르면
-몰래 내려받지 않고 오류로 멈춘다 (fail-closed).
+Offline rule: tiktoken vocab files are downloaded only by `sob tokens fetch`. If the file is missing or its hash differs
+when counting, nothing is downloaded silently; counting stops with an error (fail-closed).
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ def sha256_text(text: str) -> str:
 
 
 class Counter(ABC):
-    name: str  # 설정 이름 (예: tiktoken-o200k_base)
+    name: str  # config name (e.g. tiktoken-o200k_base)
     kind: str  # exact | approx | estimate
     cacheable: bool = True
 
@@ -59,7 +59,7 @@ class Counter(ABC):
 
 class BytesCounter(Counter):
     kind = "exact"
-    cacheable = False  # 계산이 자명하다
+    cacheable = False  # trivial to compute
 
     def __init__(self, name: str = "utf8-bytes") -> None:
         self.name = name
@@ -99,7 +99,7 @@ class TiktokenCounter(Counter):
         return self.vocab_dir / f"{self.encoding}.tiktoken"
 
     def fetch(self) -> Path:
-        """어휘 파일을 받는다 (네트워크가 필요한 유일한 단계). sha256이 다르면 저장하지 않는다."""
+        """Download the vocab file (the only step that needs the network). Not saved if the sha256 differs."""
         with urllib.request.urlopen(self.url, timeout=120) as r:
             data = r.read()
         got = hashlib.sha256(data).hexdigest()
@@ -126,14 +126,14 @@ class TiktokenCounter(Counter):
         real_loader = openai_public.load_tiktoken_bpe
 
         def local_loader(blobpath: str, expected_hash: str | None = None):
-            # 공식 정의(정규식·특수 토큰)는 그대로 쓰고, 어휘 파일 위치만 로컬 캐시로 바꾼다.
+            # Keep the official definition (regex, special tokens); only the vocab file location becomes the local cache.
             if blobpath != self.url or (expected_hash and expected_hash != self.sha256):
                 raise CounterError(f"tiktoken asked for {blobpath}; config pins {self.url}")
             return real_loader(str(p), expected_hash=expected_hash)
 
         openai_public.load_tiktoken_bpe = local_loader
-        # 로컬 파일을 읽으므로 tiktoken 자체 캐시는 쓰지 않는다 (빈 값이면 캐시를 끈다). 환경의 TIKTOKEN_CACHE_DIR
-        # (예: 도구 이미지가 도구용으로 둔 읽기 전용 폴더)에 쓰려다 실패하지 않게.
+        # A local file is read, so tiktoken's own cache is not used (an empty value disables it). This avoids writing to
+        # TIKTOKEN_CACHE_DIR from the environment (e.g. a read-only folder a tool image sets for the tool).
         old_cache = os.environ.get("TIKTOKEN_CACHE_DIR")
         os.environ["TIKTOKEN_CACHE_DIR"] = ""
         try:
@@ -147,15 +147,15 @@ class TiktokenCounter(Counter):
         return self._enc
 
     def count(self, text: str) -> int:
-        # 샘플은 명령 출력 텍스트다. 특수 토큰 문자열이 들어 있어도 평범한 텍스트로 센다.
+        # Samples are command output. Special-token strings in them are counted as plain text.
         return len(self._encoding().encode(text, disallowed_special=()))
 
 
 class AnthropicCounter(Counter):
-    """Anthropic 토큰 카운팅 API. 메시지 형식으로만 셀 수 있으므로 형식 자체의 토큰을 뺀다.
+    """Anthropic token counting API. It only counts messages, so the tokens of the message format are subtracted.
 
     count(text) = count_tokens([user: text]) - overhead
-    overhead    = count_tokens([user: "."]) - 1   ("." 한 글자를 1토큰으로 보고 형식 몫을 구한다)
+    overhead    = count_tokens([user: "."]) - 1   (the single "." counts as 1 token; the rest is the format)
     """
 
     kind = "estimate"
@@ -190,7 +190,7 @@ class AnthropicCounter(Counter):
 
 
 class TokenCache:
-    """카운터 하나의 캐시: <cache_dir>/<counter id>.jsonl, 한 줄에 {sha256, count}."""
+    """Cache of one counter: <cache_dir>/<counter id>.jsonl, one {sha256, count} per line."""
 
     def __init__(self, cache_dir: Path, counter_id: str) -> None:
         self.path = Path(cache_dir) / f"{counter_id}.jsonl"
@@ -206,7 +206,7 @@ class TokenCache:
         if not self.dirty:
             return
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        # 다른 측정(다른 도구 이미지)이 같은 캐시를 동시에 쓸 수 있다. 디스크의 최신 내용과 합친 뒤 통째로 바꾼다.
+        # Other measurements (other tool images) may write the same cache at the same time. Merge with the latest file on disk, then replace it.
         merged = dict(self.data)
         if self.path.is_file():
             for line in self.path.read_text(encoding="utf-8").splitlines():

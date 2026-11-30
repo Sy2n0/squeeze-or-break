@@ -1,4 +1,4 @@
-"""meter 기록 스키마(요청 한 건 = JSONL 한 줄)와 태스크 단위 집계."""
+"""Meter record schema (one request = one JSONL line) and per-task aggregation."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ TAG_PREFIX = "_sob"
 
 @dataclass(frozen=True)
 class Tag:
-    """요청이 어느 run / task / repeat에 속하는지."""
+    """Which run / task / repeat a request belongs to."""
 
     run_id: str
     task_id: str
@@ -24,7 +24,7 @@ class Tag:
 
     @classmethod
     def split_path(cls, raw_path: str) -> tuple["Tag | None", str]:
-        """`/_sob/<run>/<task>/<repeat>/rest?q` → (Tag, `/rest?q`). 태그가 없으면 (None, 원래 경로)."""
+        """`/_sob/<run>/<task>/<repeat>/rest?q` -> (Tag, `/rest?q`). Without a tag: (None, the original path)."""
         path, sep, query = raw_path.partition("?")
         parts = path.split("/", 5)  # ["", "_sob", run, task, repeat, rest]
         if len(parts) >= 5 and parts[0] == "" and parts[1] == TAG_PREFIX and parts[4].isdigit():
@@ -41,9 +41,9 @@ class MeterRecord:
     task_id: str | None
     repeat: int | None
     method: str
-    path: str  # 업스트림으로 보낸 경로 (태그 제거 후)
+    path: str  # path sent upstream (after removing the tag)
     status: int | None
-    metered: bool  # POST /v1/messages 인가 (토큰·비용 집계 대상)
+    metered: bool  # whether it is POST /v1/messages (counted for tokens and cost)
     stream: bool
     model: str | None = None
     message_id: str | None = None
@@ -57,7 +57,7 @@ class MeterRecord:
     service_tier: str | None = None
     speed: str | None = None
     inference_geo: str | None = None
-    request_model: str | None = None  # 요청 본문의 model (model은 응답 기준)
+    request_model: str | None = None  # model in the request body (model is taken from the response)
     request_speed: str | None = None
     request_inference_geo: str | None = None
     usage_complete: bool = False
@@ -70,10 +70,10 @@ class MeterRecord:
     ttfb_s: float | None = None
     request_bytes: int = 0
     response_bytes: int = 0
-    request_headers: dict[str, str] = field(default_factory=dict)  # 허용 목록만
-    response_headers: dict[str, str] = field(default_factory=dict)  # 허용 목록만
+    request_headers: dict[str, str] = field(default_factory=dict)  # allowlisted only
+    response_headers: dict[str, str] = field(default_factory=dict)  # allowlisted only
     raw_usage: dict[str, Any] = field(default_factory=dict)
-    body_files: dict[str, str] | None = None  # 로컬 디버깅용 본문 위치 (공개 결과 밖)
+    body_files: dict[str, str] | None = None  # body locations for local debugging (outside public results)
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False)
@@ -112,7 +112,7 @@ class MeterTotals:
 
 
 def aggregate(records: Iterable[MeterRecord]) -> MeterTotals:
-    """한 태스크 실행에 속한 기록들을 합친다. 비용을 못 매긴 요청이 하나라도 있으면 cost=None."""
+    """Combine the records of one task run. cost=None if any request could not be priced."""
     t = MeterTotals()
     warnings: set[str] = set()
     for r in records:

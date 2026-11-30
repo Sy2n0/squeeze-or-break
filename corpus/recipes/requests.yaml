@@ -1,4 +1,4 @@
-# requests (Apache-2.0). git 출력과 큰 ls/find/grep 출력.
+# requests (Apache-2.0). git output and large ls/find/grep output.
 id: requests
 repo: https://github.com/psf/requests.git
 commit: 3c7baaa05ab4aa49cc819ce3a819d260de19c157

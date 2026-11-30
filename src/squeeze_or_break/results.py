@@ -1,7 +1,7 @@
-"""결과 스키마와 저장.
+"""Result schema and storage.
 
-- 실행 한 건 = JSONL 한 줄 (`RunResult`)
-- 한 번의 `sob run` 호출 = `run_id` 하나. 재현 정보는 `<run_id>.meta.json`에 따로 둔다.
+- one run = one JSONL line (`RunResult`)
+- one `sob run` call = one `run_id`. Reproducibility info goes separately into `<run_id>.meta.json`.
 """
 
 from __future__ import annotations
@@ -32,13 +32,13 @@ class RunResult:
     cache_read_tokens: int = 0
     cache_write_tokens: int = 0
     api_requests: int = 0
-    cost_usd: float | None = 0.0  # None: 가격을 매길 수 없는 요청이 섞임 (meter 경고 참조)
+    cost_usd: float | None = 0.0  # None: some requests could not be priced (see meter warnings)
     wall_time_s: float = 0.0
     error: str | None = None
     warnings: list[str] = field(default_factory=list)
     num_turns: int | None = None
-    terminal_reason: str | None = None  # 에이전트 종료 사유 (max_turns, sob_timeout 등)
-    permission_denials: int = 0  # 허용 목록 밖이라 거부된 도구 호출 수
+    terminal_reason: str | None = None  # why the agent stopped (max_turns, sob_timeout, etc.)
+    permission_denials: int = 0  # tool calls denied because they were outside the allowlist
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False)
@@ -57,7 +57,7 @@ class RunResult:
 
 @dataclass
 class RunMeta:
-    """재현에 필요한 정보. `sob run` 한 번에 하나."""
+    """Information needed to reproduce a run. One per `sob run`."""
 
     run_id: str
     sob_version: str
@@ -76,9 +76,9 @@ class RunMeta:
     platform: str
     argv: list[str] = field(default_factory=list)
     stopped_reason: str | None = None
-    meter: dict[str, Any] | None = None  # meter를 썼다면 업스트림, 가격표 기준일, 고정 조건
-    agent_info: dict[str, Any] | None = None  # 에이전트 버전·바이너리 해시·설정
-    tool_info: dict[str, Any] | None = None  # 도구 버전·추가 허용 명령
+    meter: dict[str, Any] | None = None  # if the meter was used: upstream, price table date, fixed conditions
+    agent_info: dict[str, Any] | None = None  # agent version, binary hash, settings
+    tool_info: dict[str, Any] | None = None  # tool version, extra allowed commands
 
 
 def append_results(path: Path, results: Iterable[RunResult]) -> None:
@@ -89,7 +89,7 @@ def append_results(path: Path, results: Iterable[RunResult]) -> None:
 
 
 def load_results(path: Path) -> list[RunResult]:
-    """파일 하나 또는 디렉터리 안의 모든 *.jsonl을 읽는다."""
+    """Read one file, or every *.jsonl in a directory."""
     files = sorted(path.glob("*.jsonl")) if path.is_dir() else [path]
     out: list[RunResult] = []
     for p in files:
@@ -110,7 +110,7 @@ def write_meta(path: Path, meta: RunMeta) -> None:
     )
 
 
-# --- 비밀값 마스킹 -----------------------------------------------------------
+# --- secret masking ---------------------------------------------------------------
 
 SECRET_ENV_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY")
 _SECRET_PATTERNS = [
@@ -122,7 +122,7 @@ MASK = "***MASKED***"
 
 
 def mask_secrets(text: str, env: dict[str, str] | None = None) -> str:
-    """raw 로그에 키·토큰이 남지 않도록 가린다."""
+    """Mask keys and tokens so none remain in raw logs."""
     env = os.environ if env is None else env
     for name in SECRET_ENV_VARS:
         value = env.get(name)

@@ -1,16 +1,16 @@
-"""Headroom (프록시형 도구)를 스냅샷 방식으로 잰다. 실제 API 호출은 없다.
+"""Measure Headroom (a proxy tool) with the snapshot method. No real API is called.
 
-흐름 (압축 한 번마다 새 프록시와 새 상태 폴더)
-1. 같은 프로세스 안에 가짜 Anthropic 업스트림(127.0.0.1)을 띄운다.
-2. `headroom proxy --anthropic-api-url <가짜 업스트림>`을 띄운다. 설정은 공식 기본값(savings profile `coding`,
-   mode `cache`). 바꾸는 것은 네트워크·텔레메트리 끄기뿐이다 (HEADROOM_OFFLINE=1 등, 이미지 ENV 참고).
-3. 에이전트가 명령을 실행한 직후와 같은 Messages 요청을 프록시에 보낸다:
-   user 지시 → assistant의 Bash tool_use(레시피 명령) → user의 tool_result(샘플 출력 그대로).
-4. 프록시가 업스트림으로 내보낸 요청에서 그 tool_result의 텍스트가 압축 결과다.
-5. 복구: 압축 결과에 `hash=<id>` 표시가 있으면, 가짜 업스트림이 모델처럼 `headroom_retrieve`를 호출하는 응답을
-   돌려준다. 프록시가 그 호출을 직접 처리해 원본을 넣은 후속 요청을 보내면, 그 tool_result를 되찾은 원본으로 센다.
+Flow (a new proxy and a new state folder for every compression)
+1. Start a fake Anthropic upstream (127.0.0.1) inside this process.
+2. Start `headroom proxy --anthropic-api-url <fake upstream>`. Settings are the official defaults (savings profile `coding`,
+   mode `cache`). Only network and telemetry are switched off (HEADROOM_OFFLINE=1 etc., see the image ENV).
+3. Send the proxy the Messages request an agent sends right after running a command:
+   user instruction -> assistant Bash tool_use (the recipe command) -> user tool_result (the sample output verbatim).
+4. The text of that tool_result in the request the proxy forwards upstream is the compressed output.
+5. Recovery: if the compressed output has `hash=<id>` markers, the fake upstream answers like a model, calling
+   `headroom_retrieve`. The proxy resolves the call and sends a follow-up request with the original; that tool_result counts as recovered.
 
-측정 컨테이너는 --network none이고, 프록시는 HEADROOM_OFFLINE=1·HF_HUB_OFFLINE=1로 이미지에 미리 받은 모델만 쓴다.
+The measurement container runs with --network none; the proxy uses only models pre-fetched into the image (HEADROOM_OFFLINE=1, HF_HUB_OFFLINE=1).
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ HEADROOM = os.environ.get("SOB_HEADROOM_BIN", "/opt/headroom/bin/headroom")
 HEADROOM_PY = str(Path(HEADROOM).with_name("python"))
 MODEL = "claude-sonnet-5-5"
 TOOL_ID = "toolu_sob_command_1"
-FAKE_KEY = "sob-fake-key-not-a-secret"  # 가짜 업스트림만 받는다. 실제 키가 아니다
+FAKE_KEY = "sob-fake-key-not-a-secret"  # only the fake upstream receives it; not a real key
 BASH_TOOL = {"name": "Bash", "description": "Run a shell command and return its output.",
              "input_schema": {"type": "object", "properties": {"command": {"type": "string"}},
                               "required": ["command"]}}
@@ -81,7 +81,7 @@ def find_tool_results(body: dict, ids: set[str] | None = None) -> list[tuple[str
 
 
 class FakeUpstream:
-    """가짜 Anthropic API. 받은 요청을 모두 기록하고, 첫 요청에 복구 표시가 있으면 headroom_retrieve를 호출한다."""
+    """Fake Anthropic API. Records every request and calls headroom_retrieve if the first request has recovery markers."""
 
     def __init__(self) -> None:
         self.requests: list[dict] = []
@@ -89,7 +89,7 @@ class FakeUpstream:
         up = self
 
         class H(BaseHTTPRequestHandler):
-            def log_message(self, *a):  # 조용히
+            def log_message(self, *a):  # quiet
                 pass
 
             def do_POST(self):
@@ -149,7 +149,7 @@ def build_request(sample: Sample) -> dict:
 
 
 class HeadroomCompressor(Compressor):
-    """Headroom (https://github.com/headroomlabs-ai/headroom, Apache-2.0). 이미지: docker/tools/headroom."""
+    """Headroom (https://github.com/headroomlabs-ai/headroom, Apache-2.0). Image: docker/tools/headroom."""
 
     name = "headroom"
     method = "snapshot"
@@ -170,7 +170,7 @@ class HeadroomCompressor(Compressor):
             ("HEADROOM_", "HF_", "DO_NOT_TRACK", "ORT_", "TIKTOKEN_"))}
         env.update({"HOME": str(state), "HEADROOM_CONFIG_DIR": str(state / "config"),
                     "HEADROOM_WORKSPACE_DIR": str(state / "workspace"), "TZ": "UTC", "PYTHONHASHSEED": "0"})
-        if os.environ.get("SOB_HEADROOM_ONLINE") != "1":  # 모델 확인(discovery) 때만 네트워크를 허용한다
+        if os.environ.get("SOB_HEADROOM_ONLINE") != "1":  # network allowed only for model discovery
             env.update({"HEADROOM_OFFLINE": "1", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"})
         return env
 
@@ -199,14 +199,14 @@ class HeadroomCompressor(Compressor):
             text = got[0][1]
             recovered = [t for b in msgs[1:] for _, t in find_tool_results(b["body"], set(up.retrieve_ids))]
             pointers = [f"headroom_retrieve hash={h}" for h in up.retrieve_ids.values()]
-            # fail-closed: 프록시는 최적화가 실패하면 원문을 그대로 넘긴다. 그것을 "압축 0%"로 세지 않고 오류로 남긴다
-            # (예: 오프라인에 필요한 파일이 없을 때). 측정 환경 문제이지 도구의 결과가 아니다.
+            # fail-closed: when optimization fails the proxy forwards the original unchanged. Record that as an error, not "0% compression"
+            # (e.g. a file needed offline is missing). It is a problem of the measurement setup, not a result of the tool.
             failed = [l for l in (state / "proxy.log").read_text("utf-8", "replace").splitlines()
                       if "Optimization failed" in l]
             if failed:
                 return Compressed("", error="headroom optimization failed: " + failed[0][-400:])
             return Compressed(text, recovered=recovered, pointers=pointers, command="headroom proxy (snapshot)")
-        except Exception as e:  # noqa: BLE001 - 측정 행에 오류로 남긴다
+        except Exception as e:  # noqa: BLE001 - recorded as an error in the measurement row
             tail = (state / "proxy.log").read_bytes()[-1500:].decode("utf-8", "replace")
             return Compressed("", error=f"headroom: {type(e).__name__}: {e} | log: {tail}")
         finally:
@@ -224,12 +224,12 @@ class HeadroomCompressor(Compressor):
             shutil.rmtree(state, ignore_errors=True)
 
     def _wait_healthy(self, port: int, proc: subprocess.Popen) -> None:
-        """프록시가 뜨고 **Kompress 모델까지 준비될 때까지** 기다린다.
+        """Wait until the proxy is up **and the Kompress model is ready**.
 
-        Headroom은 Kompress를 시작 뒤 백그라운드에서 올리고, 준비 전 요청은 압축하지 않고 통과시킨다
-        (로그: "requests pass through uncompressed until it is ready"). 오래 켜 둔 프록시의 상태로 재야 하므로
-        /health의 checks.kompress.ready가 true가 될 때까지 기다린다. 끝내 준비되지 않으면(예: 오프라인에 모델 없음)
-        덜 동작한 상태로 재지 않고 오류로 남긴다 (fail-closed).
+        Headroom loads Kompress in the background after startup and passes requests through uncompressed until then
+        (log: "requests pass through uncompressed until it is ready"). To measure a long-running proxy, wait until
+        checks.kompress.ready in /health is true. If it never gets ready (e.g. model missing offline), do not measure
+        a degraded proxy; record an error instead (fail-closed).
         """
         deadline = time.monotonic() + self.startup_timeout
         last = None

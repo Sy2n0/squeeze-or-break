@@ -1,12 +1,12 @@
-"""가짜 에이전트. API를 호출하지 않는다.
+"""Fake agent. Never calls an API.
 
-태스크에 들어 있는 `solution/` 파일을 workdir에 덮어써서 "푼 척"한다.
-토큰 수는 프롬프트·파일 크기로 만든 결정적인 가짜 값이다 (같은 seed면 같은 값).
+It "solves" a task by copying the task's `solution/` files over the workdir.
+Token counts are deterministic fake values derived from prompt and file sizes (same seed, same values).
 
 options:
-- sabotage (bool): True면 정답을 적용하지 않는다. 실패 경로 테스트용.
-- cost_per_run (float): 실행 한 건당 가짜 비용. 예산 상한 테스트용.
-- fail_with (str): 지정하면 예외를 던진다. 에러 경로 테스트용.
+- sabotage (bool): if True, the solution is not applied. For testing the failure path.
+- cost_per_run (float): fake cost per run. For testing the budget cap.
+- fail_with (str): if set, raise an exception. For testing the error path.
 """
 
 from __future__ import annotations

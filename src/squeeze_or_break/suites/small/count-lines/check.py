@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-# 레벨 칸이 ERROR인 줄만 센다. 메시지 본문에 "ERROR"가 들어간 줄은 제외 (정답 4).
+# Count only lines whose level column is ERROR. Lines with "ERROR" in the message text are excluded (answer: 4).
 EXPECTED = 4
 
 p = Path("answer.txt")

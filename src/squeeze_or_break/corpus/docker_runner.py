@@ -1,8 +1,8 @@
-"""레시피를 고정 이미지(sob-runtime) 안에서 실행한다. 두 단계로 나눠 네트워크를 fetch에만 준다.
+"""Run recipes inside the pinned image (sob-runtime). Split into two steps so only fetch gets the network.
 
-1. fetch  (--network bridge): 공개 레포를 .sob/cache/repos/<recipe>.git 에 bare clone (고정 커밋 확인)
-2. collect (--network none): 캐시에서 로컬 clone → 변이 → 명령 실행 → 샘플 저장
-   컨테이너 안에서 실제 인터페이스가 lo 뿐인지 확인하고, 아니면 멈춘다 (fail-closed).
+1. fetch  (--network bridge): bare clone of the public repo into .sob/cache/repos/<recipe>.git (pinned commit checked)
+2. collect (--network none): local clone from the cache -> mutation -> run the command -> save the sample
+   Inside the container, check that the only interface is lo; stop otherwise (fail-closed).
 """
 
 from __future__ import annotations

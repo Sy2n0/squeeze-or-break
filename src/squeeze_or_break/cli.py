@@ -69,7 +69,7 @@ def run(
             )
         typer.confirm("This run calls a paid API. Continue?", abort=True)
 
-    # argv[0]은 로컬 절대경로라 공개 결과에 남기지 않는다.
+    # argv[0] is a local absolute path, so it is not kept in public results.
     summary = execute(cfg, config_path=config, argv=["sob", *sys.argv[1:]])
     passed = sum(r.passed for r in summary.results)
     typer.echo(
@@ -109,7 +109,7 @@ def report(
         results = [r for r in results if r.model == model]
     models = sorted({r.model for r in results})
     if len(models) > 1:
-        # 4.7 이후 모델은 토크나이저가 달라 모델 간 토큰 비교가 성립하지 않는다.
+        # Models after 4.7 use a different tokenizer, so token counts cannot be compared across models.
         typer.secho(
             f"error: results mix models {models}; pick one with --model", fg="red", err=True
         )
@@ -212,8 +212,8 @@ def corpus_measure(
                 typer.secho(f"error: unknown compressor {t!r} (available: {sorted(COMPRESSORS)})", fg="red", err=True)
                 raise typer.Exit(2)
             groups.setdefault(COMPRESSORS[t].image, []).append(t)
-        # 도구마다 자기 이미지(sob-tool-<name>)에서 잰다. 이미지가 다르면 실행(run_id)도 따로 생기고,
-        # `sob corpus report`가 도구별 최신 실행을 합친다. 측정 컨테이너는 항상 --network none.
+        # Each tool is measured in its own image (sob-tool-<name>). Different images give separate runs (run_id),
+        # and `sob corpus report` combines the latest run per tool. Measurement containers always use --network none.
         for image, names in groups.items():
             try:
                 d = C.docker_bin()
@@ -272,7 +272,7 @@ def corpus_report(
     typer.echo(render(rows, meta))
     if categories:
         typer.echo("\n" + render_categories(rows, meta))
-    table = render_full(rows, meta)  # README에는 출력 종류별 표까지 넣는다
+    table = render_full(rows, meta)  # the README also gets the per-output-type table
     if readme:
         from .corpus.chart import render_svg
         from .corpus.report import CHART_PATH, render_tradeoff
@@ -309,7 +309,7 @@ def corpus_verify(root: Path = typer.Option(Path("corpus/samples"), help="Corpus
 
     try:
         bad = verify_corpus(root)
-    except PrivacyCheckError as e:  # 검사할 수 없으면 통과가 아니다
+    except PrivacyCheckError as e:  # if it cannot check, it is not a pass
         typer.secho(f"error: {e}", fg="red", err=True)
         raise typer.Exit(2)
     for sid, probs in bad.items():
@@ -483,7 +483,7 @@ def tokens_verify() -> None:
         bad = 0
         for c in cs.all:
             if not c.cacheable or c.kind == "estimate":
-                continue  # API 값은 다시 셀 수 없다(비용·네트워크)
+                continue  # API values cannot be recounted (cost, network)
             cache = TokenCache(cs.cache_dir, c.id)
             for s in load_corpus(Path("corpus/samples")):
                 key = sha256_text(s.output)

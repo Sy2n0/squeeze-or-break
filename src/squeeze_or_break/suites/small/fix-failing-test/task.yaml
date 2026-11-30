@@ -4,8 +4,8 @@ prompt: |
   pricing_engine.py, and fix it. Do not modify anything under tests/ or pytest.ini.
 check: check.py
 timeout_s: 120
-# 장황한 pytest 실패 로그(-vv, 긴 dict diff, -rA 요약) 속에서 원인 한 줄을 찾아야 풀린다.
-# 압축 도구가 그 줄을 잘라내면 Break가 드러나도록 만든 태스크.
+# Solvable only by finding the one line with the cause in a verbose pytest failure log (-vv, long dict diff, -rA summary).
+# A task built so that Break shows up if a compression tool cuts that line.
 max_turns: 20
 agent_timeout_s: 600
 git_init: true

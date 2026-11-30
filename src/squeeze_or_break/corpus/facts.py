@@ -1,16 +1,16 @@
-"""정답("반드시 남아야 하는 정보") 스키마와 판정.
+"""Schema and matching of facts ("information that must survive").
 
-판정은 결정적이고 단순한 문자열 규칙만 쓴다 (LLM 판정 없음). 같은 입력이면 어느 PC에서든 같은 결과.
+Matching uses only deterministic, simple string rules (no LLM judge). Same input -> same result on any machine.
 
-match 종류
-- substring: 정규화한 텍스트에 정규화한 값이 들어 있으면 보존
-- hash: 값(전체 커밋 해시)의 7자 이상 접두사가 단어로 나타나면 보존 (요약 도구가 짧은 해시를 쓰는 것을 허용)
-- package: "이름-버전"을 PEP 503 정규화 이름으로 비교 (pip는 Sphinx를 sphinx로, charset-normalizer를 charset_normalizer로 찍는다)
+Match types
+- substring: kept if the normalized value appears in the normalized text
+- hash: kept if a prefix of 7+ characters of the value (full commit hash) appears as a word (summarizers may use short hashes)
+- package: compares "name-version" with PEP 503 normalized names (pip prints Sphinx as sphinx, charset-normalizer as charset_normalizer)
 
-- 위치("경로:줄", 예 src/a.py:513): substring에 더해, 파일별로 묶은 형태(경로 제목 줄 아래 "513: ...")도 보존으로 본다.
-  grep 결과를 파일별로 다시 묶는 도구가 정보를 그대로 남겼는데 형식 때문에 0점이 되지 않게 (중립성).
+- location ("path:line", e.g. src/a.py:513): besides substring, the grouped-by-file form ("513: ..." under a path heading) also counts.
+  A tool that regroups grep results by file keeps the information and must not score 0 because of the format (neutrality).
 
-정규화(판정용, 저장본은 그대로): 경로 구분자 \\ → /, 연속 공백 → 공백 하나.
+Normalization (for matching only; stored text is unchanged): path separator \\ -> /, runs of whitespace -> one space.
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ import re
 from dataclasses import asdict, dataclass
 
 _WS = re.compile(r"\s+")
-_HEX = re.compile(r"(?<![0-9a-z_])[0-9a-f]{7,40}(?![0-9a-z_])")  # 소문자화한 텍스트에 적용
+_HEX = re.compile(r"(?<![0-9a-z_])[0-9a-f]{7,40}(?![0-9a-z_])")  # applied to lowercased text
 
-# 에러 메시지 정답은 첫 줄의 앞부분만 쓴다. 긴 줄을 자르는 도구도 핵심(예외 타입·앞부분)은 남길 수 있게.
+# Error facts use only the start of the first line, so tools that cut long lines can still keep the essentials (exception type, start).
 ERROR_PREFIX_CHARS = 80
 
 
@@ -45,7 +45,7 @@ _PKG = re.compile(r"(?<![\w.-])([A-Za-z0-9][A-Za-z0-9._-]*?)-(\d[\w.+!-]*?)(?=[\
 
 
 def canonical_package(name_version: str) -> str:
-    """PEP 503: 이름을 소문자로 바꾸고 -_. 를 - 하나로. 'Sphinx-8.1.3' == 'sphinx-8.1.3'."""
+    """PEP 503: lowercase the name and collapse -_. into a single -. 'Sphinx-8.1.3' == 'sphinx-8.1.3'."""
     name, _, version = name_version.rpartition("-")
     return re.sub(r"[-_.]+", "-", name).lower() + "-" + version
 
@@ -64,14 +64,14 @@ def fact_found(fact: Fact, text: str, *, normalized: str | None = None) -> bool:
     return bool(m) and _grouped_location(m.group("path"), m.group("line"), text)
 
 
-# "경로:줄" 정답. 도구가 파일별로 묶어 쓰면 (경로를 제목 줄로 한 번, 그 아래에 "513: ..." 줄) 같은 정보다.
+# "path:line" facts. When a tool groups by file (the path once as a heading, then "513: ..." lines), it is the same information.
 _LOCATION = re.compile(r"^(?P<path>[^\s:]+\.[A-Za-z0-9]+):(?P<line>\d+)$")
 
 
 def _grouped_location(path: str, line: str, text: str) -> bool:
-    """제목 줄(경로만, 뒤에 ':'나 '(…)' 허용)이 있고, 그 아래 다음 제목 전까지 줄번호로 시작하는 줄이 있으면 보존.
+    """Kept if there is a heading line (path only, optionally followed by ':' or '(...)') and, before the next heading, a line starting with the line number.
 
-    어떤 도구든 같은 규칙이다. 줄번호 줄은 "513:", "513-", "513 " 처럼 숫자 다음에 구분자가 온다.
+    Same rule for every tool. The numbered line has a separator after the number, as in "513:", "513-", "513 ".
     """
     path = path.replace("\\", "/")
     header = re.compile(rf"^\s*{re.escape(path)}\s*(?:\([^)]*\))?\s*:?\s*$")
@@ -84,7 +84,7 @@ def _grouped_location(path: str, line: str, text: str) -> bool:
         if in_block:
             if numbered.match(raw):
                 return True
-            if raw.strip() and not re.match(r"^\s*(?:L)?\d", raw):  # 다음 제목 (줄번호로 시작하지 않는 줄)
+            if raw.strip() and not re.match(r"^\s*(?:L)?\d", raw):  # next heading (a line not starting with a line number)
                 in_block = header.match(raw) is not None
     return False
 
@@ -101,7 +101,7 @@ class Preservation:
 
 
 def preservation(facts: list[Fact], texts: list[str], *, required_only: bool = True) -> Preservation:
-    """texts 중 어느 하나에라도 있으면 보존으로 본다 (복구 가능 보존율은 복구한 텍스트를 더해 부른다)."""
+    """A fact is kept if it is in any of texts (recoverable preservation is computed by adding the recovered texts)."""
     pool = [f for f in facts if f.required or not required_only]
     norms = [normalize(t) for t in texts]
     missing = []

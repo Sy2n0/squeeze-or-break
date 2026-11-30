@@ -1,4 +1,4 @@
-"""대본대로 도구를 호출하는 가짜 모델 (Messages API 형식). 실제 Claude Code 바이너리를 비용 없이 시험한다."""
+"""A fake model that calls tools from a script (Messages API format). Tests the real Claude Code binary at no cost."""
 
 from __future__ import annotations
 
@@ -63,11 +63,11 @@ def text_json(text: str) -> bytes:
 
 @dataclass
 class FakeModel:
-    """steps[i]가 i번째 에이전트 턴의 응답. ("Bash", {"command": ...}) 또는 ("text", "...")."""
+    """steps[i] is the response for the i-th agent turn: ("Bash", {"command": ...}) or ("text", "...")."""
 
     steps: list[tuple[str, object]]
-    loop_last: bool = False  # True면 대본이 끝나도 마지막 단계를 계속 반복 (턴 제한 시험)
-    stall: threading.Event | None = None  # 지정하면 응답 첫 청크 뒤 이 이벤트까지 멈춤 (시간 제한 시험)
+    loop_last: bool = False  # if True, keep repeating the last step after the script ends (turn-limit tests)
+    stall: threading.Event | None = None  # if set, pause after the first response chunk until this event (time-limit tests)
     agent_requests: list[dict] = field(default_factory=list)
     side_requests: list[dict] = field(default_factory=list)
 
@@ -83,7 +83,7 @@ class FakeModel:
                                     chunks=[b'{"input_tokens": 10}'], chunked=False)
         stream = bool(body.get("stream"))
         if not body.get("tools"):
-            # 제목 생성 등 도구 없는 부수 요청
+            # side requests without tools, such as title generation
             self.side_requests.append(body)
             if stream:
                 return ScriptedResponse(headers=hdrs, chunks=[text_stream("ok")])
@@ -104,7 +104,7 @@ class FakeModel:
 
 
 def tool_results(body: dict) -> list[dict]:
-    """요청의 마지막 user 메시지에 담긴 tool_result 블록들."""
+    """tool_result blocks in the last user message of the request."""
     for m in reversed(body.get("messages", [])):
         if m.get("role") == "user" and isinstance(m.get("content"), list):
             return [b for b in m["content"] if b.get("type") == "tool_result"]

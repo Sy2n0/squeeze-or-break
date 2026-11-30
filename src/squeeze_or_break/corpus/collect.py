@@ -1,19 +1,19 @@
-"""레시피대로 공개 레포에서 명령을 실행해 corpus 샘플을 모은다.
+"""Collect corpus samples by running recipe commands on public repositories.
 
-레시피 (corpus/recipes/<id>.yaml)
+Recipe (corpus/recipes/<id>.yaml)
     id, repo, commit, license
     samples:
       - id, kind (pytest | git-log | git-show | git-diff), category
-        mutation: {file, find, replace, why}   # pytest: 결정적으로 버그를 넣어 실패 로그를 만든다
-        args: [...]                            # 명령 인자 (kind별 기본 명령 뒤에 붙는다)
+        mutation: {file, find, replace, why}   # pytest: inject a deterministic bug to produce a failure log
+        args: [...]                            # command arguments (appended to the kind's base command)
 
-샘플 (corpus/samples/<sample_id>/)
-    output.txt  # 에이전트가 볼 장황한 출력 (자리표시자로 치환, LF)
-    facts.json  # 반드시 남아야 하는 정보 (구조화 부수 채널에서 추출, 같은 치환 적용)
-    meta.json   # 출처·라이선스·명령·버전·sha256
+Sample (corpus/samples/<sample_id>/)
+    output.txt  # the verbose output an agent would see (placeholders substituted, LF)
+    facts.json  # information that must survive (taken from a structured side channel, same substitutions)
+    meta.json   # source, license, command, versions, sha256
 
-수집 자체는 네트워크와 PC에 따라 달라질 수 있다. 그래서 수집 결과를 스냅샷으로 커밋하고,
-측정은 항상 이 스냅샷으로 한다 (같은 입력 → 어느 PC에서든 같은 결과).
+Collection itself can vary with the network and the machine. So the collected output is committed as a snapshot,
+and measurement always uses that snapshot (same input -> same result on any machine).
 """
 
 from __future__ import annotations
@@ -39,11 +39,11 @@ from .scrub import Scrubber, git_people
 
 KINDS = ("pytest", "git-log", "git-show", "git-diff", "command")
 GIT_KINDS = ("git-log", "git-show", "git-diff")
-CLOCKED_PROGRAMS = ("ls", "git")  # 출력이 "지금"에 따라 달라지는 프로그램 (고정 시계를 건다)
-PACKAGE_ROOT = str(Path(__file__).resolve().parents[2])  # squeeze_or_break 패키지가 들어 있는 폴더
-MAX_OUTPUT_BYTES = 400_000  # 이보다 크면 레시피를 좁힌다 (토큰 카운팅 요청 크기·레포 크기 관리)
+CLOCKED_PROGRAMS = ("ls", "git")  # programs whose output depends on "now" (run under the fixed clock)
+PACKAGE_ROOT = str(Path(__file__).resolve().parents[2])  # folder that contains the squeeze_or_break package
+MAX_OUTPUT_BYTES = 400_000  # narrow the recipe if larger (keeps token-count requests and repo size manageable)
 
-# 출력 형식을 고정하는 환경. 사용자의 git 설정(이름·색상 등)이 섞이지 않게 전역 설정도 끈다.
+# Environment that pins the output format. Global git config is disabled too, so user settings (name, colors) never leak in.
 FIXED_ENV = {
     "TZ": "UTC",
     "LANG": "C.UTF-8",
@@ -60,7 +60,7 @@ FIXED_ENV = {
     "GIT_CONFIG_NOSYSTEM": "1",
     "GIT_CONFIG_GLOBAL": os.devnull,
     "GIT_TERMINAL_PROMPT": "0",
-    # npm: 업데이트 알림은 네트워크를 쓰고 실행마다 달라진다. 그 밖의 npm 출력은 기본값 그대로 둔다.
+    # npm: the update notifier uses the network and varies per run. All other npm output keeps its defaults.
     "NPM_CONFIG_UPDATE_NOTIFIER": "false",
 }
 OS_ENV = ("PATH", "PATHEXT", "SYSTEMROOT", "SystemRoot", "WINDIR", "COMSPEC", "TEMP", "TMP",
@@ -68,8 +68,8 @@ OS_ENV = ("PATH", "PATHEXT", "SYSTEMROOT", "SystemRoot", "WINDIR", "COMSPEC", "T
 
 
 FAKETIME_LIB = "/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1"
-CLOCK_OFFSET_S = 86400  # 고정 시계 = 고정 커밋 시각 + 1일
-REPOLESS_CLOCK = "2026-11-30 00:00:00"  # 레포 없는 레시피의 기본 고정 시각 (UTC)
+CLOCK_OFFSET_S = 86400  # fixed clock = pinned commit time + 1 day
+REPOLESS_CLOCK = "2026-11-30 00:00:00"  # default fixed time for recipes without a repository (UTC)
 
 
 class RecipeError(RuntimeError):
@@ -146,8 +146,8 @@ class Collector:
     def env(self) -> dict[str, str]:
         env = {k: os.environ[k] for k in OS_ENV if k in os.environ}
         env["PATH"] = os.pathsep.join([str(Path(sys.executable).parent), env.get("PATH", "")])
-        # pytest가 정답 추출 플러그인(squeeze_or_break.corpus.pytest_facts)을 찾을 수 있게
-        # 이 패키지의 위치를 넣는다. (설치형 venv든, 소스를 마운트한 컨테이너든 같은 방식)
+        # Put this package's location on the path so pytest can find the fact plugin (squeeze_or_break.corpus.pytest_facts).
+        # (Works the same for an installed venv and for a container with the source mounted.)
         env["PYTHONPATH"] = PACKAGE_ROOT
         env.update(FIXED_ENV)
         return env
@@ -163,9 +163,9 @@ class Collector:
         return Path(cache_root).resolve().parent / "prefetch" / self.recipe["id"]
 
     def fetch(self, cache_root: Path) -> Path:
-        """네트워크가 필요한 일을 모두 여기서 한다: 레포 bare clone + 레시피의 prefetch 단계.
+        """Do everything that needs the network: bare clone of the repo + the recipe's prefetch steps.
 
-        prefetch: 패키지 내려받기 등 (예: pip download, npm ci). 결과는 캐시에 두고, collect는 네트워크 없이 쓴다.
+        prefetch: package downloads etc. (e.g. pip download, npm ci). Results stay in the cache; collect uses them offline.
         """
         env = self.env()
         dest = self._fetch_repo(cache_root, env) if self.recipe.get("repo") else None
@@ -190,7 +190,7 @@ class Collector:
             if proc.returncode != 0:
                 raise RecipeError(f"prefetch {pf['id']} failed ({proc.returncode}): "
                                   + proc.stdout.decode("utf-8", errors="replace")[-1500:])
-            for keep in pf.get("keep", []):  # 레포 안에 생긴 결과물(예: node_modules)을 캐시로 옮긴다
+            for keep in pf.get("keep", []):  # move artifacts created inside the repo (e.g. node_modules) to the cache
                 src = repo / keep
                 if src.exists():
                     shutil.move(str(src), str(out / keep))
@@ -202,10 +202,10 @@ class Collector:
             shutil.rmtree(tmp, ignore_errors=True)
 
     def _check_prefetch_lock(self, pf: dict, out: Path) -> None:
-        """내려받은 파일(이름·sha256)을 lock과 비교한다. 처음이면 lock을 만들고, 다르면 멈춘다.
+        """Compare the downloaded files (name, sha256) with the lock. Create the lock the first time; stop if they differ.
 
-        의존성 버전은 받는 시점에 따라 바뀔 수 있다. lock이 있으면 같은 파일만 허용해 재현성을 지킨다.
-        node_modules처럼 package-lock.json이 이미 고정하는 큰 결과물은 `lock: false`로 뺀다.
+        Dependency versions can change depending on when they are downloaded. With a lock only the same files are accepted.
+        Large artifacts already pinned by package-lock.json (such as node_modules) are excluded with `lock: false`.
         """
         if pf.get("lock", True) is False or self.recipe_path is None:
             return
@@ -248,7 +248,7 @@ class Collector:
         env = self.env()
         repo = dest / "repo"
         if not self.recipe.get("repo"):
-            repo.mkdir(parents=True)  # 레포 없는 레시피 (예: pip 설치): 빈 작업 폴더
+            repo.mkdir(parents=True)  # recipe without a repository (e.g. pip install): empty working folder
             return repo
         source = self.recipe["repo"]
         if repo_cache is not None:
@@ -270,7 +270,7 @@ class Collector:
         if os.environ.get("SOB_REQUIRE_NO_NETWORK") == "1":
             ifaces = observed_interfaces()
             if ifaces is None or set(ifaces) - {"lo"}:
-                # 네트워크를 끈 채 수집한다고 기록하려면 실제로 꺼져 있어야 한다 (fail-closed)
+                # To record that collection ran without a network, the network must actually be off (fail-closed)
                 raise RecipeError(f"network is not disabled in this container (interfaces: {ifaces})")
         self._cache_root = repo_cache
         tmp = Path(tempfile.mkdtemp(prefix="sob-corpus-"))
@@ -291,10 +291,10 @@ class Collector:
             shutil.rmtree(tmp, ignore_errors=True)
 
     def clock(self, repo: Path) -> str:
-        """레시피 명령이 보는 고정 시각 (UTC). 레포가 있으면 고정 커밋 시각 + 1일, 없으면 recipe의 `clock` 또는 기본값.
+        """Fixed time (UTC) that recipe commands see: pinned commit time + 1 day, or the recipe's `clock` / default without a repo.
 
-        git의 상대 날짜("4 weeks ago")와 ls -l의 날짜 형식(6개월이 지나면 시각 대신 연도)이 수집·측정 날짜에 따라
-        달라지지 않게 한다. 원본 실행과 도구 실행이 같은 시계를 본다.
+        Keeps git relative dates ("4 weeks ago") and the ls -l date format (year instead of time after 6 months) independent
+        of the collection/measurement date. The raw run and the tool run see the same clock.
         """
         if self.recipe.get("repo"):
             ts = int(self._run([self.git, "show", "-s", "--format=%ct", self.recipe["commit"]], repo,
@@ -303,10 +303,10 @@ class Collector:
         return str(self.recipe.get("clock", REPOLESS_CLOCK))
 
     def _clocked(self, env: dict[str, str], repo: Path) -> dict[str, str]:
-        """고정 시계를 준비한다 (env는 그대로 돌려준다). 실제로 거는 것은 _command가 시계가 필요한 명령에만 한다.
+        """Prepare the fixed clock (env is returned unchanged). _command applies it only to commands that need it.
 
-        Docker 수집·측정에서는 libfaketime이 반드시 있어야 한다 (없으면 멈춘다). 호스트(테스트)에서는 없으면
-        시계를 고정하지 않고 meta의 clock을 null로 남긴다.
+        In Docker collection/measurement libfaketime must be present (stop otherwise). On the host (tests), if it is
+        missing, the clock is not fixed and meta.clock stays null.
         """
         self.clock_value = None
         self._clock_env: dict[str, str] = {}
@@ -315,23 +315,23 @@ class Collector:
                 raise RecipeError(f"{FAKETIME_LIB} missing in the image; rebuild sob-runtime")
             return env
         self.clock_value = self.clock(repo)
-        # 멈춘 시계 (단조 시계는 그대로). git·ls만 받으므로 sleep·시간 제한을 쓰는 프로그램(pytest 등)에는 걸지 않는다.
-        # 모든 명령에 걸었더니 more-itertools의 시간 테스트가 가짜로 실패하거나("멈춘 시계") 바쁜 반복에 빠졌다("흐르는 시계").
+        # Frozen clock (the monotonic clock is untouched). Only git and ls get it, never programs that use sleeps or time limits (pytest etc.).
+        # Applying it to every command made more-itertools time tests fail spuriously (frozen clock) or spin (running clock).
         self._clock_env = {"LD_PRELOAD": FAKETIME_LIB, "FAKETIME": self.clock_value,
                            "FAKETIME_DONT_FAKE_MONOTONIC": "1"}
         return env
 
     def needs_clock(self, spec) -> bool:
-        """출력이 '지금'에 따라 달라지는 명령: git(상대 날짜 %ar), ls(6개월 기준 날짜 형식)."""
+        """Commands whose output depends on "now": git (relative dates, %ar), ls (date format with a 6-month cutoff)."""
         if spec["kind"] in GIT_KINDS:
             return True
         return spec["kind"] == "command" and Path(str(spec["run"][0])).name in CLOCKED_PROGRAMS
 
     def agent_command(self, cmd: list[str]) -> list[str]:
-        """에이전트가 셸에 치는 형태의 명령: 실행 파일의 절대 경로를 이름으로 바꾼다 (python, git).
+        """The command as an agent types it in a shell: absolute executable paths become names (python, git).
 
-        hook형 도구는 에이전트가 친 명령 문자열을 보고 바꾼다. 절대 경로로 넘기면 어떤 도구도 알아보지 못하므로
-        레시피에 적힌 그대로의 이름을 넘긴다. 실행 결과는 같다 (env의 PATH 맨 앞이 이 파이썬의 폴더다).
+        Hook-based tools rewrite the command string the agent typed. No tool recognizes an absolute path, so the name
+        written in the recipe is passed. The result is the same (the first PATH entry in env is this Python's folder).
         """
         if not cmd:
             return cmd
@@ -340,14 +340,14 @@ class Collector:
 
     def collect_pair(self, sample_id: str, wrap, repo_cache: Path | None = None,
                      tool_env: dict[str, str] | None = None, recover=None) -> tuple[Sample, str, int]:
-        """픽스처 방식: 같은 픽스처에서 원본 명령과 도구로 감싼 명령을 각각 실행한다.
+        """Fixture method: run the raw command and the tool-wrapped command in the same fixture.
 
-        돌려주는 것: (원본 실행으로 만든 샘플(정답 포함), 도구 출력(같은 치환 적용), 도구 종료 코드).
-        두 실행 모두 레포를 처음 상태로 되돌리고 같은 변이·명령·환경을 쓴다. 도구는 wrap(agent_command(cmd))로만
-        끼어든다. tool_env는 도구 실행에만 더하는 환경변수다 (예: 텔레메트리 끄기, 도구 상태 폴더).
+        Returns: (sample built from the raw run, including facts; tool output with the same substitutions; tool exit code).
+        Both runs reset the repo first and use the same mutation, command and environment. The tool only steps in through
+        wrap(agent_command(cmd)). tool_env is extra environment for the tool run only (e.g. telemetry off, tool state folder).
 
-        recover(out, env)를 주면 픽스처가 남아 있는 동안 도구의 복구 수단을 실행한다. 되찾은 텍스트에도 같은
-        치환을 적용해 `self.recovered = (포인터 목록, 텍스트 목록)`에 둔다.
+        If recover(out, env) is given, the tool's recovery mechanism runs while the fixture still exists. The recovered text
+        gets the same substitutions and is stored in `self.recovered = (pointer list, text list)`.
         """
         self.recovered: tuple[list[str], list[str]] = ([], [])
         spec = next((s for s in self.recipe["samples"] if s["id"] == sample_id), None)
@@ -380,7 +380,7 @@ class Collector:
             shutil.rmtree(tmp, ignore_errors=True)
 
     def _fix_mtimes(self, repo: Path, env: dict[str, str]) -> None:
-        """clone한 시각이 아니라 고정 커밋의 시각으로 파일 수정 시각을 맞춘다 (ls -l 출력이 수집마다 같도록)."""
+        """Set file mtimes to the pinned commit time, not the clone time (so ls -l output is the same on every collection)."""
         ts = int(self._run([self.git, "show", "-s", "--format=%ct", "HEAD"], repo, env).stdout.decode().strip())
         for root, dirs, files in os.walk(repo, topdown=False):
             if ".git" in Path(root).relative_to(repo).parts[:1]:
@@ -390,7 +390,7 @@ class Collector:
                 if ".git" in p.relative_to(repo).parts[:1]:
                     continue
                 if p.is_symlink():
-                    # 링크 자체의 시각 (ls -l이 링크의 시각을 찍는다). 대상은 따라가지 않는다.
+                    # the link's own time (ls -l prints the link's time). The target is not followed.
                     if os.utime in os.supports_follow_symlinks:
                         os.utime(p, (ts, ts), follow_symlinks=False)
                     continue
@@ -409,8 +409,8 @@ class Collector:
 
     def _reset(self, repo: Path, env: dict[str, str]) -> None:
         self._unlink(repo)
-        # 레포 밖의 작업 공간({tmp}: 예 pip --target {tmp}/site, --report {tmp}/report.json)도 비운다.
-        # 비우지 않으면 앞 샘플의 결과가 남아 출력이 실행 순서에 따라 달라진다 ("Target directory ... already exists").
+        # Also clear the scratch space outside the repo ({tmp}: e.g. pip --target {tmp}/site, --report {tmp}/report.json).
+        # Otherwise results of the previous sample remain and the output depends on run order ("Target directory ... already exists").
         for p in list(repo.parent.iterdir()):
             if p.name != "repo":
                 shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
@@ -424,18 +424,18 @@ class Collector:
             self._fix_mtimes(repo, env)
 
     def _unlink(self, repo: Path) -> None:
-        """레포를 되돌리거나 지우기 전에 링크 자체만 뗀다. git clean이나 rmtree가 링크를 따라가
-        캐시(node_modules 등)를 지우는 일을 막는다."""
+        """Detach links before resetting or deleting the repo, so git clean or rmtree never follows a link
+        and deletes the cache (node_modules etc.)."""
         for link in self.recipe.get("links", []):
             p = repo / link["path"]
             if p.is_symlink():
                 p.unlink()
             elif os.name == "nt" and p.exists() and os.path.isjunction(p):
-                os.rmdir(p)  # 정션은 rmdir로 링크만 지운다 (대상 폴더는 그대로)
+                os.rmdir(p)  # rmdir removes only the junction (the target folder stays)
 
     def _link(self, repo: Path, spec) -> None:
-        """캐시의 결과물(예: node_modules)을 레포에 연결한다. `npm ci`처럼 그 폴더를 지우는 샘플은
-        `links: false`로 끈다 (연결된 캐시가 지워지지 않도록)."""
+        """Link cached artifacts (e.g. node_modules) into the repo. Samples that delete that folder, like `npm ci`,
+        turn this off with `links: false` (so the linked cache is not deleted)."""
         if spec.get("links", True) is False:
             return
         for link in self.recipe.get("links", []):
@@ -445,15 +445,15 @@ class Collector:
             try:
                 os.symlink(target, repo / link["path"], target_is_directory=Path(target).is_dir())
             except OSError:
-                # Windows는 관리자 권한 없이 심볼릭 링크를 못 만든다. 디렉터리는 정션으로 대신한다
-                # (공식 수집은 Docker/Linux 안이라 이 경로를 쓰지 않는다. 호스트 테스트용).
+                # Windows cannot create symlinks without admin rights. Use a junction for directories instead
+                # (official collection runs in Docker/Linux and never takes this path; it is for host tests).
                 if os.name != "nt" or not Path(target).is_dir():
                     raise
                 import _winapi
 
                 _winapi.CreateJunction(str(Path(target).resolve()), str(repo / link["path"]))
 
-    # --- kind별 수집 ---------------------------------------------------------
+    # --- collection per kind ----------------------------------------------------
 
     def _resolve(self, arg: str, *, repo: Path | None = None, tmp: Path | None = None,
                  out: Path | None = None, cache_root: Path | None = None) -> str:
@@ -485,7 +485,7 @@ class Collector:
         return notes
 
     def _command(self, spec, repo: Path, env: dict[str, str], tmp: Path) -> tuple[list[str], dict[str, str]]:
-        """샘플의 명령과 환경. 원본 실행과 도구 실행(픽스처 방식)이 똑같이 쓴다."""
+        """The sample's command and environment. The raw run and the tool run (fixture method) use exactly the same."""
         kind = spec["kind"]
         args = [str(a) for a in spec.get("args", [])]
         if self.needs_clock(spec):
@@ -504,7 +504,7 @@ class Collector:
         return [self.git, sub, *args], env
 
     def _finish_output(self, raw: bytes, kind: str, scrub: Scrubber) -> str:
-        """수집한 바이트를 저장할 텍스트로: 디코드 → 자리표시자 치환 → 실행마다 바뀌는 값 고정."""
+        """Turn collected bytes into the stored text: decode -> placeholder substitution -> pin values that vary per run."""
         text = scrub(raw.decode("utf-8", errors="replace"))
         if kind == "pytest":
             text = scrub_pytest_duration(text)
@@ -540,14 +540,14 @@ class Collector:
             facts = self._git_diff_facts(repo, env, args)
 
         output = self._finish_output(proc.stdout, kind, scrub)
-        # 정답에도 원문과 똑같은 치환 단계를 적용한다 (자리표시자, 시간, 메모리 주소)
+        # Facts get exactly the same substitution steps as the output (placeholders, times, memory addresses)
         facts = [Fact(f.id, f.kind, self._finish_output(f.value.encode("utf-8"), kind, scrub),
                       f.match, f.required) for f in facts]
         if len(output.encode("utf-8")) > MAX_OUTPUT_BYTES:
             raise RecipeError(f"{spec['id']}: output {len(output)} bytes > {MAX_OUTPUT_BYTES}")
         if not [f for f in facts if f.required]:
             raise RecipeError(f"{spec['id']}: no required facts extracted")
-        # 정답은 원문(치환 후)에 반드시 있어야 한다. 없으면 추출 규칙이 틀린 것이므로 멈춘다.
+        # Every fact must appear in the (substituted) output. If not, the extraction rule is wrong, so stop.
         norm = normalize(output)
         missing = [f.id for f in facts if not fact_found(f, output, normalized=norm)]
         if missing:
@@ -575,13 +575,13 @@ class Collector:
                 "pytest": _pytest_version() if kind == "pytest" else None,
                 "git": self._run([self.git, "--version"], repo, env).stdout.decode().strip(),
                 "platform": platform.system(),
-                # docker: 고정 이미지 안에서 수집 (corpus/docker). host: 이 PC에서 직접 수집
+                # docker: collected inside the pinned image (corpus/docker). host: collected directly on this machine
                 "runtime": os.environ.get("SOB_COLLECTOR_RUNTIME", "host"),
             },
-            # 이미지 식별 정보(호스트가 넘김)와 이미지 안에 기록된 도구 버전
+            # image identity (passed by the host) and tool versions recorded inside the image
             "image": json.loads(os.environ["SOB_IMAGE_JSON"]) if os.environ.get("SOB_IMAGE_JSON") else None,
             "tools": _image_versions(),
-            # 네트워크는 레포를 받는 fetch 단계에서만. 명령 실행(collect)은 차단된 상태여야 한다.
+            # network only in the fetch step that downloads repos. Command execution (collect) must be offline.
             "network": {
                 "fetch": os.environ.get("SOB_FETCH_NETWORK", "host"),
                 "collect": os.environ.get("SOB_NETWORK", "host"),
@@ -592,7 +592,7 @@ class Collector:
                        "applies_to": "git and ls commands"}
                       if getattr(self, "clock_value", None) and self.needs_clock(spec) else None),
         }
-        # corpus는 Docker(Linux) 수집으로 통일한다. 그 밖의 수집본은 다시 수집할 대상으로 표시한다.
+        # The corpus is collected on Docker (Linux) only. Anything else is marked for re-collection.
         c = meta["collector"]
         meta["recollect_pending"] = (
             None if (c["platform"] == "Linux" and c["runtime"] == "docker") else "docker-linux"
@@ -625,7 +625,7 @@ class Collector:
             if f.get("subtest"):
                 add("subtest", f["subtest"])
             add("error", short_error(f["message"]))
-            # 예외가 난 위치가 레포 안이면 그것을, 아니면(표준 라이브러리 등) 트레이스백에서 레포 안의 마지막 위치를 쓴다
+            # Use the location of the exception if it is inside the repo; otherwise (stdlib etc.) the last repo location in the traceback
             candidates = [[f.get("path"), f.get("lineno")]] + list(reversed(f.get("locations") or []))
             for path, lineno in candidates:
                 if not path or not lineno:
@@ -674,7 +674,7 @@ class Collector:
         for path in self._git(repo, env, "diff", "--name-only", "-z", *args).split("\x00"):
             if path.strip():
                 facts.append(Fact(f"changed_file-{len(facts):03d}", "changed_file", path.strip()))
-        # 각 파일에서 처음 추가된 의미 있는 줄 하나 (무엇이 바뀌었는지)
+        # the first meaningful added line in each file (what changed)
         current, taken = None, set()
         for line in self._git(repo, env, "diff", "-U0", *args).splitlines():
             if line.startswith("+++ b/"):
@@ -698,12 +698,12 @@ _TOOL_DURATION = re.compile(
 _OBJECT_ADDR = re.compile(r"\b(object at |at )0x[0-9a-fA-F]{6,16}\b")
 
 
-_TRUNCATED_ADDR = re.compile(r"(\.\.\.0?)x[0-9a-fA-F]{6,16}\b")  # pytest가 잘라 찍은 repr: "<toolz.tests....x78296a12b200>"
+_TRUNCATED_ADDR = re.compile(r"(\.\.\.0?)x[0-9a-fA-F]{6,16}\b")  # repr truncated by pytest: "<toolz.tests....x78296a12b200>"
 
 
 def scrub_object_addresses(text: str) -> str:
-    """파이썬 repr의 메모리 주소("<X object at 0x7988e6c80c30>")는 ASLR 때문에 실행마다 바뀐다 → <ADDR>.
-    pytest가 긴 repr을 가운데에서 자른 형태("....x78296a12b200")도 같이 바꾼다."""
+    """Memory addresses in Python reprs ("<X object at 0x7988e6c80c30>") change per run because of ASLR -> <ADDR>.
+    Also replaces the form pytest produces when it cuts a long repr in the middle ("....x78296a12b200")."""
     text = _OBJECT_ADDR.sub(lambda m: m.group(1) + "<ADDR>", text)
     return _TRUNCATED_ADDR.sub(lambda m: m.group(1) + "<ADDR>", text)
 
@@ -712,10 +712,10 @@ _NPM_LOG_NAME = re.compile(r"(_logs/)\d{4}-\d{2}-\d{2}T\d{2}_\d{2}_\d{2}_\d+Z(-d
 
 
 def scrub_tool_durations(text: str) -> str:
-    """실행마다 바뀌는 값을 <TIME>으로: npm 요약 줄의 경과 시간("added 120 packages in 2s"),
-    npm 디버그 로그 파일 이름의 시각("_logs/2026-11-29T16_18_31_666Z-debug-0.log")."""
+    """Replace values that change per run with <TIME>: elapsed time in npm summary lines ("added 120 packages in 2s"),
+    the timestamp in npm debug-log file names ("_logs/2026-11-29T16_18_31_666Z-debug-0.log")."""
     text = _TOOL_DURATION.sub(lambda m: m.group("head") + "<TIME>", text)
-    # 밀리초 경과 시간("429ms")도 실행마다 바뀐다. 원본·도구 출력 모두에 같은 규칙 (커밋된 원본 샘플에는 없다)
+    # Elapsed milliseconds ("429ms") also change per run. Same rule for raw and tool output (absent from committed raw samples)
     text = _MILLIS.sub("<TIME>", text)
     return _NPM_LOG_NAME.sub(lambda m: m.group(1) + "<TIME>" + m.group(2), text)
 
@@ -733,14 +733,14 @@ _ANY_DURATION = re.compile(r"\bin \d+(?:\.\d+)?s(?: \(\d+:\d{2}:\d{2}\))?(?![\w.
 
 
 def scrub_pytest_duration(text: str, width: int = int(FIXED_ENV["COLUMNS"])) -> str:
-    """pytest 요약 줄의 경과 시간("in 4.25s", "in 65.33s (0:01:05)")을 <TIME>으로 바꾼다.
+    """Replace the elapsed time in pytest summary lines ("in 4.25s", "in 65.33s (0:01:05)") with <TIME>.
 
-    pytest는 요약 줄을 '='로 가운데 정렬하므로, 시간 글자 수에 따라 '=' 개수가 달라진다.
-    그래서 pytest와 같은 규칙(_pytest/_io/terminalwriter.py의 sep)으로 줄을 다시 맞춘다.
+    pytest centers the summary line with '=', so the number of '=' depends on the length of the time.
+    So the line is re-centered with the same rule as pytest (sep in _pytest/_io/terminalwriter.py).
     """
     out = []
     for line in text.split("\n"):
-        plain = _PYTEST_PLAIN_SUMMARY.match(line)  # -q 출력: '=' 장식 없는 한 줄 요약
+        plain = _PYTEST_PLAIN_SUMMARY.match(line)  # -q output: a one-line summary without '=' decoration
         if plain:
             out.append(f"{plain.group('title')}<TIME>{plain.group('rest')}")
             continue
@@ -753,8 +753,8 @@ def scrub_pytest_duration(text: str, width: int = int(FIXED_ENV["COLUMNS"])) -> 
             if len(line) + 1 <= width:
                 line += "="
         elif _SUMMARY_WORDS.search(line):
-            # 다른 형식의 요약 줄(예: 도구가 다시 쓴 "Pytest: 3 passed, 1 failed in 0.24s")도 같은 규칙으로.
-            # 원본과 도구 출력에 똑같이 적용한다 (커밋된 원본 샘플에는 해당 줄이 없다).
+            # Summary lines in other formats (e.g. rewritten by a tool: "Pytest: 3 passed, 1 failed in 0.24s") get the same rule.
+            # Applied identically to raw and tool output (no committed raw sample has such a line).
             line = _ANY_DURATION.sub("in <TIME>", line)
         out.append(line)
     return "\n".join(out)
@@ -768,7 +768,7 @@ def _image_versions() -> dict | None:
 
 def _interfaces() -> list[str] | None:
     if os.environ.get("SOB_COLLECTOR_RUNTIME") != "docker":
-        return None  # 호스트 수집에서는 의미가 없다
+        return None  # meaningless for host collection
     from ..containers import observed_interfaces
 
     return observed_interfaces()

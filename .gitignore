@@ -7,17 +7,17 @@ build/
 *.egg-info/
 results/*
 !results/.gitkeep
-# 요청/응답 본문은 로컬 디버깅 전용. 나중에 results/를 공개하더라도 계속 제외한다.
+# Request/response bodies are for local debugging only. Keep them excluded even if results/ is published later.
 results/_bodies/
 .env
 
-# 고정 버전 에이전트 바이너리 (sob install)
+# pinned agent binaries (sob install)
 .sob/
-# corpus 측정 결과는 공개 결과로 커밋한다 (수치·샘플 id뿐, 비밀값 없음)
+# corpus measurement results are committed as public results (numbers and sample ids only, no secrets)
 !results/corpus/
 
-# 메인테이너 이슈 초안 (사용자가 직접 게시, 저장소에 넣지 않는다)
+# drafts of maintainer issues (posted by hand, not part of the repository)
 outreach/
 
-# 프로젝트 작업 지침 (로컬 전용, 공개 저장소에 넣지 않는다)
+# local project notes (not part of the public repository)
 CLAUDE.md

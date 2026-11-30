@@ -1,26 +1,26 @@
-# Claude Code 헤드리스 실행 설정. 모든 압축 도구 실행에 같은 값을 쓴다 (도구 래퍼 명령만 어댑터가 추가).
+# Claude Code headless run settings. The same values are used for every compression tool (adapters only add their wrapper command).
 #
-# 근거 문서 (2026-11-29 확인)
+# Reference documents (checked 2026-11-29)
 #   https://code.claude.com/docs/en/cli-reference
 #   https://code.claude.com/docs/en/env-vars
 #   https://code.claude.com/docs/en/headless
 #   https://code.claude.com/docs/en/setup
 
-# stable 채널 (2026-11-29 기준 stable=2.1.326, latest=2.1.332).
-# `sob install claude-code`가 npm @anthropic-ai/claude-code@<version>을 .sob/tools/ 아래에 설치한다.
+# stable channel (as of 2026-11-29: stable=2.1.326, latest=2.1.332).
+# `sob install claude-code` installs npm @anthropic-ai/claude-code@<version> under .sob/tools/.
 version: "2.1.326"
 
-# --bare를 쓰지 않는다: --bare는 settings의 hook을 건너뛰어 hook형 도구(RTK 등)가 붙지 못한다.
-# 대신 실행마다 HOME/USERPROFILE/CLAUDE_CONFIG_DIR를 새 임시 폴더로 돌리고, 환경변수는 허용 목록으로만 만든다.
+# No --bare: --bare skips the hooks in settings, so hook-based tools (RTK etc.) could not attach.
+# Instead every run points HOME/USERPROFILE/CLAUDE_CONFIG_DIR to a new temporary folder, and the environment is built from an allowlist.
 
-# 내장 도구를 이것으로 제한한다 (WebFetch/WebSearch/서브에이전트 등 제외). 모든 도구 실행에 동일.
+# Built-in tools are limited to these (no WebFetch/WebSearch/subagents etc.). Same for every tool.
 tools: [Bash, Read, Edit, Write, Glob, Grep]
 
 permission_mode: acceptEdits
 
-# 압축 도구가 줄이는 대상(ls/cat/grep/git 등 명령 출력)이 실제로 생기도록 읽기 위주 개발 명령을 허용한다.
-# 주의: 허용 목록은 샌드박스가 아니다. 특히 python은 임의 코드를 실행할 수 있다.
-# 네이티브 Windows는 Claude Code 샌드박스를 지원하지 않으므로, M6(Terminal-Bench)부터 컨테이너 실행으로 바꾼다.
+# Read-oriented development commands are allowed, so the output compression tools shrink (ls/cat/grep/git etc.) actually appears.
+# Note: the allowlist is not a sandbox. python in particular can run arbitrary code.
+# Native Windows does not support the Claude Code sandbox, so from M6 (Terminal-Bench) runs move into containers.
 allowed_tools:
   - Read
   - Glob
@@ -49,7 +49,7 @@ allowed_tools:
   - Bash(pytest)
   - Bash(pytest *)
 
-# 계속 차단: 삭제와 네트워크. deny가 allow보다 우선한다.
+# Still blocked: deletion and network. deny takes precedence over allow.
 disallowed_tools:
   - WebFetch
   - WebSearch
@@ -70,17 +70,17 @@ disallowed_tools:
   - Bash(python -m pip *)
   - Bash(npm *)
 
-# --settings로 넘기는 값. fast 모드는 env(CLAUDE_CODE_DISABLE_FAST_MODE=1)와 함께 이중으로 끈다.
+# Values passed with --settings. Fast mode is turned off twice, here and with env CLAUDE_CODE_DISABLE_FAST_MODE=1.
 settings:
   fastMode: false
   autoMemoryEnabled: false
 
-# 기본값. 태스크의 task.yaml(max_turns, agent_timeout_s)이 있으면 그것을 쓴다.
+# Defaults. A task's task.yaml (max_turns, agent_timeout_s) takes precedence.
 default_max_turns: 10
 default_agent_timeout_s: 600
 
-# 실행 전 예상 비용 계산용 가정 (상한 쪽으로 잡는다): 매 턴 프롬프트 전체를 5분 캐시 쓰기 가격으로,
-# 출력은 턴당 아래 토큰으로 계산. 실제 비용은 meter가 잰다.
+# Assumptions for the pre-run cost estimate (on the high side): every turn writes the full prompt at the 5-minute cache-write price,
+# and output is the token count below per turn. The meter measures the real cost.
 estimate:
   prompt_tokens_per_turn: 40000
   output_tokens_per_turn: 2000

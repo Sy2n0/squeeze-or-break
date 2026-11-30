@@ -1,15 +1,15 @@
-"""측정 프록시. 요청과 응답을 바꾸지 않고 통과시키면서 usage를 기록한다.
+"""Metering proxy. Passes requests and responses through unchanged while recording usage.
 
-통과 규칙
-- 요청: 메서드, 경로(+쿼리), end-to-end 헤더(순서·중복 포함), 본문 바이트를 그대로 보낸다.
-  예외: 태그 경로 접두사(`/_sob/...`)는 떼고, Host와 hop-by-hop 헤더는 HTTP 규약상 홉마다 새로 만든다.
-- 응답: 상태 코드, end-to-end 헤더, 본문 바이트를 그대로, 받는 즉시 흘려보낸다.
-  Content-Encoding(gzip 등)도 풀지 않고 그대로 보낸다. 파싱은 사본을 풀어서 한다.
+Pass-through rules
+- Request: method, path (+query), end-to-end headers (order and duplicates included), and body bytes are sent as-is.
+  Exceptions: the tag path prefix (`/_sob/...`) is removed; Host and hop-by-hop headers are recreated per hop as HTTP requires.
+- Response: status code, end-to-end headers and body bytes are streamed through unchanged as they arrive.
+  Content-Encoding (gzip etc.) is not decoded either. Parsing works on a decoded copy.
 
-기록 규칙
-- `POST /v1/messages`만 토큰·비용을 집계한다. (`/v1/messages/count_tokens`는 과금되지 않으므로 제외)
-- 헤더는 허용 목록만 기록한다. x-api-key, authorization 등은 절대 기록하지 않는다.
-- 본문 저장을 켜면 마스킹한 사본을 gzip으로 `bodies_dir`에 저장한다 (공개 결과와 분리된 로컬 디버깅용).
+Recording rules
+- Only `POST /v1/messages` is counted for tokens and cost. (`/v1/messages/count_tokens` is free, so it is excluded.)
+- Only allowlisted headers are recorded. x-api-key, authorization and the like are never recorded.
+- With body saving on, a masked copy is gzipped into `bodies_dir` (local debugging only, separate from public results).
 """
 
 from __future__ import annotations
@@ -49,22 +49,22 @@ HOP_BY_HOP = frozenset(
         "transfer-encoding",
         "upgrade",
         "host",
-        "content-length",  # 요청 쪽은 본문이 같으므로 같은 값으로 다시 계산된다
+        "content-length",  # on the request side the body is the same, so the same value is recomputed
     }
 )
 LOGGED_REQUEST_HEADERS = ("anthropic-version", "anthropic-beta", "content-type", "user-agent")
 LOGGED_RESPONSE_HEADERS = ("content-type", "content-encoding", "request-id")
-# aiohttp 클라이언트가 스스로 붙이는 헤더. 원 요청에 없으면 붙이지 못하게 막는다.
+# Headers the aiohttp client adds by itself. Block them unless the original request had them.
 CLIENT_AUTO_HEADERS = ("User-Agent", "Accept", "Accept-Encoding", "Content-Type")
 
 METERED_PATH = "/v1/messages"
 
 
 class _PassthroughResponse(web.StreamResponse):
-    """aiohttp가 업스트림에 없던 Content-Type/Date/Server를 기본값으로 붙이지 못하게 한다.
+    """Stop aiohttp from adding default Content-Type/Date/Server headers the upstream did not send.
 
-    aiohttp 내부 메서드(_prepare_headers)에 기대므로, 버전이 바뀌어 동작이 달라지면
-    tests/test_meter_proxy.py의 헤더 비교 테스트가 잡아낸다.
+    This relies on an aiohttp internal method (_prepare_headers); if a new version changes its behavior,
+    the header comparison test in tests/test_meter_proxy.py catches it.
     """
 
     _DEFAULTED = (hdrs.CONTENT_TYPE, hdrs.DATE, hdrs.SERVER)
@@ -106,13 +106,13 @@ def _pick(headers: list[tuple[str, str]], allow: tuple[str, ...]) -> dict[str, s
 
 
 def _single_decoder(enc: str):
-    """한 가지 Content-Encoding을 푸는 증분 함수. 모르는 형식이면 None."""
+    """Incremental decoder for one Content-Encoding. None for unknown formats."""
     if enc in ("gzip", "x-gzip"):
         return zlib.decompressobj(16 + zlib.MAX_WBITS).decompress
     if enc == "deflate":
         return zlib.decompressobj().decompress
     if enc == "br":
-        # Claude Code는 Accept-Encoding: gzip, deflate, br, zstd 를 보낸다 (실측)
+        # Claude Code sends Accept-Encoding: gzip, deflate, br, zstd (observed)
         return brotli.Decompressor().process
     if enc == "zstd":
         return zstandard.ZstdDecompressor().decompressobj().decompress
@@ -120,13 +120,13 @@ def _single_decoder(enc: str):
 
 
 class _Decoder:
-    """Content-Encoding을 푸는 증분 디코더 (파싱용 사본에만 쓴다. 전달하는 바이트는 건드리지 않는다)."""
+    """Incremental Content-Encoding decoder (used only on the parsing copy; forwarded bytes are untouched)."""
 
     _ERRORS = (zlib.error, brotli.error, zstandard.ZstdError)
 
     def __init__(self, encoding: str | None) -> None:
         self.error: str | None = None
-        # "gzip, br"처럼 여러 번 적용된 경우 적용 역순으로 푼다 (RFC 9110 8.4)
+        # When applied several times ("gzip, br"), decode in reverse order of application (RFC 9110 8.4)
         encs = [e.strip().lower() for e in (encoding or "").split(",") if e.strip()]
         encs = [e for e in encs if e != "identity"]
         self._steps = []
@@ -165,12 +165,12 @@ class Meter:
         bodies_dir: Path | None = None,
         expected_model: str | None = None,
     ) -> None:
-        self.expected_model = expected_model  # 다르면 요청에 model_mismatch 플래그
+        self.expected_model = expected_model  # if different, the request gets a model_mismatch flag
         self.upstream = URL(upstream.rstrip("/"))
         self.price_table = price_table
         self.results_dir = Path(results_dir)
         self.bodies_dir = Path(bodies_dir) if bodies_dir else None
-        self.current_tag: Tag | None = None  # 경로 태그가 없을 때 쓰는 태그 (러너가 지정)
+        self.current_tag: Tag | None = None  # tag used when the path carries none (set by the runner)
         self.records: list[MeterRecord] = []
         self._seq = 0
         self._lock = threading.Lock()
@@ -178,7 +178,7 @@ class Meter:
         self._inflight = 0
         self._session: aiohttp.ClientSession | None = None
 
-    # --- 수명 주기 (이벤트 루프 안에서 호출) -------------------------------
+    # --- lifecycle (called inside the event loop) -------------------------------
 
     async def start(self) -> None:
         self._session = aiohttp.ClientSession(
@@ -196,18 +196,18 @@ class Meter:
         app.router.add_route("*", "/{tail:.*}", self.handle)
         return app
 
-    # --- 동기 쪽(러너)에서 쓰는 API --------------------------------------
+    # --- API used from the synchronous side (runner) ------------------------------
 
     def records_for(self, tag: Tag) -> list[MeterRecord]:
         with self._lock:
             return [r for r in self.records if r.tag == tag]
 
     def wait_idle(self, timeout: float = 10.0) -> bool:
-        """처리 중인 요청의 기록이 모두 끝날 때까지 기다린다."""
+        """Wait until records of all in-flight requests are written."""
         with self._idle:
             return self._idle.wait_for(lambda: self._inflight == 0, timeout)
 
-    # --- 요청 처리 -------------------------------------------------------
+    # --- request handling -------------------------------------------------------
 
     def _next_seq(self) -> int:
         with self._lock:

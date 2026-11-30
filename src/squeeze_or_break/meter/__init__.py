@@ -1,4 +1,4 @@
-"""측정 프록시: 실제 API로 나가기 직전에서 usage를 기록한다."""
+"""Metering proxy: records usage right before requests go to the real API."""
 
 from .pricing import PriceTable, compute_cost, load_price_table
 from .proxy import Meter

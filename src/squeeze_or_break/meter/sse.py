@@ -1,7 +1,7 @@
-"""증분 SSE 파서.
+"""Incremental SSE parser.
 
-청크 경계가 어디서 잘리든(이벤트 중간, UTF-8 문자 중간, CR과 LF 사이) 같은 이벤트를 낸다.
-줄 끝은 SSE 규격대로 CRLF, LF, CR을 모두 인정한다.
+Produces the same events wherever chunk boundaries fall (mid-event, mid UTF-8 character, between CR and LF).
+Line endings follow the SSE spec: CRLF, LF and CR are all accepted.
 """
 
 from __future__ import annotations
@@ -11,14 +11,14 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class SSEEvent:
-    event: str  # `event:` 필드. 없으면 "message"
-    data: str  # `data:` 줄들을 "\n"으로 이은 값
+    event: str  # the `event:` field; "message" if absent
+    data: str  # the `data:` lines joined with "\n"
 
 
 class SSEParser:
     def __init__(self) -> None:
         self._buf = bytearray()
-        self._pending_cr = False  # 직전 청크가 CR로 끝났으면 다음 LF는 같은 줄 끝
+        self._pending_cr = False  # if the previous chunk ended with CR, the next LF ends the same line
         self._event: str | None = None
         self._data: list[str] = []
 
@@ -55,7 +55,7 @@ class SSEParser:
             self._data = []
             return
         if line.startswith(":"):
-            return  # 주석
+            return  # comment
         name, sep, value = line.partition(":")
         if sep and value.startswith(" "):
             value = value[1:]
@@ -63,4 +63,4 @@ class SSEParser:
             self._event = value
         elif name == "data":
             self._data.append(value)
-        # id, retry 등 다른 필드는 usage와 무관하므로 무시
+        # other fields such as id and retry are unrelated to usage and ignored

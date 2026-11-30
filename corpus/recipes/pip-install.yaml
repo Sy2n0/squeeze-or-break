@@ -1,7 +1,7 @@
-# pip 설치 로그 (레포 없음). 패키지는 fetch 단계(prefetch, 네트워크)에서만 내려받고,
-# 수집 단계에서는 네트워크 없이 캐시에서 설치한다 (`--no-index --find-links`). 그래서 다운로드 줄은 없다.
-# 정답: 성공은 `pip install --report`의 JSON(설치된 이름-버전), 실패는 레시피가 적은 오류 문장(declared).
-# license: 이 레시피가 만드는 출력은 pip(MIT)의 로그다. 설치 대상 패키지 이름·버전만 나온다.
+# pip install logs (no repository). Packages are downloaded only in the fetch step (prefetch, network);
+# collection installs from the cache without network (`--no-index --find-links`), so there are no download lines.
+# Facts: on success the JSON of `pip install --report` (installed name-version), on failure the error sentence the recipe declares.
+# license: the output of this recipe is a log of pip (MIT). It only shows the names and versions of the packages installed.
 id: pip-install
 license: MIT
 prefetch:

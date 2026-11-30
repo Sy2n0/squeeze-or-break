@@ -1,7 +1,7 @@
-"""fail-closed 개인정보 검사와 pre-commit hook.
+"""Fail-closed privacy check and the pre-commit hook.
 
-재발 방지 대상: 식별자 추출이 실패해 빈 패턴으로 검사하면 모든 것이 "통과"하거나 모든 것이 걸리는 사고.
-검사할 수 없으면 반드시 오류(종료 코드 2)여야 하고, hook은 커밋을 막아야 한다.
+Regression target: identifier extraction fails and the check runs with an empty pattern, so everything "passes" or everything matches.
+If it cannot check, it must be an error (exit code 2), and the hook must block the commit.
 """
 
 import json
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OK = dict(user="tester01", host="build-host-7", home=r"C:\Users\tester01")
 
 
-# --- 빈 패턴 / 추출 실패 → 오류 -------------------------------------------------
+# --- empty pattern / extraction failure -> error ------------------------------------------
 
 
 @pytest.mark.parametrize("field", ["user", "host", "home"])
@@ -47,7 +47,7 @@ def test_empty_pattern_list_fails_self_test():
 
 
 def test_broken_pattern_fails_self_test():
-    # 빈 정규식은 모든 줄에 걸리거나(검색) 아무것도 못 잡는 식으로 고장 난다. 어느 쪽이든 오류여야 한다.
+    # an empty regex breaks either way: it matches every line (search) or catches nothing. Both must be errors.
     for broken in (Pattern("username", re.compile(""), "by someone"),
                    Pattern("username", re.compile("zzz-never"), "by someone")):
         with pytest.raises(PrivacyCheckError, match="self-test"):
@@ -79,7 +79,7 @@ def test_cli_verify_exit_2_on_empty_corpus(tmp_path):
     assert r.exit_code == 2
 
 
-# --- 검출 ------------------------------------------------------------------------
+# --- detection ----------------------------------------------------------------------
 
 
 def test_scan_finds_identifiers_without_printing_values():
@@ -100,7 +100,7 @@ def test_repository_is_clean_right_now():
     assert privacy.main(["--all", "--repo", str(ROOT)]) == 0
 
 
-# --- pre-commit hook 끝까지 ---------------------------------------------------------
+# --- pre-commit hook end to end -------------------------------------------------------
 
 
 def _repo_with_hook(tmp_path: Path) -> Path:
@@ -131,7 +131,7 @@ def test_hook_blocks_leak_and_allows_clean(tmp_path):
     repo = _repo_with_hook(tmp_path)
     leak = _commit(repo, "a.txt", "written by CanaryLeakName\n")
     assert leak.returncode != 0 and "commit blocked" in leak.stderr
-    assert "CanaryLeakName" not in leak.stderr  # 값은 출력하지 않는다
+    assert "CanaryLeakName" not in leak.stderr  # values are never printed
     subprocess.run(["git", "reset", "-q"], cwd=repo, check=True)
     clean = _commit(repo, "b.txt", "nothing personal here\n")
     assert clean.returncode == 0, clean.stderr
@@ -139,7 +139,7 @@ def test_hook_blocks_leak_and_allows_clean(tmp_path):
 
 def test_hook_blocks_when_check_cannot_run(tmp_path):
     repo = _repo_with_hook(tmp_path)
-    # 사용자명을 1글자로 만들어 식별자 추출을 실패시킨다 → 오류(2) → 커밋 차단
+    # a 1-character user name makes identifier extraction fail -> error (2) -> commit blocked
     short_user = {k: "x" for k in ("LOGNAME", "USER", "LNAME", "USERNAME")}
     r = _commit(repo, "c.txt", "clean\n", **short_user)
     assert r.returncode != 0 and "ERROR" in r.stderr and "commit blocked" in r.stderr
@@ -147,7 +147,7 @@ def test_hook_blocks_when_check_cannot_run(tmp_path):
 
 def test_hook_blocks_when_python_is_missing(tmp_path):
     repo = _repo_with_hook(tmp_path)
-    r = _commit(repo, "d.txt", "clean\n", SOB_PYTHON=None)  # 임시 레포에는 .venv가 없다
+    r = _commit(repo, "d.txt", "clean\n", SOB_PYTHON=None)  # the temporary repo has no .venv
     assert r.returncode != 0 and "no Python venv found" in r.stderr
 
 

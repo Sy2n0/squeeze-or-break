@@ -1,11 +1,11 @@
-"""README 맨 위 산점도(SVG): 가로 = 토큰 절감률 중앙값, 세로 = 엄격 보존율, 점마다 도구 이름.
+"""Scatter plot (SVG) at the top of the README: x = median token reduction, y = strict preservation, one labeled point per tool.
 
-결과 데이터(합친 측정 실행)로만 그린다. 손으로 고치지 않는다 (`sob corpus report --readme`가 docs/tradeoff.svg를 쓴다).
-순위가 아니라 맞교환을 보이는 그림이다: 오른쪽 위로 갈수록 덜 쓰고 더 남긴다.
+Drawn only from result data (the combined measurement runs). Never edited by hand (`sob corpus report --readme` writes docs/tradeoff.svg).
+It shows a trade-off, not a ranking: further up and to the right means fewer tokens and more kept.
 
-색: 도구는 고정 순서의 범주 색(이름순으로 1·2·3번 자리; 산점도는 3개까지 전쌍 색각 검증을 통과),
-identity(압축 없음)는 회색 기준점. 글자는 항상 글자 색이고, 점 옆에 이름을 직접 붙인다.
-밝은/어두운 화면은 각자의 색 단계를 쓴다 (prefers-color-scheme).
+Color: tools get fixed-order categorical colors (slots 1-3 by name; a scatter plot validates all pairs only up to 3),
+identity (no compression) is a gray reference point. Text always uses text colors, and each point is labeled directly.
+Light and dark screens each use their own color steps (prefers-color-scheme).
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from .report import summarize
 
 W, H = 720, 440
 M = {"l": 64, "r": 28, "t": 80, "b": 64}
-# 범주 색 (기본 팔레트 1~3번 자리). 4개 이상이면 산점도 전쌍 검증 한도를 넘으므로 멈춘다.
+# Categorical colors (slots 1-3 of the default palette). With 4 or more the scatter all-pairs validation limit is exceeded, so it stops.
 LIGHT = ["#257de0", "#f47230", "#00b894"]
 DARK = ["#338ced", "#e76624", "#00a888"]
 
@@ -66,12 +66,12 @@ def render_svg(rows: list[dict], meta: dict) -> str:
             f'<text class="t2" x="{x0}" y="46" font-size="12">{meta["samples"]} samples · strict preservation = '
             "required facts still in the compressed output</text>",
             f'<text class="t2" x="{x0}" y="61" font-size="12">Token counts: {escape(approx)}</text>']
-    for v in range(0, 101, 25):  # y 격자
+    for v in range(0, 101, 25):  # y grid
         out.append(f'<line class="g" x1="{x0}" x2="{x1}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>')
         out.append(f'<text class="t2" x="{x0 - 8}" y="{Y(v) + 4:.1f}" font-size="11" text-anchor="end">{v}%</text>')
     step = 20
-    v = -((-xlo) // step) * step if xlo < 0 else 0.0  # 0에 맞춘 눈금 (xlo 이상인 첫 20의 배수)
-    while v <= 100:  # x 격자
+    v = -((-xlo) // step) * step if xlo < 0 else 0.0  # ticks aligned to 0 (the first multiple of 20 at or above xlo)
+    while v <= 100:  # x grid
         out.append(f'<line class="g" y1="{y0}" y2="{y1}" x1="{X(v):.1f}" x2="{X(v):.1f}"/>')
         out.append(f'<text class="t2" x="{X(v):.1f}" y="{y0 + 18}" font-size="11" text-anchor="middle">{int(round(v))}%</text>')
         v += step
@@ -83,7 +83,7 @@ def render_svg(rows: list[dict], meta: dict) -> str:
             'text-anchor="middle">Strict preservation →</text>',
             f'<text class="t2" x="{x1 - 6}" y="{y1 + 16}" font-size="11" text-anchor="end">'
             "↗ fewer tokens, more facts kept</text>"]
-    # 점과 이름표 (이름표가 겹치면 세로로 밀어낸다)
+    # points and labels (labels that would overlap are pushed down)
     placed: list[float] = []
     for t, x, y in sorted(pts, key=lambda p: -p[2]):
         cx, cy = X(x), Y(y)

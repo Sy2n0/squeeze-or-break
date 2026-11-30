@@ -1,7 +1,7 @@
 #!/bin/sh
-# squeeze-or-break 개인정보 검사 (fail-closed).
-# 검사기를 찾을 수 없거나, 검사가 실패하거나, 검사를 할 수 없으면(종료 코드 1/2) 커밋을 막는다.
-# 설치: uv run sob privacy install-hook   (git config core.hooksPath .githooks)
+# squeeze-or-break privacy check (fail-closed).
+# Blocks the commit if the checker cannot be found, the check fails, or it cannot run (exit code 1/2).
+# Install: uv run sob privacy install-hook   (git config core.hooksPath .githooks)
 ROOT=$(git rev-parse --show-toplevel) || { echo "sob privacy: not a git repo (commit blocked)" >&2; exit 1; }
 PY="${SOB_PYTHON:-}"
 if [ -z "$PY" ]; then

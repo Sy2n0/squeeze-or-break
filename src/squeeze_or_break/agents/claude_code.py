@@ -1,13 +1,13 @@
-"""Claude Code 헤드리스(`claude -p`) 실행기.
+"""Runner for Claude Code headless (`claude -p`).
 
-격리 (https://code.claude.com/docs/en/env-vars, /settings)
-- 실행마다 새 임시 폴더를 HOME / USERPROFILE / CLAUDE_CONFIG_DIR / APPDATA / LOCALAPPDATA로 쓴다.
-  개인 ~/.claude 설정, hook, MCP, CLAUDE.md, 세션 기록이 보이지 않는다.
-- 환경변수는 부모 환경을 상속하지 않고 OS 필수 허용 목록 + 우리가 지정한 값으로만 만든다.
-  (부모의 CLAUDE_* 세션 변수, ANTHROPIC_AUTH_TOKEN, OAuth 토큰이 섞이지 않게)
-- 관리자 정책(managed settings)이 있으면 실행하지 않는다.
+Isolation (https://code.claude.com/docs/en/env-vars, /settings)
+- Every run uses a new temporary folder as HOME / USERPROFILE / CLAUDE_CONFIG_DIR / APPDATA / LOCALAPPDATA.
+  Personal ~/.claude settings, hooks, MCP, CLAUDE.md and session history are not visible.
+- The environment does not inherit the parent's; it is built from an OS allowlist plus values we set.
+  (So the parent's CLAUDE_* session variables, ANTHROPIC_AUTH_TOKEN and OAuth tokens never leak in.)
+- If managed settings (admin policy) exist, the run is refused.
 
-인증: ANTHROPIC_API_KEY만. (-p 모드에서는 키가 있으면 항상 키를 쓴다. AUTH_TOKEN이 키보다 우선이라 넘기지 않는다.)
+Auth: ANTHROPIC_API_KEY only. (In -p mode the key is always used when present. AUTH_TOKEN takes priority over the key, so it is never passed.)
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from .base import Agent, AgentRun
 DEFAULT_CONFIG = "configs/agents/claude-code.yaml"
 TOOLS_ROOT = Path(".sob") / "tools" / "claude-code"
 
-# 부모 환경에서 그대로 가져오는 OS 필수 변수만. 그 밖은 전부 버린다.
+# Only OS-essential variables are taken from the parent environment. Everything else is dropped.
 OS_ENV_ALLOWLIST = (
     "PATH", "PATHEXT", "SYSTEMROOT", "SystemRoot", "SYSTEMDRIVE", "SystemDrive", "WINDIR",
     "COMSPEC", "ComSpec", "OS", "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE",
@@ -39,7 +39,7 @@ OS_ENV_ALLOWLIST = (
     "CommonProgramFiles", "CommonProgramFiles(x86)", "CommonProgramW6432",
     "LANG", "LC_ALL", "LC_CTYPE", "TERM", "TZ",
 )
-# 어댑터가 env에 넣었더라도 절대 넘기지 않는 변수 (인증 우회·격리 해제)
+# Variables never passed even if an adapter put them in env (auth bypass, breaking isolation)
 NEVER_FORWARD = (
     "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_PROFILE",
     "CLAUDE_CONFIG_DIR", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA",
@@ -56,7 +56,7 @@ MANAGED_SETTINGS_PATHS = {
 
 
 def find_managed_policy() -> list[str]:
-    """Claude Code 관리자 정책이 있으면 그 위치를 돌려준다 (있으면 격리가 깨진다)."""
+    """Return the location of Claude Code managed settings if any (they would break isolation)."""
     found = [str(p) for p in MANAGED_SETTINGS_PATHS.get(platform.system(), []) if p.exists()]
     if platform.system() == "Windows":
         import winreg
@@ -76,7 +76,7 @@ def binary_path(version: str, root: Path = TOOLS_ROOT) -> Path:
 
 
 def install(version: str, root: Path = TOOLS_ROOT) -> Path:
-    """공식 npm 패키지를 지정 버전으로 프로젝트 안에 설치한다 (https://code.claude.com/docs/en/setup)."""
+    """Install the official npm package at the pinned version inside the project (https://code.claude.com/docs/en/setup)."""
     npm = shutil.which("npm")
     if npm is None:
         raise RuntimeError("npm not found (Node.js 22+ required for the npm package)")
@@ -129,7 +129,7 @@ class ClaudeCodeAgent(Agent):
         self.binary = Path(self.options.get("binary") or binary_path(self.config["version"], self.tools_root))
         self._version_checked: str | None = None
 
-    # --- 버전 ---------------------------------------------------------------
+    # --- version -----------------------------------------------------------------
 
     def version(self) -> str:
         if self._version_checked is None:
@@ -147,7 +147,7 @@ class ClaudeCodeAgent(Agent):
         return self._version_checked
 
     def describe(self) -> dict[str, Any]:
-        """meta에 남길 재현 정보."""
+        """Reproducibility info for meta."""
         return {
             "version": self.version(),
             "binary_sha256": sha256_file(self.binary),
@@ -156,7 +156,7 @@ class ClaudeCodeAgent(Agent):
             "managed_policy": find_managed_policy(),
         }
 
-    # --- 비용 추정 (실행 전 확인용 상한) -----------------------------------
+    # --- cost estimate (upper bound checked before running) ------------------------
 
     def max_turns_for(self, task) -> int:
         return int(task.max_turns or self.config.get("default_max_turns", 10))
@@ -177,11 +177,11 @@ class ClaudeCodeAgent(Agent):
         per_turn = (prompt * p.cache_write_5m + out * p.output) / 1_000_000
         return per_turn * self.max_turns_for(task)
 
-    # --- 실행 ---------------------------------------------------------------
+    # --- run ---------------------------------------------------------------------
 
     def _base_env(self, home: Path) -> dict[str, str]:
         env = {k: os.environ[k] for k in OS_ENV_ALLOWLIST if k in os.environ}
-        # 태스크가 쓰는 python/pytest가 항상 이 벤치마크의 venv를 가리키도록 맨 앞에 둔다
+        # Put it first so python/pytest used by the task always point to this benchmark's venv
         env["PATH"] = os.pathsep.join(
             [str(Path(sys.executable).parent), env.get("PATH", "")]
         )
@@ -197,14 +197,14 @@ class ClaudeCodeAgent(Agent):
 
     def build_env(self, parent_env: dict[str, str], home: Path, model: str) -> dict[str, str]:
         env = self._base_env(home)
-        # 러너·어댑터가 바꾸거나 더한 변수만 넘긴다 (부모 셸에서 상속된 값은 버린다).
+        # Pass only variables the runner/adapter changed or added (values inherited from the parent shell are dropped).
         for k, v in parent_env.items():
             if k in NEVER_FORWARD or k in env:
                 continue
             if os.environ.get(k) != v:
                 env[k] = v
         if parent_env.get("PATH") and parent_env.get("PATH") != os.environ.get("PATH"):
-            env["PATH"] = parent_env["PATH"]  # 어댑터가 래퍼 명령 위치를 PATH에 넣은 경우
+            env["PATH"] = parent_env["PATH"]  # when the adapter put a wrapper command's location on PATH
         key = parent_env.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY")
         if not key:
             raise RuntimeError("ANTHROPIC_API_KEY is not set (subscription login is not used)")
@@ -212,7 +212,7 @@ class ClaudeCodeAgent(Agent):
         if "ANTHROPIC_BASE_URL" not in parent_env:
             raise RuntimeError("ANTHROPIC_BASE_URL missing: Claude Code must go through the meter")
         env["ANTHROPIC_BASE_URL"] = parent_env["ANTHROPIC_BASE_URL"]
-        # 한 결과 안에서는 모델 하나: 백그라운드·서브에이전트 모델도 같은 모델로 고정
+        # One model per result: background and subagent models are pinned to the same model
         for k in ("ANTHROPIC_MODEL", "ANTHROPIC_DEFAULT_HAIKU_MODEL", "ANTHROPIC_DEFAULT_SONNET_MODEL",
                   "ANTHROPIC_DEFAULT_OPUS_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL"):
             env[k] = model

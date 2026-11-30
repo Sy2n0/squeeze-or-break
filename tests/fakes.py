@@ -1,9 +1,9 @@
-"""테스트용 가짜 업스트림과 원시 소켓 클라이언트.
+"""Fake upstream and raw socket client for tests.
 
-둘 다 바이트 수준에서 동작한다. 그래야 meter가 요청·응답을 한 바이트도 바꾸지 않는지 볼 수 있다.
-- FakeUpstream: 받은 요청을 그대로 기록하고, 대본(ScriptedResponse)대로 응답 바이트를 쓴다.
-  청크마다 따로 보내고, 중간에 gate(threading.Event)를 걸어 멈출 수 있다.
-- raw_request: 정확히 지정한 바이트를 보내고 http.client로 응답을 읽는다.
+Both work at the byte level, so the tests can see that the meter does not change a single byte of requests or responses.
+- FakeUpstream: records requests as received and writes response bytes according to a script (ScriptedResponse).
+  Each chunk is sent separately, and a gate (threading.Event) can pause it in the middle.
+- raw_request: sends exactly the given bytes and reads the response with http.client.
 """
 
 from __future__ import annotations
@@ -38,8 +38,8 @@ class ScriptedResponse:
     reason: str = "OK"
     headers: list[tuple[str, str]] = field(default_factory=list)
     chunks: list[bytes] = field(default_factory=list)
-    chunked: bool = True  # False면 Content-Length로 보낸다
-    gate_after: int | None = None  # 이 인덱스의 청크를 보낸 뒤 gate가 열릴 때까지 기다린다
+    chunked: bool = True  # False sends with Content-Length
+    gate_after: int | None = None  # after sending the chunk at this index, wait until the gate opens
     gate: threading.Event | None = None
 
     @property
@@ -146,7 +146,7 @@ def raw_request(
     body: bytes = b"",
     timeout: float = 10.0,
 ) -> tuple[socket.socket, http.client.HTTPResponse]:
-    """지정한 바이트 그대로 요청을 보낸다. 응답은 begin()까지만 읽어 돌려준다."""
+    """Send the request bytes exactly as given. The response is read only up to begin() and returned."""
     sock = socket.create_connection(("127.0.0.1", port), timeout=timeout)
     head = f"{method} {target} HTTP/1.1\r\n"
     for k, v in headers:
@@ -159,7 +159,7 @@ def raw_request(
     return sock, resp
 
 
-# --- Messages API 응답 대본 ------------------------------------------------
+# --- scripted Messages API responses ------------------------------------------------
 
 UPSTREAM_HEADERS = [
     ("Date", "Sun, 29 Nov 2026 00:00:00 GMT"),
@@ -180,7 +180,7 @@ def streaming_events(
     model: str = "claude-opus-5-5",
     start_usage: dict | None = None,
     deltas: list[dict] | None = None,
-    text: str = "안녕하세요, 세계!",
+    text: str = "Hello, wörld ☃ 🌍",
     stop: bool = True,
     extra: list[bytes] | None = None,
 ) -> bytes:
@@ -245,10 +245,10 @@ def json_message(model: str = "claude-opus-5-5", usage: dict | None = None) -> b
 
 
 def split_awkwardly(data: bytes) -> list[bytes]:
-    """이벤트 중간, UTF-8 다중 바이트 문자 중간 등 이상한 위치에서 자른다."""
+    """Cut at awkward places: in the middle of events, in the middle of UTF-8 multibyte characters, etc."""
     cuts = [1, 2, 7, 13, 31, 64, 65, 100, 101, 257]
-    # 한글 첫 바이트 바로 다음에서도 자른다
-    idx = data.find("안".encode())
+    # also cut right after the first byte of a multibyte character
+    idx = data.find("☃".encode())
     if idx >= 0:
         cuts.append(idx + 1)
     cuts = sorted({c for c in cuts if 0 < c < len(data)})

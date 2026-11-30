@@ -1,13 +1,13 @@
-# sob-tool-headroom: sob-runtime 위에 Headroom(headroom-ai[all])을 설치한 로컬 전용 이미지. 공개하지 않는다.
+# sob-tool-headroom: local-only image with Headroom (headroom-ai[all]) installed on top of sob-runtime. Never published.
 #
-# 라이선스: headroom-ai는 Apache-2.0 (PyPI license_expression). 모델 가중치는 models.lock.json 참조.
+# License: headroom-ai is Apache-2.0 (PyPI license_expression). For model weights see models.lock.json.
 #
-# 고정
-# - 패키지: requirements.txt (uv pip compile --generate-hashes, linux x86_64 / Python 3.13). --require-hashes로 설치.
-#   runtime의 패키지와 섞이지 않도록 별도 venv(/opt/headroom)에 둔다.
-# - 모델: models.lock.json의 HF 저장소·커밋 SHA·파일 sha256. 이미지를 만들 때(네트워크 허용) 받아 해시를 검증한다.
-#   측정 때는 HEADROOM_OFFLINE=1, HF_HUB_OFFLINE=1, --network none으로 이 캐시만 쓴다.
-# 설정: 공식 기본값 (savings profile `coding`, mode `cache`). 바꾸는 것은 네트워크·텔레메트리 끄기뿐이다.
+# Pinning
+# - packages: requirements.txt (uv pip compile --generate-hashes, linux x86_64 / Python 3.13), installed with --require-hashes.
+#   Kept in a separate venv (/opt/headroom) so they never mix with the runtime's packages.
+# - models: HF repository, commit SHA and file sha256 in models.lock.json. Fetched at image build time (network allowed) and hash-checked.
+#   Measurement uses only this cache, with HEADROOM_OFFLINE=1, HF_HUB_OFFLINE=1 and --network none.
+# Settings: official defaults (savings profile `coding`, mode `cache`). Only network and telemetry are switched off.
 ARG RUNTIME_IMAGE=missing-build-arg/RUNTIME_IMAGE
 FROM ${RUNTIME_IMAGE}
 

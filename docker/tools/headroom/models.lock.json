@@ -1,5 +1,5 @@
 {
-  "_comment": "Headroom 0.45.0이 기본 설정(coding/cache)에서 실제로 받는 파일 (2026-11-30 네트워크 허용 컨테이너에서 확인). revision은 headroom/onnx_runtime.py의 _PINNED_REVISIONS와 같다. 라이선스는 그 revision의 HF 모델 카드 기준.",
+  "_comment": "Files Headroom 0.45.0 actually downloads with its default settings (coding/cache), observed in a container with network access on 2026-11-30. Revisions equal _PINNED_REVISIONS in headroom/onnx_runtime.py. Licenses are from the HF model cards at those revisions.",
   "models": [
     {
       "repo": "chopratejas/kompress-v2-base",
@@ -22,7 +22,7 @@
     }
   ],
   "tiktoken": {
-    "_comment": "Headroom이 자체 토큰 계산에 tiktoken을 쓴다. 캐시 파일 이름은 tiktoken 규칙대로 URL의 sha1. 로컬 이미지에만 둔다 (공개 이미지·저장소에 넣지 않는다).",
+    "_comment": "Headroom uses tiktoken for its own token counting. Cache file names follow tiktoken's rule (sha1 of the URL). Local image only (never in public images or the repository).",
     "files": {
       "https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7",
       "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d"

@@ -1,7 +1,7 @@
-"""커밋된 corpus의 불변 조건. `sob corpus verify`, pre-commit hook, 테스트가 같은 함수를 쓴다.
+"""Invariants of the committed corpus. `sob corpus verify`, the pre-commit hook and the tests use the same function.
 
-fail-closed: 샘플이 없거나, 이 PC의 식별자 패턴을 못 만들거나, 패턴이 자기 검사를 통과하지 못하면
-"통과"가 아니라 PrivacyCheckError를 던진다.
+fail-closed: if there are no samples, the identifier patterns for this machine cannot be built, or a pattern fails its self-check,
+PrivacyCheckError is raised instead of passing.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ ALLOWED_PERSON = {"<AUTHOR> <EMAIL>", "<AUTHOR> <<EMAIL>>"}
 
 
 def problems(sample: Sample, *, forbidden: list | tuple = ()) -> list[str]:
-    """forbidden: privacy.Pattern 목록 (이 PC의 사용자명·호스트명·홈 경로). 값은 메시지에 넣지 않는다."""
+    """forbidden: list of privacy.Pattern (this machine's user name, host name, home path). Values never go into messages."""
     out: list[str] = []
     text = sample.output
     blobs = {"output": text, "facts": "\n".join(f.value for f in sample.facts),
@@ -62,7 +62,7 @@ def verify_corpus(root: Path, *, patterns: list | None = None) -> dict[str, list
         raise PrivacyCheckError(f"no samples in {root}; refusing to report 'clean'")
     patterns = machine_patterns() if patterns is None else patterns
     self_test(patterns)
-    # 수집 컨테이너의 고정 사용자명·호스트명도 자리표시자로 바뀌었어야 한다
+    # the fixed user name and host name of the collection container must also have been replaced by placeholders
     from ..containers import CONTAINER_USER, HOSTNAME
     from ..privacy import Pattern, _word_pattern
 
@@ -74,7 +74,7 @@ def verify_corpus(root: Path, *, patterns: list | None = None) -> dict[str, list
 
 
 def platforms(root: Path) -> dict[str, list[str]]:
-    """수집 플랫폼별 샘플 목록. 한 플랫폼(Docker/Linux)으로 통일하기 전까지 섞여 있을 수 있다."""
+    """Samples per collection platform. They can be mixed until everything is collected on one platform (Docker/Linux)."""
     out: dict[str, list[str]] = {}
     for s in load_corpus(Path(root)):
         c = s.meta.get("collector", {})

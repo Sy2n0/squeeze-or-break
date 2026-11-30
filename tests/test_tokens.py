@@ -1,4 +1,4 @@
-"""토큰 카운팅 클라이언트와 `sob tokens check`. 실제 API 대신 가짜 서버를 쓴다."""
+"""Token counting client and `sob tokens check`. Uses a fake server instead of the real API."""
 
 import json
 

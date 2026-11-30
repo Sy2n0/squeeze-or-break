@@ -1,4 +1,4 @@
-"""`command` 종류, 정답 추출기, prefetch(네트워크 단계)와 lock, 링크, 파일 시각 고정."""
+"""The `command` kind, fact extractors, prefetch (network step) and locks, links, pinned file times."""
 
 import json
 import os
@@ -17,7 +17,7 @@ from squeeze_or_break.corpus.facts import Fact, canonical_package, fact_found
 PY = sys.executable
 
 
-# --- 판정 규칙 -------------------------------------------------------------------
+# --- matching rules ---------------------------------------------------------------
 
 
 def test_package_match_uses_pep503_names():
@@ -37,7 +37,7 @@ def test_npm_duration_scrub():
     assert out.splitlines()[2] == "other in 2s"
 
 
-# --- 추출기 ----------------------------------------------------------------------
+# --- extractors -------------------------------------------------------------------
 
 
 def _runner(outputs):
@@ -71,9 +71,9 @@ def test_extractors(tmp_path):
     got = {(f.kind, f.value, f.match) for f in facts}
     assert ("package", "Sphinx-8.1.3", "package") in got
     assert ("file", "lib/a.js", "substring") in got and ("rule", "no-unused-vars", "substring") in got
-    # eslint stylish는 끝 마침표를 떼고 찍으므로 정답도 마침표 없이
+    # eslint stylish drops the trailing period, so the fact has none either
     assert ("error", "'x' is assigned a value but never used", "substring") in got
-    assert not any(v == "lib/ok.js" for _, v, _ in got)  # 문제 없는 파일은 정답이 아니다
+    assert not any(v == "lib/ok.js" for _, v, _ in got)  # files without problems are not facts
     assert ("location", "src/v4.ts(12,3)", "substring") in got and ("error_code", "TS2322", "substring") in got
     assert ("package", "eslint@10.0.2", "substring") in got
     assert ("path", "./tests/test_a.py", "substring") in got and not any(v == "./a.py" for _, v, _ in got)
@@ -81,7 +81,7 @@ def test_extractors(tmp_path):
     assert ("declared", "ResolutionImpossible", "substring") in got and ("conflict", "x depends on y", "substring") in got
 
 
-# --- 레시피 끝까지 -----------------------------------------------------------------
+# --- recipe end to end ------------------------------------------------------------
 
 
 def _git_repo(tmp_path):
@@ -134,9 +134,9 @@ def test_command_sample_with_prefetch_link_and_fixed_mtime(tmp_path):
     cache = tmp_path / "cache" / "repos"
     c.fetch(cache)
     got = {s.sample_id: s for s in Collector(load_recipe(path), recipe_path=path).collect(repo_cache=cache)}
-    assert "vendor" in got["cmd-ls"].output  # prefetch 결과가 링크로 보인다
+    assert "vendor" in got["cmd-ls"].output  # the prefetch result shows up through the link
     assert "vendor" not in got["cmd-nolink"].output  # links: false
-    assert got["cmd-mtime"].output.strip() == "1767323045"  # 커밋 시각(2026-01-02T03:04:05Z)으로 고정
+    assert got["cmd-mtime"].output.strip() == "1767323045"  # pinned to the commit time (2026-01-02T03:04:05Z)
 
 
 def test_missing_prefetch_is_an_error_not_a_download(tmp_path):
@@ -147,7 +147,7 @@ def test_missing_prefetch_is_an_error_not_a_download(tmp_path):
                            "facts": [{"type": "declared", "values": ["1"]}]}]}
     path = _write_recipe(tmp_path, recipe)
     cache = tmp_path / "cache" / "repos"
-    Collector(load_recipe(path))._fetch_repo(cache, Collector(load_recipe(path)).env())  # 레포만, prefetch 없이
+    Collector(load_recipe(path))._fetch_repo(cache, Collector(load_recipe(path)).env())  # repo only, no prefetch
     with pytest.raises(RecipeError, match="run `sob corpus fetch` first"):
         Collector(load_recipe(path), recipe_path=path).collect(repo_cache=cache)
 
@@ -164,7 +164,7 @@ def test_prefetch_lock_detects_drift(tmp_path):
     Collector(load_recipe(path), recipe_path=path).fetch(cache)
     lock = tmp_path / "recipes" / "locks" / "nolock.dl.json"
     assert json.loads(lock.read_text())["files"].keys() == {"pkg-1.0.whl"}
-    # 같은 내용이면 통과, 내용이 바뀌면(받는 시점에 따라 달라진 상황) 멈춘다
+    # the same content passes; changed content (downloaded at a different time) stops
     Collector(load_recipe(path), recipe_path=path).fetch(cache)
     recipe["prefetch"][0]["run"][-1] = "v2"
     path = _write_recipe(tmp_path, recipe)
@@ -204,7 +204,7 @@ def test_reset_never_deletes_the_linked_cache(tmp_path):
     path = _write_recipe(tmp_path, recipe)
     cache = tmp_path / "cache" / "repos"
     Collector(load_recipe(path), recipe_path=path).fetch(cache)
-    Collector(load_recipe(path), recipe_path=path).collect(repo_cache=cache)  # 샘플마다 reset이 돈다
+    Collector(load_recipe(path), recipe_path=path).collect(repo_cache=cache)  # reset runs for every sample
     assert (tmp_path / "cache" / "prefetch" / "safe" / "deps" / "nm" / "pkg" / "index.js").is_file()
 
 
@@ -215,10 +215,10 @@ def test_object_addresses_and_npm_log_names_are_fixed():
     b = "self = <toolz.tests.TestDict object at 0x7cec8a23ce90>\n<function f at 0x7f11cc33dd44>"
     assert scrub_object_addresses(a) == scrub_object_addresses(b)
     assert "object at <ADDR>" in scrub_object_addresses(a) and "at <ADDR>>" in scrub_object_addresses(a)
-    assert scrub_object_addresses("commit abc123def at 0x1") == "commit abc123def at 0x1"  # 짧은 값은 그대로
+    assert scrub_object_addresses("commit abc123def at 0x1") == "commit abc123def at 0x1"  # short values stay
     t1 = "E       assert <toolz.tests....x78296a12b200> == <toolz.tests....x78296a12bc50>"
     t2 = "E       assert <toolz.tests....x7d3f800a3200> == <toolz.tests....x7d3f800a3c50>"
-    assert scrub_object_addresses(t1) == scrub_object_addresses(t2)  # pytest가 잘라 찍은 repr
+    assert scrub_object_addresses(t1) == scrub_object_addresses(t2)  # repr truncated by pytest
     log = "A complete log of this run can be found in: <CACHE>/npm-cache/_logs/2026-11-29T16_18_31_666Z-debug-0.log"
     assert "_logs/<TIME>-debug-0.log" in scrub_tool_durations(log)
 
@@ -242,7 +242,7 @@ def test_symlink_mtime_is_fixed_too(tmp_path):
 
 
 def test_scratch_outside_repo_is_cleared_between_samples(tmp_path):
-    """{tmp}에 남은 앞 샘플의 결과가 다음 샘플 출력에 섞이지 않는다 (예: pip --target {tmp}/site)."""
+    """Results of the previous sample left in {tmp} do not leak into the next sample's output (e.g. pip --target {tmp}/site)."""
     import sys as _sys
 
     from squeeze_or_break.corpus import Collector
@@ -257,7 +257,7 @@ def test_scratch_outside_repo_is_cleared_between_samples(tmp_path):
 
 
 def test_fixed_clock_applies_only_to_date_dependent_commands(tmp_path, monkeypatch):
-    """git(상대 날짜)과 ls(날짜 형식)만 고정 시계로 돈다. pytest·npm 등 시간 제한을 쓰는 프로그램에는 걸지 않는다."""
+    """Only git (relative dates) and ls (date format) run under the fixed clock; not pytest, npm or other programs with time limits."""
     from squeeze_or_break.corpus import Collector
     from squeeze_or_break.corpus import collect as C
 
@@ -267,7 +267,7 @@ def test_fixed_clock_applies_only_to_date_dependent_commands(tmp_path, monkeypat
     assert not c.needs_clock({"kind": "pytest"})
     assert not c.needs_clock({"kind": "command", "run": ["npm", "ls", "--all"]})
     assert not c.needs_clock({"kind": "command", "run": ["python", "-m", "pip", "install", "x"]})
-    # libfaketime이 있으면 git·ls 명령 환경에만 FAKETIME이 들어간다
+    # with libfaketime present, FAKETIME goes only into the environment of git and ls commands
     fake = tmp_path / "libfaketime.so.1"
     fake.write_bytes(b"")
     monkeypatch.setattr(C, "FAKETIME_LIB", str(fake))

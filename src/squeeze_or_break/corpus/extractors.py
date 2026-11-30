@@ -1,15 +1,15 @@
-"""`command` 종류 샘플의 정답 추출기.
+"""Fact extractors for `command` samples.
 
-원칙: 장황한 출력을 파싱하지 않는다. 같은 명령의 구조화 부수 채널(JSON 보고서, NUL 구분 목록, 기계용 한 줄 형식)
-이나 레시피가 명시한 값(declared)에서 정답을 뽑는다. 어떤 추출기든 수집기가 "원문에 실제로 있는지"를 다시 확인한다.
+Principle: never parse the verbose output. Facts come from a structured side channel of the same command (JSON report,
+NUL-separated list, machine-readable one-line format) or from values the recipe declares. For every extractor the collector re-checks that the fact is really in the output.
 
-추출기 종류 (레시피 `facts:` 항목의 `type`)
-- pip-report:  `pip install --report <path>`의 JSON → 설치된 패키지 "이름-버전"
-- lines:       보조 명령의 출력(줄 또는 NUL 구분)에서 select 정규식에 맞는 항목 → 경로·일치 줄 등
-- eslint-json: `eslint --format json`의 결과 → 규칙 id, 메시지 앞부분, 파일 상대 경로
-- tsc:         `tsc --pretty false`의 기계용 줄 `파일(줄,열): error TSxxxx: 메시지` → 위치, 오류 코드, 메시지 앞부분
-- npm-ls-json: `npm ls --json` → 최상위 의존성 "이름@버전"
-- declared:    레시피가 직접 적은 값 (예: 오류 요약 문장). 원문에 없으면 수집이 멈춘다.
+Extractor types (`type` of a recipe `facts:` entry)
+- pip-report:  JSON from `pip install --report <path>` -> installed packages "name-version"
+- lines:       entries of a helper command's output (lines or NUL-separated) matching the select regex -> paths, matching lines etc.
+- eslint-json: `eslint --format json` -> rule id, start of message, file path relative to the repo
+- tsc:         machine lines of `tsc --pretty false`, `file(line,col): error TSxxxx: message` -> location, error code, start of message
+- npm-ls-json: `npm ls --json` -> top-level dependencies "name@version"
+- declared:    values written in the recipe (e.g. an error summary sentence). Collection stops if they are not in the output.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from typing import Callable
 
 from .facts import ERROR_PREFIX_CHARS, Fact
 
-Runner = Callable[[list[str]], bytes]  # 보조 명령을 실행해 stdout을 돌려준다 (네트워크 없음)
+Runner = Callable[[list[str]], bytes]  # runs a helper command and returns stdout (no network)
 
 TSC_LINE = re.compile(r"^(?P<file>[^\s(][^(]*)\((?P<line>\d+),(?P<col>\d+)\): error (?P<code>TS\d+): (?P<msg>.*)$")
 
@@ -62,7 +62,7 @@ def extract(specs: list[dict], *, run: Runner, resolve: Callable[[str], str], re
             for it in items:
                 it = it.strip()
                 if it and sel.search(it):
-                    if cap is not None:  # 예: grep 줄에서 "경로:줄번호"만
+                    if cap is not None:  # e.g. only "path:line" from a grep line
                         m = cap.search(it)
                         if not m:
                             continue
@@ -83,7 +83,7 @@ def extract(specs: list[dict], *, run: Runner, resolve: Callable[[str], str], re
                 for m in f.get("messages", []):
                     if m.get("ruleId"):
                         acc.add("rule", m["ruleId"])
-                    # eslint 기본 포맷터(stylish)는 메시지 끝의 마침표를 떼고 찍는다 (공백 뒤가 아닌 '.'만)
+                    # eslint's default formatter (stylish) prints messages without the trailing period (only a final '.', not after a space)
                     acc.add("error", re.sub(r"([^ ])\.$", r"\1", _prefix(m.get("message", ""))))
                 if len(acc.facts) - before >= limit:
                     break
@@ -106,7 +106,7 @@ def extract(specs: list[dict], *, run: Runner, resolve: Callable[[str], str], re
                     if len(acc.facts) - before >= limit:
                         break
         elif t == "npm-installed":
-            # `npm ci`가 남기는 node_modules/.package-lock.json: 설치된 패키지 수와 deprecated 표시
+            # node_modules/.package-lock.json left by `npm ci`: number of installed packages and deprecated flags
             lock = json.loads((repo / "node_modules" / ".package-lock.json").read_text(encoding="utf-8"))
             pkgs = {k: v for k, v in lock.get("packages", {}).items() if k}
             acc.add("summary", f"added {len(pkgs)} packages")

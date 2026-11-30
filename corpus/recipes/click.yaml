@@ -1,4 +1,4 @@
-# click (BSD-3-Clause). git 출력과 큰 ls/find/grep 출력.
+# click (BSD-3-Clause). git output and large ls/find/grep output.
 id: click
 repo: https://github.com/pallets/click.git
 commit: 08b803cf32ceb2ae6a772c62d5da42757a897d44

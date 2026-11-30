@@ -1,4 +1,4 @@
-# more-itertools (MIT). 순수 파이썬, 테스트가 pytest만으로 돈다.
+# more-itertools (MIT). Pure Python; the tests run with pytest alone.
 id: more-itertools
 repo: https://github.com/more-itertools/more-itertools.git
 commit: aa9977698a5e6ae15d3fdfac08a5fc5621c4e179

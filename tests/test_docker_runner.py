@@ -1,4 +1,4 @@
-"""고정 이미지와 Docker 수집. Docker 없이 도는 부분(정의·명령 구성)과, Docker가 있으면 도는 통합 테스트."""
+"""Pinned images and Docker collection. Parts that run without Docker (definitions, command lines) and integration tests when Docker is available."""
 
 import json
 import os
@@ -16,7 +16,7 @@ from squeeze_or_break.corpus import docker_runner as dr
 ROOT = Path(__file__).resolve().parents[1]
 
 
-# --- 이미지 정의 ---------------------------------------------------------------
+# --- image definitions --------------------------------------------------------------
 
 
 def test_base_image_is_pinned_by_digest():
@@ -37,10 +37,10 @@ def test_runtime_requirements_are_hash_pinned_and_match_uv_lock():
 def test_rtk_layer_pins_version_and_official_sha256():
     df = (ROOT / "docker/tools/rtk/Dockerfile").read_text(encoding="utf-8")
     assert "ARG RTK_VERSION=v1.2.1" in df
-    assert "ARG RTK_ASSET=rtk-x86_64-unknown-linux-musl.tar.gz" in df  # 공식 기본 에디션(rtk, oss 아님)
+    assert "ARG RTK_ASSET=rtk-x86_64-unknown-linux-musl.tar.gz" in df  # official default edition (rtk, not oss)
     assert re.search(r"ARG RTK_SHA256=[0-9a-f]{64}\n", df)
     assert "sha256sum -c -" in df
-    assert "/opt/sob/licenses/rtk/" in df  # BUSL: 라이선스를 사본과 함께 표시
+    assert "/opt/sob/licenses/rtk/" in df  # BUSL: the license travels with the copy
     assert "releases/download/${RTK_VERSION}/${RTK_ASSET}" in df
 
 
@@ -48,14 +48,14 @@ def test_only_runtime_is_publishable():
     assert C.RUNTIME.publishable is True
     assert all(not t.publishable for t in C.TOOLS.values())
     lock = C.load_lock(ROOT)
-    assert set(lock) - {"_comment"} == {"runtime"}  # 도구 이미지는 lock(공개 목록)에 없다
+    assert set(lock) - {"_comment"} == {"runtime"}  # tool images are not in the lock (the publication list)
 
 
 def test_recipe_hash_is_content_addressed_and_chains_parent(tmp_path):
     a = C.recipe_hash(C.RUNTIME, ROOT)
     assert a == C.recipe_hash(C.RUNTIME, ROOT) and len(a) == 64
     assert C.local_tag(C.TOOLS["rtk"], ROOT).startswith("sob-tool-rtk:")
-    # 부모(runtime) 정의가 바뀌면 도구 이미지의 해시도 바뀐다
+    # when the parent (runtime) definition changes, the tool image's hash changes too
     fake = tmp_path / "repo"
     shutil.copytree(ROOT / "docker", fake / "docker")
     before = C.recipe_hash(C.TOOLS["rtk"], fake)
@@ -73,7 +73,7 @@ def test_stale_lock_is_refused(tmp_path):
         C.runtime_ref("docker", fake)
 
 
-# --- 실행 명령 ------------------------------------------------------------------
+# --- run command line ------------------------------------------------------------
 
 
 def info():
@@ -89,7 +89,7 @@ def test_run_args_fixed_and_no_host_env(posix, monkeypatch):
                       host_is_posix=posix)
     joined = " ".join(args)
     assert "--platform linux/amd64" in joined and "--hostname sob-collector" in joined
-    assert "--network none" in joined  # 기본값은 네트워크 차단
+    assert "--network none" in joined  # the default blocks the network
     names = {args[i + 1].split("=", 1)[0] for i, a in enumerate(args) if a == "-e"}
     assert names <= {"PYTHONPATH", "SOB_NETWORK", "SOB_IMAGE_JSON", "HOME", "USER", "LOGNAME"}
     assert ("--user" in args) == posix
@@ -132,12 +132,12 @@ def test_require_no_network_is_fail_closed(monkeypatch):
     monkeypatch.setattr(C, "observed_interfaces", lambda: ["eth0", "lo"])
     with pytest.raises(RecipeError, match="network is not disabled"):
         Collector(load_recipe(ROOT / "corpus/recipes/tomli.yaml")).collect()
-    monkeypatch.setattr(C, "observed_interfaces", lambda: None)  # 확인할 수 없어도 오류
+    monkeypatch.setattr(C, "observed_interfaces", lambda: None)  # an error even when it cannot be checked
     with pytest.raises(RecipeError, match="network is not disabled"):
         Collector(load_recipe(ROOT / "corpus/recipes/tomli.yaml")).collect()
 
 
-# --- 공식 corpus는 Linux/docker 하나 -------------------------------------------------
+# --- the official corpus is Linux/docker only ------------------------------------------
 
 
 def test_official_corpus_is_linux_docker_only():
@@ -154,7 +154,7 @@ def test_official_corpus_is_linux_docker_only():
         assert tools["os"]["version_id"] == "12"
 
 
-# --- Docker가 있으면 실제로 -----------------------------------------------------------
+# --- with Docker, for real ------------------------------------------------------------
 
 needs_docker = pytest.mark.skipif(
     not (os.environ.get(C.DOCKER_ENV) or shutil.which("docker")), reason="docker not available")
@@ -185,6 +185,6 @@ def test_collect_in_docker_end_to_end():
         [s] = load_corpus(out)
         assert s.meta["network"]["collect_interfaces"] == ["lo"]
         official = (ROOT / "corpus/samples/tomli-git-show-tomllib-compat/output.txt").read_text("utf-8")
-        assert s.output == official  # 같은 이미지·레시피면 같은 출력
+        assert s.output == official  # same image and recipe give the same output
     finally:
         shutil.rmtree(out, ignore_errors=True)

@@ -1,4 +1,4 @@
-"""M4 도구 어댑터: 프록시형(Headroom)의 가짜 업스트림·복구 흐름, 도구 등록, Docker 통합 (도구 이미지가 있을 때만)."""
+"""M4 tool adapters: fake upstream and recovery flow of the proxy tool (Headroom), tool registry, Docker integration (when tool images exist)."""
 
 import json
 import os
@@ -46,7 +46,7 @@ def test_fake_upstream_calls_retrieve_only_when_a_marker_and_the_tool_exist():
         r = _post(up.url, body)
         assert r["stop_reason"] == "tool_use"
         assert [b["input"] for b in r["content"]] == [{"hash": "abc1234"}]
-        # 프록시가 원본을 넣어 이어 보낸 요청에는 평범하게 끝낸다
+        # the follow-up request in which the proxy put the original ends normally
         follow = {"model": "m", "messages": [{"role": "user", "content": [
             {"type": "tool_result", "tool_use_id": r["content"][0]["id"], "content": [{"type": "text", "text": "FULL"}]}]}]}
         assert _post(up.url, follow)["stop_reason"] == "end_turn"
@@ -54,7 +54,7 @@ def test_fake_upstream_calls_retrieve_only_when_a_marker_and_the_tool_exist():
     finally:
         up.close()
     up = FakeUpstream()
-    try:  # 표시가 없거나 retrieve 도구가 주입되지 않았으면 호출하지 않는다
+    try:  # without a marker, or without the injected retrieve tool, nothing is called
         body = {"model": "m", "messages": [{"role": "user", "content": [
             {"type": "tool_result", "tool_use_id": TOOL_ID, "content": "hash=abc1234 but no tool"}]}]}
         assert _post(up.url, body)["stop_reason"] == "end_turn" and up.retrieve_ids == {}
@@ -63,7 +63,7 @@ def test_fake_upstream_calls_retrieve_only_when_a_marker_and_the_tool_exist():
 
 
 def test_headroom_optimization_failure_is_an_error_not_zero_compression(tmp_path, monkeypatch):
-    """프록시가 최적화에 실패해 원문을 통과시키면, 0% 압축으로 세지 않고 오류로 남긴다 (fail-closed)."""
+    """If the proxy fails to optimize and passes the original through, it is recorded as an error, not 0% compression (fail-closed)."""
     fake = tmp_path / "headroom"
     fake.write_text("#!/bin/sh\n", encoding="utf-8")
     from squeeze_or_break.corpus import headroom_proxy as hp
@@ -86,7 +86,7 @@ def test_headroom_optimization_failure_is_an_error_not_zero_compression(tmp_path
         port = int(args[args.index("--port") + 1])
         upstream = args[args.index("--anthropic-api-url") + 1]
         monkeypatch.setattr(hp.HeadroomCompressor, "_wait_healthy", lambda self, p, proc: None)
-        # 프록시 대신 요청을 가짜 업스트림으로 그대로 넘기는 작은 서버
+        # a small server that forwards requests to the fake upstream instead of the proxy
         from http.server import BaseHTTPRequestHandler, HTTPServer
         import threading
 
@@ -114,7 +114,7 @@ def test_headroom_optimization_failure_is_an_error_not_zero_compression(tmp_path
     assert out.text == "" and out.error and "optimization failed" in out.error
 
 
-# --- Docker 통합: 도구 이미지 안에서 샘플 하나 (이미지가 없으면 건너뛴다) ---------------------------------
+# --- Docker integration: one sample inside the tool image (skipped if the image is missing) ---------------------------------
 
 DOCKER = os.environ.get("SOB_DOCKER") or shutil.which("docker")
 needs_docker = pytest.mark.skipif(not DOCKER, reason="docker not available")
@@ -156,6 +156,6 @@ def _run_in_tool_image(tool, sample):
 def test_tool_runs_offline_in_its_image_deterministically(tool, sample):
     r = _run_in_tool_image(tool, sample)
     assert r["err"] is None and r["same"], r
-    assert r["after"] < r["before"], r  # 이 샘플들에서는 실제로 줄어든다 (도구가 동작한다는 확인)
+    assert r["after"] < r["before"], r  # these samples really shrink (confirms the tool works)
     if tool in ("rtk", "squeez"):
-        assert r["cmd"] and not r["cmd"].startswith("(passthrough)"), r  # hook이 실제로 명령을 바꿨다
+        assert r["cmd"] and not r["cmd"].startswith("(passthrough)"), r  # the hook really rewrote the command

@@ -1,11 +1,11 @@
-"""수집한 출력에서 기계·개인 식별 정보를 자리표시자로 바꾼다.
+"""Replace machine and personal identifiers in collected output with placeholders.
 
-- 경로: 작업 폴더 → <WORKDIR>, 파이썬 환경 → <PYENV>, 임시 폴더 → <TMP>, 홈 → <HOME>
-- 사용자명 → <USER>, 호스트명 → <HOST>
-- git 작성자·커미터·트레일러(Co-authored-by 등)의 이름 → <AUTHOR>, 모든 이메일 → <EMAIL>
-- 줄 끝은 LF, ANSI 색상 코드는 제거
+- paths: working folder -> <WORKDIR>, Python environment -> <PYENV>, temp folder -> <TMP>, home -> <HOME>
+- user name -> <USER>, host name -> <HOST>
+- names of git authors, committers and trailers (Co-authored-by etc.) -> <AUTHOR>, every email -> <EMAIL>
+- line endings become LF; ANSI color codes are removed
 
-출력 원문과 정답(facts)에 **같은 함수**를 적용해 둘이 어긋나지 않게 한다.
+The **same function** is applied to the output and to the facts, so the two never diverge.
 """
 
 from __future__ import annotations
@@ -19,16 +19,16 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# 마지막 도메인 라벨은 영문 2자 이상이어야 이메일로 본다.
-# "eslint@10.0.2", "left-pad@1.3.0" 같은 npm/패키지의 이름@버전은 이메일이 아니다 (예전 규칙은 이것까지 지웠다).
-# 앞부분은 영숫자로 시작해야 한다: diff의 "+@click.argument(...)"(추가 줄 기호 + 데코레이터)는 이메일이 아니다.
+# The last domain label must have at least 2 ASCII letters to count as an email.
+# npm/package name@version such as "eslint@10.0.2" or "left-pad@1.3.0" is not an email (an earlier rule removed these too).
+# The local part must start with a letter or digit: "+@click.argument(...)" in a diff (added-line marker + decorator) is not an email.
 EMAIL_RE = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9._%+-]*@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\b")
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
 PLACEHOLDERS = ("<WORKDIR>", "<PYENV>", "<TMP>", "<HOME>", "<USER>", "<HOST>", "<AUTHOR>", "<EMAIL>")
 
 
 def _path_variants(p: str) -> set[str]:
-    """Windows 경로는 C:\\a\\b, C:/a/b, /c/a/b(Git Bash), 소문자 드라이브 형태로도 나타난다."""
+    """Windows paths also appear as C:\\a\\b, C:/a/b, /c/a/b (Git Bash) and with a lowercase drive letter."""
     out = {p, p.replace("\\", "/"), p.replace("/", "\\")}
     m = re.match(r"^([A-Za-z]):[\\/](.*)$", p)
     if m:
@@ -40,8 +40,8 @@ def _path_variants(p: str) -> set[str]:
 
 @dataclass
 class Scrubber:
-    paths: list[tuple[str, str]] = field(default_factory=list)  # (실제 경로, 자리표시자)
-    words: list[tuple[str, str]] = field(default_factory=list)  # (사용자명·이름, 자리표시자)
+    paths: list[tuple[str, str]] = field(default_factory=list)  # (real path, placeholder)
+    words: list[tuple[str, str]] = field(default_factory=list)  # (user name or person name, placeholder)
 
     @classmethod
     def for_machine(cls, workdir: Path | None = None) -> "Scrubber":
@@ -75,7 +75,7 @@ class Scrubber:
     def __call__(self, text: str) -> str:
         text = text.replace("\r\n", "\n").replace("\r", "\n")
         text = ANSI_RE.sub("", text)
-        # 긴 것부터 바꿔야 /a/b/c 가 /a/b 보다 먼저 잡힌다
+        # replace longer ones first so /a/b/c is matched before /a/b
         for real, ph in sorted(self.paths, key=lambda x: -len(x[0])):
             text = re.sub(re.escape(real), ph.replace("\\", "\\\\"), text, flags=re.IGNORECASE)
         for real, ph in sorted(self.words, key=lambda x: -len(x[0])):
@@ -101,7 +101,7 @@ TRAILER_RE = re.compile(
 
 
 def git_people(git: str, repo: Path, env: dict[str, str]) -> tuple[set[str], set[str]]:
-    """저장소 전체 이력에서 작성자·커미터·트레일러의 이름과 이메일을 모은다."""
+    """Collect names and emails of authors, committers and trailers from the whole repository history."""
     import subprocess
 
     out = subprocess.run(
@@ -120,5 +120,5 @@ def git_people(git: str, repo: Path, env: dict[str, str]) -> tuple[set[str], set
         for m in TRAILER_RE.finditer(body):
             names.add(m.group(1))
             emails.add(m.group(2))
-    # GitHub 웹 커밋의 공통 커미터 이름은 사람이 아니지만 지워도 해가 없다
+    # the shared committer name of GitHub web commits is not a person, but removing it does no harm
     return {n for n in names if n.strip()}, {e for e in emails if e.strip()}

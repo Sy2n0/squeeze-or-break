@@ -1,7 +1,7 @@
-"""pytest 플러그인: 실패한 테스트의 구조화 정보를 JSON으로 남긴다 (정답 추출용 부수 채널).
+"""pytest plugin: write structured information about failed tests as JSON (the side channel for facts).
 
-장황한 텍스트를 파싱하지 않고, 같은 실행에서 pytest가 가진 구조화 정보(nodeid, reprcrash)를 그대로 쓴다.
-사용: python -m pytest -p squeeze_or_break.corpus.pytest_facts ...  (SOB_PYTEST_FACTS=<출력 경로>)
+The verbose text is not parsed; the structured information pytest has in the same run (nodeid, reprcrash) is used as-is.
+Usage: python -m pytest -p squeeze_or_break.corpus.pytest_facts ...  (SOB_PYTEST_FACTS=<output path>)
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ def pytest_runtest_logreport(report):  # noqa: D401 - pytest hook
         return
     crash = getattr(report.longrepr, "reprcrash", None)
     lines = str(report.longrepr).strip().splitlines()
-    # 하위 테스트(subTest)는 nodeid가 같으므로 구분 라벨을 따로 남긴다 (출력의 [label] 부분)
+    # subtests share the nodeid, so their label is kept separately (the [label] part of the output)
     ctx = getattr(report, "context", None)
     subtest = getattr(ctx, "msg", None) if ctx is not None else None
     _failures.append(
@@ -28,7 +28,7 @@ def pytest_runtest_logreport(report):  # noqa: D401 - pytest hook
             "message": getattr(crash, "message", None) or (lines[-1] if lines else ""),
             "path": getattr(crash, "path", None),
             "lineno": getattr(crash, "lineno", None),
-            # 트레이스백의 모든 위치 (예외가 표준 라이브러리에서 났어도 레포 안의 마지막 위치를 쓰기 위해)
+            # every location in the traceback (to use the last location inside the repo even if the exception came from the stdlib)
             "locations": _locations(report.longrepr),
         }
     )

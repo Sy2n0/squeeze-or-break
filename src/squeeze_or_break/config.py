@@ -1,4 +1,4 @@
-"""실행 설정 로딩 (YAML + CLI 덮어쓰기)."""
+"""Run configuration loading (YAML + CLI overrides)."""
 
 from __future__ import annotations
 
@@ -21,13 +21,13 @@ class RunConfig:
     seed: int = 0
     budget_usd: float = DEFAULT_BUDGET_USD
     output_dir: str = "results"
-    tasks: list[str] | None = None  # None이면 스위트 전체
+    tasks: list[str] | None = None  # None means the whole suite
     agent_options: dict[str, Any] = field(default_factory=dict)
     tool_options: dict[str, Any] = field(default_factory=dict)
-    # meter (API를 쓰는 에이전트일 때만 켜진다)
+    # meter (on only for agents that use the API)
     upstream_url: str = "https://api.anthropic.com"
     pricing_file: str = "configs/pricing/anthropic.yaml"
-    save_bodies: bool = True  # 마스킹·gzip한 요청/응답 본문을 results/_bodies/ 에 저장 (로컬 전용)
+    save_bodies: bool = True  # save masked, gzipped request/response bodies in results/_bodies/ (local only)
 
     def validate(self) -> None:
         if self.repeats < 1:

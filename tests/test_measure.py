@@ -1,4 +1,4 @@
-"""corpus 측정기와 리포트."""
+"""Corpus measurement and report."""
 
 import json
 import os
@@ -33,7 +33,7 @@ class WordCounter(Counter):
 
 
 class HeadCompressor(Compressor):
-    """앞 5줄만 남기고, '전체 로그' 포인터를 남긴다 (복구 가능)."""
+    """Keeps the first 5 lines and leaves a 'full log' pointer (recoverable)."""
 
     name, method = "head5", "snapshot"
 
@@ -84,7 +84,7 @@ def test_strict_vs_recoverable_and_reduction(tmp_path):
     rows, _ = run(tmp_path, [HeadCompressor()])
     a = summarize(rows)["head5"]
     assert a["words@test"]["total"] > 0.5
-    assert a["strict"] < 1.0 and a["recoverable"] == 1.0  # 포인터로 되찾은 원본은 복구 가능에만 들어간다
+    assert a["strict"] < 1.0 and a["recoverable"] == 1.0  # originals recovered through the pointer count only as recoverable
     assert a["samples_losing_fact"] > 0 and a["samples_losing_fact_recoverable"] == 0
     assert all(r["pointers"] == ["/tmp/full.log"] for r in rows)
 
@@ -96,7 +96,7 @@ def test_nondeterministic_tool_is_flagged(tmp_path):
 
 
 class MlLikeCompressor(Compressor):
-    """ML 압축기처럼 가끔 한 단어만 다르게 고르는 도구: 길이·토큰 수는 같고 내용만 다르다."""
+    """A tool that, like an ML compressor, sometimes picks one different word: same length and token count, different content."""
 
     name, method = "ml-like", "snapshot"
 
@@ -109,12 +109,12 @@ class MlLikeCompressor(Compressor):
     def compress(self, sample):
         self.n += 1
         words = sample.output.split()[:20]
-        if self.n % 3 == self.flip_on % 3 and len(words) > 3:  # 3번 중 한 번만 다른 단어를 남긴다
+        if self.n % 3 == self.flip_on % 3 and len(words) > 3:  # keeps a different word in only one of 3 runs
             words[2], words[3] = words[3], words[2]
         return Compressed(" ".join(words))
 
 
-@pytest.mark.parametrize("flip_on", [1, 2, 3])  # 첫 번째, 가운데, 마지막 반복에서만 달라도
+@pytest.mark.parametrize("flip_on", [1, 2, 3])  # even if only the first, middle or last repeat differs
 def test_ml_output_varying_in_one_repeat_is_flagged(tmp_path, flip_on):
     rows, meta = run(tmp_path, [MlLikeCompressor(flip_on)])
     assert summarize(rows)["ml-like"]["deterministic"] is False
@@ -150,7 +150,7 @@ def test_readme_leaderboard_is_generated_from_committed_run():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     block = readme.split(README_START, 1)[1].split(README_END, 1)[0]
     assert render(rows, meta) in block
-    for run in meta["runs"]:  # 모든 측정 컨테이너가 네트워크 없이 돌았다
+    for run in meta["runs"]:  # every measurement container ran without a network
         assert run["runtime"]["network"] == "none" and run["runtime"]["interfaces"] == ["lo"], run["run_id"]
 
 
@@ -179,7 +179,7 @@ def test_measure_in_docker_matches_host_counts():
         by_id = {s.sample_id: s for s in SAMPLES}
         for row in rows:
             host = cs.headline.count(by_id[row["sample_id"]].output)
-            assert row["counts_before"][cs.headline.id] == host  # 컨테이너(Linux)와 호스트 값이 같다
+            assert row["counts_before"][cs.headline.id] == host  # container (Linux) and host give the same value
     finally:
         shutil.rmtree(ROOT / out, ignore_errors=True)
 
@@ -209,8 +209,8 @@ def test_report_merges_latest_run_per_tool_and_counts_grown(tmp_path):
     assert {r["tool"] for r in rows} == {"shrinker", "grower"} and len(rows) == 2
     text = render(rows, meta)
     grower = next(l for l in text.splitlines() if l.startswith("| grower"))
-    assert "-20.0%" in grower and "| 1 / 1 |" in grower  # 토큰이 늘어난 샘플 1개
-    assert text.index("| shrinker") < text.index("| grower")  # 중앙값 순
+    assert "-20.0%" in grower and "| 1 / 1 |" in grower  # one sample with more tokens
+    assert text.index("| shrinker") < text.index("| grower")  # ordered by median
 
 
 def test_report_refuses_to_merge_different_corpus_or_counter(tmp_path):
@@ -226,7 +226,7 @@ def test_report_refuses_to_merge_different_corpus_or_counter(tmp_path):
 
 
 class PointerIdCompressor(Compressor):
-    """내용은 같고 복구 ID만 실행마다 바뀌는 도구 (원본의 임시 경로가 해시에 들어가는 경우)."""
+    """Same content, only the recovery ID changes per run (when the raw output's temp path goes into the hash)."""
 
     name, method = "pointer-id", "snapshot"
 
@@ -246,7 +246,7 @@ class PointerIdCompressor(Compressor):
 def test_changing_recovery_id_alone_is_not_nondeterminism(tmp_path):
     rows, _ = run(tmp_path, [PointerIdCompressor()])
     assert all(r["deterministic"] for r in rows)
-    # 가리는 것은 선언한 포인터의 ID뿐이다: 내용이 바뀌면 여전히 비결정으로 잡는다
+    # only IDs of declared pointers are masked: a change in content is still caught as nondeterminism
     from squeeze_or_break.corpus.measure import mask_recovery_ids
 
     assert mask_recovery_ids("a [x 00ab12cd]", ["x 00ab12cd"]) == mask_recovery_ids("a [x 99ff0011]", ["x 99ff0011"])
@@ -261,7 +261,7 @@ def test_readme_chart_and_svg_are_generated_from_committed_runs():
     keep = latest_runs_per_tool(ROOT / "results/corpus")
     rows, meta = merge_runs(list(keep), keep)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert readme.index(CHART_START) < readme.index("## Why")  # 맨 위
+    assert readme.index(CHART_START) < readme.index("## Why")  # at the top
     block = readme.split(CHART_START, 1)[1].split(CHART_END, 1)[0]
     assert render_tradeoff(rows, meta) in block
     assert (ROOT / CHART_PATH).read_text(encoding="utf-8") == render_svg(rows, meta)

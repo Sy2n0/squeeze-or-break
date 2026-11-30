@@ -1,4 +1,4 @@
-# tomli (MIT). 순수 파이썬 TOML 파서. 테스트는 src/를 PYTHONPATH에 두고 돈다.
+# tomli (MIT). Pure-Python TOML parser. Tests run with src/ on PYTHONPATH.
 id: tomli
 repo: https://github.com/hukkin/tomli.git
 commit: 43a86ade8b795c6ef9b4ec53372a607cd1ed426f

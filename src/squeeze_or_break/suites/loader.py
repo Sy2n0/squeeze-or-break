@@ -1,15 +1,15 @@
-"""태스크 세트 로더.
+"""Task suite loader.
 
-태스크 하나 = 디렉터리 하나:
+One task = one directory:
 
     <task>/
-      task.yaml     # id, prompt, check(파이썬 스크립트 경로), timeout_s(check 제한),
-                    # max_turns, agent_timeout_s(에이전트 제한), git_init(초기 파일을 git 커밋으로)
-      files/        # 실행 전 workdir에 복사되는 초기 파일
-      solution/     # (선택) 가짜 에이전트가 덮어쓰는 정답 파일
-      check.py      # workdir를 cwd로 실행. 종료 코드 0이면 통과
+      task.yaml     # id, prompt, check (path to a Python script), timeout_s (check limit),
+                    # max_turns, agent_timeout_s (agent limit), git_init (commit the initial files)
+      files/        # initial files copied into the workdir before the run
+      solution/     # (optional) solution files the fake agent writes over the workdir
+      check.py      # run with the workdir as cwd; exit code 0 means pass
 
-check는 OS 호환성을 위해 셸 명령이 아닌 파이썬 스크립트로만 둔다.
+Checks are Python scripts, not shell commands, for OS compatibility.
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ class Task:
         return d if d.is_dir() else None
 
     def prepare(self, workdir: Path) -> None:
-        """초기 파일을 workdir에 복사한다."""
+        """Copy the initial files into the workdir."""
         workdir.mkdir(parents=True, exist_ok=True)
         if self.files_dir is not None:
             shutil.copytree(self.files_dir, workdir, dirs_exist_ok=True)
@@ -56,7 +56,7 @@ class Task:
             _git_init(workdir)
 
     def check(self, workdir: Path) -> tuple[bool, str]:
-        """check 스크립트를 실행해 (통과 여부, 출력)을 돌려준다."""
+        """Run the check script and return (passed, output)."""
         try:
             proc = subprocess.run(
                 [sys.executable, str(self.check_script)],
@@ -73,7 +73,7 @@ class Task:
 
 
 def _git_init(workdir: Path) -> None:
-    """초기 상태를 커밋해 두어 에이전트가 git status/diff/log를 쓸 수 있게 한다 (결정적인 작성자·시각)."""
+    """Commit the initial state so the agent can use git status/diff/log (deterministic author and time)."""
     git = shutil.which("git")
     if git is None:
         raise RuntimeError("git_init task requires git on PATH")
@@ -118,7 +118,7 @@ def list_suites(root: Path = BUILTIN_SUITES_DIR) -> list[str]:
 
 
 def load_suite(name_or_path: str, root: Path = BUILTIN_SUITES_DIR) -> list[Task]:
-    """내장 스위트 이름이나 디렉터리 경로로 태스크 목록을 읽는다 (id 순)."""
+    """Load tasks from a built-in suite name or a directory path (sorted by id)."""
     path = Path(name_or_path)
     suite_dir = path if path.is_dir() else root / name_or_path
     if not suite_dir.is_dir():

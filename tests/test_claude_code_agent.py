@@ -1,8 +1,8 @@
-"""Claude Code 에이전트 시험. 실제 API는 호출하지 않는다.
+"""Tests for the Claude Code agent. No real API is called.
 
-- 단위: 환경 구성(격리·인증·모델 고정), 명령 구성, 결과 JSON 해석
-- 통합: 고정 버전 바이너리(.sob/tools)를 가짜 모델 업스트림 + meter에 붙여 끝까지 돌린다.
-  바이너리가 없으면 건너뛴다 (`sob install claude-code`).
+- unit: environment (isolation, auth, model pinning), command line, parsing of the result JSON
+- integration: the pinned binary (.sob/tools) runs end to end against a fake model upstream + the meter.
+  Skipped when the binary is missing (`sob install claude-code`).
 """
 
 import json
@@ -30,7 +30,7 @@ def make_agent(**opts):
                             **opts})
 
 
-# --- 단위 ---------------------------------------------------------------------
+# --- unit -----------------------------------------------------------------------
 
 
 def test_env_is_isolated_and_minimal(tmp_path, monkeypatch):
@@ -46,7 +46,7 @@ def test_env_is_isolated_and_minimal(tmp_path, monkeypatch):
     for leaked in ("CLAUDE_CODE_ENTRYPOINT", "CLAUDE_CODE_SESSION_ID", "ANTHROPIC_AUTH_TOKEN",
                    "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_EFFORT", "MY_RANDOM_VAR"):
         assert leaked not in env, leaked
-    assert env["RTK_EXAMPLE_VAR"] == "added-by-adapter"  # 어댑터가 더한 값은 넘긴다
+    assert env["RTK_EXAMPLE_VAR"] == "added-by-adapter"  # values added by the adapter are passed
     assert env["ANTHROPIC_API_KEY"] == FAKE_KEY
     assert env["ANTHROPIC_BASE_URL"].endswith("/_sob/r/t/0")
     for k in ("HOME", "USERPROFILE"):
@@ -72,7 +72,7 @@ def test_command_flags():
     cmd = a.build_command(TASKS["fix-failing-test"], "claude-haiku-5-5", ["Bash(rtk *)"], 0.25)
     joined = " ".join(cmd)
     assert cmd[1:3] == ["-p", TASKS["fix-failing-test"].prompt]
-    assert "--max-turns 20" in joined  # 태스크별 max_turns
+    assert "--max-turns 20" in joined  # per-task max_turns
     assert "--bare" not in cmd and "--dangerously-skip-permissions" not in cmd
     assert "--permission-mode acceptEdits" in joined
     assert "--permission-prompts none" in joined and "--strict-mcp-config" in cmd
@@ -113,7 +113,7 @@ def test_plan_estimate_uses_price_table_and_task_turns():
                                      model="claude-haiku-5-5", suite="small", tasks=["fix-typo"],
                                      pricing_file=str(ROOT / "configs/pricing/anthropic.yaml")))
     plan = make_plan(cfg, agent=make_agent())
-    # 6턴 × (40,000 × $0.125 + 2,000 × $0.50) / 1M
+    # 6 turns x (40,000 x $0.125 + 2,000 x $0.50) / 1M
     assert plan.estimated_cost_usd == pytest.approx(6 * (40_000 * 0.125 + 2_000 * 0.50) / 1e6)
 
 
@@ -121,7 +121,7 @@ def test_no_managed_policy_on_this_machine():
     assert find_managed_policy() == []
 
 
-# --- 통합: 실제 바이너리 + 가짜 모델 -----------------------------------------------
+# --- integration: real binary + fake model ----------------------------------------------
 
 BINARY = binary_path("2.1.326", ROOT / ".sob/tools/claude-code")
 needs_binary = pytest.mark.skipif(not BINARY.is_file(), reason="run `sob install claude-code`")
@@ -139,7 +139,7 @@ def run_cc(tmp_path, model: FakeModel, task="fix-typo", budget=1.0):
 
 @pytest.fixture
 def personal_setup(tmp_path, monkeypatch):
-    """'개인 설정'을 흉내 낸다: 카나리 CLAUDE.md, hook, 세션 환경변수. 격리되면 아무것도 보이면 안 된다."""
+    """Simulate 'personal settings': a canary CLAUDE.md, a hook, session variables. With isolation none of them may be visible."""
     home = tmp_path / "personal-home"
     cfgdir = home / ".claude"
     cfgdir.mkdir(parents=True)
@@ -178,12 +178,12 @@ def test_isolated_run_allows_reads_denies_rm_and_passes(tmp_path, personal_setup
     assert "fast_mode_state:on" not in r.warnings
     assert not any(w.startswith("model_mismatch") for w in r.warnings)
 
-    # 허용된 ls와 git status는 실제로 실행되어 출력이 모델에게 돌아갔다
+    # the allowed ls and git status really ran and their output went back to the model
     reqs = model.agent_requests
     assert "greeting.txt" in result_text(tool_results(reqs[1])[0])
     assert "On branch main" in result_text(tool_results(reqs[4])[0])
 
-    # 격리: 개인 CLAUDE.md, hook, 세션 변수, AUTH_TOKEN이 어디에도 없다
+    # isolation: the personal CLAUDE.md, hook, session variables and AUTH_TOKEN appear nowhere
     assert not personal_setup.exists(), "personal hook ran"
     for q in up.received:
         blob = q.body.decode("utf-8", "replace") + json.dumps(q.headers)

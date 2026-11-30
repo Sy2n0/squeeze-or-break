@@ -1,11 +1,11 @@
-"""압축 도구 어댑터 공통 인터페이스.
+"""Common interface of compression tool adapters.
 
-붙는 방식은 두 가지다.
-- 프록시형: `에이전트 → 압축 프록시 → meter → API`
-- 훅·명령어 래퍼형: `에이전트(+훅) → meter → API`
+There are two ways to attach:
+- proxy: `agent -> compression proxy -> meter -> API`
+- hook / command wrapper: `agent (+hook) -> meter -> API`
 
-어느 쪽이든 어댑터는 `setup()`에서 에이전트가 쓸 환경변수(프록시 주소, 훅 설정 등)를
-돌려주고, `teardown()`에서 정리한다.
+Either way, the adapter returns the environment the agent uses (proxy address, hook settings, etc.) from `setup()`
+and cleans up in `teardown()`.
 """
 
 from __future__ import annotations
@@ -23,23 +23,23 @@ class Adapter(ABC):
 
     @abstractmethod
     def install(self) -> None:
-        """도구를 설치하거나 설치 여부를 확인한다. 실행 시작 시 한 번 호출."""
+        """Install the tool or check that it is installed. Called once at the start of a run."""
 
     @abstractmethod
     def version(self) -> str:
-        """결과에 기록할 도구 버전."""
+        """Tool version recorded in the results."""
 
     @abstractmethod
     def setup(self, workdir: Path, env: dict[str, str]) -> dict[str, str]:
-        """태스크 실행 한 건 직전에 호출. 에이전트에 넘길 env를 돌려준다."""
+        """Called right before each task run. Returns the env to pass to the agent."""
 
     def extra_allowed_tools(self) -> list[str]:
-        """이 도구 실행에서만 추가로 허용할 에이전트 명령 (예: 래퍼 명령 `Bash(rtk *)`).
+        """Agent commands allowed only for this tool's runs (e.g. the wrapper command `Bash(rtk *)`).
 
-        공통 허용 목록(configs/agents/*.yaml)은 모든 도구가 같다. 여기에는 도구 자신의 명령만 넣는다.
+        The common allowlist (configs/agents/*.yaml) is the same for every tool. Only the tool's own commands go here.
         """
         return []
 
     @abstractmethod
     def teardown(self) -> None:
-        """태스크 실행 한 건 직후에 호출 (실패해도 호출된다)."""
+        """Called right after each task run (also when it failed)."""

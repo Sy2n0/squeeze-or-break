@@ -1,6 +1,6 @@
-# commander.js (MIT). npm 설치 로그, tsc, eslint 출력.
-# 의존성은 fetch 단계에서 package-lock.json대로 `npm ci`로 받아 캐시에 두고(prefetch, 네트워크),
-# 수집 단계에서는 네트워크 없이 그 node_modules를 연결하거나(`links`) npm 캐시에서 `--offline`으로 설치한다.
+# commander.js (MIT). npm install logs, tsc and eslint output.
+# Dependencies are fetched in the fetch step with `npm ci` per package-lock.json and kept in the cache (prefetch, network);
+# collection then links that node_modules (`links`) or installs from the npm cache with `--offline`, without network.
 id: commander
 repo: https://github.com/tj/commander.js.git
 commit: a5a7dc084d4d2b7932e85ca049c5204e50a2c721
@@ -9,8 +9,8 @@ prefetch:
   - id: npm
     run: ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--cache", "{out}/npm-cache"]
     keep: ["node_modules"]
-    lock: false  # package-lock.json이 버전·무결성 해시를 이미 고정한다
-  - id: left-pad  # lockfile 불일치 샘플용: 오프라인에서도 npm이 불일치를 판정할 수 있도록 메타데이터를 캐시에 둔다
+    lock: false  # package-lock.json already pins versions and integrity hashes
+  - id: left-pad  # for the lockfile-mismatch sample: metadata in the cache lets npm detect the mismatch offline
     run: ["npm", "cache", "add", "left-pad@1.3.0", "--cache", "{prefetch:npm}/npm-cache"]
     lock: false
 links:
@@ -27,11 +27,11 @@ samples:
   - id: commander-npm-ci-offline
     kind: command
     category: npm
-    links: false  # npm ci가 node_modules를 지우므로 캐시 링크를 쓰지 않는다
+    links: false  # npm ci deletes node_modules, so the cache link is not used
     run: ["npm", "ci", "--offline", "--ignore-scripts", "--cache", "{prefetch:npm}/npm-cache"]
     exit: zero
     facts:
-      - type: npm-installed  # 설치 수와 deprecated 패키지 (node_modules/.package-lock.json)
+      - type: npm-installed  # number installed and deprecated packages (node_modules/.package-lock.json)
   - id: commander-npm-ci-lock-mismatch
     kind: command
     category: npm

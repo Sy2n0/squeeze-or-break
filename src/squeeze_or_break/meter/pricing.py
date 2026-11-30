@@ -1,4 +1,4 @@
-"""모델별 가격표(YAML) 로딩과 요청 한 건의 비용 계산."""
+"""Loading the per-model price table (YAML) and computing the cost of one request."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .usage import Usage
 
 PRICE_FIELDS = ("input", "cache_write_5m", "cache_write_1h", "cache_read", "output")
 
-# 벤치마크가 가격을 매기는 유일한 조건. 다르면 cost=null + 플래그.
+# The only conditions the benchmark prices. Anything else gets cost=null + a flag.
 STANDARD_SPEED = "standard"
 DEFAULT_INFERENCE_GEO = "global"
 
@@ -37,7 +37,7 @@ class Price:
 class ModelPricing:
     model: str
     base: Price
-    tiers: tuple[tuple[int, Price], ...] = ()  # (above_prompt_tokens, price), 오름차순
+    tiers: tuple[tuple[int, Price], ...] = ()  # (above_prompt_tokens, price), ascending
 
     def price_for(self, prompt_tokens: int) -> Price:
         chosen = self.base
@@ -102,7 +102,7 @@ def compute_cost(
 ) -> CostResult:
     flags: list[str] = []
 
-    # 표준 모드·기본 geo가 아니면 가격을 매기지 않는다.
+    # No price unless standard mode and the default geo.
     speeds = {s for s in (request_speed, usage.speed) if s is not None}
     if speeds - {STANDARD_SPEED}:
         flags.append(f"nonstandard_speed:{','.join(sorted(speeds - {STANDARD_SPEED}))}")
@@ -113,7 +113,7 @@ def compute_cost(
     if mp is None:
         flags.append(f"unpriced_model:{model}")
 
-    # TTL 분해가 합계와 맞지 않으면 나머지를 5분 가격으로 보고 표시한다.
+    # If the TTL breakdown does not add up to the total, the rest is priced at the 5-minute rate and flagged.
     w5 = usage.cache_write_5m_tokens
     w1 = usage.cache_write_1h_tokens
     if w5 is None and w1 is None:

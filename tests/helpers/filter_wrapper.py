@@ -1,4 +1,4 @@
-"""테스트용 '픽스처 도구': 명령을 직접 실행하고, 지정한 문자열이 든 줄만 남긴다.
+"""A 'fixture tool' for tests: runs the command itself and keeps only lines containing the given strings.
 
     python filter_wrapper.py --keep FAILED --keep "::" -- <command...>
 """

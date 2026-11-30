@@ -1,4 +1,4 @@
-"""결과 JSONL로 마크다운 표를 만든다. (M1: 최소 요약. 본격 순위표는 M5)"""
+"""Build a markdown table from result JSONL. (M1: minimal summary. The full leaderboard is M5.)"""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
-# idna (BSD-3-Clause). 테스트 6천여 개라 -v 대신 -q (실패 내용은 그대로 길다).
-# test_idna_properties.py는 hypothesis가 필요해서 뺀다.
+# idna (BSD-3-Clause). About 6,000 tests, so -q instead of -v (the failure details are still long).
+# test_idna_properties.py needs hypothesis, so it is left out.
 id: idna
 repo: https://github.com/kjd/idna.git
 commit: d357725082245ff90f5cf8800a3fc297b1f2319a
@@ -31,5 +31,5 @@ samples:
       find: "    if direction in _bidi_rtl_first:\n        rtl = True"
       replace: "    if direction in _bidi_rtl_first:\n        rtl = False"
       why: "labels starting with an RTL character are treated as LTR"
-    # 전체 테스트로 돌리면 실패가 수천 개라 1MB를 넘는다. 핵심 테스트 파일로 범위를 좁힌다.
+    # The full test run gives thousands of failures, over 1 MB. Narrowed to the core test files.
     args: ["-q", "tests/test_idna.py", "tests/test_idna_codec.py"]

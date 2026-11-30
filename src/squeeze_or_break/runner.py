@@ -1,4 +1,4 @@
-"""실행 루프: 태스크 × repeats 마다 workdir 준비 → adapter.setup → agent.run → check → teardown."""
+"""Run loop: for each task x repeat, prepare the workdir -> adapter.setup -> agent.run -> check -> teardown."""
 
 from __future__ import annotations
 
@@ -75,14 +75,14 @@ def select_tasks(cfg: RunConfig) -> list[Task]:
 
 
 def make_plan(cfg: RunConfig, agent: Agent | None = None) -> RunPlan:
-    get_adapter(cfg.tool, cfg.tool_options)  # 잘못된 도구 이름은 dry-run에서도 바로 잡는다
+    get_adapter(cfg.tool, cfg.tool_options)  # a wrong tool name is caught right away, even in a dry run
     agent = agent or get_agent(cfg.agent, cfg.agent_options)
     tasks = select_tasks(cfg)
     table = None
     if agent.uses_api:
         table = load_price_table(Path(cfg.pricing_file))
         if table.lookup(cfg.model) is None:
-            # 가격을 모르는 모델은 예산을 지킬 수 없으므로 시작하지 않는다.
+            # a model without a known price cannot keep to the budget, so the run does not start.
             raise ValueError(f"model {cfg.model!r} is not in {cfg.pricing_file}")
     est = sum(agent.estimate_cost_usd(t, cfg.model, table) for t in tasks) * cfg.repeats
     if math.isnan(est):
@@ -133,7 +133,7 @@ def run_one(
             task.prepare(workdir)
             base_env = dict(os.environ)
             if meter_server is not None:
-                # 프록시형 어댑터는 이 주소를 자기 업스트림으로 삼는다: 에이전트 → 압축 프록시 → meter
+                # proxy adapters use this address as their upstream: agent -> compression proxy -> meter
                 meter_server.set_tag(tag)
                 base_env["ANTHROPIC_BASE_URL"] = meter_server.base_url(tag)
             env = adapter.setup(workdir, base_env)
@@ -174,12 +174,12 @@ def run_one(
                 passed = ok and error is None
             finally:
                 adapter.teardown()
-        except Exception as e:  # 한 건 실패가 전체 실행을 멈추지 않게 한다
+        except Exception as e:  # one failure must not stop the whole run
             error = f"{type(e).__name__}: {e}"
             log_parts.append(traceback.format_exc())
         finally:
             if meter_server is not None:
-                # 토큰·비용은 에이전트 자체 보고가 아니라 meter 기록으로만 채운다.
+                # tokens and cost come only from the meter's records, never from the agent's own report.
                 if not meter_server.meter.wait_idle(30):
                     warnings.append("meter_not_idle")
                 meter_server.set_tag(None)
@@ -250,8 +250,8 @@ def execute(
                 upstream=cfg.upstream_url,
                 price_table=table,
                 results_dir=out_dir,
-                expected_model=cfg.model,  # 한 결과 안에서는 모델 하나
-                # 본문은 공개 결과와 분리된 폴더에 둔다 (.gitignore: results/_bodies/)
+                expected_model=cfg.model,  # one model per result
+                # bodies go to a folder separate from public results (.gitignore: results/_bodies/)
                 bodies_dir=out_dir / "_bodies" if cfg.save_bodies else None,
             )
         )
@@ -313,10 +313,10 @@ def execute(
                     meter_server=meter_server,
                     remaining_budget_usd=max(0.0, cfg.budget_usd - summary.spent_usd),
                 )
-                append_results(results_path, [r])  # 중간에 죽어도 끝난 건은 남는다
+                append_results(results_path, [r])  # finished runs survive even if the process dies midway
                 summary.results.append(r)
                 if r.cost_usd is None:
-                    # 비용을 모르면 예산 상한을 지킬 수 없으므로 멈춘다.
+                    # without a known cost the budget cap cannot be kept, so stop.
                     summary.stopped_reason = (
                         f"cost unknown for {task.id} r{repeat} "
                         f"(warnings: {', '.join(r.warnings) or 'none'}); cannot enforce budget"

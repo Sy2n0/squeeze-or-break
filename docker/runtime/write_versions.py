@@ -1,7 +1,7 @@
-"""이미지 안의 도구 버전을 /opt/sob/versions.json에 기록한다 (빌드할 때 실행).
+"""Record the tool versions inside the image in /opt/sob/versions.json (run at build time).
 
-    python /opt/sob/write_versions.py                       # 기본 실행 환경 (python, pip, git, OS, 패키지)
-    python /opt/sob/write_versions.py --tool rtk -- rtk --version   # 도구 레이어가 자기 버전을 덧붙인다
+    python /opt/sob/write_versions.py                       # base runtime (python, pip, git, OS, packages)
+    python /opt/sob/write_versions.py --tool rtk -- rtk --version   # a tool layer appends its own version
 """
 
 import hashlib

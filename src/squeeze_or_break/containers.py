@@ -1,18 +1,18 @@
-"""고정 Docker 이미지 정의·빌드·실행 (corpus 수집과 측정이 같이 쓴다).
+"""Definition, build and run of the pinned Docker images (shared by corpus collection and measurement).
 
-이미지
-- sob-runtime (docker/runtime): 공통 실행 환경. 공개(GHCR) 가능한 유일한 이미지.
-- sob-tool-<name> (docker/tools/<name>): runtime 위에 압축 도구를 공식 릴리스에서 sha256 검증 후 설치.
-  로컬 전용, 공개하지 않는다.
+Images
+- sob-runtime (docker/runtime): the common runtime. The only image that may be published (GHCR).
+- sob-tool-<name> (docker/tools/<name>): a compression tool installed on top of the runtime from its official release, sha256-verified.
+  Local only, never published.
 
-같은 이미지 판정
-- recipe_hash: 이미지 정의 폴더의 모든 파일 내용(+ 부모 이미지의 recipe_hash)의 해시. 태그는 <name>:<hash 16자>.
-- 로컬 빌드의 이미지 ID는 빌드 시각 때문에 PC마다 다를 수 있다. 비트 단위로 같은 이미지는
-  docker/image.lock.json에 digest가 적힌 공개 이미지를 받아 쓸 때만 보장된다 (첫 공개 이후).
+Same-image check
+- recipe_hash: hash of every file in the image definition folder (+ the parent image's recipe_hash). Tag: <name>:<first 16 of hash>.
+- Local builds can have different image IDs per machine because of build time. A bit-identical image is guaranteed only
+  when pulling the published image whose digest is in docker/image.lock.json (after the first release).
 
-네트워크
-- 측정 컨테이너는 항상 --network none. 네트워크는 레포를 받는 수집의 fetch 단계(bridge)에서만 쓴다.
-- network 인자는 "none" 또는 "bridge"만 허용하고, 기본값은 "none"이다.
+Network
+- Measurement containers always use --network none. The network is used only in the fetch step (bridge) that downloads repos.
+- The network argument accepts only "none" or "bridge"; the default is "none".
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ CONTAINER_USER = "sobcollector"
 CONTAINER_HOME = f"/home/{CONTAINER_USER}"
 WORKDIR = "/work"
 NETWORKS = ("none", "bridge")
-DOCKER_ENV = "SOB_DOCKER"  # docker 실행 파일 경로 (PATH에 없을 때)
+DOCKER_ENV = "SOB_DOCKER"  # path to the docker executable (when it is not on PATH)
 
 
 class ContainerError(RuntimeError):
@@ -44,7 +44,7 @@ class ContainerError(RuntimeError):
 @dataclass(frozen=True)
 class ImageSpec:
     name: str
-    context: Path  # 저장소 루트 기준 상대 경로
+    context: Path  # relative to the repository root
     parent: "ImageSpec | None" = None
     publishable: bool = False
 
@@ -60,7 +60,7 @@ def docker_bin() -> str:
         raise ContainerError("docker not found. Install Docker Desktop (or Docker Engine), or set "
                              f"{DOCKER_ENV} to the docker executable.")
     if os.environ.get(DOCKER_ENV):
-        # docker는 같은 폴더의 도우미(docker-credential-desktop 등)를 PATH에서 찾는다. 이 프로세스에만 더한다.
+        # docker looks up helpers in the same folder (docker-credential-desktop etc.) on PATH. Add it for this process only.
         bindir = str(Path(d).parent)
         if bindir not in os.environ.get("PATH", "").split(os.pathsep):
             os.environ["PATH"] = bindir + os.pathsep + os.environ.get("PATH", "")
@@ -112,7 +112,7 @@ def build_args(docker: str, spec: ImageSpec, root: Path, parent_ref: str | None 
 
 
 def runtime_ref(docker: str, root: Path) -> tuple[str, dict]:
-    """공개 digest가 lock에 있으면 그것을 받아 쓰고, 없으면 로컬 빌드한다."""
+    """Pull the published digest if the lock has one; otherwise build locally."""
     lock = load_lock(root).get("runtime", {})
     rh = recipe_hash(RUNTIME, root)
     if lock.get("digest"):
@@ -173,7 +173,7 @@ def run_args(
     for k, v in (env or {}).items():
         args += ["-e", f"{k}={v}"]
     if posix:
-        # Linux/macOS 호스트에서 바인드 마운트에 쓰려면 호스트 uid로 돌아야 한다. 이름·홈은 고정한다.
+        # On Linux/macOS hosts, writing to a bind mount requires the host uid. Name and home stay fixed.
         args += ["--user", f"{os.getuid()}:{os.getgid()}",  # type: ignore[attr-defined]
                  "-e", f"HOME={CONTAINER_HOME}", "-e", f"USER={CONTAINER_USER}",
                  "-e", f"LOGNAME={CONTAINER_USER}"]
@@ -181,7 +181,7 @@ def run_args(
 
 
 def observed_interfaces() -> list[str] | None:
-    """컨테이너 안에서 실제 네트워크 인터페이스 목록 (--network none이면 ['lo']뿐)."""
+    """Network interfaces actually present in the container (only ['lo'] with --network none)."""
     p = Path("/sys/class/net")
     return sorted(os.listdir(p)) if p.is_dir() else None
 

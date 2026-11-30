@@ -1,11 +1,11 @@
-"""Anthropic 토큰 카운팅 API 클라이언트.
+"""Client for the Anthropic token counting API.
 
 https://platform.claude.com/docs/en/build-with-claude/token-counting
 - "Token counting is free to use but subject to requests per minute rate limits"
-- 결과는 문서 표현대로 estimate이며 모델(토크나이저)마다 다르다. 그래서 기준 모델을 하나로 고정한다.
-- 잔액 0에서 동작하는지는 문서에 없으므로 `sob tokens check`로 직접 확인한다.
+- Results are an estimate, as the docs put it, and differ per model (tokenizer). So one reference model is pinned.
+- The docs do not say whether it works at a zero balance, so `sob tokens check` checks it directly.
 
-키는 ANTHROPIC_API_KEY 환경변수로만 받고, 출력·로그에 절대 쓰지 않는다.
+The key comes only from the ANTHROPIC_API_KEY environment variable and is never written to output or logs.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from .results import mask_secrets
 
 DEFAULT_BASE_URL = "https://api.anthropic.com"
-API_VERSION = "2026-10-21"  # 토큰 카운팅 문서 예시의 anthropic-version
+API_VERSION = "2026-10-21"  # anthropic-version in the token counting docs' examples
 DEFAULT_COUNT_MODEL = "claude-sonnet-5-5"
 
 
@@ -73,7 +73,7 @@ def count_tokens(
 
 
 def explain(r: CountResult) -> str:
-    """사람이 읽을 판정. 오류 원문은 그대로 보여 주되 키는 마스킹된 상태다."""
+    """Human-readable verdict. The error text is shown as-is, with the key masked."""
     if r.ok:
         return "OK: token counting works with this key."
     if r.error_type == "missing_api_key":

@@ -1,4 +1,4 @@
-# M1 파이프라인 확인용 설정. 가짜 에이전트라 API를 호출하지 않는다.
+# M1 pipeline check. Uses the fake agent, so no API is called.
 tool: baseline
 agent: fake
 model: fake-model

@@ -1,4 +1,4 @@
-"""pytest 경과 시간 고정과 픽스처 방식(같은 실행의 원본과 짝지어 비교)."""
+"""pytest elapsed-time pinning and the fixture method (compared with the raw output of the same run)."""
 
 import json
 import os
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WRAPPER = Path(__file__).parent / "helpers" / "filter_wrapper.py"
 
 
-# --- 1. 경과 시간 ------------------------------------------------------------------
+# --- 1. elapsed time ----------------------------------------------------------------
 
 
 @pytest.mark.parametrize("dur", ["0.29s", "4.25s", "57.36s", "65.33s (0:01:05)", "3600.00s (1:00:00)"])
@@ -34,13 +34,13 @@ def test_pytest_duration_becomes_TIME_with_same_width(dur):
     new = out.splitlines()[1]
     assert "<TIME>" in new and dur.split()[0] not in new
     assert len(new) == 120 and new.startswith("=") and new.endswith("=")
-    # 시간이 달라도 결과는 같다
+    # the result is the same whatever the time
     other = line.replace(dur, "0.01s")
     assert scrub_pytest_duration(other) == scrub_pytest_duration(line)
 
 
 def test_quiet_mode_plain_summary_is_scrubbed():
-    # pytest -q는 '=' 장식 없이 요약을 찍는다
+    # pytest -q prints the summary without '=' decoration
     for line in ("19 failed, 6409 passed, 1 skipped, 55 subtests passed in 8.51s",
                  "3 failed, 23 passed in 65.33s (0:01:05)"):
         out = scrub_pytest_duration(f"x\n{line}\n")
@@ -59,11 +59,11 @@ def test_committed_pytest_samples_have_TIME_placeholder():
             assert "in <TIME>" in summary, s.sample_id
 
 
-# --- 2. 픽스처 방식 ----------------------------------------------------------------
+# --- 2. fixture method --------------------------------------------------------------
 
 
 class KeepFailedTool(FixtureCompressor):
-    """FAILED 줄만 남기는 가짜 픽스처 도구 (명령을 직접 실행한다)."""
+    """Fake fixture tool that keeps only FAILED lines (runs the command itself)."""
 
     name = "keep-failed"
 
@@ -75,8 +75,8 @@ class KeepFailedTool(FixtureCompressor):
 
 
 def _on_path(cmd, env):
-    # 도구는 에이전트가 친 형태(python, git)를 받는다. 이 가짜 도구는 PATH로 실제 파일을 찾아 실행한다
-    # (Windows의 venv 실행기는 하위 프로세스의 짧은 이름을 venv 밖에서 찾을 수 있어서).
+    # The tool receives the command as the agent typed it (python, git). This fake tool resolves the real file via PATH
+    # (the Windows venv launcher can resolve short names of subprocesses outside the venv).
     return [shutil.which(cmd[0], path=env["PATH"]) or cmd[0], *cmd[1:]]
 
 
@@ -115,10 +115,10 @@ def test_collect_pair_runs_raw_and_wrapped_on_the_same_fixture(tmp_path):
     raw, wrapped, code = Collector(recipe).collect_pair(
         "syn-pytest", lambda cmd, env: [sys.executable, str(WRAPPER), "--keep", "FAILED", "--", *_on_path(cmd, env)],
         cache)
-    assert code != 0  # 도구가 명령의 종료 코드를 그대로 넘긴다
-    assert raw.output == samples[0].output  # 원본 실행은 스냅샷 수집과 같은 결과
+    assert code != 0  # the tool passes on the command's exit code
+    assert raw.output == samples[0].output  # the raw run matches snapshot collection
     assert wrapped.strip() and all("FAILED" in l for l in wrapped.strip().splitlines())
-    # 도구 출력에도 원본과 같은 치환이 적용된다: 실제 임시 경로는 남지 않는다
+    # tool output gets the same substitutions as the raw output: no real temp path remains
     assert str(tmp_path) not in wrapped and str(tmp_path).replace("\\", "/") not in wrapped
     assert "tests/test_calc.py::test_double" in wrapped
 
@@ -133,9 +133,9 @@ def test_fixture_tool_is_compared_with_same_run_baseline(tmp_path):
     py, log = by["syn-pytest"], by["syn-log"]
     assert py["baseline_source"] == "fixture" and py["baseline_matches_snapshot"] is True
     assert py["counts_after"]["utf8-bytes"] < py["counts_before"]["utf8-bytes"]
-    assert py["strict_found"] >= 2  # FAILED 줄에 test_id와 에러 앞부분이 남는다
-    assert py["strict_found"] < py["facts_required"]  # 파일:줄번호는 잘렸다
-    assert log["strict_found"] == 0  # git log에는 FAILED 줄이 없다
+    assert py["strict_found"] >= 2  # the FAILED line keeps the test_id and the start of the error
+    assert py["strict_found"] < py["facts_required"]  # file:line was cut
+    assert log["strict_found"] == 0  # git log has no FAILED lines
     assert all(r["deterministic"] for r in rows)
     a = summarize(rows)["keep-failed"]
     assert a["fixture"] == 2 and a["fixture_differs"] == 0
@@ -146,7 +146,7 @@ def test_fixture_tool_is_compared_with_same_run_baseline(tmp_path):
 def test_fixture_baseline_differing_from_snapshot_is_reported(tmp_path):
     rdir, cache, samples = _synthetic(tmp_path)
     stale = samples[1]
-    stale.output = stale.output + "\nedited by hand\n"  # 스냅샷과 실제 실행이 다른 상황
+    stale.output = stale.output + "\nedited by hand\n"  # the snapshot differs from the actual run
     tool = KeepFailedTool(recipes_dir=rdir, repo_cache=cache)
     _, path = run_measure([stale], [tool], CounterSet(BytesCounter(), [], tmp_path / "tok"),
                           tmp_path / "out", repeats=1)
@@ -163,7 +163,7 @@ def test_readme_table_includes_output_type_medians():
     assert "### By output type" in full and "median / total" in full
 
 
-# --- Docker: 다시 수집해도 같은 해시 ------------------------------------------------------
+# --- Docker: re-collection gives the same hash -------------------------------------------
 
 needs_docker = pytest.mark.skipif(not (os.environ.get("SOB_DOCKER") or shutil.which("docker")),
                                   reason="docker not available")
@@ -187,12 +187,12 @@ def test_pytest_sample_recollection_is_byte_identical():
 
 
 def test_rewritten_pytest_summary_duration_is_scrubbed():
-    # 도구가 다시 쓴 요약 줄도 원본과 같은 규칙으로 고정한다 (실행마다 바뀌는 값)
+    # summary lines rewritten by a tool are pinned with the same rule as the raw output (values that vary per run)
     for line in ("Pytest: 17 passed, 10 failed, 1 skipped in 0.24s",
                  "FAILED 3 failed, 2 passed in 65.33s (0:01:05)"):
         out = scrub_pytest_duration(line)
         assert "<TIME>" in out and "0.24s" not in out and "65.33s" not in out
-    # 요약이 아닌 줄의 시간 표현은 건드리지 않는다
+    # time expressions in non-summary lines are left alone
     assert scrub_pytest_duration("assert retry finished in 2.5s") == "assert retry finished in 2.5s"
 
 
@@ -201,4 +201,4 @@ def test_elapsed_milliseconds_are_scrubbed_everywhere():
 
     assert scrub_tool_durations("# tool [npm] 5018→444 tokens (-92%) 429ms [adaptive]") == \
         "# tool [npm] 5018→444 tokens (-92%) <TIME> [adaptive]"
-    assert scrub_tool_durations("params=500msg id=12ms3") == "params=500msg id=12ms3"  # 단어 일부는 그대로
+    assert scrub_tool_durations("params=500msg id=12ms3") == "params=500msg id=12ms3"  # parts of words stay

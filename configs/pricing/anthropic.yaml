@@ -1,17 +1,17 @@
-# Anthropic Claude API 1st-party 표준 가격 (USD / 1M tokens)
+# Anthropic Claude API first-party standard prices (USD / 1M tokens)
 #
-# 출처: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing 표)
-# 모델 ID 출처: https://platform.claude.com/docs/en/build-with-claude/streaming (supportedModels)
-#              구형(4.5 세대) alias는 Claude API 레퍼런스의 alias ↔ dated ID 표
+# Source: https://platform.claude.com/docs/en/about-claude/pricing (Model pricing table)
+# Model ID source: https://platform.claude.com/docs/en/build-with-claude/streaming (supportedModels)
+#                  older (4.5 generation) aliases: the alias <-> dated ID table in the Claude API reference
 #
-# 규칙
-# - 숫자는 공식 표의 달러 금액을 그대로 옮긴다. 배율로 계산하지 않는다
-#   (캐시 읽기 배율이 모델마다 0.1x / 0.05x / 0.025x로 다르기 때문).
-# - 벤치마크는 표준 모드(speed=standard)와 기본 inference_geo(global)로만 가격을 매긴다.
-#   fast 모드나 US-only inference 요청은 cost=null + 경고 플래그로 남긴다 (meter/pricing.py).
-# - 여기 없는 모델은 비용을 추측하지 않고 null로 남긴다.
-# - 제외: 은퇴 모델(Opus 4.1, Opus 4, Sonnet 4), 가격표에 없는 claude-mythos-preview.
-# - 가격이 바뀌면 as_of를 갱신하고, 이전 결과의 meta에 남은 as_of로 어떤 표를 썼는지 추적한다.
+# Rules
+# - Numbers are the dollar amounts copied from the official table, not computed from multipliers
+#   (the cache-read multiplier differs by model: 0.1x / 0.05x / 0.025x).
+# - The benchmark prices only standard mode (speed=standard) and the default inference_geo (global).
+#   Fast mode or US-only inference requests are recorded with cost=null and a warning flag (meter/pricing.py).
+# - Models not listed here are never guessed; their cost is null.
+# - Excluded: retired models (Opus 4.1, Opus 4, Sonnet 4) and claude-mythos-preview, which is not in the price table.
+# - When prices change, update as_of; the as_of stored in older results' meta shows which table they used.
 
 as_of: "2026-11-29"
 source: "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -62,7 +62,7 @@ models:
     cache_read: 0.30
     output: 15.00
   claude-haiku-5-5:
-    # 프롬프트(= input + cache_write + cache_read 합계)가 100,000 토큰을 넘으면 요청 전체가 상위 구간 가격.
+    # If the prompt (= input + cache_write + cache_read) exceeds 100,000 tokens, the whole request uses the higher tier.
     input: 0.10
     cache_write_5m: 0.125
     cache_write_1h: 0.20

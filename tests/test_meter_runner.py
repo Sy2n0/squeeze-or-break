@@ -1,4 +1,4 @@
-"""러너 + meter end-to-end: 토큰·비용이 에이전트 자체 보고가 아니라 meter 기록으로 채워지는지."""
+"""Runner + meter end to end: tokens and cost come from the meter's records, not the agent's own report."""
 
 import json
 import shutil
@@ -17,7 +17,7 @@ FAKE_KEY = "sk-ant-api03-RUNNER_FAKE_KEY_0123456789"
 
 
 class FakeHttpAgent(Agent):
-    """meter를 통해 API를 두 번 호출하고 정답을 적용한다. 자체 보고 토큰은 일부러 엉터리."""
+    """Calls the API twice through the meter and applies the solution. The self-reported tokens are deliberately wrong."""
 
     name = "fake-http"
     uses_api = True
@@ -70,7 +70,7 @@ def test_runner_uses_meter_numbers_not_agent_self_report(tmp_path, monkeypatch):
         assert (r.cache_write_tokens, r.cache_read_tokens) == (2000, 10000)
         assert r.cost_usd == pytest.approx(2 * one)
         assert r.warnings == []
-    # 업스트림에는 태그 없는 원래 경로로 갔다
+    # the upstream got the original path without the tag
     assert {q.target for q in up.received} == {"/v1/messages"}
     assert all(q.header("x-api-key") == FAKE_KEY for q in up.received)
 
@@ -79,7 +79,7 @@ def test_runner_uses_meter_numbers_not_agent_self_report(tmp_path, monkeypatch):
     assert meta["meter"]["priced_speed"] == "standard"
     assert meta["meter"]["priced_inference_geo"] == "global"
 
-    # 공개 결과 쪽(본문 폴더 제외)에 키가 없다
+    # no key on the public results side (excluding the bodies folder)
     out = tmp_path / "results"
     for p in out.rglob("*"):
         if p.is_file() and "_bodies" not in p.parts:
@@ -92,11 +92,11 @@ def test_unpriced_configured_model_refused_before_start(tmp_path):
     with FakeUpstream(handler()) as up:
         with pytest.raises(ValueError, match="not in"):
             execute(cfg(tmp_path, up.url, model="claude-imaginary-9"), agent=FakeHttpAgent())
-        assert up.received == []  # 요청이 한 건도 나가지 않았다
+        assert up.received == []  # not a single request went out
 
 
 def test_response_model_mismatch_and_unpriced_stops_run(tmp_path):
-    # 설정은 opus-5-5인데 업스트림이 다른(가격표에 없는) 모델로 답한 경우
+    # the config says opus-5-5 but the upstream answered with another model (not in the price table)
     with FakeUpstream(handler(model="claude-imaginary-9")) as up:
         s = execute(cfg(tmp_path, up.url), agent=FakeHttpAgent())
     assert len(s.results) == 1

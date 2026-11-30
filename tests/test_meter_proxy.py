@@ -59,7 +59,7 @@ def body_json(**kw):
     req = {"model": "claude-opus-5-5", "max_tokens": 64,
            "messages": [{"role": "user", "content": f"key is {FAKE_KEY}"}]}
     req.update(kw)
-    # 공백·키 순서를 일부러 비표준으로: 재직렬화하면 바이트가 달라진다
+    # deliberately non-standard whitespace and key order: re-serializing would change the bytes
     return json.dumps(req, indent=3, ensure_ascii=False).encode() + "  \n".encode()
 
 
@@ -74,7 +74,7 @@ def stream_handler(payload: bytes, **kw):
     return h
 
 
-# --- 바이트 그대로 통과 -----------------------------------------------------
+# --- byte-for-byte pass-through -------------------------------------------------
 
 
 @pytest.mark.parametrize("stream", [True, False])
@@ -91,15 +91,15 @@ def test_request_and_response_bytes_pass_through_unchanged(tmp_path, stream):
         sock.close()
         srv.meter.wait_idle()
 
-    # 요청: 태그만 떼고 경로·쿼리·헤더(순서·중복 포함)·본문 바이트가 같다
+    # request: only the tag is removed; path, query, headers (order and duplicates) and body bytes are identical
     sent = up.received[0]
     assert sent.method == "POST"
     assert sent.target == "/v1/messages?beta=true&x=%2F"
     assert sent.body == body
     assert end_to_end(sent.headers) == end_to_end(CLIENT_HEADERS)
-    assert sent.header("x-api-key") == FAKE_KEY  # 키는 업스트림으로는 그대로 간다
+    assert sent.header("x-api-key") == FAKE_KEY  # the key still goes upstream unchanged
 
-    # 응답: 상태·헤더(순서·중복 포함)·본문 바이트가 같다
+    # response: status, headers (order and duplicates) and body bytes are identical
     assert resp.status == 200 and resp.reason == "OK"
     assert end_to_end(resp.getheaders()) == end_to_end(scripted.headers)
     assert got == scripted.body
@@ -107,7 +107,7 @@ def test_request_and_response_bytes_pass_through_unchanged(tmp_path, stream):
 
 @pytest.mark.parametrize("chunked", [True, False])
 def test_proxy_adds_no_headers_the_upstream_did_not_send(tmp_path, chunked):
-    # Date/Server/Content-Type이 없는 업스트림 응답. aiohttp 기본값이 끼어들면 안 된다.
+    # upstream response without Date/Server/Content-Type. aiohttp defaults must not slip in.
     scripted = ScriptedResponse(headers=[("X-Only", "1")], chunks=[json_message()], chunked=chunked)
     with stack(tmp_path, lambda r: scripted) as (up, srv):
         sock, resp = raw_request(srv.port, "POST", TAG.path_prefix + "/v1/messages",
@@ -130,7 +130,7 @@ def test_gzip_response_passes_compressed_and_is_still_metered(tmp_path):
         sock.close()
         srv.meter.wait_idle()
         rec = srv.meter.records_for(TAG)[0]
-    assert got == compressed  # 풀지 않고 그대로
+    assert got == compressed  # not decoded, passed as-is
     assert resp.getheader("Content-Encoding") == "gzip"
     assert rec.usage_complete and rec.output_tokens == 15 and rec.cache_read_tokens == 5000
 
@@ -162,7 +162,7 @@ def test_streaming_is_forwarded_immediately_not_buffered(tmp_path):
     with stack(tmp_path, lambda r: scripted) as (up, srv):
         sock, resp = raw_request(srv.port, "POST", TAG.path_prefix + "/v1/messages",
                                  CLIENT_HEADERS, body_json(stream=True), timeout=5)
-        # 업스트림은 첫 청크만 보내고 멈춰 있다. meter가 버퍼링하면 여기서 타임아웃.
+        # the upstream sends only the first chunk and stalls. If the meter buffered, this would time out.
         assert resp.read1(len(first)) == first
         gate.set()
         rest = resp.read()
@@ -173,7 +173,7 @@ def test_streaming_is_forwarded_immediately_not_buffered(tmp_path):
 def test_client_disconnect_mid_stream_is_recorded(tmp_path):
     gate = threading.Event()
     payload = streaming_events()
-    # 끊긴 뒤에도 OS 버퍼에 다 들어가지 않을 만큼 긴 ping 패딩, message_stop은 맨 끝에 한 번만
+    # ping padding long enough not to fit in OS buffers after the disconnect; message_stop only once at the very end
     pad = b'event: ping\ndata: {"type": "ping"}\n\n' * 2000
     scripted = ScriptedResponse(headers=UPSTREAM_HEADERS + [("Content-Type", "text/event-stream")],
                                 chunks=[payload[:60]] + [pad] * 50 + [payload[60:]],
@@ -182,7 +182,7 @@ def test_client_disconnect_mid_stream_is_recorded(tmp_path):
         sock, resp = raw_request(srv.port, "POST", TAG.path_prefix + "/v1/messages",
                                  CLIENT_HEADERS, body_json(stream=True), timeout=5)
         resp.read1(10)
-        # http.client의 makefile이 살아 있으면 sock.close()만으로는 연결이 안 닫힌다
+        # while http.client's makefile is alive, sock.close() alone does not close the connection
         sock.shutdown(socket.SHUT_RDWR)
         resp.close()
         sock.close()
@@ -196,7 +196,7 @@ def test_client_disconnect_mid_stream_is_recorded(tmp_path):
     assert "usage_incomplete" in w and "client_disconnected" in w
 
 
-# --- 기록 내용 ---------------------------------------------------------------
+# --- what is recorded ---------------------------------------------------------
 
 
 def test_stream_record_fields_and_cost(tmp_path):
@@ -215,7 +215,7 @@ def test_stream_record_fields_and_cost(tmp_path):
     expected = (25 * 4.00 + 1000 * 5.00 + 5000 * 0.20 + 30 * 20.00) / 1e6
     assert rec.cost_usd == pytest.approx(expected)
     assert rec.pricing_as_of == "2026-11-29"
-    # 디스크 기록도 같은 내용
+    # the record on disk has the same content
     disk = load_records(tmp_path / "results" / "run1" / "meter.jsonl")
     assert disk[0].cost_usd == rec.cost_usd
 
@@ -251,7 +251,7 @@ def test_nonstandard_request_is_flagged(tmp_path):
     assert "nonstandard_speed:fast" in rec.flags and "nonstandard_inference_geo:us" in rec.flags
 
 
-# --- run / task 구분 ---------------------------------------------------------
+# --- separating runs and tasks -----------------------------------------------
 
 
 def test_current_tag_used_when_path_is_untagged(tmp_path):
@@ -294,7 +294,7 @@ def test_concurrent_streams_are_attributed_to_their_own_tags(tmp_path):
         assert aggregate(srv.meter.records_for(tags["b"])).output_tokens == 200
 
 
-# --- 키 비노출과 본문 저장 -----------------------------------------------------
+# --- keys never exposed, and body saving ----------------------------------------
 
 
 def test_api_key_never_written_and_bodies_are_gzipped_separately(tmp_path, monkeypatch):
@@ -308,7 +308,7 @@ def test_api_key_never_written_and_bodies_are_gzipped_separately(tmp_path, monke
         rec = srv.meter.records_for(TAG)[0]
 
     results = tmp_path / "results"
-    # 본문은 _bodies/ 아래에만, gzip으로
+    # bodies only under _bodies/, gzipped
     assert set(rec.body_files) == {"request", "response"}
     for p in rec.body_files.values():
         assert Path(p).is_relative_to(results / "_bodies") and p.endswith(".gz")
@@ -316,7 +316,7 @@ def test_api_key_never_written_and_bodies_are_gzipped_separately(tmp_path, monke
     public = [p for p in results.rglob("*") if p.is_file() and "_bodies" not in p.parts]
     assert public and not any(p.suffix == ".gz" for p in public)
 
-    # 어떤 파일에도(압축 해제 후 포함) 키·토큰 원문이 없다
+    # no file (including after decompression) contains the raw key or token
     for p in results.rglob("*"):
         if p.is_file():
             data = p.read_bytes()
@@ -355,7 +355,7 @@ def test_upstream_down_returns_502_and_records_error(tmp_path):
 
 @pytest.mark.parametrize("encoding", ["br", "zstd", "gzip, br"])
 def test_br_and_zstd_responses_pass_through_and_are_metered(tmp_path, encoding):
-    # Claude Code는 Accept-Encoding: gzip, deflate, br, zstd 를 보낸다 (실측). 사본만 풀어 읽는다.
+    # Claude Code sends Accept-Encoding: gzip, deflate, br, zstd (observed). Only the copy is decoded for reading.
     import brotli
     import zstandard
 
@@ -374,7 +374,7 @@ def test_br_and_zstd_responses_pass_through_and_are_metered(tmp_path, encoding):
         sock.close()
         srv.meter.wait_idle()
         rec = srv.meter.records_for(TAG)[0]
-    assert got == data  # 압축된 바이트 그대로
+    assert got == data  # the compressed bytes unchanged
     assert rec.error is None and rec.usage_complete
     assert (rec.output_tokens, rec.cache_read_tokens) == (15, 5000)
 

@@ -1,4 +1,4 @@
-"""meter를 백그라운드 스레드의 이벤트 루프에서 띄운다. 러너(동기 코드)에서 쓴다."""
+"""Run the meter in an event loop on a background thread. Used by the runner (synchronous code)."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ class MeterServer:
         asyncio.set_event_loop(loop)
         try:
             loop.run_until_complete(self._start())
-        except BaseException as e:  # 시작 실패를 호출한 쪽에 전달
+        except BaseException as e:  # pass startup failures back to the caller
             self._startup_error = e
             self._ready.set()
             loop.close()
@@ -72,7 +72,7 @@ class MeterServer:
 
     def stop(self) -> None:
         if self._loop is not None and self._thread is not None and self._thread.is_alive():
-            # 서버 정리는 루프가 돌고 있을 때 끝낸 뒤 루프를 멈춘다
+            # finish server cleanup while the loop is still running, then stop the loop
             asyncio.run_coroutine_threadsafe(self._stop(), self._loop).result(30)
             self._loop.call_soon_threadsafe(self._loop.stop)
             self._thread.join(30)

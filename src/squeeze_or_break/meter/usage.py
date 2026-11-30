@@ -1,11 +1,11 @@
-"""Messages API 응답에서 usage를 뽑는다.
+"""Extract usage from Messages API responses.
 
-스트리밍 규칙 (https://platform.claude.com/docs/en/build-with-claude/streaming):
-- `message_start.message.usage`가 시작값이다. TTL별 캐시 쓰기 분해(`cache_creation`)는 여기에만 있다.
-- `message_delta`는 한 번 이상 오고, 그 usage 값은 **누적값**이다.
-  그래서 더하지 않고, null이 아닌 필드를 최신 값으로 덮어쓴다.
-- `ping`과 모르는 이벤트 타입은 무시한다. `error` 이벤트는 오류로 기록한다.
-- `message_stop`을 받아야 usage가 완결된 것으로 본다.
+Streaming rules (https://platform.claude.com/docs/en/build-with-claude/streaming):
+- `message_start.message.usage` is the starting value. The per-TTL cache-write breakdown (`cache_creation`) is only there.
+- `message_delta` arrives one or more times, and its usage values are **cumulative**.
+  So they are not added up; non-null fields overwrite with the latest value.
+- `ping` and unknown event types are ignored. `error` events are recorded as errors.
+- usage is complete only after `message_stop` arrives.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from .sse import SSEEvent, SSEParser
 
 @dataclass
 class Usage:
-    """요청 한 건의 정규화된 usage. input_tokens는 API 정의대로 캐시되지 않은 입력만이다."""
+    """Normalized usage of one request. input_tokens is uncached input only, as the API defines it."""
 
     input_tokens: int = 0
     output_tokens: int = 0
@@ -33,7 +33,7 @@ class Usage:
 
     @property
     def prompt_tokens(self) -> int:
-        """전체 입력 = input + cache_write + cache_read (Messages API 문서 정의)."""
+        """Total input = input + cache_write + cache_read (as defined in the Messages API docs)."""
         return self.input_tokens + self.cache_write_tokens + self.cache_read_tokens
 
     @classmethod
@@ -57,7 +57,7 @@ class Usage:
 
 
 def merge_delta_usage(base: dict[str, Any], delta: dict[str, Any]) -> dict[str, Any]:
-    """누적값 규칙: delta의 null이 아닌 필드로 덮어쓴다. 없는 필드는 base 값을 유지한다."""
+    """Cumulative rule: overwrite with the delta's non-null fields. Missing fields keep the base value."""
     out = dict(base)
     for k, v in delta.items():
         if v is not None:
@@ -71,7 +71,7 @@ class StreamUsageAccumulator:
     model: str | None = None
     message_id: str | None = None
     saw_start: bool = False
-    complete: bool = False  # message_stop 수신
+    complete: bool = False  # message_stop received
     error: str | None = None
     events: int = 0
     _parser: SSEParser = field(default_factory=SSEParser, repr=False)
@@ -103,7 +103,7 @@ class StreamUsageAccumulator:
         elif typ == "error":
             err = data.get("error") or {}
             self.error = f"stream_error:{err.get('type', 'unknown')}"
-        # ping, content_block_* 및 모르는 이벤트는 usage와 무관
+        # ping, content_block_* and unknown events are unrelated to usage
 
     def usage(self) -> Usage | None:
         return Usage.from_api(self.raw_usage) if self.saw_start else None

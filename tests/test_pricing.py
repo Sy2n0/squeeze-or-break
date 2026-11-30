@@ -17,7 +17,7 @@ def test_table_metadata():
 @pytest.mark.parametrize(
     "model,expected",
     [
-        # (input, 5m write, 1h write, cache read, output) — 공식 가격표 그대로
+        # (input, 5m write, 1h write, cache read, output) — exactly as in the official price table
         ("claude-opus-5-5", (4.00, 5.00, 8.00, 0.20, 20.00)),
         ("claude-sonnet-5-5", (2.00, 2.50, 4.00, 0.10, 10.00)),
         ("claude-fable-5-2", (8.00, 10.00, 16.00, 0.20, 40.00)),
@@ -40,7 +40,7 @@ def test_cache_write_ttls_and_reads_are_priced_separately():
 
 
 def test_cache_breaking_costs_more_than_cache_hit():
-    """압축 도구가 캐시를 깨서 같은 프롬프트가 다시 쓰이면 비용이 오른다는 것을 숫자로 잡는다."""
+    """Shows in numbers that cost rises when a compression tool breaks the cache and the same prompt is written again."""
     hit = Usage(input_tokens=100, cache_read_tokens=50_000, output_tokens=500)
     broken = Usage(input_tokens=100, cache_write_tokens=50_000, cache_write_5m_tokens=50_000,
                    cache_write_1h_tokens=0, output_tokens=500)
@@ -50,7 +50,7 @@ def test_cache_breaking_costs_more_than_cache_hit():
 
 
 def test_haiku_55_long_prompt_tier_counts_all_input():
-    # 프롬프트 = input + cache_write + cache_read. 100,000 초과면 요청 전체가 상위 구간 가격.
+    # prompt = input + cache_write + cache_read. Above 100,000 the whole request uses the higher tier.
     at = Usage(input_tokens=50_000, cache_read_tokens=50_000, output_tokens=1_000_000)
     over = Usage(input_tokens=50_001, cache_read_tokens=50_000, output_tokens=1_000_000)
     c_at = compute_cost(at, "claude-haiku-5-5", TABLE).cost_usd
@@ -91,7 +91,7 @@ def test_cache_breakdown_mismatch_and_missing_are_flagged():
     mismatch = Usage(cache_write_tokens=100, cache_write_5m_tokens=10, cache_write_1h_tokens=40)
     r = compute_cost(mismatch, "claude-opus-5-5", TABLE)
     assert "cache_breakdown_mismatch" in r.flags
-    assert r.cost_usd == pytest.approx((60 * 5.00 + 40 * 8.00) / 1e6)  # 나머지는 5분 가격
+    assert r.cost_usd == pytest.approx((60 * 5.00 + 40 * 8.00) / 1e6)  # the rest at the 5-minute rate
 
     missing = Usage(cache_write_tokens=100)
     r = compute_cost(missing, "claude-opus-5-5", TABLE)

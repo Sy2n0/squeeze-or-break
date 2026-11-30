@@ -1,4 +1,4 @@
-"""corpus 수집·치환·정답 판정. 네트워크 없이 로컬 합성 레포로 끝까지 돈다."""
+"""Corpus collection, substitution and fact matching. Runs end to end on a local synthetic repo, without network."""
 
 import json
 import os
@@ -19,7 +19,7 @@ PEOPLE = {
 }
 
 
-# --- 치환 ---------------------------------------------------------------------
+# --- substitution ---------------------------------------------------------------
 
 
 def test_scrub_paths_users_emails_ansi():
@@ -50,7 +50,7 @@ def test_scrub_does_not_touch_substrings_of_words():
     assert s("Ann wrote annotate() and Annex") == "<AUTHOR> wrote annotate() and Annex"
 
 
-# --- 정답 판정 -----------------------------------------------------------------
+# --- fact matching ----------------------------------------------------------------
 
 
 def test_fact_matching_rules():
@@ -59,10 +59,10 @@ def test_fact_matching_rules():
     assert not fact_found(Fact("h", "commit_hash", h, "hash"), "c62921 too short")
     assert not fact_found(Fact("h", "commit_hash", h, "hash"), "xc629214760c78 not a word")
     loc = Fact("l", "location", "tests/test_more.py:937")
-    assert fact_found(loc, r"tests\test_more.py:937: AssertionError")  # 구분자 무관
+    assert fact_found(loc, r"tests\test_more.py:937: AssertionError")  # separator-independent
     assert not fact_found(loc, r"tests\test_more.py:93")
     err = Fact("e", "error", "AssertionError: Lists differ: [1,  2]")
-    assert fact_found(err, "E   AssertionError: Lists differ:\n [1, 2] != [1]")  # 공백 정규화
+    assert fact_found(err, "E   AssertionError: Lists differ:\n [1, 2] != [1]")  # whitespace normalized
 
 
 def test_short_error_keeps_first_line_prefix():
@@ -80,7 +80,7 @@ def test_preservation_strict_and_recoverable():
     assert recovered.rate == 1.0
 
 
-# --- 수집 끝까지 (로컬 합성 레포) --------------------------------------------------
+# --- end-to-end collection (local synthetic repo) --------------------------------------
 
 
 def git(repo, *args, env):
@@ -142,7 +142,7 @@ def test_collect_scrubs_git_authors_and_emails(synthetic_repo, tmp_path):
     assert "Co-authored-by: <AUTHOR> <<EMAIL>>" in log
     assert "reported by <AUTHOR>" in log
     subj = [f.value for f in samples["syn-log"].facts if f.kind == "commit_subject"]
-    assert "Simplify double, reported by <AUTHOR>" in subj  # 정답에도 같은 치환
+    assert "Simplify double, reported by <AUTHOR>" in subj  # facts get the same substitution
 
     py = samples["syn-pytest"]
     kinds = {f.kind for f in py.facts}
@@ -167,23 +167,23 @@ def test_verify_catches_unscrubbed_people(synthetic_repo):
     assert any("Author line not scrubbed" in p for p in probs)
 
 
-# --- 커밋된 corpus 불변 조건 -------------------------------------------------------
+# --- invariants of the committed corpus ----------------------------------------------
 
 
 def test_committed_corpus_is_clean_and_consistent():
     root = ROOT / "corpus" / "samples"
     samples = load_corpus(root)
-    assert len(samples) >= 53  # 첫 공개 목표
+    assert len(samples) >= 53  # first-release target
     assert {"pytest-failure", "git-log", "git-show", "git-diff", "pip-install", "npm", "tsc", "eslint",
             "ls", "find", "grep"} <= {s.meta["category"] for s in samples}
     assert verify_corpus(root) == {}
     for s in samples:
         assert s.meta["license"] in {"MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC"}
-        if s.meta["repo"]:  # 레포 없는 레시피(pip 설치 로그)는 커밋이 없다
+        if s.meta["repo"]:  # recipes without a repo (pip install logs) have no commit
             assert len(s.meta["commit"]) == 40
         if s.meta["kind"].startswith("git"):
             assert "<AUTHOR>" in s.output or s.meta["kind"] == "git-diff"
-    # 압축 없음이면 엄격 보존율 100% (정답이 원문에서 나왔으므로)
+    # without compression strict preservation is 100% (facts come from the raw output)
     for s in samples:
         assert preservation(s.facts, [s.output]).rate == 1.0
 
@@ -206,7 +206,7 @@ def test_npm_samples_keep_package_versions():
 
     for s in load_corpus(ROOT / "corpus" / "samples"):
         if s.sample_id.endswith("npm-ls"):
-            # 의존성 트리 줄은 모두 이름@버전이다. 이메일 치환에 지워지면 안 된다
+            # every dependency tree line is name@version; email scrubbing must not remove them
             assert "<EMAIL>" not in s.output, s.sample_id
             assert re.search(r"[a-z-]+@\d+\.\d+\.\d+", s.output), s.sample_id
         if s.sample_id.endswith("lock-mismatch"):
@@ -218,11 +218,11 @@ def test_location_fact_accepts_grouped_by_file_form():
     grouped = "src/requests/models.py\n195:  raise ValueError\n513:  raise InvalidURL(*e.args)\nsrc/requests/cookies.py\n91: x\n"
     assert fact_found(loc, grouped)
     assert fact_found(loc, "src/requests/models.py (3 matches):\n  513: raise InvalidURL\n")
-    # 다른 파일 제목 아래의 같은 줄번호는 인정하지 않는다
+    # the same line number under another file's heading does not count
     assert not fact_found(loc, "src/requests/models.py\n195: a\nsrc/requests/cookies.py\n513: b\n")
-    # 줄번호의 앞부분만 같은 경우도 아니다
+    # nor a line number that only starts with the same digits
     assert not fact_found(loc, "src/requests/models.py\n5130: a\n")
-    # 경로가 제목이 아니라 문장 속에 있으면 묶음으로 보지 않는다
+    # a path inside a sentence, not a heading, is not a group
     assert not fact_found(loc, "see src/requests/models.py for details\n513: a\n")
-    # pytest 위치 정답도 같은 규칙 (기존 substring은 그대로)
+    # pytest location facts follow the same rule (plain substring unchanged)
     assert fact_found(Fact("p", "location", "tests/test_data.py:37"), "tests/test_data.py:37: AssertionError")

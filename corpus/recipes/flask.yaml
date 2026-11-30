@@ -1,5 +1,5 @@
-# flask (BSD-3-Clause). git 출력과 큰 ls/find/grep 출력.
-# ls·find·grep의 "반드시 남아야 하는 정보"는 레시피가 고른 대상(select)이고, 같은 명령의 기계용 출력에서 뽑는다.
+# flask (BSD-3-Clause). git output and large ls/find/grep output.
+# The facts for ls, find and grep are the entries the recipe selects (select), taken from the machine-readable output of the same command.
 id: flask
 repo: https://github.com/pallets/flask.git
 commit: 49943b5a94413a530761350f04e896f76e8d620e

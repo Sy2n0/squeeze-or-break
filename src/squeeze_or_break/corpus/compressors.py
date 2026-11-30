@@ -1,13 +1,13 @@
-"""corpus 모드의 압축 도구 인터페이스.
+"""Compressor interface for corpus mode.
 
-도구는 샘플 하나를 받아 압축 결과 텍스트를 돌려준다. 붙는 방식(method)
-- identity: 압축 없음 (기준선)
-- snapshot: 저장된 출력 텍스트를 도구에 넣는다 (텍스트를 받는 도구, 프록시형 도구)
-- fixture:  레시피를 도구 이미지 안에서 다시 실행한다 (명령을 직접 실행하는 도구, 예: RTK)
+A tool takes one sample and returns the compressed text. How it is attached (method):
+- identity: no compression (baseline)
+- snapshot: the stored output text is fed to the tool (tools that take text, proxy tools)
+- fixture:  the recipe is run again inside the tool image (tools that run commands themselves, e.g. RTK)
 
-복구 가능 보존율을 위해, 도구는 출력에 남긴 포인터(예: "전체 로그는 X에")로 **측정 시점에 실제로**
-되찾을 수 있는 원본 텍스트를 `recovered`로 돌려줄 수 있다. 어떤 도구든 같은 규칙이다:
-포인터가 출력에 보여야 하고, 그 포인터로 읽은 내용만 인정한다.
+For recoverable preservation, a tool may return as `recovered` the original text it lets an agent get back
+**at measurement time** through a pointer it left in its output (e.g. "full log at X"). Same rule for every tool:
+the pointer must be visible in the output, and only content actually read through it counts.
 """
 
 from __future__ import annotations
@@ -22,19 +22,19 @@ from .collect import Sample
 @dataclass
 class Compressed:
     text: str
-    recovered: list[str] = field(default_factory=list)  # 출력의 포인터로 되찾은 원본
-    pointers: list[str] = field(default_factory=list)  # 출력에서 찾은 포인터 문자열 (기록용)
+    recovered: list[str] = field(default_factory=list)  # originals recovered through pointers in the output
+    pointers: list[str] = field(default_factory=list)  # pointer strings found in the output (for the record)
     error: str | None = None
-    # 픽스처 방식: 같은 픽스처·같은 실행에서 얻은 원본 명령 출력과 그 정답. 있으면 저장된 스냅샷 대신 이것과 비교한다.
+    # Fixture method: raw command output and its facts from the same fixture and run. If set, it is the baseline instead of the stored snapshot.
     baseline: Sample | None = None
-    command: str | None = None  # 도구가 실제로 실행한 명령 (픽스처 방식, 기록용)
+    command: str | None = None  # the command the tool actually ran (fixture method, for the record)
 
 
 class Compressor(ABC):
     name: str
     method: str  # identity | snapshot | fixture
-    image: str | None = None  # 측정 이미지 (containers.TOOLS의 키). None이면 sob-runtime
-    notes: str = ""  # 리포트 각주에 그대로 실린다 (도구의 알려진 특성)
+    image: str | None = None  # measurement image (key in containers.TOOLS). None means sob-runtime
+    notes: str = ""  # printed as a report footnote (known behavior of the tool)
 
     @abstractmethod
     def version(self) -> str: ...
@@ -48,7 +48,7 @@ class Compressor(ABC):
 
 
 class IdentityCompressor(Compressor):
-    """압축 없음. 토큰 절감률 0%, 보존율 100%가 나와야 측정기가 맞는 것이다."""
+    """No compression. The measurement is correct only if this gives 0% reduction and 100% preservation."""
 
     name = "identity"
     method = "identity"
@@ -63,14 +63,14 @@ class IdentityCompressor(Compressor):
 
 
 class FixtureCompressor(Compressor):
-    """명령을 직접 실행하는 도구의 공통 부분. 하위 클래스는 wrap()을 정한다 (예: ["rtk", *cmd]).
+    """Common part of tools that run commands themselves. Subclasses define wrap() (e.g. ["rtk", *cmd]).
 
-    샘플마다 레시피를 다시 실행해 원본 명령 출력(baseline)과 도구 출력을 짝으로 만든다.
-    저장된 스냅샷과 비교하지 않는다: 도구가 실행한 그 픽스처의 원본이 비교 기준이다.
-    레포는 `sob corpus fetch`로 받아 둔 캐시만 쓴다 (측정 중 네트워크 없음).
+    For each sample the recipe is run again, pairing the raw command output (baseline) with the tool output.
+    The stored snapshot is not used for comparison: the raw output of the fixture the tool ran in is the baseline.
+    Repositories come only from the cache filled by `sob corpus fetch` (no network during measurement).
 
-    도구 상태(설정·기록·복구 저장소)는 압축 한 번마다 새 임시 폴더(state)에 둔다. HOME과 XDG 폴더를
-    그곳으로 돌려, 이전 실행의 상태가 다음 실행의 출력에 섞이지 않게 한다. 복구(recover)도 같은 state에서 한다.
+    Tool state (config, history, recovery store) lives in a new temporary folder (state) for every compression. HOME and
+    XDG folders point there, so state from one run never leaks into the next. Recovery runs in the same state.
     """
 
     method = "fixture"
@@ -79,21 +79,21 @@ class FixtureCompressor(Compressor):
                  repo_cache: Path = Path(".sob/cache/repos")) -> None:
         self.recipes_dir = Path(recipes_dir)
         self.repo_cache = Path(repo_cache)
-        self.last_command: str | None = None  # 실제로 실행한 도구 명령 (기록용)
+        self.last_command: str | None = None  # the tool command actually run (for the record)
 
     @abstractmethod
     def wrap(self, cmd: list[str], env: dict[str, str]) -> list[str]:
-        """에이전트가 친 명령(cmd)을 도구가 실제로 실행하는 명령으로. env는 도구 실행 환경."""
+        """Turn the command the agent typed (cmd) into what the tool actually runs. env is the tool's environment."""
 
     def tool_env(self, state: Path) -> dict[str, str]:
-        """도구 실행에만 더하는 환경변수. 기본: 도구 상태를 state 폴더로."""
+        """Environment added to the tool run only. Default: tool state goes to the state folder."""
         return {"HOME": str(state), "XDG_CONFIG_HOME": str(state / ".config"),
                 "XDG_DATA_HOME": str(state / ".local/share"), "XDG_CACHE_HOME": str(state / ".cache"),
                 "XDG_STATE_HOME": str(state / ".local/state")}
 
     def recover(self, text: str, env: dict[str, str], cwd: Path) -> tuple[list[str], list[str]]:
-        """출력에 남은 포인터로 원본을 되찾는다. (포인터 목록, 되찾은 텍스트 목록). 기본은 없음.
-        픽스처가 남아 있는 동안(같은 state·같은 작업 폴더) 불린다. text는 치환 전 도구 출력이다."""
+        """Recover originals through pointers left in the output. Returns (pointer list, recovered texts). Default: none.
+        Called while the fixture still exists (same state, same working folder). text is the tool output before substitution."""
         return [], []
 
     def compress(self, sample: Sample) -> Compressed:
@@ -127,15 +127,15 @@ def _run_text(args: list[str], env: dict[str, str] | None = None,
 
 
 class RtkCompressor(FixtureCompressor):
-    """RTK (https://github.com/rtk-ai/rtk). 이미지: docker/tools/rtk (v1.2.1, 기본 에디션).
+    """RTK (https://github.com/rtk-ai/rtk). Image: docker/tools/rtk (v1.2.1, default edition).
 
-    hook과 같은 방식: Claude Code hook(hooks/claude/rtk-rewrite.sh)은 에이전트의 명령을 `rtk rewrite`에
-    넘기고, 바뀐 명령이 나오면(종료 코드 0 또는 3) 그것을 실행하고, 1이면 원래 명령을 그대로 실행한다.
-    여기서도 똑같이 한다. 설정은 공식 기본값 그대로다 (config 파일을 만들지 않는다).
-    텔레메트리는 기본으로 꺼져 있고(동의 전에는 보내지 않음) RTK_TELEMETRY_DISABLED=1로 한 번 더 끈다.
-    측정 컨테이너는 --network none이다.
+    Same as the hook: the Claude Code hook (hooks/claude/rtk-rewrite.sh) passes the agent's command to `rtk rewrite`,
+    runs the rewritten command if one comes back (exit code 0 or 3), and runs the original command on exit code 1.
+    This does exactly the same. Settings are the official defaults (no config file is created).
+    Telemetry is off by default (nothing is sent before consent) and RTK_TELEMETRY_DISABLED=1 turns it off again.
+    The measurement container runs with --network none.
 
-    복구: 출력에 남은 복구 힌트의 해시로 `rtk recall <hash> --full`을 실행해 되찾은 내용만 인정한다.
+    Recovery: `rtk recall <hash> --full` is run for each recovery hint in the output; only what it returns counts.
     """
 
     name = "rtk"
@@ -161,7 +161,7 @@ class RtkCompressor(FixtureCompressor):
         if p.returncode in (0, 3) and p.stdout.strip():
             self.last_command = p.stdout.strip()
             return ["sh", "-c", self.last_command]
-        if p.returncode == 1:  # RTK에 해당 필터 없음: hook은 원래 명령을 그대로 실행한다
+        if p.returncode == 1:  # no RTK filter for this command: the hook runs the original command unchanged
             self.last_command = f"(passthrough) {typed}"
             return cmd
         raise RuntimeError(f"rtk rewrite exit {p.returncode}: {p.stdout.strip()} {p.stderr.strip()}")
@@ -179,16 +179,16 @@ class RtkCompressor(FixtureCompressor):
 
 
 class SqueezCompressor(FixtureCompressor):
-    """squeez (https://github.com/claudioemmanuel/squeez, Apache-2.0). 이미지: docker/tools/squeez (v1.50.0).
+    """squeez (https://github.com/claudioemmanuel/squeez, Apache-2.0). Image: docker/tools/squeez (v1.50.0).
 
-    hook과 같은 방식: Claude Code PreToolUse hook(hooks/pretooluse.sh)은 `squeez hook pre-tool-use`에 hook
-    JSON을 넘기고, 돌아온 `updatedInput.command`(= `squeez wrap --session <id> '<cmd>'`)를 실행한다. 여기서도
-    같은 JSON을 넣어 hook이 만든 명령을 그대로 실행한다. 출력이 없으면(안전 검사에서 빠진 명령) 원래 명령을 실행한다.
-    설정은 공식 기본값 그대로다. 상태(~/.claude/squeez)는 압축 한 번마다 새 폴더라 세션 간 기억(중복 제거 등)은
-    측정하지 않는다: 명령 하나의 출력만 잰다.
+    Same as the hook: the Claude Code PreToolUse hook (hooks/pretooluse.sh) passes the hook JSON to `squeez hook
+    pre-tool-use` and runs the returned `updatedInput.command` (= `squeez wrap --session <id> '<cmd>'`). This passes
+    the same JSON and runs the command the hook produced. With no output (command left out by the safety gate) the original runs.
+    Settings are the official defaults. State (~/.claude/squeez) is a new folder for every compression, so memory across
+    calls (deduplication etc.) is not measured: only the output of one command is measured.
 
-    복구: 출력의 `[squeez: ... key="<id>" ...]` 표시마다 squeez MCP 서버(`squeez mcp`)의 `squeez_retrieve`를
-    실제로 호출해 되찾은 내용만 인정한다.
+    Recovery: for every `[squeez: ... key="<id>" ...]` marker in the output, `squeez_retrieve` of the squeez MCP server
+    (`squeez mcp`) is actually called; only what it returns counts.
     """
 
     name = "squeez"
@@ -252,7 +252,7 @@ class SqueezCompressor(FixtureCompressor):
 COMPRESSORS: dict[str, type[Compressor]] = {c.name: c for c in (IdentityCompressor, RtkCompressor,
                                                                  SqueezCompressor)}
 
-# 프록시형 도구는 별도 모듈에서 정의하고 스스로 COMPRESSORS에 등록한다 (어느 쪽을 먼저 불러도 되도록 모듈만 불러온다)
+# Proxy tools are defined in their own modules and register themselves in COMPRESSORS (only the module is imported, so either can be imported first)
 from . import headroom_proxy  # noqa: E402,F401
 
 
