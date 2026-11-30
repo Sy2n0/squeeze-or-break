@@ -32,12 +32,17 @@ def render_svg(rows: list[dict], meta: dict) -> str:
     if len(tools) > len(LIGHT):
         raise ValueError(f"{len(tools)} tools: the scatter palette validates only {len(LIGHT)} series; "
                          "facet the chart before adding more")
+    from .report import _pct, _pct0
+
     pts = []
+    xlab: dict[str, str] = {}  # labels: whole-percent reduction (METHODOLOGY.md, Precision), one-decimal preservation
+    ylab: dict[str, str] = {}
     for t in ["identity", *tools] if "identity" in agg else tools:
         a = agg[t]
         x = (a[head["id"]]["median"] or 0.0) * 100
         y = (a["strict"] or 0.0) * 100
         pts.append((t, x, y))
+        xlab[t], ylab[t] = _pct0(a[head["id"]]["median"] or 0.0), _pct(a["strict"] or 0.0)
     xlo = min(-10.0, min(p[1] for p in pts) - 5)
     xlo = float(int(xlo // 10) * 10)
     x0, x1, y0, y1 = M["l"], W - M["r"], H - M["b"], M["t"]
@@ -58,7 +63,7 @@ def render_svg(rows: list[dict], meta: dict) -> str:
            "<style>svg{" + ";".join(light) + "}@media (prefers-color-scheme: dark){svg{" + ";".join(dark) + "}}"
            + "".join(css) + "</style>"]
     approx = "o200k_base approximation, not Claude's tokenizer" if head["kind"] == "approx" else head["label"]
-    desc = "; ".join(f"{t}: {x:.1f}% median token reduction, {y:.1f}% strict preservation" for t, x, y in pts)
+    desc = "; ".join(f"{t}: {xlab[t]} median token reduction, {ylab[t]} strict preservation" for t, x, y in pts)
     out += [f"<title id=\"title\">Token reduction vs facts kept (median, this corpus)</title><desc id=\"desc\">{escape(desc)}</desc>",
             f'<rect class="s" width="{W}" height="{H}" rx="8"/>',
             f'<text class="t1" x="{x0}" y="28" font-size="16" font-weight="600">'
@@ -101,6 +106,6 @@ def render_svg(rows: list[dict], meta: dict) -> str:
             out.append(f'<line class="ax" x1="{cx:.1f}" y1="{cy:.1f}" x2="{lx - (4 if anchor == "start" else -4):.1f}" '
                        f'y2="{ly - 4:.1f}"/>')
         out.append(f'<text class="t1" x="{lx:.1f}" y="{ly:.1f}" font-size="12" text-anchor="{anchor}">'
-                   f"{escape(label)} <tspan class=\"t2\">{x:.1f}% · {y:.1f}%</tspan></text>")
+                   f"{escape(label)} <tspan class=\"t2\">{xlab[t]} · {ylab[t]}</tspan></text>")
     out.append("</svg>")
     return "\n".join(out) + "\n"

@@ -29,7 +29,8 @@ if [ -d "$ROOT/src/squeeze_or_break" ]; then
   trap 'rm -rf "$TMP"' EXIT
   git checkout-index --all --prefix="$TMP/" || { echo "sob verify-all: cannot export the staged tree (commit blocked)" >&2; exit 1; }
   mkdir -p "$TMP/.sob/cache" && [ -d "$ROOT/.sob/cache/tiktoken" ] && cp -r "$ROOT/.sob/cache/tiktoken" "$TMP/.sob/cache/"
-  "$PY" -m squeeze_or_break.verify_all "$TMP"
+  # outreach drafts are local (gitignored), so they are checked in the working tree
+  "$PY" -m squeeze_or_break.verify_all "$TMP" --outreach "$ROOT/outreach"
   status=$?
   if [ "$status" -ne 0 ]; then
     echo "sob verify-all: commit blocked (exit $status)" >&2

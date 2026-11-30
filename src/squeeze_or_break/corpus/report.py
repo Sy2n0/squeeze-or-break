@@ -28,7 +28,23 @@ def changed(r: dict) -> bool:
 
 
 def _pct(x: float | None) -> str:
+    """One decimal: per-output-type table and other detail figures."""
     return "n/a" if x is None else f"{x * 100:.1f}%"
+
+
+def _pct0(x: float | None) -> str:
+    """Whole percent, rounded half away from zero: headline reduction figures (README table, top block, chart labels).
+
+    Recovery IDs are counted text and differ between measurement runs, which moved headline medians in the first
+    decimal (METHODOLOGY.md, Determinism). Preservation keeps one decimal everywhere: it did not vary between runs,
+    and rounding a value such as 99.7% to 100% would read as "no fact lost".
+    """
+    if x is None:
+        return "n/a"
+    from decimal import ROUND_HALF_UP, Decimal
+
+    n = int((Decimal(repr(x)) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    return f"{n}%"  # int() drops the sign of -0
 
 
 def _reduction(before: int, after: int) -> float | None:
@@ -95,9 +111,9 @@ def render(rows: list[dict], meta: dict) -> str:
         a = agg[t]
         h = a[head["id"]]
         cells = [t if t != "identity" else "*identity (no compression)*", a["method"], str(a["samples"]),
-                 f"**{_pct(h['median'])}**", _pct(h["total"]),
-                 f"{_pct(a['changed'] / a['samples'])} ({a['changed']}/{a['samples']})", _pct(h["median_changed"])]
-        cells += [_pct(a[c["id"]]["median"]) for c in secondary]
+                 f"**{_pct0(h['median'])}**", _pct0(h["total"]),
+                 f"{_pct0(a['changed'] / a['samples'])} ({a['changed']}/{a['samples']})", _pct0(h["median_changed"])]
+        cells += [_pct0(a[c["id"]]["median"]) for c in secondary]
         cells += [f"{h['grown']} / {a['samples']}", _pct(a["strict"]), _pct(a["recoverable"]),
                   f"{a['samples_losing_fact']} / {a['samples']}",
                   "yes" if a["deterministic"] else "**no**"]
@@ -107,7 +123,9 @@ def render(rows: list[dict], meta: dict) -> str:
         "Ranked by the median per-sample token reduction, so a few very large samples do not decide the order. "
         "\"Total\" weights samples by size (1 - Σafter / Σbefore). \"Samples grown\" counts samples whose output "
         "had more tokens after compression than before. \"Coverage\" is the share of samples whose output the "
-        "tool actually changed; \"Median on changed samples\" is the median over those samples only.",
+        "tool actually changed; \"Median on changed samples\" is the median over those samples only. Reduction "
+        "and coverage figures in this table are rounded to whole percent, preservation keeps one decimal, and the "
+        "per-output-type table keeps one decimal throughout (see METHODOLOGY.md, Precision).",
         "Results depend on the corpus mix: a tool that is strong on one output type (e.g. pytest) and leaves "
         "others untouched ranks differently if the share of that type changes. See **By output type** below.",
         f"Corpus: {meta['samples']} samples (digest `{meta['corpus_digest'][:12]}`), "
@@ -206,8 +224,8 @@ def render_tradeoff(rows: list[dict], meta: dict) -> str:
              f"counted in {unit}:", ""]
     for t in sorted(x for x in agg if x != "identity"):
         a, h = agg[t], agg[t][head["id"]]
-        lines.append(f"- **{t}**: median {_pct(h['median'])} fewer tokens (approx.) per sample "
-                     f"({_pct(h['median_changed'])} on the {a['changed']}/{a['samples']} samples it changed); "
+        lines.append(f"- **{t}**: median {_pct0(h['median'])} fewer tokens (approx.) per sample "
+                     f"({_pct0(h['median_changed'])} on the {a['changed']}/{a['samples']} samples it changed); "
                      f"keeps {_pct(a['strict'])} of required facts in its output, "
                      f"{_pct(a['recoverable'])} counting what its recovery pointer brings back.")
     lines += ["", "The numbers depend on this corpus's mix of output types "

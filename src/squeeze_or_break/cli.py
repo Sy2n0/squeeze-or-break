@@ -118,11 +118,47 @@ def report(
 
 
 @app.command("verify-all")
-def verify_all_cmd() -> None:
+def verify_all_cmd(
+    outreach: Optional[Path] = typer.Option(None, help="Local outreach directory (default: ./outreach; skipped if absent)."),
+) -> None:
     """Recompute every published number from committed inputs and compare (exit 0 ok, 1 mismatch, 2 cannot verify)."""
     from .verify_all import main as verify_all_main
 
-    raise typer.Exit(verify_all_main([]))
+    raise typer.Exit(verify_all_main(["--outreach", str(outreach)] if outreach else []))
+
+
+outreach_app = typer.Typer(help="Maintainer-review drafts generated from the result files (local, gitignored).")
+app.add_typer(outreach_app, name="outreach")
+
+
+@outreach_app.command("render")
+def outreach_render(
+    dir: Path = typer.Option(Path("outreach"), help="Directory with templates/<name>.md; drafts are written next to it."),
+    out: Path = typer.Option(Path("results/corpus"), help="Results directory."),
+) -> None:
+    """Render outreach/templates/*.md into outreach/*.md with numbers from the headline runs (never by hand)."""
+    from .corpus.measure import latest_runs_per_tool, merge_runs
+    from .outreach import TemplateError, render_all, template_numbers, templates
+
+    tpls = templates(dir)
+    if not tpls:
+        typer.secho(f"error: no templates in {dir / 'templates'}", fg="red", err=True)
+        raise typer.Exit(2)
+    hand = [p for t in tpls for p in template_numbers(t.name, t.read_text(encoding="utf-8"))]
+    if hand:
+        for p in hand:
+            typer.secho(p, fg="red", err=True)
+        raise typer.Exit(1)
+    keep = latest_runs_per_tool(out)
+    rows, meta = merge_runs(list(keep), keep)
+    try:
+        rendered = render_all(dir, rows, meta, out)
+    except TemplateError as e:
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
+    for path, text in rendered.items():
+        path.write_bytes(text.encode("utf-8"))
+        typer.echo(f"wrote {path.as_posix()}")
 
 
 @app.command("install")

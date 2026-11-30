@@ -209,7 +209,7 @@ def test_report_merges_latest_run_per_tool_and_counts_grown(tmp_path):
     assert {r["tool"] for r in rows} == {"shrinker", "grower"} and len(rows) == 2
     text = render(rows, meta)
     grower = next(l for l in text.splitlines() if l.startswith("| grower"))
-    assert "-20.0%" in grower and "| 1 / 1 |" in grower  # one sample with more tokens
+    assert "**-20%**" in grower and "| 1 / 1 |" in grower  # one sample with more tokens (headline: whole percent)
     assert text.index("| shrinker") < text.index("| grower")  # ordered by median
 
 

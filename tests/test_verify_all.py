@@ -18,6 +18,7 @@ def _copy(tmp_path: Path) -> Path:
     for d in ("corpus/samples", "results/corpus", "configs", "docs"):
         shutil.copytree(ROOT / d, dst / d)
     shutil.copy(ROOT / "README.md", dst / "README.md")
+    shutil.copy(ROOT / "METHODOLOGY.md", dst / "METHODOLOGY.md")
     shutil.copytree(VOCAB, dst / ".sob" / "cache" / "tiktoken")
     return dst
 
@@ -71,3 +72,83 @@ def test_missing_vocab_is_an_error_not_a_pass(tmp_path, capsys):
         shutil.copytree(ROOT / d, repo / d)
     shutil.copy(ROOT / "README.md", repo / "README.md")
     assert verify_all([str(repo)]) == 2
+
+
+def _outreach(repo: Path) -> Path:
+    """A minimal local outreach directory with one template (no draft yet)."""
+    d = repo / "outreach"
+    (d / "templates").mkdir(parents=True)
+    (d / "templates" / "squeez.md").write_text(
+        "median {{ tool squeez median | pct0 }}, strict {{ tool squeez strict }}, "
+        "{{ tool squeez changed }}/{{ tool squeez samples }} changed\n", encoding="utf-8")
+    return d
+
+
+@needs_vocab
+def test_hand_written_number_in_readme_prose_is_caught(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    readme = repo / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    assert "## Why\n" in text
+    readme.write_text(text.replace("## Why\n", "## Why\n\nsqueez saves 99.9% of tokens.\n", 1), encoding="utf-8")
+    assert verify_all([str(repo)]) == 1
+    assert "measured-looking number `99.9%`" in capsys.readouterr().err
+
+
+@needs_vocab
+def test_outreach_drafts_are_rendered_and_checked(tmp_path, capsys):
+    from squeeze_or_break.corpus.measure import latest_runs_per_tool, merge_runs
+    from squeeze_or_break.outreach import render_all
+
+    repo = _copy(tmp_path)
+    d = _outreach(repo)
+    assert verify_all([str(repo)]) == 1
+    assert "squeez.md is missing" in capsys.readouterr().err
+
+    results = repo / "results" / "corpus"
+    keep = latest_runs_per_tool(results)
+    rows, meta = merge_runs(list(keep), keep)
+    for path, text in render_all(d, rows, meta, results).items():
+        path.write_text(text, encoding="utf-8")
+    assert verify_all([str(repo)]) == 0, capsys.readouterr().err
+    assert "outreach: 1 draft(s) checked" in capsys.readouterr().out
+
+    draft = d / "squeez.md"
+    draft.write_text(draft.read_text(encoding="utf-8").replace("median ", "median 1", 1), encoding="utf-8")
+    assert verify_all([str(repo)]) == 1
+    assert "differs from its rendered template" in capsys.readouterr().err
+
+
+@needs_vocab
+def test_outreach_template_with_a_hand_written_number_is_caught(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    t = _outreach(repo) / "templates" / "squeez.md"
+    t.write_text(t.read_text(encoding="utf-8") + "It keeps 2 of 4 facts.\n", encoding="utf-8")
+    assert verify_all([str(repo)]) == 1
+    assert "number `2 of 4`" in capsys.readouterr().err
+
+
+@needs_vocab
+def test_outreach_draft_without_template_is_caught(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    (repo / "outreach").mkdir()
+    (repo / "outreach" / "rtk.md").write_text("hand-written draft\n", encoding="utf-8")
+    assert verify_all([str(repo)]) == 1
+    assert "has no template" in capsys.readouterr().err
+
+
+@needs_vocab
+def test_outreach_option_points_at_another_directory(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    other = tmp_path / "elsewhere"
+    other.mkdir()
+    (other / "rtk.md").write_text("hand-written draft\n", encoding="utf-8")
+    assert verify_all([str(repo), "--outreach", str(other)]) == 1
+    assert "has no template" in capsys.readouterr().err
+
+
+@needs_vocab
+def test_no_outreach_directory_is_skipped_and_reported(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    assert verify_all([str(repo)]) == 0, capsys.readouterr().err
+    assert "outreach: no local drafts (skipped)" in capsys.readouterr().out

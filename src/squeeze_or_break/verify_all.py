@@ -10,6 +10,11 @@ What is recomputed, with no caches involved:
    - strict and recoverable preservation (found counts and missing fact ids),
    - determinism from the stored per-repeat hashes (recovery IDs masked), and the stored differing repeats.
 4. README leaderboard, README top block and docs/tradeoff.svg regenerated and compared byte for byte.
+5. Hand-written prose in README.md and METHODOLOGY.md: no measured-looking number outside the generated blocks unless
+   it is on the allow list in METHODOLOGY.md (`squeeze_or_break.numbers`).
+6. Outreach drafts (local, gitignored): every template renders to its draft byte for byte, and no template has a
+   measured-looking number outside a placeholder (`squeeze_or_break.outreach`). Without an outreach directory this
+   step is skipped and the result line says so. Usage: verify_all [ROOT] [--outreach DIR] (default ROOT/outreach).
 
 Exit codes: 0 everything matches, 1 mismatches found, 2 cannot verify (missing files, offline counter unavailable).
 """
@@ -176,10 +181,41 @@ def verify_published(root: Path, rows: list[dict], meta: dict) -> list[str]:
     return problems
 
 
+def verify_prose(root: Path) -> list[str]:
+    from .numbers import check_prose
+
+    try:
+        return check_prose(root)
+    except ValueError as e:
+        raise CannotVerify(str(e)) from e
+
+
+def _args(argv: list[str]) -> tuple[Path, Path | None]:
+    root, outreach, rest = None, None, list(argv)
+    while rest:
+        a = rest.pop(0)
+        if a == "--outreach":
+            if not rest:
+                raise CannotVerify("--outreach needs a directory")
+            outreach = Path(rest.pop(0)).resolve()
+        elif root is None:
+            root = Path(a)
+        else:
+            raise CannotVerify(f"unexpected argument {a}")
+    return root or Path("."), outreach
+
+
 def main(argv: list[str] | None = None) -> int:
     import os
 
-    root = Path(argv[0]) if argv else Path(".")
+    from . import outreach as outreach_mod
+
+    try:
+        root, outreach_dir = _args(argv or [])
+    except CannotVerify as e:
+        print(f"sob verify-all: ERROR {e}", file=sys.stderr)
+        return 2
+    outreach_dir = outreach_dir or (root / "outreach").resolve()
     cwd = Path.cwd()
     os.chdir(root)
     try:
@@ -187,6 +223,9 @@ def main(argv: list[str] | None = None) -> int:
         run_problems, rows, meta = verify_runs(Path("."))
         problems += run_problems
         problems += verify_published(Path("."), rows, meta)
+        problems += verify_prose(Path("."))
+        out_problems, out_status = outreach_mod.verify(outreach_dir, rows, meta, RESULTS)
+        problems += out_problems
     except CannotVerify as e:
         print(f"sob verify-all: ERROR cannot verify: {e}", file=sys.stderr)
         return 2
@@ -200,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         print(f"sob verify-all: {len(problems)} mismatch(es)", file=sys.stderr)
         return 1
-    print(f"sob verify-all: OK ({len(rows)} rows, {meta['samples']} samples, runs {meta['run_id']})")
+    print(f"sob verify-all: OK ({len(rows)} rows, {meta['samples']} samples, runs {meta['run_id']}; {out_status})")
     return 0
 
 

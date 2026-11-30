@@ -18,9 +18,9 @@ It runs every tool on the same inputs and measures two things together:
 
 Median token reduction and strict preservation per tool on this corpus (53 samples), counted in tokens (o200k_base approximation, not Claude's tokenizer):
 
-- **headroom**: median 0.0% fewer tokens (approx.) per sample (3.9% on the 23/53 samples it changed); keeps 98.0% of required facts in its output, 99.7% counting what its recovery pointer brings back.
-- **rtk**: median 0.0% fewer tokens (approx.) per sample (61.0% on the 33/53 samples it changed); keeps 74.6% of required facts in its output, 83.9% counting what its recovery pointer brings back.
-- **squeez**: median 76.7% fewer tokens (approx.) per sample (82.7% on the 41/53 samples it changed); keeps 36.8% of required facts in its output, 99.8% counting what its recovery pointer brings back.
+- **headroom**: median 0% fewer tokens (approx.) per sample (4% on the 23/53 samples it changed); keeps 98.0% of required facts in its output, 99.7% counting what its recovery pointer brings back.
+- **rtk**: median 0% fewer tokens (approx.) per sample (61% on the 33/53 samples it changed); keeps 74.6% of required facts in its output, 83.9% counting what its recovery pointer brings back.
+- **squeez**: median 77% fewer tokens (approx.) per sample (83% on the 41/53 samples it changed); keeps 36.8% of required facts in its output, 99.8% counting what its recovery pointer brings back.
 
 The numbers depend on this corpus's mix of output types (see [By output type](#by-output-type)). Full table: [Leaderboard](#leaderboard). Rules and change log: [METHODOLOGY.md](METHODOLOGY.md).
 
@@ -46,12 +46,12 @@ Token counts: **o200k_base (not Claude's tokenizer, approximate)**
 
 | Tool | Method | Samples | Token reduction, median per sample (tiktoken-o200k_base, approx.) | Token reduction, total (tiktoken-o200k_base, approx.) | Coverage (output changed) | Median on changed samples (tiktoken-o200k_base, approx.) | UTF-8 bytes reduction (median) | Samples grown | Strict preservation | Recoverable preservation | Samples losing a required fact | Deterministic |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| *identity (no compression)* | identity | 53 | **0.0%** | 0.0% | 0.0% (0/53) | n/a | 0.0% | 0 / 53 | 100.0% | 100.0% | 0 / 53 | yes |
-| squeez | fixture | 53 | **76.7%** | 91.3% | 77.4% (41/53) | 82.7% | 80.6% | 0 / 53 | 36.8% | 99.8% | 33 / 53 | yes |
-| headroom | snapshot | 53 | **0.0%** | 5.4% | 43.4% (23/53) | 3.9% | 0.0% | 0 / 53 | 98.0% | 99.7% | 7 / 53 | **no** |
-| rtk | fixture | 53 | **0.0%** | 63.6% | 62.3% (33/53) | 61.0% | 0.0% | 7 / 53 | 74.6% | 83.9% | 20 / 53 | **no** |
+| *identity (no compression)* | identity | 53 | **0%** | 0% | 0% (0/53) | n/a | 0% | 0 / 53 | 100.0% | 100.0% | 0 / 53 | yes |
+| squeez | fixture | 53 | **77%** | 91% | 77% (41/53) | 83% | 81% | 0 / 53 | 36.8% | 99.8% | 33 / 53 | yes |
+| headroom | snapshot | 53 | **0%** | 5% | 43% (23/53) | 4% | 0% | 0 / 53 | 98.0% | 99.7% | 7 / 53 | **no** |
+| rtk | fixture | 53 | **0%** | 64% | 62% (33/53) | 61% | 0% | 7 / 53 | 74.6% | 83.9% | 20 / 53 | **no** |
 
-- Ranked by the median per-sample token reduction, so a few very large samples do not decide the order. "Total" weights samples by size (1 - Σafter / Σbefore). "Samples grown" counts samples whose output had more tokens after compression than before. "Coverage" is the share of samples whose output the tool actually changed; "Median on changed samples" is the median over those samples only.
+- Ranked by the median per-sample token reduction, so a few very large samples do not decide the order. "Total" weights samples by size (1 - Σafter / Σbefore). "Samples grown" counts samples whose output had more tokens after compression than before. "Coverage" is the share of samples whose output the tool actually changed; "Median on changed samples" is the median over those samples only. Reduction and coverage figures in this table are rounded to whole percent, preservation keeps one decimal, and the per-output-type table keeps one decimal throughout (see METHODOLOGY.md, Precision).
 - Results depend on the corpus mix: a tool that is strong on one output type (e.g. pytest) and leaves others untouched ranks differently if the share of that type changes. See **By output type** below.
 - Corpus: 53 samples (digest `8a684e166856`), runs `20261130T063147Z-corpus-585b9b, 20261130T063147Z-corpus-58e2df, 20261130T063147Z-corpus-87b8a9, 20261130T063151Z-corpus-70f6d1`, each tool run 3× for the determinism check.
 - Token counts use `tiktoken-o200k_base@0.14.0`, an open tokenizer used as an **approximation; it is not Claude's tokenizer**. The Anthropic token counting API was not available for this run. Results counted in tokens and in UTF-8 bytes can differ (compare the two columns), and counts with Claude's tokenizer may differ from both.

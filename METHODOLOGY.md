@@ -32,7 +32,7 @@ The leaderboard aggregates these per tool:
 - Tests fail because the recipe injects a small, documented mutation (`mutation.why` in the recipe).
 - Everything is collected inside one pinned Linux image (`sob-runtime`, `docker/runtime/`). Repositories and packages are downloaded in a separate *fetch* step; commands then run with `--network none`, and the collector stops if any network interface other than `lo` exists.
 - Downloaded packages are pinned by name and sha256 in `corpus/recipes/locks/`; a different download stops the collection.
-- **Reproducibility scope.** Collected twice on the same machine with the same image and recipes, all 53 samples were byte-identical (`output.txt` and `facts.json`). Reproduction on a different machine has not been verified yet.
+- **Reproducibility scope.** Collected twice on the same machine with the same image and recipes, all samples were byte-identical (`output.txt` and `facts.json`). Reproduction on a different machine has not been verified yet.
 
 ### Normalization
 
@@ -93,14 +93,21 @@ Also for every tool: its own local image (`docker/tools/<name>/`) built from its
   - RTK: `rtk rewrite "<command>"`; exit 0 or 3 runs the rewritten command, exit 1 runs the original (counted as *passthrough*).
   - squeez: a PreToolUse JSON payload is passed to `squeez hook pre-tool-use`; its `updatedInput.command` is run.
 - **Snapshot method** (proxies): the sample is placed as the newest `tool_result` in a fake Anthropic Messages request and sent through the tool's proxy to a fake upstream inside the measurement process. No real API is called.
-  - Headroom: a fresh `headroom proxy` per sample, default `coding` profile (`cache` mode). The request is sent only after `/health` reports `checks.kompress.ready`, because Headroom logs that requests before that point pass through uncompressed. If the proxy logs `Optimization failed`, the sample is recorded as an **error**, not as 0% compression. Model and tokenizer files are pinned by Hugging Face commit and sha256 (`docker/tools/headroom/models.lock.json`). Offline output was byte-identical to output with network access on 5 samples of different types (pytest, grep, git diff, npm ls, pip install).
+  - Headroom: a fresh `headroom proxy` per sample, default `coding` profile (`cache` mode). The request is sent only after `/health` reports `checks.kompress.ready`, because Headroom logs that requests before that point pass through uncompressed. If the proxy logs `Optimization failed`, the sample is recorded as an **error**, not as 0% compression. Model and tokenizer files are pinned by Hugging Face commit and sha256 (`docker/tools/headroom/models.lock.json`). Offline output was byte-identical to output with network access for `click-git-diff-release`, `commander-npm-ls`, `flask-grep-defs`, `pip-install-sphinx` and `tomli-pytest-unicode-escape` (checked 2026-11-30 on the Headroom image before the comment-only rebuild in 74f06a0). That comparison was not committed, so it cannot be re-checked from this repository.
 - Recovery: RTK `rtk recall <id> --full`; squeez `squeez_retrieve` through `squeez mcp`; Headroom by having the fake upstream call `headroom_retrieve`, which the proxy resolves and sends back as a follow-up request. Recovered text gets the same normalization as the output.
 
 ## Determinism
 
 The 3 outputs of a sample are compared after masking the hex ID inside each recovery pointer the tool printed (`mask_recovery_ids` in [`corpus/measure.py`](src/squeeze_or_break/corpus/measure.py)). Token counts and preservation always use the unmasked text.
 
-**Variation between measurement runs (measured).** The recovery IDs are part of the counted text, and they differed between measurement runs. Comparing the runs committed in 6735a93 with the current runs (same corpus digest, same tool versions; the image definitions differed only in comments, see the change log for 74f06a0): the compressed output changed in 13 squeez rows and 15 rtk rows (none for Headroom), all of them with a recovery pointer and all with the same UTF-8 byte count as before; the o200k_base token count differed by 1 to 4 tokens in 11 of the squeez rows and by 1 to 5 tokens in 13 of the rtk rows. For example, `toolz-pytest-frequencies` with squeez printed `squeez_retrieve key="51b91ce9e5bd385e"` (151 tokens) in the old run and `key="05923416870dec18"` (147 tokens) in the current run. The published figures that changed: squeez median token reduction 76.6% → 76.7%, rtk `eslint` median 1.9% → 0.9% and total 6.4% → 5.8%. Headroom's determinism flag changed from yes to no (`idna-pytest-contextj-joiner`; the differing repeat is committed as `repeat-<k>.txt`). Strict and recoverable preservation, coverage and samples grown did not change for any tool. A re-run can therefore move a headline median by about 0.1 percentage point; differences of that size are not meaningful.
+**Variation between measurement runs (measured).** The recovery IDs are part of the counted text, and they differed between measurement runs. Comparing the runs committed in 6735a93 (listed under [Superseded runs](#superseded-runs)) with the current runs, which have the same corpus digest and tool versions: every squeez and rtk row whose compressed output changed had a recovery pointer and an unchanged UTF-8 byte count, and its o200k_base token count changed by a few tokens. For example, `toolz-pytest-frequencies` with squeez printed `squeez_retrieve key="51b91ce9e5bd385e"` in the old run and `key="05923416870dec18"` in the current run. As a result, squeez's headline median changed in the first decimal place and rtk's per-type `eslint` figures (a small category) changed by more; Headroom's determinism flag changed from yes to no (`idna-pytest-contextj-joiner`, the differing repeat is committed as `repeat-<k>.txt`). Preservation, coverage and samples grown did not change for any tool. The old rows can be compared with `git show 6735a93:results/corpus/<run_id>.jsonl`. This is the reason for the rounding described under [Precision](#precision).
+
+## Precision
+
+- Headline figures are rounded to **whole percent** (half away from zero): in the README leaderboard the token reduction columns (median, total, median on changed samples), the UTF-8 bytes reduction and the coverage share; the token reduction in the README top block; and the reduction value in the chart labels. The ranking uses the unrounded median, and the chart places points at unrounded values.
+- **Preservation keeps one decimal everywhere**, including the headline table and the chart labels. It did not change between measurement runs (see above), and rounding a value just below the maximum to a whole percent would show it as the maximum, which would read as "no fact lost".
+- The per-output-type table keeps one decimal for every figure, because small categories are where a difference is easiest to see.
+- Rounding hides most run-to-run variation from recovery IDs but not all of it: a median close to a half percent can still land on either neighboring whole value in a re-run.
 
 ## Token counting
 
@@ -110,6 +117,19 @@ The headline counter is `tiktoken-o200k_base@0.14.0`, an open tokenizer used as 
 
 - Every reported run commits its result rows (`results/corpus/<run_id>.jsonl`), metadata (`.meta.json`: image, tool versions, network mode and observed interfaces, real start time `started_at`, clock rule) and the texts needed to recompute them (`results/corpus/<run_id>/outputs/<sample_id>/`): `compressed.txt`, `recovered-<n>.txt`, `repeat-<k>.txt` only for repeats that differ, and `baseline.txt` + `baseline-facts.json` only when a fixture baseline differs from the snapshot.
 - `uv run sob verify-all` recomputes, without caches, every token count, preservation figure, the determinism flags, the README tables and `docs/tradeoff.svg` from those files and the corpus, and fails if anything differs, if a run is not used by the report, or if it cannot check (exit 2). The pre-commit hook runs it on the staged tree.
+- Maintainer-review drafts (`outreach/`, local and gitignored, posted by hand) are rendered by `sob outreach render` from templates in `outreach/templates/`, in which every number is a placeholder filled from the headline runs. `sob verify-all` renders each template again and fails if a draft differs, if a draft has no template, or if a template has a measured-looking number outside a placeholder (no allow list for templates). The pre-commit hook checks the drafts in the working tree; where there is no `outreach/` directory (for example in a fresh clone) this step is skipped, and the result line says so.
+
+### Numbers in hand-written prose
+
+README.md and METHODOLOGY.md contain generated blocks (the README leaderboard and top block, between `sob:` markers) and hand-written prose. `sob verify-all` fails if the prose contains a number that looks like a measured value (`squeeze_or_break/numbers.py`): a percentage, a token or byte count, a before/after pair with an arrow, a fraction or "N of M", or a count of samples, facts, rows or repeats. Dates, versions, hashes, exit codes and similar numbers do not match these patterns. Measured values belong in generated blocks; a number that matches a pattern without being a measured value is listed below with the exact text it appears in and the reason. An entry that no longer covers any number also fails the check.
+
+<!-- sob:number-allowlist:start -->
+| File | Exact text | Why it is not a measured value |
+|---|---|---|
+| `METHODOLOGY.md` | `strict preservation < 100%` | definition of the column *Samples losing a required fact* |
+| `METHODOLOGY.md` | `not as 0% compression` | rule: a failed optimization is recorded as an error |
+| `METHODOLOGY.md` | `must not count as 0%` | change-log reason for the same rule |
+<!-- sob:number-allowlist:end -->
 
 ## Excluded tools and samples
 
@@ -147,3 +167,5 @@ Runs that are no longer used by the report are deleted from the tree (they stay 
 | 2026-11-30 (74f06a0) | Comments in image definitions translated to English; all images rebuilt, corpus re-collected (byte-identical outputs), all tools re-measured | image recipe hashes changed | all tools |
 | 2026-11-30 | Compressed and recovered texts of reported runs are committed; `sob verify-all` recomputes all published numbers; unused runs removed; README and report wording limited to what the results and cited sources show; every token figure labeled as an approximation | independent audit: traceability and wording | report, results |
 | 2026-11-30 | Report footnotes no longer explain why recovery IDs change or describe squeez's session features (no cited source); run-to-run token variation from recovery IDs recorded under [Determinism](#determinism) | second audit pass: unsourced statements removed, measured variation disclosed | report wording only; no rule or number changed |
+| 2026-11-30 | Headline reduction and coverage figures rounded to whole percent (README leaderboard, top block, chart labels); preservation and the per-output-type table keep one decimal | recovery IDs are counted text and differ between runs, which moved headline medians in the first decimal (see [Determinism](#determinism)); preservation did not vary, and rounding it could show a value just below the maximum as the maximum ([Precision](#precision)) | report presentation only; no measured value changed |
+| 2026-11-30 | `sob verify-all` also fails on measured-looking numbers in hand-written README and METHODOLOGY prose (allow list above), and on outreach drafts that differ from their templates rendered by `sob outreach render` | measured numbers must come from result files, including in drafts sent to maintainers | README, METHODOLOGY, outreach drafts |
