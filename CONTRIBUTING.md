@@ -61,11 +61,14 @@ Also for every change:
 A tool is added when all of these hold. If one does not, the tool goes in *Excluded tools and samples* in
 METHODOLOGY.md with the date, the reason and the sources.
 
-- **License**: the tool is released under an [OSI-approved license](https://opensource.org/licenses), with the
-  license file in its repository. Terms that forbid copying, benchmarking or publishing results rule a tool out.
-  Existing exception: RTK v1.2.1, added before this criterion was written, ships `engine/` under the Business Source
-  License 1.1 ([`engine/LICENSE`](https://github.com/rtk-ai/rtk/blob/v1.2.1/engine/LICENSE), read 2026-11-30), which
-  is not OSI-approved; images that contain RTK are built locally and never published.
+- **License**: the tool's license must allow running the tool and publishing the measurement results. Source-available
+  licenses qualify as well as open-source ones. The license terms must be published with the tool, as a license file
+  in its repository or in the released package: a license name in package metadata alone, without the license text,
+  does not show the terms. A tool is ruled out when its terms forbid benchmarking or publishing results, or when it
+  is unclear whether they allow publishing results (for example a confidentiality clause covering the tool).
+  Redistribution terms are not a criterion: images that contain a tool are built locally from the official release
+  and never published. The license texts the current decisions rest on are recorded in
+  [`evidence/tool-licenses/`](evidence/tool-licenses/).
 - **Pinned version**: a released version whose artifact can be verified, either a release asset checked against a
   sha256 or a package pinned by hash. The image installs exactly that version from the official source.
 - **Telemetry can be switched off**: the tool has no telemetry, or a documented setting turns it off. It must also run

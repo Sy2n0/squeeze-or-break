@@ -1,0 +1,85 @@
+checked 2026-11-30
+
+== RTK v1.2.1 LICENSE
+https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/LICENSE
+   1                                   Apache License
+   2                             Version 2.0, January 2004
+   3                          http://www.apache.org/licenses/
+
+== RTK v1.2.1 engine/LICENSE (parameters and grant)
+https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/engine/LICENSE
+   1  Business Source License 1.1
+   2  
+   3  License text copyright (c) 2020 MariaDB Corporation Ab, All Rights Reserved.
+   4  "Business Source License" is a trademark of MariaDB Corporation Ab.
+   5  
+   6  -----------------------------------------------------------------------------
+   7  
+   8  Parameters
+   9  
+  10  Licensor:             RTK AI Labs
+  11  
+  12  Licensed Work:        rtk-engine
+  13                        The Licensed Work is (c) 2026 RTK AI Labs.
+  14  
+  15  Additional Use Grant: You may use the Licensed Work in production, without
+  16                        charge, including as a component of the `rtk`
+  17                        command-line binary and the `rtk-proxy` daemon
+  18                        distributed by RTK AI Labs. This grant does not permit
+  19                        offering the Licensed Work, or a derivative of it, to
+  20                        third parties as a paid or hosted product or service;
+  21                        for that, contact contact@rtk-ai.app.
+  22  
+  23  Change Date:          2030-09-09
+  24  
+  25  Change License:       Apache License, Version 2.0
+  26  
+  27  For information about alternative licensing arrangements for the Licensed
+  28  Work, please contact contact@rtk-ai.app.
+  29  
+  30  -----------------------------------------------------------------------------
+  31  
+  32  Terms
+  33  
+  34  The Licensor hereby grants you the right to copy, modify, create derivative
+  35  works, redistribute, and make non-production use of the Licensed Work. The
+  36  Licensor may make an Additional Use Grant, above, permitting limited
+  37  production use.
+
+== squeez v1.50.0 LICENSE
+https://raw.githubusercontent.com/claudioemmanuel/squeez/v1.50.0/LICENSE
+   1                                   Apache License
+   2                             Version 2.0, January 2004
+   3                          http://www.apache.org/licenses/
+
+== headroom-ai 0.45.0 PyPI metadata
+https://pypi.org/pypi/headroom-ai/0.45.0/json
+license_expression: Apache-2.0
+
+== Tamp repository (default branch)
+https://api.github.com/repos/sliday/tamp
+license: None
+pushed_at: 2026-11-27T01:43:52Z
+https://api.github.com/repos/sliday/tamp/contents/
+top-level files named LICENSE*/COPYING*: []
+https://raw.githubusercontent.com/sliday/tamp/main/package.json
+name: @sliday/tamp version: 0.9.1 license: MIT
+files (published package contents): ['index.js', 'bin/', 'compress.js', 'config.js', 'detect.js', 'metadata.js', 'providers.js', 'session-graph.js', 'stats.js', 'lib/', 'sidecar/server.py', 'sidecar/requirements.txt']
+
+== JFrog Boost LICENSE (default branch)
+https://raw.githubusercontent.com/jfrog/boost/main/LICENSE
+   1  All Rights Reserved
+   2  
+   3  Copyright (c) 2026 JFrog Ltd.
+   4  
+   5  This software and associated documentation files (the "Software") are the
+   6  exclusive property of JFrog Ltd. Use of the Software is governed by the
+   7  JFrog Online Preview Agreement available at
+   8  https://boost.jfrog.com/preview-agreement/.
+
+== JFrog Online Preview Agreement
+https://boost.jfrog.com/preview-agreement
+[7. Confidentiality] ...at https://jfrog.com/privacy-notice/ ). 7. Confidentiality The Preview Service is strictly confidential until the Preview Service is officially launched by JFrog and you will treat the Preview Service, and any documentation, specifications, or instructions related to the Preview Service, as confidential information o...
+[(iii) Sublicense, assign, publish] ...s to and/or use of the Preview Service; (iii) Sublicense, assign, publish, resell, transfer, distribute, pledge, loan, lease, market, rent, make available, or provide use of the Preview Service to any entity or person, including on or in connection with any service bureau arrangement, facility management or third-party training, ex...
+[(viii) Copy, modify, or create derivative works] ...miting features of the Preview Service; (viii) Copy, modify, or create derivative works of, the Preview Service or its Documentation; or (ix) Develop, implement, or install any third-party extension, plug-in, or other means of access or use of the Preview Service, without prior written approval from JFrog. 5. Feedback JFrog offers the Preview Se...
+[benchmark] NOT FOUND

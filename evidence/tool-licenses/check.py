@@ -1,0 +1,82 @@
+"""Record the license terms that decide whether a tool can be measured (CONTRIBUTING.md, Adding a tool; METHODOLOGY.md,
+Excluded tools and samples). Needs network access; run from the repository root:
+
+    python -I evidence/tool-licenses/check.py > evidence/tool-licenses/output.txt
+
+For each tool it prints the license text or metadata the decision rests on, fetched from the official source at
+the measured version where one exists (otherwise the default branch, with the date of the check).
+"""
+
+from __future__ import annotations
+
+import datetime
+import html
+import json
+import re
+import urllib.request
+
+UA = {"User-Agent": "squeeze-or-break-evidence"}
+
+
+def get(url: str) -> str:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def head(title: str, url: str, text: str, n: int) -> None:
+    print(f"\n== {title}\n{url}")
+    for i, line in enumerate(text.splitlines()[:n], 1):
+        print(f"{i:4d}  {line}")
+
+
+def lines(title: str, url: str, text: str, a: int, b: int) -> None:
+    print(f"\n== {title}\n{url}")
+    for i, line in enumerate(text.splitlines()[a - 1:b], a):
+        print(f"{i:4d}  {line}")
+
+
+def quote(title: str, url: str, page: str, phrases: list[str], width: int = 260) -> None:
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+    print(f"\n== {title}\n{url}")
+    for p in phrases:
+        m = re.search(re.escape(p), text)
+        print(f"[{p}] " + ("NOT FOUND" if not m else "..." + text[max(0, m.start() - 40):m.end() + width] + "..."))
+
+
+def main() -> None:
+    print("checked", datetime.date.today().isoformat())
+
+    u = "https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/LICENSE"
+    head("RTK v1.2.1 LICENSE", u, get(u), 3)
+    u = "https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/engine/LICENSE"
+    lines("RTK v1.2.1 engine/LICENSE (parameters and grant)", u, get(u), 1, 37)
+
+    u = "https://raw.githubusercontent.com/claudioemmanuel/squeez/v1.50.0/LICENSE"
+    head("squeez v1.50.0 LICENSE", u, get(u), 3)
+
+    u = "https://pypi.org/pypi/headroom-ai/0.45.0/json"
+    info = json.loads(get(u))["info"]
+    print(f"\n== headroom-ai 0.45.0 PyPI metadata\n{u}\nlicense_expression: {info.get('license_expression')}")
+
+    u = "https://api.github.com/repos/sliday/tamp"
+    repo = json.loads(get(u))
+    print(f"\n== Tamp repository (default branch)\n{u}\nlicense: {repo.get('license')}\npushed_at: {repo.get('pushed_at')}")
+    u = "https://api.github.com/repos/sliday/tamp/contents/"
+    names = [x["name"] for x in json.loads(get(u))]
+    print(f"{u}\ntop-level files named LICENSE*/COPYING*: "
+          f"{[n for n in names if re.match(r'(?i)(licen[cs]e|copying)', n)]}")
+    u = "https://raw.githubusercontent.com/sliday/tamp/main/package.json"
+    pkg = json.loads(get(u))
+    print(f"{u}\nname: {pkg.get('name')} version: {pkg.get('version')} license: {pkg.get('license')}\n"
+          f"files (published package contents): {pkg.get('files')}")
+
+    u = "https://raw.githubusercontent.com/jfrog/boost/main/LICENSE"
+    head("JFrog Boost LICENSE (default branch)", u, get(u), 8)
+    u = "https://boost.jfrog.com/preview-agreement"
+    quote("JFrog Online Preview Agreement", u, get(u),
+          ["7. Confidentiality", "(iii) Sublicense, assign, publish", "(viii) Copy, modify, or create derivative works",
+           "benchmark"])
+
+
+if __name__ == "__main__":
+    main()
