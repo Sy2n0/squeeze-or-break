@@ -199,6 +199,8 @@ Issues and PRs are welcome, especially:
 - New recipes (verbose outputs from real projects, with their facts)
 - Corrections to how a tool is set up
 
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) first: it has the accuracy rules every change must follow and the criteria for adding a tool.
+
 ## License
 
 MIT
