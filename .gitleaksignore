@@ -9,3 +9,9 @@
 428e14dea73dc0de6f616a9f7d97b6c402bd67ef:docker/tools/headroom/models.lock.json:generic-api-key:28
 # squeez recovery key printed by squeez itself (16-hex FNV-1a content hash per squeez src/context/retrieve.rs), not a secret. Reviewed 2026-11-30.
 120c3c4ee0b0d63cd9f25c99f5aa3a0b04247b3f:results/corpus/20261130T063147Z-corpus-87b8a9/outputs/toolz-pytest-frequencies/compressed.txt:generic-api-key:2
+# The same kind of squeez recovery key: in a committed output, and quoted as an example in METHODOLOGY.md
+# (Determinism, run-to-run variation). Reviewed 2026-11-30 (second audit).
+014e817c412f3fc098c2096aa16e9bd9672b9d5b:results/corpus/20261130T111358Z-corpus-8682e4/outputs/uuid-npm-ci-lock-mismatch/compressed.txt:generic-api-key:2
+014e817c412f3fc098c2096aa16e9bd9672b9d5b:METHODOLOGY.md:generic-api-key:105
+69b4095c54193dd22c73e4c588a43f7a4c3596db:METHODOLOGY.md:generic-api-key:103
+e0cd25c36dfd27ea5da6a1c295cddecd287fa563:METHODOLOGY.md:generic-api-key:103
