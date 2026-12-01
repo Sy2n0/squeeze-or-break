@@ -54,6 +54,10 @@ def main() -> None:
     head("RTK v1.2.1 LICENSE", u, get(u), 3)
     u = "https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/engine/LICENSE"
     lines("RTK v1.2.1 engine/LICENSE (parameters and grant)", u, get(u), 1, 37)
+    u = "https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/docs/TELEMETRY.md"
+    tel = get(u)
+    lines("RTK v1.2.1 docs/TELEMETRY.md (consent default)", u, tel, 3, 3)
+    lines("RTK v1.2.1 docs/TELEMETRY.md (RTK_TELEMETRY_DISABLED)", u, tel, 132, 134)
 
     u = "https://raw.githubusercontent.com/claudioemmanuel/squeez/v1.50.0/LICENSE"
     head("squeez v1.50.0 LICENSE", u, get(u), 3)
@@ -191,7 +195,14 @@ def tokenjuice() -> None:
     for i in range(start, end):
         print(f"{i + 1:4d}  {readme[i]}")
     for i, line in enumerate(readme, 1):
-        if "TOKENJUICE_STATS" in line or "Raw artifact storage" in line:
+        if ("TOKENJUICE_STATS" in line or "Raw artifact storage" in line or "tokenjuice install claude-code" in line
+                or "Pre-tool wrapping** rewrites" in line):
+            print(f"{i:4d}  {line}")
+    spec = get(f"{tag}/docs/spec.md").splitlines()
+    print(f"\n== tokenjuice v{TOKENJUICE} docs/spec.md: lines naming the Claude Code install and the stats setting\n"
+          f"{tag}/docs/spec.md")
+    for i, line in enumerate(spec, 1):
+        if "claude-code" in line or "TOKENJUICE_STATS" in line or line.startswith("## install"):
             print(f"{i:4d}  {line}")
 
     u = f"https://registry.npmjs.org/tokenjuice/{TOKENJUICE}"
@@ -208,6 +219,7 @@ def tokenjuice() -> None:
     net = re.compile(r"""node:(?:https?|http2|net|dgram|tls|dns)\b|require\(["'](?:https?|http2|net|dgram|tls|dns)["']\)"""
                      r"""|\bfetch\(|XMLHttpRequest|WebSocket|undici|\burllib\b|\brequests\b|http\.client|\bsocket\b""")
     modules: set[str] = set()
+    pymods: set[str] = set()
     hits = []
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
         files = sorted((m for m in t.getmembers() if m.isfile()), key=lambda m: m.name)
@@ -216,14 +228,22 @@ def tokenjuice() -> None:
             if not m.name.endswith((".js", ".mjs", ".cjs", ".py")):
                 continue
             text = t.extractfile(m).read().decode("utf-8", "replace")
-            modules.update(re.findall(r"""from ["'](node:[a-z_/]+)["']""", text))
-            modules.update(re.findall(r"""require\(["'](node:[a-z_/]+)["']\)""", text))
+            # every module specifier of a static import, side-effect import, dynamic import or require, with or without
+            # the node: prefix; relative paths are the package's own files and are left out
+            if m.name.endswith(".py"):
+                pymods.update(re.findall(r"^\s*(?:from|import)\s+([\w.]+)", text, re.M))
+                continue
+            for spec_ in re.findall(r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)["']([^"'\s]+)["']""", text):
+                if not spec_.startswith((".", "/")):
+                    modules.add(spec_)
             for i, line in enumerate(text.splitlines(), 1):
                 if net.search(line):
                     hits.append(f"  {m.name}:{i}: {line.strip()[:140]}")
     print(f"files in the tarball: {len(names)}; license files: "
           f"{[n for n in names if re.match(r'(?i)(licen[cs]e|copying)', n.rsplit('/', 1)[-1])]}")
-    print(f"Node built-in modules imported by its .js files: {sorted(modules)}")
+    print(f"non-relative module specifiers in static imports, dynamic imports and require calls of its .js/.mjs/.cjs "
+          f"files (with or without the node: prefix): {sorted(modules)}")
+    print(f"modules imported by its .py files (from/import statements): {sorted(pymods)}")
     print(f"lines in .js/.mjs/.cjs/.py files matching network APIs ({net.pattern}): {len(hits)}")
     for h in hits:
         print(h)

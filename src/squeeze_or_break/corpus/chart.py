@@ -27,10 +27,10 @@ from html import escape
 
 from .report import _agg, _pct, _pct0, summarize
 
-# Categorical slots 1-4 of the default palette (light / dark steps). The light step of slot 4 is a darker mustard
-# (#b07d00 instead of the palette's #f2a600, which has 2.05:1 contrast on white) so that it reaches 3:1 against the
-# light surface; evidence/chart-colors/ checks it against its neighbors.
-LIGHT = ["#257de0", "#f47230", "#00b894", "#b07d00"]
+# Categorical slots 1-4 of the default palette (light / dark steps). In light mode, slots 2-4 are darker than the
+# palette's steps (#f47230, #00b894, #f2a600 have 2.88, 2.54 and 2.05:1 contrast on white) so that every color reaches
+# 3:1 against the light surface; evidence/chart-colors/ checks contrast and the neighboring panels and rows.
+LIGHT = ["#257de0", "#d9601a", "#009a7c", "#b07d00"]
 DARK = ["#338ced", "#e76624", "#00a888", "#d28e05"]
 TOOL_SLOTS = {"headroom": 0, "rtk": 1, "squeez": 2, "tokenjuice": 3}
 # Panel order of docs/tradeoff.svg (two columns, filled row by row). Slots 1 and 3 (orange, yellow) fail the color

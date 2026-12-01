@@ -1,0 +1,23 @@
+0.11.2
+
+== default settings (TOKENJUICE_STATS not set)
+files created or modified inside the fresh HOME (/tmp/tj-home.8GrNni -> <HOME>):
+<HOME>/.claude/settings.json
+<HOME>/.tokenjuice/artifacts/metadata-v1/events-2026-12-01-02.jsonl
+<HOME>/.tokenjuice/artifacts/metadata-v1/events-2026-12-01-07.jsonl
+files created or modified outside the fresh HOME (excluding the test repo /tmp/tj-repo.vd4VTX and /proc, /sys, /dev):
+find: ‘/etc/ssl/private’: Permission denied
+find: ‘/root’: Permission denied
+find: ‘/var/cache/ldconfig’: Permission denied
+find: ‘/var/cache/apt/archives/partial’: Permission denied
+(end of list)
+
+== TOKENJUICE_STATS=off
+files created or modified inside the fresh HOME (/tmp/tj-home.10zVLc -> <HOME>):
+<HOME>/.claude/settings.json
+files created or modified outside the fresh HOME (excluding the test repo /tmp/tj-repo.zuTlLz and /proc, /sys, /dev):
+find: ‘/etc/ssl/private’: Permission denied
+find: ‘/root’: Permission denied
+find: ‘/var/cache/ldconfig’: Permission denied
+find: ‘/var/cache/apt/archives/partial’: Permission denied
+(end of list)

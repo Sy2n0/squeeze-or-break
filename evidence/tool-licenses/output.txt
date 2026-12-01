@@ -46,6 +46,16 @@ https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/engine/LICENSE
   36  Licensor may make an Additional Use Grant, above, permitting limited
   37  production use.
 
+== RTK v1.2.1 docs/TELEMETRY.md (consent default)
+https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/docs/TELEMETRY.md
+   3  RTK collects anonymous, aggregate usage metrics once per day to help improve the product. Telemetry is **disabled by default** and requires explicit consent during `rtk init` or `rtk telemetry enable`.
+
+== RTK v1.2.1 docs/TELEMETRY.md (RTK_TELEMETRY_DISABLED)
+https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/docs/TELEMETRY.md
+ 132  Environment variable override (blocks telemetry regardless of consent):
+ 133  ```bash
+ 134  export RTK_TELEMETRY_DISABLED=1
+
 == squeez v1.50.0 LICENSE
 https://raw.githubusercontent.com/claudioemmanuel/squeez/v1.50.0/LICENSE
    1                                   Apache License
@@ -205,8 +215,18 @@ https://raw.githubusercontent.com/vincentkoc/tokenjuice/v0.11.2/README.md
   34  
   35  See [distribution](docs/distribution.md) for release artifacts and Linux packages.
   36  
+  40  Each name links to its setup guide. **Pre-tool wrapping** rewrites commands before execution; **result replacement** compacts captured output; **guidance** asks the agent to call `tokenjuice wrap` and is not automatic.
+  76  | <img width="48" height="48" src="docs/logos/claude-code.png" alt="Claude Code" /> | [Claude Code](docs/spec.md#install-doctor-and-uninstall) | Pre-tool wrapping | `tokenjuice install claude-code` | `~/.claude/settings.json` |
+ 175  tokenjuice install claude-code
  227  Raw artifact storage is opt-in through `--store`.
  232  Set `TOKENJUICE_STATS=off` or pass `--no-stats` to disable metadata and hook-debug telemetry writes.
+
+== tokenjuice v0.11.2 docs/spec.md: lines naming the Claude Code install and the stats setting
+https://raw.githubusercontent.com/vincentkoc/tokenjuice/v0.11.2/docs/spec.md
+ 182  stats read the bounded metadata-segment store only. output identifies legacy sidecars as excluded, reports partial coverage, and returns a cursor when another page is available. set `TOKENJUICE_STATS=off`, or pass `--no-stats` to `reduce` or `wrap`, to suppress metadata and hook-debug telemetry writes.
+ 191  tokenjuice install claude-code
+ 192  tokenjuice doctor claude-code
+ 194  tokenjuice uninstall claude-code
 
 == tokenjuice 0.11.2 npm package (what `npm install -g tokenjuice` installs)
 https://registry.npmjs.org/tokenjuice/0.11.2
@@ -214,7 +234,8 @@ tarball: https://registry.npmjs.org/tokenjuice/-/tokenjuice-0.11.2.tgz
 integrity sha512-G4q24PkE1bbSJ3wldqx+k1XygXm0P7kiTcESgby5Fd9rrcMoz3Tn++tocnGXww3pQjUAklUYeyCcH3gnIMo8VA==: matches
 license: MIT  dependencies: None  install scripts: None  engines: {'node': '>=22'}
 files in the tarball: 690; license files: ['package/LICENSE', 'package/dist/python/LICENSE']
-Node built-in modules imported by its .js files: ['node:child_process', 'node:crypto', 'node:fs', 'node:fs/promises', 'node:os', 'node:path', 'node:process', 'node:url']
+non-relative module specifiers in static imports, dynamic imports and require calls of its .js/.mjs/.cjs files (with or without the node: prefix): ['esbuild', 'node:child_process', 'node:crypto', 'node:fs', 'node:fs/promises', 'node:os', 'node:path', 'node:process', 'node:url']
+modules imported by its .py files (from/import statements): ['.bridge', '.hermes', '.tokenjuice_integrations.hermes', 'asyncio', 'fastmcp.server.middleware', 'json', 'langchain.agents.middleware', 'langchain_core.messages', 'logging', 'os', 'subprocess']
 lines in .js/.mjs/.cjs/.py files matching network APIs (node:(?:https?|http2|net|dgram|tls|dns)\b|require\(["'](?:https?|http2|net|dgram|tls|dns)["']\)|\bfetch\(|XMLHttpRequest|WebSocket|undici|\burllib\b|\brequests\b|http\.client|\bsocket\b): 16
   package/dist/hosts/deepseek-harness/bundle/index.js:5893: description: "Compact netstat output while preserving socket rows.",
   package/dist/hosts/deepseek-harness/bundle/index.js:5914: name: "socket",

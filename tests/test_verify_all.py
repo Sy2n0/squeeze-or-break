@@ -213,7 +213,8 @@ def test_review_package_is_built_and_checked(tmp_path, capsys):
     unchanged = sum(r["output_sha256"] == r["baseline_sha256"] for r in rows)
     assert f"unchanged {unchanged};" in files["DETAILS.md"].decode("utf-8")
     assert {"DETAILS.md", "SHA256SUMS", "README.md", "METHODOLOGY.md", "evidence/rtk-rewrite/check.sh",
-            "corpus/samples/uuid-tsc-byte-table/output.txt"} <= set(files)
+            "corpus/samples/uuid-tsc-byte-table/output.txt", "docs/banner.png", "docs/tradeoff.svg",
+            "docs/by-type.svg"} <= set(files)
     assert any(n.startswith("results/corpus/") and "/outputs/" in n for n in files)
     assert zipfile.ZipFile(d / "rtk-review.zip").testzip() is None
 

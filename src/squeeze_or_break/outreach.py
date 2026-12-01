@@ -19,7 +19,7 @@ repeats, repeats_differing. Formats: pct0, pct1, int, comma.
 measured-looking number outside a placeholder (the patterns of `squeeze_or_break.numbers`).
 
 Review packages (`sob outreach package`): for a tool with a template `<tool>-details.md`, `outreach/<tool>-review.zip`
-holds the rendered details as `DETAILS.md`, README.md, METHODOLOGY.md, the tool's headline run (rows, metadata,
+holds the rendered details as `DETAILS.md`, README.md, METHODOLOGY.md, the images README.md shows (`docs/*.svg`, `docs/banner.png`), the tool's headline run (rows, metadata,
 outputs), the identity run (rows, metadata), the tool's parallel-load run from `evidence/` if it has one, the evidence folders and
 setup files in `PACKAGES`, the corpus samples of the tool's run, and `SHA256SUMS` for every other file. Files keep
 their repository paths, so the paths in `DETAILS.md` are paths inside the zip. `sob verify-all` rebuilds each package
@@ -230,6 +230,9 @@ def package_contents(root: Path, tool: str, details: str, rows: list[dict], resu
     run, ident_run = tool_rows[0]["run_id"], ident[0]["run_id"]
     paths = ["README.md", "METHODOLOGY.md", f"{res}/{run}.jsonl", f"{res}/{run}.meta.json",
              f"{res}/{ident_run}.jsonl", f"{res}/{ident_run}.meta.json"]
+    # the images README.md shows, so the README renders in the package as in the repository
+    paths += sorted(f.relative_to(root).as_posix() for f in (root / "docs").glob("*.svg"))
+    paths += ["docs/banner.png"]
     paths += _files_under(root, f"{res}/{run}/outputs")
     parallel = []
     for f in sorted((root / "evidence" / "parallel-load").glob("*.jsonl")):
