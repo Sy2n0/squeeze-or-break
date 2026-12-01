@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 876 400" width="876" height="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-labelledby="title desc">
+<style>svg{--surface:#ffffff;--text1:#191919;--text2:#666666;--grid:#ececec;--axis:#b3b3b3;--c0:#257de0;--c1:#f47230;--c2:#00b894;--c3:#f2a600}@media (prefers-color-scheme: dark){svg{--surface:#191919;--text1:#efefef;--text2:#9c9c9c;--grid:#2e2e2e;--axis:#5c5c5c;--c0:#338ced;--c1:#e76624;--c2:#00a888;--c3:#d28e05}}.s{fill:var(--surface)}.t1{fill:var(--text1)}.t2{fill:var(--text2)}.g{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--axis);stroke-width:1}.fr{fill:none;stroke:var(--grid);stroke-width:1}.ring{stroke:var(--surface);stroke-width:2}.c0{fill:var(--c0)}.c1{fill:var(--c1)}.c2{fill:var(--c2)}.c3{fill:var(--c3)}.d{fill-opacity:.35}</style>
+<title id="title">By output type: token reduction vs facts kept, per sample</title><desc id="desc">Grid of 3 tools by 11 output types; each cell shows one dot per sample and a large dot for the aggregate of that tool on that output type. Numbers are in the table below the chart.</desc>
+<rect class="s" width="876" height="400" rx="8"/>
+<text class="t1" x="16" y="28" font-size="15" font-weight="600">By output type: token reduction vs facts kept, per sample</text>
+<text class="t2" x="16" y="47" font-size="12">Each cell: one tool on one output type. Small dot: one sample; ×N: N samples at exactly that point; large dot: median reduction and pooled facts kept.</text>
+<text class="t2" x="16" y="63" font-size="12">Axes as in the chart at the top: x from -50% to 100% token reduction (vertical line at 0%), y from 0% to 100% of required facts kept.</text>
+<text class="t2" x="16" y="79" font-size="12">Token counts: o200k_base approximation, not Claude&#x27;s tokenizer. Figures: the table below.</text>
+<text class="t1" x="124.0" y="110" font-size="10" text-anchor="middle">eslint</text>
+<text class="t1" x="194.0" y="110" font-size="10" text-anchor="middle">find</text>
+<text class="t1" x="264.0" y="110" font-size="10" text-anchor="middle">git-diff</text>
+<text class="t1" x="334.0" y="110" font-size="10" text-anchor="middle">git-log</text>
+<text class="t1" x="404.0" y="110" font-size="10" text-anchor="middle">git-show</text>
+<text class="t1" x="474.0" y="110" font-size="10" text-anchor="middle">grep</text>
+<text class="t1" x="544.0" y="110" font-size="10" text-anchor="middle">ls</text>
+<text class="t1" x="614.0" y="110" font-size="10" text-anchor="middle">npm</text>
+<text class="t1" x="684.0" y="110" font-size="10" text-anchor="middle">pip-</text>
+<text class="t1" x="684.0" y="122" font-size="10" text-anchor="middle">install</text>
+<text class="t1" x="754.0" y="110" font-size="10" text-anchor="middle">pytest-</text>
+<text class="t1" x="754.0" y="122" font-size="10" text-anchor="middle">failure</text>
+<text class="t1" x="824.0" y="110" font-size="10" text-anchor="middle">tsc</text>
+<text class="t1" x="82" y="168.0" font-size="12" font-weight="600" text-anchor="end">headroom</text>
+<rect class="fr" x="92" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="114.7" x2="114.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="114.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="114.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="114.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="114.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="114.7" cy="136.0" r="2.5"/>
+<text class="t2" x="120.2" y="132.5" font-size="9">×5</text>
+<circle class="c0 ring" cx="114.7" cy="136.0" r="5"/>
+<rect class="fr" x="162" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="184.7" x2="184.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="184.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="184.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="184.7" cy="136.0" r="2.5"/>
+<text class="t2" x="190.2" y="132.5" font-size="9">×3</text>
+<circle class="c0 ring" cx="184.7" cy="136.0" r="5"/>
+<rect class="fr" x="232" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="254.7" x2="254.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="255.3" cy="136.5" r="2.5"/>
+<circle class="c0 d" cx="254.7" cy="136.0" r="2.5"/>
+<circle class="c0 ring" cx="255.0" cy="136.5" r="5"/>
+<rect class="fr" x="302" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="324.7" x2="324.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="327.3" cy="149.1" r="2.5"/>
+<circle class="c0 d" cx="325.2" cy="139.7" r="2.5"/>
+<circle class="c0 d" cx="324.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="324.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="324.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="325.4" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="324.7" cy="136.0" r="2.5"/>
+<text class="t2" x="330.2" y="132.5" font-size="9">×4</text>
+<circle class="c0 ring" cx="324.7" cy="138.4" r="5"/>
+<rect class="fr" x="372" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="394.7" x2="394.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="395.0" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="396.1" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="394.7" cy="136.0" r="2.5"/>
+<circle class="c0 ring" cx="395.0" cy="136.0" r="5"/>
+<rect class="fr" x="442" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="464.7" x2="464.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="479.9" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="477.2" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="476.2" cy="136.0" r="2.5"/>
+<circle class="c0 ring" cx="477.2" cy="136.0" r="5"/>
+<rect class="fr" x="512" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="534.7" x2="534.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="534.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="535.0" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="535.0" cy="136.0" r="2.5"/>
+<circle class="c0 ring" cx="535.0" cy="136.0" r="5"/>
+<rect class="fr" x="582" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="604.7" x2="604.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="606.1" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="604.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="605.0" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="606.1" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="607.3" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="604.7" cy="136.0" r="2.5"/>
+<circle class="c0 ring" cx="605.6" cy="136.0" r="5"/>
+<rect class="fr" x="652" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="674.7" x2="674.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="674.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="674.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="674.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="674.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="674.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="674.7" cy="136.0" r="2.5"/>
+<text class="t2" x="680.2" y="132.5" font-size="9">×6</text>
+<circle class="c0 ring" cx="674.7" cy="136.0" r="5"/>
+<rect class="fr" x="722" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="744.7" x2="744.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="749.5" cy="147.2" r="2.5"/>
+<circle class="c0 d" cx="747.6" cy="140.8" r="2.5"/>
+<circle class="c0 d" cx="745.6" cy="137.8" r="2.5"/>
+<circle class="c0 d" cx="746.5" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="746.1" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="745.5" cy="144.0" r="2.5"/>
+<circle class="c0 d" cx="744.9" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="745.9" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="744.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="744.7" cy="136.0" r="2.5"/>
+<circle class="c0 ring" cx="745.8" cy="138.6" r="5"/>
+<rect class="fr" x="792" y="132" width="64" height="64" rx="3"/>
+<line class="g" x1="814.7" x2="814.7" y1="192" y2="136"/>
+<circle class="c0 d" cx="814.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="814.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="814.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="814.7" cy="136.0" r="2.5"/>
+<circle class="c0 d" cx="814.7" cy="136.0" r="2.5"/>
+<text class="t2" x="820.2" y="132.5" font-size="9">×5</text>
+<circle class="c0 ring" cx="814.7" cy="136.0" r="5"/>
+<text class="t1" x="82" y="238.0" font-size="12" font-weight="600" text-anchor="end">rtk</text>
+<rect class="fr" x="92" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="114.7" x2="114.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="115.7" cy="230.9" r="2.5"/>
+<circle class="c1 d" cx="124.3" cy="224.7" r="2.5"/>
+<circle class="c1 d" cx="124.2" cy="228.4" r="2.5"/>
+<circle class="c1 d" cx="96.4" cy="224.7" r="2.5"/>
+<circle class="c1 d" cx="98.7" cy="224.7" r="2.5"/>
+<circle class="c1 ring" cx="115.7" cy="228.1" r="5"/>
+<rect class="fr" x="162" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="184.7" x2="184.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="184.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="184.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="184.7" cy="206.0" r="2.5"/>
+<text class="t2" x="190.2" y="202.5" font-size="9">×3</text>
+<circle class="c1 ring" cx="184.7" cy="206.0" r="5"/>
+<rect class="fr" x="232" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="254.7" x2="254.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="287.1" cy="246.8" r="2.5"/>
+<circle class="c1 d" cx="264.6" cy="206.0" r="2.5"/>
+<circle class="c1 ring" cx="275.8" cy="244.1" r="5"/>
+<rect class="fr" x="302" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="324.7" x2="324.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="324.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="351.3" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="348.5" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="324.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="324.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="324.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="347.5" cy="206.0" r="2.5"/>
+<text class="t2" x="330.2" y="202.5" font-size="9">×4</text>
+<circle class="c1 ring" cx="324.7" cy="206.0" r="5"/>
+<rect class="fr" x="372" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="394.7" x2="394.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="396.1" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="400.1" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="404.8" cy="206.0" r="2.5"/>
+<circle class="c1 ring" cx="400.1" cy="206.0" r="5"/>
+<rect class="fr" x="442" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="464.7" x2="464.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="487.4" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="485.0" cy="234.0" r="2.5"/>
+<circle class="c1 d" cx="464.7" cy="206.0" r="2.5"/>
+<circle class="c1 ring" cx="485.0" cy="212.7" r="5"/>
+<rect class="fr" x="512" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="534.7" x2="534.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="566.8" cy="262.0" r="2.5"/>
+<circle class="c1 d" cx="568.6" cy="250.8" r="2.5"/>
+<circle class="c1 d" cx="567.5" cy="248.8" r="2.5"/>
+<circle class="c1 ring" cx="567.5" cy="254.5" r="5"/>
+<rect class="fr" x="582" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="604.7" x2="604.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="604.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="604.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="604.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="604.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="604.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="604.7" cy="206.0" r="2.5"/>
+<text class="t2" x="610.2" y="202.5" font-size="9">×6</text>
+<circle class="c1 ring" cx="604.7" cy="206.0" r="5"/>
+<rect class="fr" x="652" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="674.7" x2="674.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="674.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="674.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="674.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="674.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="674.7" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="674.7" cy="206.0" r="2.5"/>
+<text class="t2" x="680.2" y="202.5" font-size="9">×6</text>
+<circle class="c1 ring" cx="674.7" cy="206.0" r="5"/>
+<rect class="fr" x="722" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="744.7" x2="744.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="779.4" cy="239.6" r="2.5"/>
+<circle class="c1 d" cx="780.7" cy="247.6" r="2.5"/>
+<circle class="c1 d" cx="779.1" cy="243.9" r="2.5"/>
+<circle class="c1 d" cx="781.7" cy="224.7" r="2.5"/>
+<circle class="c1 d" cx="779.6" cy="222.5" r="2.5"/>
+<circle class="c1 d" cx="778.9" cy="214.0" r="2.5"/>
+<circle class="c1 d" cx="778.0" cy="210.9" r="2.5"/>
+<circle class="c1 d" cx="780.4" cy="224.7" r="2.5"/>
+<circle class="c1 d" cx="780.7" cy="243.3" r="2.5"/>
+<circle class="c1 d" cx="780.4" cy="243.3" r="2.5"/>
+<circle class="c1 ring" cx="780.0" cy="233.6" r="5"/>
+<rect class="fr" x="792" y="202" width="64" height="64" rx="3"/>
+<line class="g" x1="814.7" x2="814.7" y1="262" y2="206"/>
+<circle class="c1 d" cx="804.4" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="811.6" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="801.4" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="802.2" cy="206.0" r="2.5"/>
+<circle class="c1 d" cx="807.1" cy="206.0" r="2.5"/>
+<circle class="c1 ring" cx="804.4" cy="206.0" r="5"/>
+<text class="t1" x="82" y="308.0" font-size="12" font-weight="600" text-anchor="end">squeez</text>
+<rect class="fr" x="92" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="114.7" x2="114.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="114.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="114.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="114.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="114.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="114.7" cy="276.0" r="2.5"/>
+<text class="t2" x="120.2" y="272.5" font-size="9">×5</text>
+<circle class="c2 ring" cx="114.7" cy="276.0" r="5"/>
+<rect class="fr" x="162" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="184.7" x2="184.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="205.9" cy="302.1" r="2.5"/>
+<circle class="c2 d" cx="215.5" cy="332.0" r="2.5"/>
+<circle class="c2 d" cx="211.8" cy="296.0" r="2.5"/>
+<circle class="c2 ring" cx="211.8" cy="310.4" r="5"/>
+<rect class="fr" x="232" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="254.7" x2="254.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="291.7" cy="329.1" r="2.5"/>
+<circle class="c2 d" cx="254.7" cy="276.0" r="2.5"/>
+<circle class="c2 ring" cx="273.2" cy="325.6" r="5"/>
+<rect class="fr" x="302" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="324.7" x2="324.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="357.9" cy="324.5" r="2.5"/>
+<circle class="c2 d" cx="356.0" cy="325.5" r="2.5"/>
+<circle class="c2 d" cx="353.0" cy="317.4" r="2.5"/>
+<circle class="c2 d" cx="355.7" cy="318.0" r="2.5"/>
+<circle class="c2 d" cx="353.4" cy="318.0" r="2.5"/>
+<circle class="c2 d" cx="356.8" cy="313.3" r="2.5"/>
+<circle class="c2 d" cx="357.5" cy="326.4" r="2.5"/>
+<circle class="c2 ring" cx="356.0" cy="322.3" r="5"/>
+<rect class="fr" x="372" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="394.7" x2="394.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="424.3" cy="294.7" r="2.5"/>
+<circle class="c2 d" cx="411.9" cy="304.0" r="2.5"/>
+<circle class="c2 d" cx="409.8" cy="304.0" r="2.5"/>
+<circle class="c2 ring" cx="411.9" cy="301.5" r="5"/>
+<rect class="fr" x="442" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="464.7" x2="464.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="500.0" cy="332.0" r="2.5"/>
+<circle class="c2 d" cx="499.5" cy="332.0" r="2.5"/>
+<circle class="c2 d" cx="494.3" cy="328.9" r="2.5"/>
+<circle class="c2 ring" cx="499.5" cy="330.9" r="5"/>
+<rect class="fr" x="512" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="534.7" x2="534.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="564.2" cy="332.0" r="2.5"/>
+<circle class="c2 d" cx="565.7" cy="320.8" r="2.5"/>
+<circle class="c2 d" cx="567.0" cy="332.0" r="2.5"/>
+<circle class="c2 ring" cx="565.7" cy="327.8" r="5"/>
+<rect class="fr" x="582" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="604.7" x2="604.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="616.8" cy="332.0" r="2.5"/>
+<circle class="c2 d" cx="604.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="639.2" cy="320.8" r="2.5"/>
+<circle class="c2 d" cx="616.9" cy="332.0" r="2.5"/>
+<circle class="c2 d" cx="634.5" cy="332.0" r="2.5"/>
+<circle class="c2 d" cx="641.6" cy="328.7" r="2.5"/>
+<circle class="c2 ring" cx="625.7" cy="326.4" r="5"/>
+<rect class="fr" x="652" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="674.7" x2="674.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="674.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="674.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="674.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="674.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="674.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="674.7" cy="276.0" r="2.5"/>
+<text class="t2" x="680.2" y="272.5" font-size="9">×6</text>
+<circle class="c2 ring" cx="674.7" cy="276.0" r="5"/>
+<rect class="fr" x="722" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="744.7" x2="744.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="776.1" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="780.4" cy="288.8" r="2.5"/>
+<circle class="c2 d" cx="778.3" cy="286.8" r="2.5"/>
+<circle class="c2 d" cx="781.7" cy="294.7" r="2.5"/>
+<circle class="c2 d" cx="781.5" cy="322.1" r="2.5"/>
+<circle class="c2 d" cx="773.3" cy="284.0" r="2.5"/>
+<circle class="c2 d" cx="772.1" cy="278.4" r="2.5"/>
+<circle class="c2 d" cx="780.5" cy="294.7" r="2.5"/>
+<circle class="c2 d" cx="780.4" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="780.4" cy="294.7" r="2.5"/>
+<circle class="c2 ring" cx="780.4" cy="290.2" r="5"/>
+<rect class="fr" x="792" y="272" width="64" height="64" rx="3"/>
+<line class="g" x1="814.7" x2="814.7" y1="332" y2="276"/>
+<circle class="c2 d" cx="814.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="814.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="814.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="814.7" cy="276.0" r="2.5"/>
+<circle class="c2 d" cx="814.7" cy="276.0" r="2.5"/>
+<text class="t2" x="820.2" y="272.5" font-size="9">×5</text>
+<circle class="c2 ring" cx="814.7" cy="276.0" r="5"/>
+<text class="t2" x="82" y="140" font-size="9" text-anchor="end">100%</text>
+<text class="t2" x="82" y="195" font-size="9" text-anchor="end">0%</text>
+<text class="t2" x="114.7" y="350" font-size="9" text-anchor="middle">0%</text>
+<text class="t2" x="152.0" y="350" font-size="9" text-anchor="middle">100%</text>
+<text class="t1" x="484" y="386" font-size="11" text-anchor="middle">x: token reduction (o200k_base approx.) · y: strict preservation</text>
+</svg>

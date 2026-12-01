@@ -267,7 +267,14 @@ def test_readme_chart_and_svg_are_generated_from_committed_runs():
     assert readme.index(CHART_START) < readme.index("## Why")  # at the top
     block = readme.split(CHART_START, 1)[1].split(CHART_END, 1)[0]
     assert render_tradeoff(rows, meta) in block
-    assert (ROOT / CHART_PATH).read_text(encoding="utf-8") == render_svg(rows, meta)
+    assert (ROOT / CHART_PATH).read_bytes().decode("utf-8").replace("\r\n", "\n") == render_svg(rows, meta)
+
+    from squeeze_or_break.corpus.chart import render_types_svg
+    from squeeze_or_break.corpus.report import TYPES_CHART_PATH
+
+    assert (ROOT / TYPES_CHART_PATH).read_bytes().decode("utf-8").replace("\r\n", "\n") == render_types_svg(rows, meta)
+    by_type = readme.index("### By output type")
+    assert by_type < readme.index(f"]({TYPES_CHART_PATH})") < readme.index("| Tool | Output type |")
 
 
 def test_coverage_counts_only_samples_the_tool_changed(tmp_path):

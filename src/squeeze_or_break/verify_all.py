@@ -9,7 +9,7 @@ What is recomputed, with no caches involved:
    - token counts before/after with each counter's own count() (the token cache is not consulted),
    - strict and recoverable preservation (found counts and missing fact ids),
    - determinism from the stored per-repeat hashes (recovery IDs masked), and the stored differing repeats.
-4. README leaderboard, README top block and docs/tradeoff.svg regenerated and compared byte for byte.
+4. README leaderboard, README top block, docs/tradeoff.svg and docs/by-type.svg regenerated and compared byte for byte.
 5. Hand-written prose in README.md and METHODOLOGY.md: no measured-looking number outside the generated blocks unless
    it is on the allow list in METHODOLOGY.md (`squeeze_or_break.numbers`).
 6. Outreach drafts (local, gitignored): every template renders to its draft byte for byte, and no template has a
@@ -163,9 +163,9 @@ def verify_runs(root: Path) -> tuple[list[str], list[dict], dict]:
 
 
 def verify_published(root: Path, rows: list[dict], meta: dict) -> list[str]:
-    from .corpus.chart import render_svg
-    from .corpus.report import (CHART_END, CHART_PATH, CHART_START, README_END, README_START, render_full,
-                                render_tradeoff)
+    from .corpus.chart import render_svg, render_types_svg
+    from .corpus.report import (CHART_END, CHART_PATH, CHART_START, README_END, README_START, TYPES_CHART_PATH,
+                                render_full, render_tradeoff)
 
     problems = []
     readme = _read(root / "README.md")
@@ -176,8 +176,11 @@ def verify_published(root: Path, rows: list[dict], meta: dict) -> list[str]:
         block = readme.split(start, 1)[1].split(end, 1)[0]
         if body not in block:
             problems.append(f"README {name} differs from the regenerated text (run `sob corpus report --readme`)")
-    if _read(root / CHART_PATH) != render_svg(rows, meta):
-        problems.append(f"{CHART_PATH} differs from the regenerated chart (run `sob corpus report --readme`)")
+    for path, svg in ((CHART_PATH, render_svg(rows, meta)), (TYPES_CHART_PATH, render_types_svg(rows, meta))):
+        if not (root / path).is_file():
+            raise CannotVerify(f"{path} is missing (run `sob corpus report --readme`)")
+        if _read(root / path) != svg:
+            problems.append(f"{path} differs from the regenerated chart (run `sob corpus report --readme`)")
     return problems
 
 

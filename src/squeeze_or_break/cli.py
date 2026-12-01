@@ -371,12 +371,13 @@ def corpus_report(
         typer.echo("\n" + render_categories(rows, meta))
     table = render_full(rows, meta)  # the README also gets the per-output-type table
     if readme:
-        from .corpus.chart import render_svg
-        from .corpus.report import CHART_PATH, render_tradeoff
+        from .corpus.chart import render_svg, render_types_svg
+        from .corpus.report import CHART_PATH, TYPES_CHART_PATH, render_tradeoff
 
-        svg = Path(CHART_PATH)
-        svg.parent.mkdir(parents=True, exist_ok=True)
-        svg.write_text(render_svg(rows, meta), encoding="utf-8", newline="\n")
+        for path, svg_text in ((CHART_PATH, render_svg(rows, meta)), (TYPES_CHART_PATH, render_types_svg(rows, meta))):
+            svg = Path(path)
+            svg.parent.mkdir(parents=True, exist_ok=True)
+            svg.write_text(svg_text, encoding="utf-8", newline="\n")
         p = Path("README.md")
         p.write_text(update_readme(p.read_text(encoding="utf-8"), table, render_tradeoff(rows, meta)),
                      encoding="utf-8", newline="\n")

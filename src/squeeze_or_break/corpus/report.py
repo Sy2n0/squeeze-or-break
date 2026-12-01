@@ -20,6 +20,7 @@ README_END = "<!-- sob:leaderboard:end -->"
 CHART_START = "<!-- sob:chart:start -->"
 CHART_END = "<!-- sob:chart:end -->"
 CHART_PATH = "docs/tradeoff.svg"
+TYPES_CHART_PATH = "docs/by-type.svg"
 
 
 def changed(r: dict) -> bool:
@@ -202,7 +203,8 @@ def render_categories(rows: list[dict], meta: dict) -> str:
 def render_full(rows: list[dict], meta: dict) -> str:
     """For the README: overall table + per-output-type table (to show that no single sample decides the overall result)."""
     return (render(rows, meta) + "\n\n### By output type\n\nThe overall ranking depends on how many samples of "
-            "each output type the corpus has. This table shows each tool per output type.\n\n"
+            "each output type the corpus has. The chart and the table show each tool per output type.\n\n"
+            f"![Per output type: token reduction vs facts kept per sample, one row per tool]({TYPES_CHART_PATH})\n\n"
             + render_categories(rows, meta))
 
 
@@ -228,7 +230,8 @@ def render_tradeoff(rows: list[dict], meta: dict) -> str:
     agg = summarize(rows)
     approx = head["kind"] == "approx"
     unit = "tokens (o200k_base approximation, not Claude's tokenizer)" if approx else "tokens"
-    lines = [f"![Token reduction (median per sample) vs facts kept (all facts pooled), one point per tool]"
+    lines = [f"![Token reduction vs facts kept: one panel per tool, a dot per sample and a large dot for the tool's "
+             f"median reduction and pooled facts kept]"
              f"({CHART_PATH})", "",
              f"Median token reduction per sample and strict preservation over all required facts, per tool on this "
              f"corpus ({meta['samples']} samples), counted in {unit}:", ""]

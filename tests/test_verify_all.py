@@ -66,6 +66,17 @@ def test_stale_readme_and_unused_run_are_caught(tmp_path, capsys):
     assert "README leaderboard differs" in err and "not used by the report" in err
 
 
+@needs_vocab
+def test_edited_by_type_chart_is_caught(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    svg = repo / "docs" / "by-type.svg"
+    svg.write_text(svg.read_text(encoding="utf-8").replace('r="2.5"', 'r="2.6"', 1), encoding="utf-8")
+    assert verify_all([str(repo)]) == 1
+    assert "docs/by-type.svg differs" in capsys.readouterr().err
+    svg.unlink()
+    assert verify_all([str(repo)]) == 2
+
+
 def test_missing_vocab_is_an_error_not_a_pass(tmp_path, capsys):
     repo = tmp_path / "repo"
     for d in ("corpus/samples", "results/corpus", "configs", "docs"):
