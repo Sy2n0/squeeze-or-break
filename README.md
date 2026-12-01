@@ -1,4 +1,5 @@
-# squeeze-or-break
+
+![squeeze-or-break: a neutral benchmark for token compressors. How many tokens does your compressor save, and which facts does your agent lose?](docs/banner.png)
 
 > [!WARNING]
 > **Preview — pending maintainer review until 2026-12-08. Results may change.**
