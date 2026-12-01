@@ -3,16 +3,16 @@ panel order of tradeoff.svg: headroom, rtk, tokenjuice, squeez (2 columns)
 slot pairs the chart refuses to place next to each other (INCOMPATIBLE): [(1, 3)]
 measured tools (headroom, rtk, squeez, tokenjuice): neighbor slot pairs: by-type rows [(0, 1), (1, 2), (2, 3)], tradeoff panels [(0, 1), (0, 3), (1, 2), (2, 3)]
 all tools with a slot (headroom, rtk, tokenjuice, squeez): neighbor slot pairs: by-type rows [(0, 1), (1, 2), (2, 3)], tradeoff panels [(0, 1), (0, 3), (1, 2), (2, 3)]
-== light (surface #ffffff): #257de0, #f47230, #00b894, #f2a600
-  measured tools (headroom, rtk, squeez, tokenjuice): by-type.svg neighboring rows: normal 23.8 (slots 2-3), protan 11.8, deutan 12.6, tritan 26.2 -> PASS
-  measured tools (headroom, rtk, squeez, tokenjuice): tradeoff.svg neighboring panels: normal 23.8 (slots 2-3), protan 11.8, deutan 12.6, tritan 26.2 -> PASS
-  all tools with a slot (headroom, rtk, tokenjuice, squeez): by-type.svg neighboring rows: normal 23.8 (slots 2-3), protan 11.8, deutan 12.6, tritan 26.2 -> PASS
-  all tools with a slot (headroom, rtk, tokenjuice, squeez): tradeoff.svg neighboring panels: normal 23.8 (slots 2-3), protan 11.8, deutan 12.6, tritan 26.2 -> PASS
-  all pairs (one shared plot area; not used): normal 12.4 (slots 1-3), protan 11.8, deutan 8.4, tritan 10.8 -> FAIL
+== light (surface #ffffff): #257de0, #f47230, #00b894, #b07d00
+  measured tools (headroom, rtk, squeez, tokenjuice): by-type.svg neighboring rows: normal 20.4 (slots 2-3), protan 14.5, deutan 12.6, tritan 24.0 -> PASS
+  measured tools (headroom, rtk, squeez, tokenjuice): tradeoff.svg neighboring panels: normal 20.4 (slots 2-3), protan 14.5, deutan 12.6, tritan 21.0 -> PASS
+  all tools with a slot (headroom, rtk, tokenjuice, squeez): by-type.svg neighboring rows: normal 20.4 (slots 2-3), protan 14.5, deutan 12.6, tritan 24.0 -> PASS
+  all tools with a slot (headroom, rtk, tokenjuice, squeez): tradeoff.svg neighboring panels: normal 20.4 (slots 2-3), protan 14.5, deutan 12.6, tritan 21.0 -> PASS
+  all pairs (one shared plot area; not used): normal 12.7 (slots 1-3), protan 2.6, deutan 7.9, tritan 10.8 -> FAIL
   slot 0 #257de0: contrast 4.13:1
   slot 1 #f47230: contrast 2.88:1 (below 3:1: tools named in text)
   slot 2 #00b894: contrast 2.54:1 (below 3:1: tools named in text)
-  slot 3 #f2a600: contrast 2.05:1 (below 3:1: tools named in text)
+  slot 3 #b07d00: contrast 3.63:1
 == dark (surface #191919): #338ced, #e76624, #00a888, #d28e05
   measured tools (headroom, rtk, squeez, tokenjuice): by-type.svg neighboring rows: normal 21.1 (slots 2-3), protan 11.1, deutan 12.8, tritan 24.8 -> PASS
   measured tools (headroom, rtk, squeez, tokenjuice): tradeoff.svg neighboring panels: normal 21.1 (slots 2-3), protan 11.1, deutan 12.8, tritan 24.8 -> PASS
