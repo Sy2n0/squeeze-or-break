@@ -240,9 +240,21 @@ def render_tradeoff(rows: list[dict], meta: dict) -> str:
         has_pointers = any(r.get("pointers") for r in rows if r["tool"] == t)
         recovery = (f"{_pct(a['recoverable'])} counting what its recovery pointer brings back" if has_pointers
                     else "and it printed no recovery pointer in this run")
-        lines.append(f"- **{t}**: median {_pct0(h['median'])} fewer tokens (approx.) per sample "
-                     f"({_pct0(h['median_changed'])} on the {a['changed']}/{a['samples']} samples it changed); "
-                     f"keeps {_pct(a['strict'])} of required facts in its output, {recovery}.")
+        line = (f"- **{t}**: median {_pct0(h['median'])} fewer tokens (approx.) per sample "
+                f"({_pct0(h['median_changed'])} on the {a['changed']}/{a['samples']} samples it changed); "
+                f"keeps {_pct(a['strict'])} of required facts in its output, {recovery}.")
+        from .compressors import COMPRESSORS
+
+        comp = COMPRESSORS.get(t)
+        if comp is not None and comp.readme_context:
+            counts = []
+            for cat in comp.context_categories:
+                rs = [r for r in rows if r["tool"] == t and r["category"] == cat]
+                if not rs:
+                    raise ValueError(f"{t}: context category {cat!r} has no rows")
+                counts.append(f"{cat} {sum(1 for r in rs if changed(r))}/{len(rs)}")
+            line += f" {comp.readme_context}" + (f" Samples changed: {', '.join(counts)}." if counts else "")
+        lines.append(line)
     lines += ["", "The numbers depend on this corpus's mix of output types "
               "(see [By output type](#by-output-type)). "
               "Full table: [Leaderboard](#leaderboard). Rules and change log: [METHODOLOGY.md](METHODOLOGY.md)."]

@@ -35,6 +35,10 @@ class Compressor(ABC):
     method: str  # identity | snapshot | fixture
     image: str | None = None  # measurement image (key in containers.TOOLS). None means sob-runtime
     notes: str = ""  # printed as a report footnote (known behavior of the tool)
+    # Optional context for the README top block: documented tool behavior that explains a result (prose with an
+    # evidence link, no measured numbers), followed by generated "changed n/N" counts for these output types.
+    readme_context: str = ""
+    context_categories: tuple[str, ...] = ()
 
     @abstractmethod
     def version(self) -> str: ...
@@ -262,6 +266,11 @@ class TokenjuiceCompressor(FixtureCompressor):
     session = "sob-measure"
     notes = ("measured one command at a time with a fresh state directory, through the hook that "
              "`tokenjuice install claude-code` writes.")
+    readme_context = ("Its default Claude Code hook runs commands with `tokenjuice wrap --keep-failures`, which keeps "
+                      "the output of failing commands unchanged ([hook code](evidence/tokenjuice-source/output.txt)); "
+                      "the pytest, tsc and eslint commands of this corpus exit non-zero (`exit_code` in each sample's "
+                      "`meta.json`), so tokenjuice leaves those samples unchanged by design.")
+    context_categories = ("pytest-failure", "tsc", "eslint")
 
     def version(self) -> str:
         out = _run_text(["tokenjuice", "--version"]).stdout.strip()

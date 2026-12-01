@@ -73,3 +73,19 @@ def test_no_hook_output_is_a_passthrough_and_a_hook_failure_is_an_error(monkeypa
     monkeypatch.setattr(subprocess, "run", _fake_hook("", code=2))
     with pytest.raises(RuntimeError, match="hook failed"):
         t.wrap(["npm", "ls"], {})
+
+
+def test_readme_context_claims_hold_for_the_corpus():
+    """The README context says the pytest, tsc and eslint commands of the corpus exit non-zero (sample meta)."""
+    import json as _json
+
+    root = Path(__file__).resolve().parents[1]
+    cats = set(TokenjuiceCompressor.context_categories)
+    seen = set()
+    for meta in sorted((root / "corpus" / "samples").glob("*/meta.json")):
+        m = _json.loads(meta.read_text(encoding="utf-8"))
+        if m["category"] in cats:
+            seen.add(m["category"])
+            assert m["exit_code"] != 0, m["sample_id"]
+    assert seen == cats
+    assert "--keep-failures" in TokenjuiceCompressor.readme_context
