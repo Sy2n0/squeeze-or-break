@@ -1,0 +1,18 @@
+Looking in links: <CACHE>/prefetch/pip-install/black, <CACHE>/prefetch/pip-install/click-old
+Processing <CACHE>/prefetch/pip-install/black/black-24.10.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl
+Processing <CACHE>/prefetch/pip-install/click-old/click-7.1.2-py2.py3-none-any.whl
+INFO: pip is looking at multiple versions of black to determine which version is compatible with other requirements. This could take a while.
+
+The conflict is caused by:
+    The user requested click==7.1.2
+    black 24.10.0 depends on click>=8.0.0
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    click
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: Cannot install black==24.10.0 and click==7.1.2 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts

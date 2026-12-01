@@ -1,0 +1,19 @@
+commit bfc8f983871dcadf0492578d9ab72d951b34c19c
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 30 08:03:23 2026 -0700
+
+    add `versionchanged` for ctx signature change
+
+commit d04a0c15a83c78186cf31dc5d226b3110321b9e5
+Author: <AUTHOR> <<EMAIL>>
+... 163 lines omitted ...
+
+    reduce venv size
+
+commit 83dbcb222a65a87741c9d96bb183f34528149269
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Apr 3 15:59:16 2026 -0700
+
+    update dev dependencies
+---
+[tokenjuice] Compacted output; some content was omitted.

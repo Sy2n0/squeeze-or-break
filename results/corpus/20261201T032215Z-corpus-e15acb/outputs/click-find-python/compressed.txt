@@ -1,0 +1,18 @@
+91 matches
+./examples/aliases/aliases.py
+./examples/completion/completion.py
+./examples/imagepipe/imagepipe.py
+./examples/complex/complex/cli.py
+./examples/complex/complex/__init__.py
+./examples/complex/complex/commands/cmd_status.py
+./examples/complex/complex/commands/__init__.py
+./examples/complex/complex/commands/cmd_init.py
+... 77 lines omitted ...
+./tests/test_testing.py
+./tests/test_arguments.py
+./tests/test_basic.py
+./tests/conftest.py
+./tests/test_stream_lifecycle.py
+./docs/conf.py
+---
+[tokenjuice] Compacted output; some content was omitted.

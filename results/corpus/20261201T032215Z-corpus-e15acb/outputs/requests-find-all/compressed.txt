@@ -1,0 +1,18 @@
+128 matches
+./.git-blame-ignore-revs
+./Makefile
+./.coveragerc
+./.readthedocs.yaml
+./.pre-commit-config.yaml
+./requirements-dev.txt
+./tox.ini
+./MANIFEST.in
+... 114 lines omitted ...
+./ext/kr.png
+./ext/requests-logo.svg
+./ext/LICENSE
+./ext/psf.png
+./ext/requests-logo.ai
+./NOTICE
+---
+[tokenjuice] Compacted output; some content was omitted.

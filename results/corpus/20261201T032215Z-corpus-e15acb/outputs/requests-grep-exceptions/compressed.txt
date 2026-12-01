@@ -1,0 +1,17 @@
+65 matches
+src/requests/models.py:195:            raise ValueError("Files must be provided.")
+src/requests/models.py:197:            raise ValueError("Data must not be a string.")
+src/requests/models.py:263:            raise ValueError(f'Unsupported event specified, with event name "{event}"')
+src/requests/models.py:480:            raise UnicodeError
+src/requests/models.py:513:            raise InvalidURL(*e.args)
+src/requests/models.py:516:            raise MissingSchema(
+src/requests/models.py:522:            raise InvalidURL(f"Invalid URL {url!r}: No host supplied")
+src/requests/models.py:532:                raise InvalidURL("URL has an invalid label.")
+src/requests/models.py:534:            raise InvalidURL("URL has an invalid label.")
+... omitted ...
+src/requests/utils.py:1109:        raise InvalidHeader(
+src/requests/utils.py:1116:        raise InvalidHeader(
+src/requests/utils.py:1151:            raise UnrewindableBodyError(
+src/requests/utils.py:1155:        raise UnrewindableBodyError("Unable to rewind request body for redirect.")
+---
+[tokenjuice] Compacted output; some content was omitted.

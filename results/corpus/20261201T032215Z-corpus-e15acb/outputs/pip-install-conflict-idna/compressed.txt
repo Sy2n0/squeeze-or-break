@@ -1,0 +1,19 @@
+Looking in links: <CACHE>/prefetch/pip-install/requests, <CACHE>/prefetch/pip-install/idna-old
+Processing <CACHE>/prefetch/pip-install/requests/requests-2.32.3-py3-none-any.whl
+Processing <CACHE>/prefetch/pip-install/idna-old/idna-2.0-py2.py3-none-any.whl
+Processing <CACHE>/prefetch/pip-install/requests/charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from requests==2.32.3)
+INFO: pip is looking at multiple versions of requests to determine which version is compatible with other requirements. This could take a while.
+
+The conflict is caused by:
+    The user requested idna==2.0
+    requests 2.32.3 depends on idna<4 and >=2.5
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    idna
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: Cannot install idna==2.0 and requests==2.32.3 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts

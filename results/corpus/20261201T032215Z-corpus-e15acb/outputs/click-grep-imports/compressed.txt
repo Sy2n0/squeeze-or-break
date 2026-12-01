@@ -1,0 +1,20 @@
+580 matches
+src/click/shell_completion.py:1:from __future__ import annotations
+src/click/shell_completion.py:3:import collections.abc as cabc
+src/click/shell_completion.py:4:import os
+src/click/shell_completion.py:5:import re
+src/click/shell_completion.py:6:import typing as t
+src/click/shell_completion.py:7:from gettext import gettext as _
+src/click/shell_completion.py:9:from .core import Argument
+src/click/shell_completion.py:10:from .core import Command
+src/click/shell_completion.py:11:from .core import Context
+src/click/shell_completion.py:12:from .core import Group
+... 564 lines omitted ...
+tests/test_stream_lifecycle.py:53:import pytest
+tests/test_stream_lifecycle.py:55:import click
+tests/test_stream_lifecycle.py:56:from click.testing import _NamedTextIOWrapper
+tests/test_stream_lifecycle.py:57:from click.testing import BytesIOCopy
+tests/test_stream_lifecycle.py:58:from click.testing import CliRunner
+tests/test_stream_lifecycle.py:59:from click.testing import StreamMixer
+---
+[tokenjuice] Compacted output; some content was omitted.

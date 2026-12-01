@@ -1,0 +1,20 @@
+1 commit
+commit c629214760c78c0a2235e896d335cccfb3a64466
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sat Oct 31 20:49:42 2026 +0800
+    Fix numeric_range equality and hashing above sys.maxsize
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2376,8 +2376,8 @@ class numeric_range(Sequence):
+... 12 lines omitted ...
+--- a/tests/test_more.py
++++ b/tests/test_more.py
+@@ -3014,6 +3014,34 @@ class NumericRangeTests(TestCase):
+             self.assertNotEqual(range1, range2)
+             self.assertNotEqual(hash(range1), hash(range2))
+     def test_get_item_by_index(self):
+         for args, index, expected in [
+             ((1, 6), 2, 3),
+---
+[tokenjuice] Compacted output; some content was omitted.

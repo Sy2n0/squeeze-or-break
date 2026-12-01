@@ -24,9 +24,9 @@ def _post(url, body):
 
 
 def test_all_m4_tools_are_registered_with_their_images():
-    assert {"identity", "rtk", "squeez", "headroom"} <= set(COMPRESSORS)
-    assert {n: COMPRESSORS[n].image for n in ("rtk", "squeez", "headroom")} == {
-        "rtk": "rtk", "squeez": "squeez", "headroom": "headroom"}
+    assert {"identity", "rtk", "squeez", "headroom", "tokenjuice"} <= set(COMPRESSORS)
+    assert {n: COMPRESSORS[n].image for n in ("rtk", "squeez", "headroom", "tokenjuice")} == {
+        "rtk": "rtk", "squeez": "squeez", "headroom": "headroom", "tokenjuice": "tokenjuice"}
     assert COMPRESSORS["headroom"].method == "snapshot" and COMPRESSORS["rtk"].method == "fixture"
 
 
@@ -152,10 +152,10 @@ def _run_in_tool_image(tool, sample):
 
 @needs_docker
 @pytest.mark.parametrize("tool,sample", [("rtk", "flask-git-log"), ("squeez", "flask-grep-defs"),
-                                         ("headroom", "commander-npm-ls")])
+                                         ("headroom", "commander-npm-ls"), ("tokenjuice", "flask-grep-defs")])
 def test_tool_runs_offline_in_its_image_deterministically(tool, sample):
     r = _run_in_tool_image(tool, sample)
     assert r["err"] is None and r["same"], r
     assert r["after"] < r["before"], r  # these samples really shrink (confirms the tool works)
-    if tool in ("rtk", "squeez"):
+    if tool in ("rtk", "squeez", "tokenjuice"):
         assert r["cmd"] and not r["cmd"].startswith("(passthrough)"), r  # the hook really rewrote the command

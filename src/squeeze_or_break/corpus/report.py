@@ -237,10 +237,12 @@ def render_tradeoff(rows: list[dict], meta: dict) -> str:
              f"corpus ({meta['samples']} samples), counted in {unit}:", ""]
     for t in sorted(x for x in agg if x != "identity"):
         a, h = agg[t], agg[t][head["id"]]
+        has_pointers = any(r.get("pointers") for r in rows if r["tool"] == t)
+        recovery = (f"{_pct(a['recoverable'])} counting what its recovery pointer brings back" if has_pointers
+                    else "and it printed no recovery pointer in this run")
         lines.append(f"- **{t}**: median {_pct0(h['median'])} fewer tokens (approx.) per sample "
                      f"({_pct0(h['median_changed'])} on the {a['changed']}/{a['samples']} samples it changed); "
-                     f"keeps {_pct(a['strict'])} of required facts in its output, "
-                     f"{_pct(a['recoverable'])} counting what its recovery pointer brings back.")
+                     f"keeps {_pct(a['strict'])} of required facts in its output, {recovery}.")
     lines += ["", "The numbers depend on this corpus's mix of output types "
               "(see [By output type](#by-output-type)). "
               "Full table: [Leaderboard](#leaderboard). Rules and change log: [METHODOLOGY.md](METHODOLOGY.md)."]

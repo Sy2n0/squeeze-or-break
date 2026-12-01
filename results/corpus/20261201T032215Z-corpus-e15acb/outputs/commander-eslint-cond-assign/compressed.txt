@@ -1,0 +1,9 @@
+
+<WORKDIR>/lib/option.js
+  122:9   error  Expected a conditional expression and instead saw an assignment    no-cond-assign
+  122:9   error  Unexpected constant condition                                      no-constant-condition
+  122:9   error  The value assigned to 'name' is not used in subsequent statements  no-useless-assignment
+  122:20  error  Empty block statement                                              no-empty
+
+✖ 4 problems (4 errors, 0 warnings)
+

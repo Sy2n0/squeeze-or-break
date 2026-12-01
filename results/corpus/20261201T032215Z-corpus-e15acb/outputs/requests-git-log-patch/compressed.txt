@@ -1,0 +1,19 @@
+commit 3c7baaa05ab4aa49cc819ce3a819d260de19c157
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Oct 26 11:14:41 2026 -0600
+
+    Bump the actions group with 4 updates (#7636)
+
+    Bumps the actions group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [zizmorcore/zizmor-action](https://github.com/zizmorcore/zizmor-action).
+
+... 187 lines omitted ...
+     args: [--fix=auto]
+   - id: trailing-whitespace
+ - repo: https://github.com/astral-sh/ruff-pre-commit
+-  rev: v0.16.3
++  rev: v0.16.4
+   hooks:
+     - id: ruff-check
+       args: [--fix]
+---
+[tokenjuice] Compacted output; some content was omitted.

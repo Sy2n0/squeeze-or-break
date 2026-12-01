@@ -1,0 +1,18 @@
+189 items
+src:
+total 12
+drwxr-xr-x 3 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 9 <USER> <USER> 4096 Oct 30 15:05 ..
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 30 15:05 flask
+
+src/flask:
+total 276
+... 226 lines omitted ...
+total 20
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 30 15:05 .
+drwxr-xr-x 6 <USER> <USER> 4096 Oct 30 15:05 ..
+-rw-r--r-- 1 <USER> <USER>  589 Oct 30 15:05 typing_app_decorators.py
+-rw-r--r-- 1 <USER> <USER>  647 Oct 30 15:05 typing_error_handler.py
+-rw-r--r-- 1 <USER> <USER> 2532 Oct 30 15:05 typing_route.py
+---
+[tokenjuice] Compacted output; some content was omitted.

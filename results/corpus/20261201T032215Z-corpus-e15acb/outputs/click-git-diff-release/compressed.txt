@@ -1,0 +1,25 @@
+60 changed files, 204 hunks, 1757 added lines, 830 removed lines
+diff --git a/.github/ISSUE_TEMPLATE/bug-report.md b/.github/ISSUE_TEMPLATE/bug-report.md
+--- a/.github/ISSUE_TEMPLATE/bug-report.md
++++ b/.github/ISSUE_TEMPLATE/bug-report.md
+@@ -4,8 +4,8 @@ about: Report a bug in Click (not other projects which depend on Click)
+-This issue tracker is a tool to address bugs in Click itself. Please use
+-GitHub Discussions or the Pallets Discord for questions about your own code.
++This issue tracker is a tool to address bugs in Click itself. Please use the
++Pallets Discord (https://discord.gg/pallets) for questions about your own code.
+diff --git a/.github/ISSUE_TEMPLATE/config.yml b/.github/ISSUE_TEMPLATE/config.yml
+--- a/.github/ISSUE_TEMPLATE/config.yml
++++ b/.github/ISSUE_TEMPLATE/config.yml
+@@ -1,8 +1,5 @@
+... omitted ...
++assert_type(click.prompt("File", type=click.Path()), str | bytes | os.PathLike[str])
++# ``path_type`` narrows the converted value's type for ``convert`` and ``prompt``.
+... hunk clipped: 18 added, 0 removed lines omitted
+diff --git a/uv.lock b/uv.lock
+--- a/uv.lock
++++ b/uv.lock
+@@ -173,7 +173,7 @@ wheels = [
+-version = "8.5.0"
++version = "8.5.1"
+---
+[tokenjuice] Compacted output; some content was omitted.

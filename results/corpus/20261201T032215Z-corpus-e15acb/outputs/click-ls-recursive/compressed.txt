@@ -1,0 +1,18 @@
+152 items
+docs:
+total 328
+drwxr-xr-x 3 <USER> <USER>  4096 Nov 16 17:03 .
+drwxr-xr-x 9 <USER> <USER>  4096 Nov 16 17:03 ..
+drwxr-xr-x 2 <USER> <USER>  4096 Nov 16 17:03 _static
+-rw-r--r-- 1 <USER> <USER> 14172 Nov 16 17:03 advanced.md
+-rw-r--r-- 1 <USER> <USER>  4323 Nov 16 17:03 api.md
+-rw-r--r-- 1 <USER> <USER>  5195 Nov 16 17:03 arguments.md
+... 155 lines omitted ...
+-rw-r--r-- 1 <USER> <USER>  243 Nov 16 17:03 typing_password_option.py
+-rw-r--r-- 1 <USER> <USER> 1468 Nov 16 17:03 typing_path.py
+-rw-r--r-- 1 <USER> <USER>  548 Nov 16 17:03 typing_progressbar.py
+-rw-r--r-- 1 <USER> <USER> 1535 Nov 16 17:03 typing_prompt.py
+-rw-r--r-- 1 <USER> <USER>  497 Nov 16 17:03 typing_simple_example.py
+-rw-r--r-- 1 <USER> <USER>  277 Nov 16 17:03 typing_version_option.py
+---
+[tokenjuice] Compacted output; some content was omitted.

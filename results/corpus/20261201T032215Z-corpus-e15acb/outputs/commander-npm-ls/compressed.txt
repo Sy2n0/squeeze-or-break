@@ -1,0 +1,26 @@
+1 problem
+commander@15.1.0 <WORKDIR>
+├─┬ @eslint/js@10.0.1
+│ └── eslint@10.12.0 deduped
+├─┬ @types/node@22.20.5
+│ └── undici-types@6.21.0
+├─┬ eslint-config-prettier@10.1.8
+│ └── eslint@10.12.0 deduped
+├─┬ eslint-node-test@1.0.0
+│ ├─┬ @eslint-community/eslint-utils@4.10.1
+│ │ ├── eslint-visitor-keys@3.4.3
+│ │ └── eslint@10.12.0 deduped
+│ ├── eslint@10.12.0 deduped
+... 288 lines omitted ...
+│ ├─┬ @typescript-eslint/utils@8.71.0
+│ │ ├── @eslint-community/eslint-utils@4.10.1 deduped
+│ │ ├── @typescript-eslint/scope-manager@8.71.0 deduped
+│ │ ├── @typescript-eslint/types@8.71.0 deduped
+│ │ ├── @typescript-eslint/typescript-estree@8.71.0 deduped
+│ │ ├── eslint@10.12.0 deduped
+│ │ └── typescript@6.0.3 deduped
+│ ├── eslint@10.12.0 deduped
+│ └── typescript@6.0.3 deduped
+└── typescript@6.0.3
+---
+[tokenjuice] Compacted output; some content was omitted.

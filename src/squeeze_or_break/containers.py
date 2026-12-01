@@ -51,7 +51,7 @@ class ImageSpec:
 
 RUNTIME = ImageSpec("sob-runtime", Path("docker/runtime"), publishable=True)
 TOOLS = {name: ImageSpec(f"sob-tool-{name}", Path(f"docker/tools/{name}"), parent=RUNTIME)
-         for name in ("rtk", "squeez", "headroom")}
+         for name in ("rtk", "squeez", "headroom", "tokenjuice")}
 
 
 def docker_bin() -> str:

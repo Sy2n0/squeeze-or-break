@@ -1,0 +1,18 @@
+161 items
+docs:
+total 80
+drwxr-xr-x 8 <USER> <USER>  4096 Oct 26 17:14 .
+drwxr-xr-x 8 <USER> <USER>  4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>     1 Oct 26 17:14 .nojekyll
+-rw-r--r-- 1 <USER> <USER>  7669 Oct 26 17:14 Makefile
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 _static
+drwxr-xr-x 2 <USER> <USER>  4096 Oct 26 17:14 _templates
+... 184 lines omitted ...
+tests/testserver:
+total 16
+drwxr-xr-x 2 <USER> <USER> 4096 Oct 26 17:14 .
+drwxr-xr-x 4 <USER> <USER> 4096 Oct 26 17:14 ..
+-rw-r--r-- 1 <USER> <USER>    0 Oct 26 17:14 __init__.py
+-rw-r--r-- 1 <USER> <USER> 5147 Oct 26 17:14 server.py
+---
+[tokenjuice] Compacted output; some content was omitted.

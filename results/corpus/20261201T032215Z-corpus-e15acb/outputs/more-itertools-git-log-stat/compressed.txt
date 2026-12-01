@@ -1,0 +1,20 @@
+5 error mentions
+commit 1c87eea3c821edc8d3c9cbf43961a97ac0689e04
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Nov 23 16:47:59 2026 -0600
+
+    Keep the testing intro simple
+
+ docs/testing.rst | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+... 207 lines omitted ...
+commit 45c65a3dc532dadf014d53bcaa0c2f38cbeacfe1
+Author: <AUTHOR> <<EMAIL>>
+Date:   Fri Oct 9 16:04:41 2026 -0500
+
+    Even more WIP release notes for 11.2.0
+
+ docs/versions.rst | 33 ++++++++-------------------------
+ 1 file changed, 8 insertions(+), 25 deletions(-)
+---
+[tokenjuice] Compacted output; some content was omitted.

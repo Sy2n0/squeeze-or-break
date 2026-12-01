@@ -1,0 +1,20 @@
+9 error mentions
+commit 1c87eea3c821edc8d3c9cbf43961a97ac0689e04
+Author: <AUTHOR> <<EMAIL>>
+Date:   Mon Nov 23 16:47:59 2026 -0600
+
+    Keep the testing intro simple
+
+diff --git a/docs/testing.rst b/docs/testing.rst
+index 31edfac..ecd0690 100644
+... 117 lines omitted ...
+         >>> nth_combination(range(5), 3, 5)
+         (0, 3, 4)
+
+-    ``ValueError`` will be raised If *r* is negative.
++    ``ValueError`` will be raised if *r* is negative.
+     ``IndexError`` will be raised if the given *index* is invalid.
+     """
+     pool = tuple(iterable)
+---
+[tokenjuice] Compacted output; some content was omitted.

@@ -1,0 +1,26 @@
+53 problems
+uuid@14.0.3 <WORKDIR>
+├─┬ @biomejs/biome@2.5.13
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-darwin-arm64@2.5.13
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-darwin-x64@2.5.13
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-linux-arm64-musl@2.5.13
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-linux-arm64@2.5.13
+│ ├── @biomejs/cli-linux-x64-musl@2.5.13
+│ ├── @biomejs/cli-linux-x64@2.5.13
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-win32-arm64@2.5.13
+│ └── UNMET OPTIONAL DEPENDENCY @biomejs/cli-win32-x64@2.5.13
+├─┬ @commitlint/cli@21.2.2
+│ ├── @commitlint/config-conventional@21.2.2 deduped
+... 1933 lines omitted ...
+│   ├── escalade@3.2.0 deduped
+│   ├── get-caller-file@2.0.5 deduped
+│   ├── require-directory@2.1.1 deduped
+│   ├─┬ string-width@4.2.3
+│   │ ├── emoji-regex@8.0.0 deduped
+│   │ ├── is-fullwidth-code-point@3.0.0 deduped
+│   │ └── strip-ansi@6.0.1 deduped
+│   ├── y18n@5.0.8 deduped
+│   └── yargs-parser@20.2.9
+└── typescript@5.4.3
+---
+[tokenjuice] Compacted output; some content was omitted.

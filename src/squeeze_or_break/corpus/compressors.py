@@ -245,8 +245,71 @@ class SqueezCompressor(FixtureCompressor):
         return [f'squeez_retrieve key="{k}"' for k in keys], [r for r in recovered if r.strip()]
 
 
+class TokenjuiceCompressor(FixtureCompressor):
+    """tokenjuice (https://github.com/vincentkoc/tokenjuice, MIT). Image: docker/tools/tokenjuice (0.11.2, npm).
+
+    Same as the hook: `tokenjuice install claude-code` (the README's setup route for Claude Code) writes a PreToolUse
+    hook for the Bash tool into ~/.claude/settings.json. For every compression this runs that install in the fresh
+    state folder, reads the hook command it wrote, passes it the hook JSON and runs the returned
+    `updatedInput.command` (= `tokenjuice wrap --keep-failures --source claude-code -- <shell> -lc '<cmd>'`). With no
+    output the original runs (passthrough). A failed install or a missing hook is an error, not a passthrough.
+    Settings are the official defaults (TOKENJUICE_STATS is not set). Raw output storage is off by default (`--store`),
+    so there is no recovery pointer to follow.
+    """
+
+    name = "tokenjuice"
+    image = "tokenjuice"
+    session = "sob-measure"
+    notes = ("measured one command at a time with a fresh state directory, through the hook that "
+             "`tokenjuice install claude-code` writes.")
+
+    def version(self) -> str:
+        out = _run_text(["tokenjuice", "--version"]).stdout.strip()
+        if not out:
+            return "unknown"
+        return out if out.startswith("tokenjuice") else f"tokenjuice {out}"
+
+    @staticmethod
+    def hook_command(env: dict[str, str]) -> str:
+        """Run `tokenjuice install claude-code` with env and return the PreToolUse Bash hook command it wrote."""
+        import json
+
+        p = _run_text(["tokenjuice", "install", "claude-code"], env=env)
+        if p.returncode != 0:
+            raise RuntimeError(f"tokenjuice install claude-code failed (exit {p.returncode}): {p.stderr.strip()[:300]}")
+        home = env.get("CLAUDE_CONFIG_DIR") or env.get("CLAUDE_HOME") or str(Path(env["HOME"]) / ".claude")
+        settings = json.loads((Path(home) / "settings.json").read_text(encoding="utf-8"))
+        commands = [h["command"] for group in settings.get("hooks", {}).get("PreToolUse", [])
+                    if group.get("matcher") == "Bash" for h in group.get("hooks", [])
+                    if h.get("type") == "command" and "claude-code-pre-tool-use" in h.get("command", "")]
+        if len(commands) != 1:
+            raise RuntimeError(f"expected one tokenjuice PreToolUse hook in settings.json, found {len(commands)}")
+        return commands[0]
+
+    def wrap(self, cmd: list[str], env: dict[str, str]) -> list[str]:
+        import json
+        import shlex
+        import subprocess
+
+        typed = shlex.join(cmd)
+        payload = {"session_id": self.session, "hook_event_name": "PreToolUse", "tool_name": "Bash",
+                   "tool_input": {"command": typed}}
+        p = subprocess.run(["sh", "-c", self.hook_command(env)], input=json.dumps(payload), env=env,
+                           capture_output=True, text=True, encoding="utf-8", timeout=120)
+        if p.returncode != 0:
+            raise RuntimeError(f"tokenjuice hook failed (exit {p.returncode}): {p.stderr.strip()[:300]}")
+        new = None
+        if p.stdout.strip():
+            new = json.loads(p.stdout).get("hookSpecificOutput", {}).get("updatedInput", {}).get("command")
+        if not new:
+            self.last_command = f"(passthrough) {typed}"
+            return cmd
+        self.last_command = new
+        return ["sh", "-c", new]
+
+
 COMPRESSORS: dict[str, type[Compressor]] = {c.name: c for c in (IdentityCompressor, RtkCompressor,
-                                                                 SqueezCompressor)}
+                                                                 SqueezCompressor, TokenjuiceCompressor)}
 
 # Proxy tools are defined in their own modules and register themselves in COMPRESSORS (only the module is imported, so either can be imported first)
 from . import headroom_proxy  # noqa: E402,F401

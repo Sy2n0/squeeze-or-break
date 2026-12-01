@@ -5,6 +5,9 @@ Excluded tools and samples). Needs network access; run from the repository root:
 
 For each tool it prints the license text or metadata the decision rests on, fetched from the official source at
 the measured version where one exists (otherwise the default branch, with the date of the check).
+
+Email addresses in the printed text are replaced with <EMAIL>, as in the corpus (same pattern as EMAIL_RE in
+src/squeeze_or_break/corpus/scrub.py), so the output can be shared without them; the license terms are unchanged.
 """
 
 from __future__ import annotations
@@ -16,6 +19,7 @@ import re
 import urllib.request
 
 UA = {"User-Agent": "squeeze-or-break-evidence"}
+EMAIL_RE = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9._%+-]*@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\b")
 
 
 def get(url: str) -> str:
@@ -84,6 +88,7 @@ def main() -> None:
 
     headroom_wheel()
     squeez_network_code()
+    tokenjuice()
 
 
 def get_bytes(url: str) -> bytes:
@@ -165,5 +170,71 @@ def squeez_network_code() -> None:
                     print(f"  {name}:{i}: {line.strip()[:140]}")
 
 
+TOKENJUICE = "0.11.2"
+
+
+def tokenjuice() -> None:
+    """tokenjuice v0.11.2: license at the tag, the README install and statistics lines, and the npm package that the
+    README's install command fetches (integrity, license file, install scripts, dependencies, Node modules imported,
+    code that could open network connections)."""
+    import base64
+    import hashlib
+    import io
+    import tarfile
+
+    tag = f"https://raw.githubusercontent.com/vincentkoc/tokenjuice/v{TOKENJUICE}"
+    head(f"tokenjuice v{TOKENJUICE} LICENSE", f"{tag}/LICENSE", get(f"{tag}/LICENSE"), 3)
+    readme = get(f"{tag}/README.md").splitlines()
+    print(f"\n== tokenjuice v{TOKENJUICE} README.md: install section and statistics setting\n{tag}/README.md")
+    start = readme.index("## install")
+    end = next(i for i in range(start + 1, len(readme)) if readme[i].startswith("## "))
+    for i in range(start, end):
+        print(f"{i + 1:4d}  {readme[i]}")
+    for i, line in enumerate(readme, 1):
+        if "TOKENJUICE_STATS" in line or "Raw artifact storage" in line:
+            print(f"{i:4d}  {line}")
+
+    u = f"https://registry.npmjs.org/tokenjuice/{TOKENJUICE}"
+    meta = json.loads(get(u))
+    dist = meta["dist"]
+    data = get_bytes(dist["tarball"])
+    algo, want = dist["integrity"].split("-", 1)
+    got = base64.b64encode(hashlib.new(algo, data).digest()).decode()
+    scripts = {k: v for k, v in (meta.get("scripts") or {}).items() if "install" in k}
+    print(f"\n== tokenjuice {TOKENJUICE} npm package (what `npm install -g tokenjuice` installs)\n{u}\n"
+          f"tarball: {dist['tarball']}\nintegrity {dist['integrity']}: {'matches' if got == want else 'MISMATCH ' + got}\n"
+          f"license: {meta.get('license')}  dependencies: {meta.get('dependencies')}  "
+          f"install scripts: {scripts or None}  engines: {meta.get('engines')}")
+    net = re.compile(r"""node:(?:https?|http2|net|dgram|tls|dns)\b|require\(["'](?:https?|http2|net|dgram|tls|dns)["']\)"""
+                     r"""|\bfetch\(|XMLHttpRequest|WebSocket|undici|\burllib\b|\brequests\b|http\.client|\bsocket\b""")
+    modules: set[str] = set()
+    hits = []
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
+        files = sorted((m for m in t.getmembers() if m.isfile()), key=lambda m: m.name)
+        names = [m.name for m in files]
+        for m in files:
+            if not m.name.endswith((".js", ".mjs", ".cjs", ".py")):
+                continue
+            text = t.extractfile(m).read().decode("utf-8", "replace")
+            modules.update(re.findall(r"""from ["'](node:[a-z_/]+)["']""", text))
+            modules.update(re.findall(r"""require\(["'](node:[a-z_/]+)["']\)""", text))
+            for i, line in enumerate(text.splitlines(), 1):
+                if net.search(line):
+                    hits.append(f"  {m.name}:{i}: {line.strip()[:140]}")
+    print(f"files in the tarball: {len(names)}; license files: "
+          f"{[n for n in names if re.match(r'(?i)(licen[cs]e|copying)', n.rsplit('/', 1)[-1])]}")
+    print(f"Node built-in modules imported by its .js files: {sorted(modules)}")
+    print(f"lines in .js/.mjs/.cjs/.py files matching network APIs ({net.pattern}): {len(hits)}")
+    for h in hits:
+        print(h)
+
+
 if __name__ == "__main__":
-    main()
+    import contextlib
+    import io
+    import sys
+
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        main()
+    sys.stdout.write(EMAIL_RE.sub("<EMAIL>", buf.getvalue()))

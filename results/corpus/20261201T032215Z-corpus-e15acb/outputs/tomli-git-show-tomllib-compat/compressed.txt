@@ -1,0 +1,14 @@
+commit eb93c1225a5540e61a3a4054673e364fc6efe307
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 12:36:32 2026 +0200
+    Improve tomllib compatibility and sync docs (#299)
+diff --git a/src/tomli/_parser.py b/src/tomli/_parser.py
+--- a/src/tomli/_parser.py
++++ b/src/tomli/_parser.py
+@@ -6,7 +6,7 @@ from __future__ import annotations
+diff --git a/tomllib.md b/tomllib.md
+--- a/tomllib.md
++++ b/tomllib.md
+@@ -52,3 +52,14 @@ matches Tomli commit https://github.com/hukkin/tomli/commit/7e563eed5286b5d46b82
+---
+[tokenjuice] Compacted output; some content was omitted.

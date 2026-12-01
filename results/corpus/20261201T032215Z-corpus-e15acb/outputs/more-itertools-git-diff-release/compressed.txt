@@ -1,0 +1,36 @@
+4 changed files, 4 hunks, 23 added lines, 2 removed lines
+diff --git a/docs/versions.rst b/docs/versions.rst
+--- a/docs/versions.rst
++++ b/docs/versions.rst
+@@ -4,6 +4,12 @@ Version History
++11.2.1
++----------
++* Updates
++    * This release fixes an issue with the source distribution. No module code changed.
+diff --git a/more_itertools/__init__.py b/more_itertools/__init__.py
+--- a/more_itertools/__init__.py
++++ b/more_itertools/__init__.py
+@@ -3,4 +3,4 @@
+-__version__ = '11.2.0'
++__version__ = '11.2.1'
+diff --git a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -43,6 +43,24 @@ Documentation = "https://more-itertools.readthedocs.io/en/stable/"
++[tool.flit.sdist]
++include = [
+... 1 lines omitted ...
++    ".github/",
++    ".gitignore",
++    ".readthedocs.yaml",
++    "docs/",
++    "Makefile",
+... hunk clipped: 9 added, 0 removed lines omitted
+diff --git a/setup.cfg b/setup.cfg
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -1,5 +1,5 @@
+-current_version = 11.2.0
++current_version = 11.2.1
+---
+[tokenjuice] Compacted output; some content was omitted.

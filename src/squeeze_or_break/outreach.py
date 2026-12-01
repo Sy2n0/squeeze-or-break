@@ -20,7 +20,7 @@ measured-looking number outside a placeholder (the patterns of `squeeze_or_break
 
 Review packages (`sob outreach package`): for a tool with a template `<tool>-details.md`, `outreach/<tool>-review.zip`
 holds the rendered details as `DETAILS.md`, README.md, METHODOLOGY.md, the tool's headline run (rows, metadata,
-outputs), the identity run (rows, metadata), the tool's parallel-load run from `evidence/`, the evidence folders and
+outputs), the identity run (rows, metadata), the tool's parallel-load run from `evidence/` if it has one, the evidence folders and
 setup files in `PACKAGES`, the corpus samples of the tool's run, and `SHA256SUMS` for every other file. Files keep
 their repository paths, so the paths in `DETAILS.md` are paths inside the zip. `sob verify-all` rebuilds each package
 in memory and fails if the zip differs, if a path written in `DETAILS.md` is not in the zip, or if a draft still
@@ -184,6 +184,8 @@ PACKAGES: dict[str, list[str]] = {
     "squeez": ["evidence/hook-scripts", "docker/tools/squeez", "src/squeeze_or_break/corpus/compressors.py"],
     "headroom": ["evidence/headroom-offline", "evidence/headroom-source", "evidence/headroom-image-change",
                  "docker/tools/headroom", "src/squeeze_or_break/corpus/headroom_proxy.py"],
+    "tokenjuice": ["evidence/tokenjuice-source", "evidence/tool-licenses", "docker/tools/tokenjuice",
+                   "src/squeeze_or_break/corpus/compressors.py"],
 }
 DETAILS_SUFFIX = "-details.md"
 SUMS = "SHA256SUMS"
@@ -234,11 +236,13 @@ def package_contents(root: Path, tool: str, details: str, rows: list[dict], resu
         first = f.read_text(encoding="utf-8").splitlines()[0]
         if json.loads(first)["tool"] == tool:
             parallel.append(f)
-    if len(parallel) != 1:
-        raise TemplateError(f"package {tool}: expected one parallel-load run, found {len(parallel)}")
-    pl = parallel[0].relative_to(root).as_posix()
-    paths += [pl, pl[: -len(".jsonl")] + ".meta.json"]
-    paths += _files_under(root, f"evidence/parallel-load/{tool}-outputs")
+    if len(parallel) > 1:
+        raise TemplateError(f"package {tool}: expected at most one parallel-load run, found {len(parallel)}")
+    if parallel:  # tools added after the parallel measurement have none
+        pl = parallel[0].relative_to(root).as_posix()
+        paths += [pl, pl[: -len(".jsonl")] + ".meta.json"]
+        if (root / "evidence" / "parallel-load" / f"{tool}-outputs").is_dir():
+            paths += _files_under(root, f"evidence/parallel-load/{tool}-outputs")
     for rel in PACKAGES[tool]:
         paths += _files_under(root, rel)
     for sid in sorted({r["sample_id"] for r in tool_rows}):

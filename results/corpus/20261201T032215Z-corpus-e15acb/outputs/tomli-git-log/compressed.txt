@@ -1,0 +1,20 @@
+3 error mentions
+commit 43a86ade8b795c6ef9b4ec53372a607cd1ed426f
+Author: <AUTHOR> <<EMAIL>>
+Date:   Wed Oct 7 21:06:22 2026 +0300
+
+    Update benchmark results
+
+commit 5d51b8f567df7a0e93e6da889b70f507627e9892
+Author: <AUTHOR> <<EMAIL>>
+... 203 lines omitted ...
+
+    TOML 1.1: Add \xHH Unicode escape code to basic strings (#202)
+
+commit 2a2aa62f1bc71b89b74d41dd2ab67b5dd24bc129
+Author: <AUTHOR> <<EMAIL>>
+Date:   Sat Jan 10 14:41:08 2026 +0200
+
+    TOML 1.1: Allow newlines and trailing comma in inline tables (#200)
+---
+[tokenjuice] Compacted output; some content was omitted.

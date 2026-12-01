@@ -28,14 +28,14 @@ https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/engine/LICENSE
   18                        distributed by RTK AI Labs. This grant does not permit
   19                        offering the Licensed Work, or a derivative of it, to
   20                        third parties as a paid or hosted product or service;
-  21                        for that, contact contact@rtk-ai.app.
+  21                        for that, contact <EMAIL>.
   22  
   23  Change Date:          2030-09-09
   24  
   25  Change License:       Apache License, Version 2.0
   26  
   27  For information about alternative licensing arrangements for the Licensed
-  28  Work, please contact contact@rtk-ai.app.
+  28  Work, please contact <EMAIL>.
   29  
   30  -----------------------------------------------------------------------------
   31  
@@ -170,3 +170,65 @@ Cargo.toml dependency sections: ['', 'libc = "0.2"']
   src/commands/update.rs:270: pub fn curl(url: &str) -> Result<Vec<u8>, String> {
   src/commands/update.rs:271: let out = crate::spawn::helper("curl")
   src/filter.rs:120: "curl" | "wget" | "http" => (Box::new(NetworkHandler), "network"),
+
+== tokenjuice v0.11.2 LICENSE
+https://raw.githubusercontent.com/vincentkoc/tokenjuice/v0.11.2/LICENSE
+   1  MIT License
+   2  
+   3  Copyright (c) 2026 Vincent Koc
+
+== tokenjuice v0.11.2 README.md: install section and statistics setting
+https://raw.githubusercontent.com/vincentkoc/tokenjuice/v0.11.2/README.md
+  11  ## install
+  12  
+  13  Requires **Node.js 22 or newer**.
+  14  
+  15  ```bash
+  16  npm install -g tokenjuice
+  17  tokenjuice --version
+  18  tokenjuice wrap -- git status
+  19  ```
+  20  
+  21  Other package managers:
+  22  
+  23  ```bash
+  24  pnpm add -g tokenjuice
+  25  yarn global add tokenjuice
+  26  ```
+  27  
+  28  For Homebrew:
+  29  
+  30  ```bash
+  31  brew tap vincentkoc/tap
+  32  brew install tokenjuice
+  33  ```
+  34  
+  35  See [distribution](docs/distribution.md) for release artifacts and Linux packages.
+  36  
+ 227  Raw artifact storage is opt-in through `--store`.
+ 232  Set `TOKENJUICE_STATS=off` or pass `--no-stats` to disable metadata and hook-debug telemetry writes.
+
+== tokenjuice 0.11.2 npm package (what `npm install -g tokenjuice` installs)
+https://registry.npmjs.org/tokenjuice/0.11.2
+tarball: https://registry.npmjs.org/tokenjuice/-/tokenjuice-0.11.2.tgz
+integrity sha512-G4q24PkE1bbSJ3wldqx+k1XygXm0P7kiTcESgby5Fd9rrcMoz3Tn++tocnGXww3pQjUAklUYeyCcH3gnIMo8VA==: matches
+license: MIT  dependencies: None  install scripts: None  engines: {'node': '>=22'}
+files in the tarball: 690; license files: ['package/LICENSE', 'package/dist/python/LICENSE']
+Node built-in modules imported by its .js files: ['node:child_process', 'node:crypto', 'node:fs', 'node:fs/promises', 'node:os', 'node:path', 'node:process', 'node:url']
+lines in .js/.mjs/.cjs/.py files matching network APIs (node:(?:https?|http2|net|dgram|tls|dns)\b|require\(["'](?:https?|http2|net|dgram|tls|dns)["']\)|\bfetch\(|XMLHttpRequest|WebSocket|undici|\burllib\b|\brequests\b|http\.client|\bsocket\b): 16
+  package/dist/hosts/deepseek-harness/bundle/index.js:5893: description: "Compact netstat output while preserving socket rows.",
+  package/dist/hosts/deepseek-harness/bundle/index.js:5914: name: "socket",
+  package/dist/hosts/deepseek-harness/bundle/index.js:6009: description: "Compact ss output while preserving socket rows.",
+  package/dist/hosts/deepseek-harness/bundle/index.js:6030: name: "socket",
+  package/dist/hosts/opencode/extension/runtime.js:5925: description: "Compact netstat output while preserving socket rows.",
+  package/dist/hosts/opencode/extension/runtime.js:5946: name: "socket",
+  package/dist/hosts/opencode/extension/runtime.js:6041: description: "Compact ss output while preserving socket rows.",
+  package/dist/hosts/opencode/extension/runtime.js:6062: name: "socket",
+  package/dist/hosts/opencode/v2/bundle/index.js:5893: description: "Compact netstat output while preserving socket rows.",
+  package/dist/hosts/opencode/v2/bundle/index.js:5914: name: "socket",
+  package/dist/hosts/opencode/v2/bundle/index.js:6009: description: "Compact ss output while preserving socket rows.",
+  package/dist/hosts/opencode/v2/bundle/index.js:6030: name: "socket",
+  package/dist/hosts/pi/extension/runtime.js:5925: description: "Compact netstat output while preserving socket rows.",
+  package/dist/hosts/pi/extension/runtime.js:5946: name: "socket",
+  package/dist/hosts/pi/extension/runtime.js:6041: description: "Compact ss output while preserving socket rows.",
+  package/dist/hosts/pi/extension/runtime.js:6062: name: "socket",

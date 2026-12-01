@@ -1,0 +1,155 @@
+================================================= test session starts ==================================================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- <PYENV>/python
+rootdir: <WORKDIR>
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests/test_data.py::TestData::test_invalid 
+tests/test_data.py::TestData::test_invalid PASSED                                                                [  5%]
+tests/test_data.py::TestData::test_valid 
+tests/test_data.py::TestData::test_valid PASSED                                                                  [ 11%]
+tests/test_error.py::TestError::test_deprecated_tomldecodeerror PASSED                                           [ 16%]
+tests/test_error.py::TestError::test_invalid_char_quotes PASSED                                                  [ 22%]
+tests/test_error.py::TestError::test_invalid_parse_float PASSED                                                  [ 27%]
+tests/test_error.py::TestError::test_line_and_col PASSED                                                         [ 33%]
+tests/test_error.py::TestError::test_missing_value PASSED                                                        [ 38%]
+tests/test_error.py::TestError::test_tomldecodeerror PASSED                                                      [ 44%]
+tests/test_error.py::TestError::test_type_error PASSED                                                           [ 50%]
+tests/test_misc.py::TestMiscellaneous::test_deepcopy PASSED                                                      [ 55%]
+tests/test_misc.py::TestMiscellaneous::test_incorrect_load PASSED                                                [ 61%]
+tests/test_misc.py::TestMiscellaneous::test_inline_array_recursion_limit PASSED                                  [ 66%]
+tests/test_misc.py::TestMiscellaneous::test_inline_table_recursion_limit PASSED                                  [ 72%]
+tests/test_misc.py::TestMiscellaneous::test_key_recursion_limit PASSED                                           [ 77%]
+tests/test_misc.py::TestMiscellaneous::test_lazy_import SKIPPED (need pure Python 3.15+)                         [ 83%]
+tests/test_misc.py::TestMiscellaneous::test_load PASSED                                                          [ 88%]
+tests/test_misc.py::TestMiscellaneous::test_parse_float PASSED                                                   [ 94%]
+tests/test_misc.py::TestMiscellaneous::test_types_import PASSED                                                  [100%]
+
+======================================================= FAILURES =======================================================
+_____________________________________________ TestData.test_valid [space] ______________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/tomli/_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:465: in parse_key_value_pair
+    pos, key = parse_key(src, pos)
+               ^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:479: in parse_key
+    pos, key_part = parse_key_part(src, pos)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:512: in parse_key_part
+    return parse_one_line_basic_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:518: in parse_one_line_basic_str
+    return parse_basic_str(src, pos, multiline=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '# Keep whitespace inside quotes keys at all positions.\n"a b"   = 1\n" c d " = 2\n"  much \t\t  whitespace  \t\\n  \\r\\n  " = 3\n\n[ " tbl " ]\n"\\ttab\\ttab\\t" = "tab"\n'
+pos = 87, multiline = False
+
+    def parse_basic_str(src: str, pos: Pos, *, multiline: bool) -> tuple[Pos, str]:
+        if multiline:
+            error_on = ILLEGAL_MULTILINE_BASIC_STR_CHARS
+            parse_escapes = parse_basic_str_escape_multiline
+        else:
+            error_on = ILLEGAL_BASIC_STR_CHARS
+            parse_escapes = parse_basic_str_escape
+        result = ""
+        start_pos = pos
+        while True:
+            try:
+                char = src[pos]
+            except IndexError:
+                raise TOMLDecodeError("Unterminated string", src, pos) from None
+            if char == '"':
+                if not multiline:
+                    return pos + 1, result + src[start_pos:pos]
+                if src.startswith('"""', pos):
+                    return pos + 3, result + src[start_pos:pos]
+                pos += 1
+                continue
+            if char == "\\":
+                result += src[start_pos:pos]
+                pos, parsed_escape = parse_escapes(src, pos)
+                result += parsed_escape
+                start_pos = pos
+                continue
+            if char in error_on:
+>               raise TOMLDecodeError(f"Illegal character {char!r}", src, pos)
+E               tomli._parser.TOMLDecodeError: Illegal character '\t' (at line 4, column 9)
+
+src/tomli/_parser.py:699: TOMLDecodeError
+______________________________________________ TestData.test_valid [raw] _______________________________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/tomli/_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:731: in parse_value
+    return parse_literal_str(src, pos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/tomli/_parser.py:634: in parse_literal_str
+    pos = skip_until(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = "backspace = 'This string has a \\b backspace character.'\ntab = 'This string has a \\t tab character.'\nunescaped_tab...acter.'\nslash = 'This string has a \\/ slash character.'\nbackslash = 'This string has a \\\\ backslash character.'\n"
+pos = 136, expect = "'", error_on = frozenset({'\x00', '\x01', '\x02', '\x03', '\x04', '\x05', ...})
+error_on_eof = True
+
+    def skip_until(
+        src: str,
+        pos: Pos,
+        expect: str,
+        *,
+        error_on: frozenset[str],
+        error_on_eof: bool,
+    ) -> Pos:
+        try:
+            new_pos = src.index(expect, pos)
+        except ValueError:
+            new_pos = len(src)
+            if error_on_eof:
+                raise TOMLDecodeError(f"Expected {expect!r}", src, new_pos) from None
+    
+        if not error_on.isdisjoint(src[pos:new_pos]):
+            while src[pos] not in error_on:
+                pos += 1
+>           raise TOMLDecodeError(f"Found invalid character {src[pos]!r}", src, pos)
+E           tomli._parser.TOMLDecodeError: Found invalid character '\t' (at line 3, column 37)
+
+src/tomli/_parser.py:360: TOMLDecodeError
+=============================================== short test summary info ================================================
+SUBFAILED[space] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Illegal character '\t' (at...
+SUBFAILED[raw] tests/test_data.py::TestData::test_valid - tomli._parser.TOMLDecodeError: Found invalid character '\t'...
+============================ 2 failed, 17 passed, 1 skipped, 742 subtests passed in <TIME> =============================
