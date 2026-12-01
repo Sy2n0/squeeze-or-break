@@ -1,4 +1,4 @@
-checked 2026-11-30
+checked 2026-12-01
 
 == RTK v1.2.1 LICENSE
 https://raw.githubusercontent.com/rtk-ai/rtk/v1.2.1/LICENSE
@@ -66,6 +66,64 @@ https://raw.githubusercontent.com/sliday/tamp/main/package.json
 name: @sliday/tamp version: 0.9.1 license: MIT
 files (published package contents): ['index.js', 'bin/', 'compress.js', 'config.js', 'detect.js', 'metadata.js', 'providers.js', 'session-graph.js', 'stats.js', 'lib/', 'sidecar/server.py', 'sidecar/requirements.txt']
 
+== Tamp published npm package
+https://registry.npmjs.org/@sliday/tamp/0.9.1
+tarball: https://registry.npmjs.org/@sliday/tamp/-/tamp-0.9.1.tgz
+integrity sha512-PUZuLn2B2xO5GvBO+s/A3Rv5I5x0SMuMdVw/hPmVFv0wOnQCyAzUnr2fE/WldQlbm4aO7h4Q3NPJcnBgMQ7NoA==: matches
+files in the tarball (51):
+  package/README.md
+  package/bin/lifecycle.js
+  package/bin/tamp.js
+  package/bin/ui/App.js
+  package/bin/ui/Banner.js
+  package/bin/ui/Dashboard.js
+  package/bin/ui/LevelPicker.js
+  package/bin/ui/SidecarLoader.js
+  package/bin/ui/StagePicker.js
+  package/bin/ui/theme.js
+  package/compress.js
+  package/config.js
+  package/detect.js
+  package/index.js
+  package/lib/bm25.js
+  package/lib/br-cache.js
+  package/lib/code-chunks.js
+  package/lib/compress-file.js
+  package/lib/disclosure.js
+  package/lib/path-extract.js
+  package/lib/px-render.js
+  package/lib/read-cache.js
+  package/lib/redact.js
+  package/lib/replay-memo.js
+  package/lib/rewriters/commands/cargo.js
+  package/lib/rewriters/commands/docker.js
+  package/lib/rewriters/commands/git.js
+  package/lib/rewriters/commands/go-test.js
+  package/lib/rewriters/commands/jest.js
+  package/lib/rewriters/commands/node-test.js
+  package/lib/rewriters/commands/npm.js
+  package/lib/rewriters/commands/pip.js
+  package/lib/rewriters/commands/pnpm-bun.js
+  package/lib/rewriters/commands/prisma.js
+  package/lib/rewriters/commands/pytest.js
+  package/lib/rewriters/commands/terraform.js
+  package/lib/rewriters/commands/vitest.js
+  package/lib/rewriters/commands/wget-curl.js
+  package/lib/rewriters/index.js
+  package/lib/rules-generator.js
+  package/lib/stale-images.js
+  package/lib/stale-inputs.js
+  package/lib/tokens.js
+  package/lib/usage-tap.js
+  package/metadata.js
+  package/package.json
+  package/providers.js
+  package/session-graph.js
+  package/sidecar/requirements.txt
+  package/sidecar/server.py
+  package/stats.js
+files named LICENSE*/LICENCE*/COPYING*: []
+
 == JFrog Boost LICENSE (default branch)
 https://raw.githubusercontent.com/jfrog/boost/main/LICENSE
    1  All Rights Reserved
@@ -83,3 +141,32 @@ https://boost.jfrog.com/preview-agreement
 [(iii) Sublicense, assign, publish] ...s to and/or use of the Preview Service; (iii) Sublicense, assign, publish, resell, transfer, distribute, pledge, loan, lease, market, rent, make available, or provide use of the Preview Service to any entity or person, including on or in connection with any service bureau arrangement, facility management or third-party training, ex...
 [(viii) Copy, modify, or create derivative works] ...miting features of the Preview Service; (viii) Copy, modify, or create derivative works of, the Preview Service or its Documentation; or (ix) Develop, implement, or install any third-party extension, plug-in, or other means of access or use of the Preview Service, without prior written approval from JFrog. 5. Feedback JFrog offers the Preview Se...
 [benchmark] NOT FOUND
+
+== JFrog Boost documentation (telemetry Q&A)
+https://boost.jfrog.com/llms-full.txt
+[How does Boost handle command output and telemetry?] ...ans may add enterprise capabilities. Q: How does Boost handle command output and telemetry? A: Full original and filtered outputs are stored locally after redaction so retrieval works. Boost sends product telemetry to JFrog under the Preview Agreement, including usage, command, output-metric, environment, and correlation data. For users outside JFro...
+[Boost sends product telemetry to JFrog] ...lly after redaction so retrieval works. Boost sends product telemetry to JFrog under the Preview Agreement, including usage, command, output-metric, environment, and correlation data. For users outside JFrog, synced spans strip command-line and output-body attributes. A configured external OTLP destination receives the same sanitized sp...
+
+== headroom-ai 0.45.0 wheel (sha256 pinned in docker/tools/headroom/requirements.txt)
+https://files.pythonhosted.org/packages/26/bc/aee4580f537985e7b9fa03b5ef2300f9e03828455c457e660911c25e2d6e/headroom_ai-0.45.0-cp310-abi3-manylinux_2_28_x86_64.whl
+sha256 75c386fb9d9124ea9259a61567ffa46128759f2695691459c6e7d751f9d4c2ca: pinned
+headroom_ai-0.45.0.dist-info/licenses/LICENSE  sha256 f14dd440c8e3152b4d4d324615de8251ddb011dc81f484daad0b6902093539cc
+   1                                   Apache License
+   2                             Version 2.0, January 2004
+   3                          http://www.apache.org/licenses/
+headroom_ai-0.45.0.dist-info/licenses/NOTICE  sha256 88dc0f4a90a8742dcdd1c61e19050b73a9dba7e45ec9ac41a62ba0ae005aa6aa
+   1  Headroom
+   2  Copyright 2025 Headroom Contributors
+   3  
+
+== squeez v1.50.0 source: possible network code
+https://codeload.github.com/claudioemmanuel/squeez/tar.gz/refs/tags/v1.50.0
+sha256 04ab618867d1cc7f8bc12dd00a1d3c2cef90b05efc3a679c72db5d0b4b1c2868
+Cargo.toml dependency sections: ['', 'libc = "0.2"']
+  src/commands/benchmark.rs:127: ["serde", "tokio", "hyper", "reqwest", "clap"][i % 5],
+  src/commands/benchmark.rs:672: "serde", "tokio", "hyper", "reqwest", "clap", "anyhow", "thiserror",
+  src/commands/export.rs:138: let mut sock = std::net::TcpStream::connect(&addr).map_err(|e| format!("connect {addr}: {e}"))?;
+  src/commands/export.rs:252: let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+  src/commands/update.rs:270: pub fn curl(url: &str) -> Result<Vec<u8>, String> {
+  src/commands/update.rs:271: let out = crate::spawn::helper("curl")
+  src/filter.rs:120: "curl" | "wget" | "http" => (Box::new(NetworkHandler), "network"),

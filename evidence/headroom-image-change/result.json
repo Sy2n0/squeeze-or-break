@@ -1,0 +1,37 @@
+{
+  "old_run": "20261130T105416Z-corpus-3d4fea",
+  "old_commit": "9471040",
+  "old_image": {
+    "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
+    "id": "sha256:49b511452f845a94bec8f7b230c55ac46359404ca9014611cd058221bb96cc76",
+    "name": "sob-tool-headroom",
+    "platform": "linux/amd64",
+    "published": false,
+    "recipe_hash": "3c8a7810ff96cf4bfa8b556a7408e098acdde30a9c7f7a73723296769315489b",
+    "ref": "sob-tool-headroom:3c8a7810ff96cf4b",
+    "repo_digest": null
+  },
+  "new_run": "20261130T235833Z-corpus-c42667",
+  "new_image": {
+    "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
+    "id": "sha256:d28f4f7cbeeb6a201b397b8491c12ac4f094e00d4dd4a0ce99af84f8ca43b27f",
+    "name": "sob-tool-headroom",
+    "platform": "linux/amd64",
+    "published": false,
+    "recipe_hash": "ef6223510f1fe19ea6c130654dabcb136db8eb7dc3e033c7f279686a28d7138f",
+    "ref": "sob-tool-headroom:ef6223510f1fe19e",
+    "repo_digest": null
+  },
+  "output_files": {
+    "old": 102,
+    "new": 102,
+    "only_in_old": [],
+    "only_in_new": [],
+    "content_differs": []
+  },
+  "rows": {
+    "old": 53,
+    "new": 53,
+    "fields_differing_except_run_id": []
+  }
+}

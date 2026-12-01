@@ -70,12 +70,99 @@ def main() -> None:
     print(f"{u}\nname: {pkg.get('name')} version: {pkg.get('version')} license: {pkg.get('license')}\n"
           f"files (published package contents): {pkg.get('files')}")
 
+    tamp_package(pkg)
+
     u = "https://raw.githubusercontent.com/jfrog/boost/main/LICENSE"
     head("JFrog Boost LICENSE (default branch)", u, get(u), 8)
     u = "https://boost.jfrog.com/preview-agreement"
     quote("JFrog Online Preview Agreement", u, get(u),
           ["7. Confidentiality", "(iii) Sublicense, assign, publish", "(viii) Copy, modify, or create derivative works",
            "benchmark"])
+    u = "https://boost.jfrog.com/llms-full.txt"
+    quote("JFrog Boost documentation (telemetry Q&A)", u, get(u),
+          ["How does Boost handle command output and telemetry?", "Boost sends product telemetry to JFrog"])
+
+    headroom_wheel()
+    squeez_network_code()
+
+
+def get_bytes(url: str) -> bytes:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
+        return r.read()
+
+
+def tamp_package(pkg: dict) -> None:
+    """The published npm package of the version named in package.json: integrity check, then every file in it."""
+    import base64
+    import hashlib
+    import io
+    import tarfile
+
+    u = f"https://registry.npmjs.org/{pkg['name']}/{pkg['version']}"
+    dist = json.loads(get(u))["dist"]
+    data = get_bytes(dist["tarball"])
+    algo, want = dist["integrity"].split("-", 1)
+    got = base64.b64encode(hashlib.new(algo, data).digest()).decode()
+    print(f"\n== Tamp published npm package\n{u}\ntarball: {dist['tarball']}\n"
+          f"integrity {dist['integrity']}: {'matches' if got == want else 'MISMATCH ' + got}")
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
+        names = sorted(m.name for m in t.getmembers() if m.isfile())
+    print(f"files in the tarball ({len(names)}):")
+    for n in names:
+        print(f"  {n}")
+    print(f"files named LICENSE*/LICENCE*/COPYING*: "
+          f"{[n for n in names if re.match(r'(?i)(licen[cs]e|copying)', n.rsplit('/', 1)[-1])]}")
+
+
+def headroom_wheel() -> None:
+    """The headroom-ai 0.45.0 manylinux x86_64 wheel pinned in requirements.txt: license files inside it."""
+    import hashlib
+    import io
+    import zipfile
+    from pathlib import Path
+
+    req = (Path(__file__).resolve().parents[2] / "docker/tools/headroom/requirements.txt").read_text(encoding="utf-8")
+    block = re.search(r"^headroom-ai==0\.45\.0 \\\n((?:\s+--hash=sha256:[0-9a-f]{64}(?: \\)?\n)+)", req, re.M)
+    pinned = set(re.findall(r"sha256:([0-9a-f]{64})", block.group(1)))
+    u = "https://pypi.org/pypi/headroom-ai/0.45.0/json"
+    files = [f for f in json.loads(get(u))["urls"] if f["filename"].endswith("manylinux_2_28_x86_64.whl")]
+    f = next(f for f in files if f["digests"]["sha256"] in pinned)
+    data = get_bytes(f["url"])
+    digest = hashlib.sha256(data).hexdigest()
+    print(f"\n== headroom-ai 0.45.0 wheel (sha256 pinned in docker/tools/headroom/requirements.txt)\n{f['url']}\n"
+          f"sha256 {digest}: {'pinned' if digest in pinned else 'NOT PINNED'}")
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        lic = sorted(n for n in z.namelist() if "/licenses/" in n and ".dist-info/" in n)
+        for n in lic:
+            body = z.read(n)
+            print(f"{n}  sha256 {hashlib.sha256(body).hexdigest()}")
+            for i, line in enumerate(body.decode("utf-8").splitlines()[:3], 1):
+                print(f"{i:4d}  {line}")
+
+
+def squeez_network_code() -> None:
+    """Lines of the squeez v1.50.0 source that can open network connections (basis of the telemetry inference)."""
+    import hashlib
+    import io
+    import tarfile
+
+    u = "https://codeload.github.com/claudioemmanuel/squeez/tar.gz/refs/tags/v1.50.0"
+    data = get_bytes(u)
+    print(f"\n== squeez v1.50.0 source: possible network code\n{u}\nsha256 {hashlib.sha256(data).hexdigest()}")
+    pat = re.compile(r"std::net|TcpStream|UdpSocket|reqwest|ureq|hyper|helper\(\"curl\"\)|\"wget\"|\bfn curl\b")
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
+        members = sorted((m for m in t.getmembers() if m.isfile()), key=lambda m: m.name)
+        for m in members:
+            name = m.name.split("/", 1)[1]
+            if name == "Cargo.toml":
+                text = t.extractfile(m).read().decode("utf-8")
+                deps = re.findall(r"^\[(?:target\.[^\]]+\.)?dependencies\]\n((?:[^\[\n].*\n|\n)*)", text, re.M)
+                print(f"Cargo.toml dependency sections: {[d.strip() for d in deps]}")
+            if not name.endswith(".rs") or "/tests/" in f"/{name}" or name.startswith("bench/"):
+                continue
+            for i, line in enumerate(t.extractfile(m).read().decode("utf-8", "replace").splitlines(), 1):
+                if pat.search(line):
+                    print(f"  {name}:{i}: {line.strip()[:140]}")
 
 
 if __name__ == "__main__":

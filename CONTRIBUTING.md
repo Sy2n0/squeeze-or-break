@@ -38,7 +38,8 @@ descriptions.
 5. **Nothing is excluded silently.** A tool, sample or run that is left out is listed in METHODOLOGY.md with the
    date and the reason (*Excluded tools and samples*, *Superseded runs*). A change to a measurement rule
    (matching, normalization, aggregation) gets a row in the METHODOLOGY.md change log with the date, the reason and
-   what it applies to, and all tools are measured again under the new rule.
+   what it applies to. The outputs the rule can affect are checked; if any committed sample or tool output changes,
+   all tools are measured again under the new rule.
 6. **`uv run sob verify-all` must pass.** It recomputes every published number from the committed outputs and the
    corpus, without caches, and the pre-commit hook runs it on the staged tree. Do not bypass the hook
    (`--no-verify`). Exit code 2 means it could not check; that blocks the commit too.

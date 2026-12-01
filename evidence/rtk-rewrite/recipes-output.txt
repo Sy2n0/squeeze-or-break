@@ -1,0 +1,322 @@
+rtk 1.2.1
+headline rtk run: 20261130T121151Z-corpus-2ce46f
+
+sample: click-find-python
+command: find . -path ./.git -prune -o -name '*.py' -print
+exit: 3
+stdout: rtk find . -path ./.git -prune -o -name '*.py' -print
+passthrough in the headline run: False (same)
+
+sample: click-git-diff-release
+command: git diff 8b19813f2bfca99f1018a587a8cf54fc959f2e5d cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+exit: 3
+stdout: rtk git diff 8b19813f2bfca99f1018a587a8cf54fc959f2e5d cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+passthrough in the headline run: False (same)
+
+sample: click-git-log-stat
+command: git log -n 15 --no-merges --stat
+exit: 3
+stdout: rtk git log -n 15 --no-merges --stat
+passthrough in the headline run: False (same)
+
+sample: click-grep-imports
+command: grep -rn '^from \|^import ' src tests
+exit: 3
+stdout: rtk grep -rn '^from \|^import ' src tests
+passthrough in the headline run: False (same)
+
+sample: click-ls-recursive
+command: ls -laR src tests docs
+exit: 3
+stdout: rtk ls -laR src tests docs
+passthrough in the headline run: False (same)
+
+sample: commander-eslint-cond-assign
+command: npx eslint .
+exit: 3
+stdout: rtk lint .
+passthrough in the headline run: False (same)
+
+sample: commander-eslint-missing-error-import
+command: npx eslint .
+exit: 3
+stdout: rtk lint .
+passthrough in the headline run: False (same)
+
+sample: commander-eslint-several-files
+command: npx eslint .
+exit: 3
+stdout: rtk lint .
+passthrough in the headline run: False (same)
+
+sample: commander-eslint-unused-import
+command: npx eslint .
+exit: 3
+stdout: rtk lint .
+passthrough in the headline run: False (same)
+
+sample: commander-eslint-unused-variable
+command: npx eslint .
+exit: 3
+stdout: rtk lint .
+passthrough in the headline run: False (same)
+
+sample: commander-npm-ci-lock-mismatch
+command: npm ci --offline --ignore-scripts --cache /work/.sob/cache/prefetch/commander/npm/npm-cache
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: commander-npm-ci-offline
+command: npm ci --offline --ignore-scripts --cache /work/.sob/cache/prefetch/commander/npm/npm-cache
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: commander-npm-ls
+command: npm ls --all
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: commander-tsc-missing-help-import
+command: npx tsc -p tsconfig.js.json
+exit: 3
+stdout: rtk tsc -p tsconfig.js.json
+passthrough in the headline run: False (same)
+
+sample: commander-tsc-missing-option-import
+command: npx tsc -p tsconfig.js.json
+exit: 3
+stdout: rtk tsc -p tsconfig.js.json
+passthrough in the headline run: False (same)
+
+sample: flask-find-files
+command: find . -path ./.git -prune -o -type f -print
+exit: 3
+stdout: rtk find . -path ./.git -prune -o -type f -print
+passthrough in the headline run: False (same)
+
+sample: flask-git-log
+command: git log -n 30 --no-merges
+exit: 3
+stdout: rtk git log -n 30 --no-merges
+passthrough in the headline run: False (same)
+
+sample: flask-git-show-ctx-signature
+command: git show bfc8f983871dcadf0492578d9ab72d951b34c19c
+exit: 3
+stdout: rtk git show bfc8f983871dcadf0492578d9ab72d951b34c19c
+passthrough in the headline run: False (same)
+
+sample: flask-grep-defs
+command: grep -rn 'def ' src
+exit: 3
+stdout: rtk grep -rn 'def ' src
+passthrough in the headline run: False (same)
+
+sample: flask-ls-recursive
+command: ls -laR src tests
+exit: 3
+stdout: rtk ls -laR src tests
+passthrough in the headline run: False (same)
+
+sample: idna-pytest-bidi-first
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -q tests/test_idna.py tests/test_idna_codec.py
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -q tests/test_idna.py tests/test_idna_codec.py
+passthrough in the headline run: False (same)
+
+sample: idna-pytest-contextj-joiner
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -q tests --ignore=tests/test_idna_properties.py
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -q tests --ignore=tests/test_idna_properties.py
+passthrough in the headline run: False (same)
+
+sample: idna-pytest-hyphen-position
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -q tests --ignore=tests/test_idna_properties.py
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -q tests --ignore=tests/test_idna_properties.py
+passthrough in the headline run: False (same)
+
+sample: more-itertools-git-diff-release
+command: git diff 737c261c21271e1a6eb949f7d188297bebe8b125 4aeb4338ae1407d8da9723e86da99efeb446f719
+exit: 3
+stdout: rtk git diff 737c261c21271e1a6eb949f7d188297bebe8b125 4aeb4338ae1407d8da9723e86da99efeb446f719
+passthrough in the headline run: False (same)
+
+sample: more-itertools-git-log
+command: git log -n 25 --no-merges
+exit: 3
+stdout: rtk git log -n 25 --no-merges
+passthrough in the headline run: False (same)
+
+sample: more-itertools-git-log-patch
+command: git log -n 4 --no-merges -p
+exit: 3
+stdout: rtk git log -n 4 --no-merges -p
+passthrough in the headline run: False (same)
+
+sample: more-itertools-git-log-stat
+command: git log -n 20 --no-merges --stat
+exit: 3
+stdout: rtk git log -n 20 --no-merges --stat
+passthrough in the headline run: False (same)
+
+sample: more-itertools-git-show-numeric-range
+command: git show c629214760c78c0a2235e896d335cccfb3a64466
+exit: 3
+stdout: rtk git show c629214760c78c0a2235e896d335cccfb3a64466
+passthrough in the headline run: False (same)
+
+sample: more-itertools-pytest-chunked-strict
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v tests/test_more.py
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v tests/test_more.py
+passthrough in the headline run: False (same)
+
+sample: more-itertools-pytest-windowed-padding
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v tests/test_more.py
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v tests/test_more.py
+passthrough in the headline run: False (same)
+
+sample: pip-install-black
+command: python -m pip install --no-index --find-links /work/.sob/cache/prefetch/pip-install/black --target /tmp/sob/site --report /tmp/sob/report.json black==24.10.0
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: pip-install-conflict-click
+command: python -m pip install --no-index --find-links /work/.sob/cache/prefetch/pip-install/black --find-links /work/.sob/cache/prefetch/pip-install/click-old --target /tmp/sob/site black==24.10.0 click==7.1.2
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: pip-install-conflict-idna
+command: python -m pip install --no-index --find-links /work/.sob/cache/prefetch/pip-install/requests --find-links /work/.sob/cache/prefetch/pip-install/idna-old --target /tmp/sob/site requests==2.32.3 idna==2.0
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: pip-install-mixed
+command: python -m pip install --no-index --find-links /work/.sob/cache/prefetch/pip-install/flask --find-links /work/.sob/cache/prefetch/pip-install/requests --find-links /work/.sob/cache/prefetch/pip-install/black --target /tmp/sob/site --report /tmp/sob/report.json flask==3.1.0 requests==2.32.3 black==24.10.0
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: pip-install-sphinx
+command: python -m pip install --no-index --find-links /work/.sob/cache/prefetch/pip-install/sphinx --target /tmp/sob/site --report /tmp/sob/report.json sphinx==8.1.3
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: pip-install-version-missing
+command: python -m pip install --no-index --find-links /work/.sob/cache/prefetch/pip-install/requests --target /tmp/sob/site requests==9.9.9
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: requests-find-all
+command: find . -path ./.git -prune -o -type f -print
+exit: 3
+stdout: rtk find . -path ./.git -prune -o -type f -print
+passthrough in the headline run: False (same)
+
+sample: requests-git-log-patch
+command: git log -n 3 --no-merges -p
+exit: 3
+stdout: rtk git log -n 3 --no-merges -p
+passthrough in the headline run: False (same)
+
+sample: requests-grep-exceptions
+command: grep -rn 'raise ' src
+exit: 3
+stdout: rtk grep -rn 'raise ' src
+passthrough in the headline run: False (same)
+
+sample: requests-ls-recursive
+command: ls -laR src tests docs
+exit: 3
+stdout: rtk ls -laR src tests docs
+passthrough in the headline run: False (same)
+
+sample: tomli-git-log
+command: git log -n 30 --no-merges
+exit: 3
+stdout: rtk git log -n 30 --no-merges
+passthrough in the headline run: False (same)
+
+sample: tomli-git-show-tomllib-compat
+command: git show eb93c1225a5540e61a3a4054673e364fc6efe307
+exit: 3
+stdout: rtk git show eb93c1225a5540e61a3a4054673e364fc6efe307
+passthrough in the headline run: False (same)
+
+sample: tomli-pytest-tab-in-string
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v tests
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v tests
+passthrough in the headline run: False (same)
+
+sample: tomli-pytest-unicode-escape
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v tests
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v tests
+passthrough in the headline run: False (same)
+
+sample: toolz-pytest-frequencies
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v toolz/tests/test_itertoolz.py toolz/tests/test_dicttoolz.py toolz/tests/test_functoolz.py
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v toolz/tests/test_itertoolz.py toolz/tests/test_dicttoolz.py toolz/tests/test_functoolz.py
+passthrough in the headline run: False (same)
+
+sample: toolz-pytest-partition-pad
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v toolz/tests/test_itertoolz.py toolz/tests/test_dicttoolz.py toolz/tests/test_functoolz.py
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v toolz/tests/test_itertoolz.py toolz/tests/test_dicttoolz.py toolz/tests/test_functoolz.py
+passthrough in the headline run: False (same)
+
+sample: toolz-pytest-sliding-window
+command: python -m pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v toolz/tests/test_itertoolz.py toolz/tests/test_dicttoolz.py toolz/tests/test_functoolz.py
+exit: 3
+stdout: rtk pytest -p squeeze_or_break.corpus.pytest_facts -p no:cacheprovider -v toolz/tests/test_itertoolz.py toolz/tests/test_dicttoolz.py toolz/tests/test_functoolz.py
+passthrough in the headline run: False (same)
+
+sample: uuid-npm-ci-lock-mismatch
+command: npm ci --offline --ignore-scripts --cache /work/.sob/cache/prefetch/uuid/npm/npm-cache
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: uuid-npm-ci-offline
+command: npm ci --offline --ignore-scripts --cache /work/.sob/cache/prefetch/uuid/npm/npm-cache
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: uuid-npm-ls
+command: npm ls --all
+exit: 1
+stdout: 
+passthrough in the headline run: True (same)
+
+sample: uuid-tsc-byte-table
+command: npx tsc --noEmit -p tsconfig.json
+exit: 3
+stdout: rtk tsc --noEmit -p tsconfig.json
+passthrough in the headline run: False (same)
+
+sample: uuid-tsc-v4-overload
+command: npx tsc --noEmit -p tsconfig.json
+exit: 3
+stdout: rtk tsc --noEmit -p tsconfig.json
+passthrough in the headline run: False (same)
+
+sample: uuid-tsc-validate-param
+command: npx tsc --noEmit -p tsconfig.json
+exit: 3
+stdout: rtk tsc --noEmit -p tsconfig.json
+passthrough in the headline run: False (same)
+
+agreement with the headline run: 53 of 53 samples

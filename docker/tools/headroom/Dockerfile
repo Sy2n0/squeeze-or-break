@@ -1,6 +1,6 @@
 # sob-tool-headroom: local-only image with Headroom (headroom-ai[all]) installed on top of sob-runtime. Never published.
 #
-# License: headroom-ai is Apache-2.0 (PyPI license_expression). For model weights see models.lock.json.
+# License: headroom-ai is Apache-2.0 (LICENSE and NOTICE in the wheel, copied to /opt/sob/licenses/headroom/). For model weights see models.lock.json.
 #
 # Pinning
 # - packages: requirements.txt (uv pip compile --generate-hashes, linux x86_64 / Python 3.13), installed with --require-hashes.
@@ -17,6 +17,12 @@ RUN python -m venv /opt/headroom \
     && /opt/headroom/bin/python -m pip install --no-cache-dir --require-hashes --no-deps \
         -r /opt/sob/headroom/requirements.txt \
     && /opt/headroom/bin/python -m pip check \
+    && mkdir -p /opt/sob/licenses/headroom \
+    && cp /opt/headroom/lib/python3.13/site-packages/headroom_ai-0.45.0.dist-info/licenses/LICENSE \
+          /opt/headroom/lib/python3.13/site-packages/headroom_ai-0.45.0.dist-info/licenses/NOTICE \
+          /opt/sob/licenses/headroom/ \
+    && echo "f14dd440c8e3152b4d4d324615de8251ddb011dc81f484daad0b6902093539cc  /opt/sob/licenses/headroom/LICENSE" | sha256sum -c - \
+    && echo "88dc0f4a90a8742dcdd1c61e19050b73a9dba7e45ec9ac41a62ba0ae005aa6aa  /opt/sob/licenses/headroom/NOTICE" | sha256sum -c - \
     && python /opt/sob/write_versions.py --tool headroom -- /opt/headroom/bin/python -c \
         "import importlib.metadata as m; print('headroom-ai', m.version('headroom-ai'))"
 

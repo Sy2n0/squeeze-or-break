@@ -1,7 +1,7 @@
 # squeeze-or-break
 
 > [!WARNING]
-> **Preview — pending maintainer review. Results may change.**
+> **Preview — pending maintainer review until 2026-12-08. Results may change.**
 
 **Your token compressor reports how much it saves. Did it keep the one line your agent needed?**
 
@@ -31,7 +31,7 @@ The numbers depend on this corpus's mix of output types (see [By output type](#b
 Several tools compress tool output before it reaches the model, for example RTK, squeez and Headroom, the tools measured here (see [Tools under test](#tools-under-test)).
 
 Token savings alone don't tell you whether a tool is worth using.
-If compression drops the one line of a stack trace the agent needed, you saved tokens and lost the fix.
+If compression drops a line the agent needed, such as the line of a stack trace with the failing location, the saved tokens do not show that loss. This benchmark measures both.
 
 ## Leaderboard
 
@@ -53,7 +53,7 @@ Token counts: **o200k_base (not Claude's tokenizer, approximate)**
 
 - Ranked by the median per-sample token reduction, so a few very large samples do not decide the order. "Total" weights samples by size (1 - Σafter / Σbefore). "Samples grown" counts samples whose output was larger after compression than before, in the unit named in the column; it can differ between tokens and bytes, and with Claude's tokenizer it may differ again. "Coverage" is the share of samples whose output the tool actually changed; "Median on changed samples" is the median over those samples only. Reduction and coverage figures in this table are rounded to whole percent, preservation keeps one decimal, and the per-output-type table keeps one decimal throughout (see METHODOLOGY.md, Precision).
 - Results depend on the corpus mix: a tool that is strong on one output type (e.g. pytest) and leaves others untouched ranks differently if the share of that type changes. See **By output type** below.
-- Corpus: 53 samples (digest `e188fdd725a8`), runs `20261130T105413Z-corpus-87380c, 20261130T105416Z-corpus-3d4fea, 20261130T111358Z-corpus-8682e4, 20261130T121151Z-corpus-2ce46f`, each tool run 3× for the determinism check.
+- Corpus: 53 samples (digest `e188fdd725a8`), runs `20261130T105413Z-corpus-87380c, 20261130T111358Z-corpus-8682e4, 20261130T121151Z-corpus-2ce46f, 20261130T235833Z-corpus-c42667`, each tool run 3× for the determinism check.
 - Token counts use `tiktoken-o200k_base@0.14.0`, an open tokenizer used as an **approximation; it is not Claude's tokenizer**. The Anthropic token counting API was not used for this run. Results counted in tokens and in UTF-8 bytes can differ (compare the two columns), and counts with Claude's tokenizer may differ from both.
 - Fixture tools (rtk, squeez) are compared with the raw command output of the same fixture run, not with the stored snapshot. Runs whose raw output differed from the snapshot: rtk 0/53, squeez 0/53.
 - Hook tools are given each command as the recipe writes it (e.g. `python -m pip install`, `npm ls --all`); when the tool's own rewrite rule leaves a command unchanged, its output is the raw output. Passthrough samples: rtk 12/53.
@@ -175,7 +175,7 @@ Compression tools are installed in local image layers on top of `sob-runtime`, d
 | [squeez](https://github.com/claudioemmanuel/squeez) | v1.50.0 | runs the command `squeez hook pre-tool-use` returns ([hook script](https://github.com/claudioemmanuel/squeez/blob/v1.50.0/hooks/pretooluse.sh)) | none | measured |
 | [Headroom](https://github.com/headroomlabs-ai/headroom) | headroom-ai 0.45.0 `[all]` | local proxy between a fake client and a fake upstream; default settings | `HEADROOM_OFFLINE=1`, `HEADROOM_BEACON=off`, `HEADROOM_TELEMETRY=off`, `DO_NOT_TRACK=1`, `HEADROOM_NO_SUBSCRIPTION_TRACKING=1`, `ORT_DISABLE_TELEMETRY=1` ([security model](https://docs.headroomlabs.ai/docs/security-model), accessed 2026-11-30); `HF_HUB_OFFLINE=1`, `HF_HUB_DISABLE_PROGRESS_BARS=1` ([Hugging Face](https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables), accessed 2026-11-30); `TRANSFORMERS_OFFLINE=1` (set by the benchmark in [`proxy_env`](src/squeeze_or_break/corpus/headroom_proxy.py)) | measured |
 | [tokenjuice](https://github.com/vincentkoc/tokenjuice) | — | — | — | not measured yet |
-| [Tamp](https://github.com/sliday/tamp) | — | — | — | not included: no license file in the repository or the published package; `package.json` only names MIT (checked 2026-11-30, [`evidence/tool-licenses/`](evidence/tool-licenses/)) |
+| [Tamp](https://github.com/sliday/tamp) | — | — | — | not included: no license file in the repository or in the published npm package 0.9.1; `package.json` only names MIT (checked 2026-11-30 and 2026-12-01, [`evidence/tool-licenses/`](evidence/tool-licenses/)) |
 | JFrog Boost | — | — | — | not included: its [LICENSE](https://github.com/jfrog/boost/blob/main/LICENSE) is "All Rights Reserved" and the [Preview Agreement](https://boost.jfrog.com/preview-agreement) keeps the service confidential until launch, so it is unclear whether results may be published (checked 2026-11-30, [`evidence/tool-licenses/`](evidence/tool-licenses/)) |
 
 For every tool: the measurement container runs with `--network none`, and the tool's home and state directories are fresh for every sample. Reasons and sources for each exclusion are in [METHODOLOGY.md](METHODOLOGY.md#excluded-tools-and-samples).

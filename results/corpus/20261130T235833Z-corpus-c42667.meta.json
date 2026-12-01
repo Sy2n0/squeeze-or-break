@@ -1,8 +1,8 @@
 {
-  "run_id": "20261130T105416Z-corpus-3d4fea",
+  "run_id": "20261130T235833Z-corpus-c42667",
   "sob_version": "0.1.0",
-  "started_at": "2026-11-30T10:54:16+00:00",
-  "created_at": "2026-11-30T11:13:55+00:00",
+  "started_at": "2026-11-30T23:58:33+00:00",
+  "created_at": "2026-12-01T00:18:30+00:00",
   "clock": {
     "rule": "git and ls commands (raw and tool runs) run under a frozen libfaketime clock at the pinned commit time + 1 day; other commands use the real clock",
     "libfaketime": "0.9.10-2.1"
@@ -44,7 +44,7 @@
     "--root",
     "corpus/samples",
     "--out",
-    "results/corpus",
+    ".sob/hr-remeasure",
     "--tool",
     "headroom"
   ],
@@ -54,12 +54,12 @@
     "python": "3.13.18",
     "image": {
       "base_digest": "python:3.13-bookworm@sha256:ee1a30c36c5cf43df939eb664489fb167e1bbe07cd884ea694054f6aff4dd9d9",
-      "id": "sha256:49b511452f845a94bec8f7b230c55ac46359404ca9014611cd058221bb96cc76",
+      "id": "sha256:d28f4f7cbeeb6a201b397b8491c12ac4f094e00d4dd4a0ce99af84f8ca43b27f",
       "name": "sob-tool-headroom",
       "platform": "linux/amd64",
       "published": false,
-      "recipe_hash": "3c8a7810ff96cf4bfa8b556a7408e098acdde30a9c7f7a73723296769315489b",
-      "ref": "sob-tool-headroom:3c8a7810ff96cf4b",
+      "recipe_hash": "ef6223510f1fe19ea6c130654dabcb136db8eb7dc3e033c7f279686a28d7138f",
+      "ref": "sob-tool-headroom:ef6223510f1fe19e",
       "repo_digest": null
     },
     "image_tools": {
