@@ -154,3 +154,32 @@ def test_hook_blocks_when_python_is_missing(tmp_path):
 def test_this_repository_uses_the_hook():
     out = subprocess.run(["git", "config", "core.hooksPath"], cwd=ROOT, capture_output=True, text=True)
     assert out.stdout.strip() == ".githooks", "run: uv run sob privacy install-hook"
+
+
+def _zip(path, files):
+    import zipfile
+
+    with zipfile.ZipFile(path, "w") as z:
+        for n, data in files.items():
+            z.writestr(n, data)
+    return path
+
+
+def test_zip_scope_finds_emails_and_identifiers_in_every_file(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(privacy, "machine_patterns",
+                        lambda: machine_patterns(user="alice", host="box-123", home="/home/alice"))
+    z = _zip(tmp_path / "p.zip", {"DETAILS.md": "contact bob.smith@example.org\n",
+                                  "results/x.txt": "built by alice today\n", "README.md": "clean\n"})
+    assert privacy.main(["--zip", str(z)]) == 1
+    err = capsys.readouterr().err
+    assert "DETAILS.md:1: email" in err and "results/x.txt:1: username" in err
+    assert "bob.smith" not in err and "alice today" not in err
+    clean = _zip(tmp_path / "c.zip", {"DETAILS.md": "nothing to see, see `<EMAIL>`\n"})
+    assert privacy.main(["--zip", str(clean)]) == 0
+
+
+def test_zip_scope_cannot_check_is_an_error(tmp_path, monkeypatch):
+    monkeypatch.setattr(privacy, "machine_patterns",
+                        lambda: machine_patterns(user="alice", host="box-123", home="/home/alice"))
+    assert privacy.main(["--zip", str(tmp_path / "missing.zip")]) == 2
+    assert privacy.main(["--zip", str(_zip(tmp_path / "empty.zip", {}))]) == 2

@@ -111,7 +111,7 @@ def test_outreach_drafts_are_rendered_and_checked(tmp_path, capsys):
     for path, text in render_all(d, rows, meta, results).items():
         path.write_text(text, encoding="utf-8")
     assert verify_all([str(repo)]) == 0, capsys.readouterr().err
-    assert "outreach: 1 draft(s) checked" in capsys.readouterr().out
+    assert "outreach: 1 draft(s) and 0 package(s) checked" in capsys.readouterr().out
 
     draft = d / "squeez.md"
     draft.write_text(draft.read_text(encoding="utf-8").replace("median ", "median 1", 1), encoding="utf-8")
@@ -152,3 +152,81 @@ def test_no_outreach_directory_is_skipped_and_reported(tmp_path, capsys):
     repo = _copy(tmp_path)
     assert verify_all([str(repo)]) == 0, capsys.readouterr().err
     assert "outreach: no local drafts (skipped)" in capsys.readouterr().out
+
+
+def _with_package_sources(repo: Path) -> Path:
+    """Add the files a review package reads (evidence, tool setup, adapter code) to a copied repo."""
+    for d in ("evidence", "docker/tools/rtk"):
+        shutil.copytree(ROOT / d, repo / d)
+    (repo / "src/squeeze_or_break/corpus").mkdir(parents=True)
+    shutil.copy(ROOT / "src/squeeze_or_break/corpus/compressors.py", repo / "src/squeeze_or_break/corpus/compressors.py")
+    d = repo / "outreach"
+    (d / "templates").mkdir(parents=True)
+    (d / "templates" / "rtk-details.md").write_text(
+        "median {{ tool rtk median | pct0 }}, unchanged {{ tool rtk unchanged }}; rows `results/corpus/{{ run rtk }}.jsonl`, "
+        "script `evidence/rtk-rewrite/check.sh`, sample `corpus/samples/uuid-tsc-byte-table/output.txt`\n",
+        encoding="utf-8")
+    return d
+
+
+def _render_and_package(repo: Path, d: Path) -> None:
+    from squeeze_or_break.corpus.measure import latest_runs_per_tool, merge_runs
+    from squeeze_or_break.outreach import build_packages, render_all, write_package
+
+    results = Path("results/corpus")
+    keep = latest_runs_per_tool(repo / results)
+    rows, meta = merge_runs(list(keep), keep)
+    for path, text in render_all(d, rows, meta, repo / results).items():
+        path.write_text(text, encoding="utf-8")
+    for path, files in build_packages(repo, d, rows, meta, results).items():
+        write_package(path, files)
+
+
+@needs_vocab
+def test_review_package_is_built_and_checked(tmp_path, capsys):
+    import zipfile
+
+    from squeeze_or_break.outreach import read_package, write_package
+
+    repo = _copy(tmp_path)
+    d = _with_package_sources(repo)
+    assert verify_all([str(repo)]) == 1
+    assert "rtk-review.zip is missing" in capsys.readouterr().err
+
+    _render_and_package(repo, d)
+    assert verify_all([str(repo)]) == 0, capsys.readouterr().err
+    assert "1 package(s) checked" in capsys.readouterr().out
+    files = read_package(d / "rtk-review.zip")
+    rows = [r for f in (repo / "results/corpus").glob("*.jsonl")
+            for r in map(__import__("json").loads, f.read_text(encoding="utf-8").splitlines()) if r["tool"] == "rtk"]
+    unchanged = sum(r["output_sha256"] == r["baseline_sha256"] for r in rows)
+    assert f"unchanged {unchanged};" in files["DETAILS.md"].decode("utf-8")
+    assert {"DETAILS.md", "SHA256SUMS", "README.md", "METHODOLOGY.md", "evidence/rtk-rewrite/check.sh",
+            "corpus/samples/uuid-tsc-byte-table/output.txt"} <= set(files)
+    assert any(n.startswith("results/corpus/") and "/outputs/" in n for n in files)
+    assert zipfile.ZipFile(d / "rtk-review.zip").testzip() is None
+
+    # a CRLF working-tree copy of an LF file is packaged as git stores it (.gitattributes: text=auto eol=lf)
+    script = repo / "evidence/rtk-rewrite/check.sh"
+    script.write_bytes(script.read_bytes().replace(b"\n", b"\r\n"))
+    assert verify_all([str(repo)]) == 0, capsys.readouterr().err
+    capsys.readouterr()
+
+    files["evidence/rtk-rewrite/output.txt"] += b"edited"
+    write_package(d / "rtk-review.zip", files)
+    assert verify_all([str(repo)]) == 1
+    assert "evidence/rtk-rewrite/output.txt differs" in capsys.readouterr().err
+
+
+@needs_vocab
+def test_details_path_outside_the_package_and_repo_url_are_caught(tmp_path, capsys):
+    repo = _copy(tmp_path)
+    d = _with_package_sources(repo)
+    t = d / "templates" / "rtk-details.md"
+    t.write_text(t.read_text(encoding="utf-8") + "See `evidence/clock-scope/result.json` and <REPO_URL>.\n",
+                 encoding="utf-8")
+    _render_and_package(repo, d)
+    assert verify_all([str(repo)]) == 1
+    err = capsys.readouterr().err
+    assert "names `evidence/clock-scope/result.json`, which is not in the package" in err
+    assert "still contains <REPO_URL>" in err

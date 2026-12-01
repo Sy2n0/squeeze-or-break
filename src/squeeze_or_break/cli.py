@@ -162,6 +162,35 @@ def outreach_render(
         typer.echo(f"wrote {path.as_posix()}")
 
 
+@outreach_app.command("package")
+def outreach_package(
+    dir: Path = typer.Option(Path("outreach"), help="Directory with templates/<tool>-details.md; zips are written there."),
+    out: Path = typer.Option(Path("results/corpus"), help="Results directory."),
+) -> None:
+    """Write outreach/<tool>-review.zip for every <tool>-details.md template (DETAILS.md, results, evidence, samples)."""
+    from .corpus.measure import latest_runs_per_tool, merge_runs
+    from .outreach import TemplateError, build_packages, details_paths, write_package
+
+    keep = latest_runs_per_tool(out)
+    rows, meta = merge_runs(list(keep), keep)
+    try:
+        packages = build_packages(Path("."), dir, rows, meta, out)
+    except TemplateError as e:
+        typer.secho(f"error: {e}", fg="red", err=True)
+        raise typer.Exit(2)
+    if not packages:
+        typer.secho(f"error: no <tool>-details.md templates in {dir / 'templates'}", fg="red", err=True)
+        raise typer.Exit(2)
+    bad = [(z, p) for z, files in packages.items() for p in details_paths(files["DETAILS.md"].decode("utf-8"), files)]
+    for z, p in bad:
+        typer.secho(f"error: {z.name}: DETAILS.md names `{p}`, which is not in the package", fg="red", err=True)
+    if bad:
+        raise typer.Exit(1)
+    for path, files in packages.items():
+        write_package(path, files)
+        typer.echo(f"wrote {path.as_posix()} ({len(files)} files)")
+
+
 @app.command("install")
 def install_cmd(
     agent: str = typer.Argument(..., help="Agent to install (claude-code)."),
@@ -400,10 +429,13 @@ app.add_typer(privacy_app, name="privacy")
 def privacy_check(
     staged: bool = typer.Option(False, "--staged", help="Check staged files (default)."),
     all_files: bool = typer.Option(False, "--all", help="Check all tracked files."),
+    zip_path: Optional[Path] = typer.Option(None, "--zip", help="Check every file in a zip (emails in all files)."),
 ) -> None:
     """Exit 0 clean, 1 findings, 2 cannot check. Never prints the matched values."""
     from .privacy import main as privacy_main
 
+    if zip_path is not None:
+        raise typer.Exit(privacy_main(["--zip", str(zip_path)]))
     raise typer.Exit(privacy_main(["--all" if all_files else "--staged", "--repo", "."]))
 
 

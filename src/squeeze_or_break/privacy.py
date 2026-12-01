@@ -9,6 +9,8 @@ Principle: if it cannot check, that is an error, not a pass.
 Scope
 - every staged text file: this machine's user name, host name, home path
 - files under corpus/: the above + email-like strings + corpus invariants (verify)
+- `--zip`: every file in a zip meant to be sent out (a maintainer review package): the above + email-like strings in
+  every file
 
 Exit codes: 0 clean, 1 findings, 2 cannot check (error). The git pre-commit hook (.githooks/pre-commit) blocks the commit unless 0.
 """
@@ -151,18 +153,45 @@ def check_files(files: list[tuple[str, bytes]], patterns: list[Pattern], repo: P
     return findings
 
 
+def zip_files(path: Path) -> list[tuple[str, bytes]]:
+    import zipfile
+
+    try:
+        with zipfile.ZipFile(path) as z:
+            files = [(n, z.read(n)) for n in z.namelist() if not n.endswith("/")]
+    except (OSError, zipfile.BadZipFile) as e:
+        raise PrivacyCheckError(f"cannot read zip: {type(e).__name__}")
+    if not files:
+        raise PrivacyCheckError("zip has no files; refusing to report 'clean'")
+    return files
+
+
+def check_zip(files: list[tuple[str, bytes]], patterns: list[Pattern]) -> list[Finding]:
+    """Every file is scanned for machine identifiers and email-like strings (the zip leaves this machine)."""
+    self_test(patterns)
+    findings: list[Finding] = []
+    for path, data in files:
+        findings += scan_text(path, data.decode("utf-8", errors="replace"), patterns, emails=True)
+    return findings
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m squeeze_or_break.privacy")
     scope = ap.add_mutually_exclusive_group(required=True)
     scope.add_argument("--staged", action="store_true", help="check staged files (pre-commit)")
     scope.add_argument("--all", action="store_true", help="check all tracked files")
+    scope.add_argument("--zip", help="check every file in this zip (emails in all files)")
     ap.add_argument("--repo", default=".", help="repository root")
     args = ap.parse_args(argv)
     repo = Path(args.repo).resolve()
     try:
         patterns = machine_patterns()
-        files = staged_files(repo) if args.staged else tracked_files(repo)
-        findings = check_files(files, patterns, repo)
+        if args.zip:
+            files = zip_files(Path(args.zip))
+            findings = check_zip(files, patterns)
+        else:
+            files = staged_files(repo) if args.staged else tracked_files(repo)
+            findings = check_files(files, patterns, repo)
     except PrivacyCheckError as e:
         print(f"sob privacy: ERROR: {e}", file=sys.stderr)
         return 2
